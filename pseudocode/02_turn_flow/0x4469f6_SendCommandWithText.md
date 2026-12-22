@@ -23,7 +23,7 @@
 
 ## What it does
 
-In a network game only (0x4dd928), sends a command that carries a text to every machine: while the player argument is not a computer player (type below 3) it waits for the network library's send queue to empty (running the message pump 0x4411b8, ComService and one received capsule 0x446b9e each pass, and giving up without sending if the program is closing, 0x4dd918), then builds a 0x52-byte capsule with the command type, the player, the item 16-bit value and up to 59 bytes of the text (always ending in a 0 byte) and sends it with 0x445300. If any busy bit of 0x47fa90 is set on entry it only writes a line to DEBUG.TXT and goes on.
+In a network game only (0x4dd928), sends a command that carries a text to every machine: while the player argument is a computer player (type 3 or more) it waits for the network library's send queue to empty (running the message pump 0x4411b8, ComService and one received capsule 0x446b9e each pass, and giving up without sending if the program is closing, 0x4dd918), then builds a 0x52-byte capsule with the command type, the player, the item 16-bit value and up to 59 bytes of the text (always ending in a 0 byte) and sends it with 0x445300. If any busy bit of 0x47fa90 is set on entry it only writes a line to DEBUG.TXT and goes on.
 
 ## How it is used
 
@@ -39,7 +39,7 @@ if u32[0x47fa90] busy bits != 0     # any busy bit set: a debug line only, the t
 if u32[0x4dd928] network game flag == 0     # nothing is sent outside a network game ; 0x446a13-0x446a1a
     return     # to 0x446aa3                                        ; 0x446a1a
 # the loop is tested first: the jump at 0x446a20 goes straight to the test
-while sx8(i8[0x4ed50d + player * 0x25e]) < 3 (signed) and (i32 queue_empty = call through u32[0x574964] IsNetQueueEmpty()) == 0     # player records + 1 player type: a human (or unclaimed or empty) player waits until the network library's send queue is empty ; 0x446a20, 0x446a3b-0x446a56
+while sx8(i8[0x4ed50d + player * 0x25e]) >= 3 (signed) and (i32 queue_empty = call through u32[0x574964] IsNetQueueEmpty()) == 0     # player records + 1 player type: for a computer player (type 3 or more) it waits until the network library's send queue is empty ; 0x446a20, 0x446a3b-0x446a56
 {
     if u32[0x4dd918] quit flag != 0     # the program is closing: nothing is sent ; 0x446a22-0x446a29
         return     # to 0x446aa3                                    ; 0x446a29

@@ -77,7 +77,8 @@ if i32[0x4781e8 + resource * 4] <= i32[0x4bf724] (signed)     # one unit at the 
     i32[0x4bf724] = i32[0x4bf724] - local_0x4     # working credits less the cost ; 0x426ad3-0x426ad6
     i32[0x4bf724 + resource * 4] = i32[0x4bf724 + resource * 4] + bought     # working stock ; 0x426adc
     SkirineenResourceTradeDialogRowTextSet 0x4266b9(dialog, resource)     # rewrite the resource's row text ; 0x426ae3-0x426ae5
-    SkirineenDialogTreasuryTextSet 0x426687(dialog)     # rewrite the treasury text; then jumps to done ; 0x426aea-0x426af0
+    SkirineenDialogTreasuryTextSet 0x426687(dialog)     # rewrite the treasury text ; 0x426aea-0x426aeb
+    go to done                                                  ; 0x426af0
 else
     MessageBoxShow 0x45a5fc(u32[0x4a1054], u32[0x4a1464], 4, 0, 0x481bec)     # message box "Oolan's Advice": "You do not have enough money to buy these resources." ; 0x426af5-0x426b0a
     go to done                                                  ; 0x426b0f
@@ -89,7 +90,8 @@ if i32[0x4bf724 + resource * 4] != 0     # the working stock is not exactly 0; j
     i32[0x4bf724] = i32[0x4bf724] + local_0x4     # working credits plus the proceeds ; 0x426b47-0x426b4a
     i32[0x4bf724 + resource * 4] = i32[0x4bf724 + resource * 4] - sold     # working stock ; 0x426b50
     SkirineenResourceTradeDialogRowTextSet 0x4266b9(dialog, resource)     # rewrite the resource's row text ; 0x426b57-0x426b59
-    SkirineenDialogTreasuryTextSet 0x426687(dialog)     # rewrite the treasury text; then jumps to done ; 0x426b5e-0x426b64
+    SkirineenDialogTreasuryTextSet 0x426687(dialog)     # rewrite the treasury text ; 0x426b5e-0x426b5f
+    go to done                                                  ; 0x426b64
 else
     MessageBoxShow 0x45a5fc(u32[0x4a1054], u32[0x4a1468], 4, 0, 0x481bbc)     # message box "Oolan's Advice": "The resources you are trying to sell must be in another territory. ..." ; 0x426b66-0x426b7b
 end

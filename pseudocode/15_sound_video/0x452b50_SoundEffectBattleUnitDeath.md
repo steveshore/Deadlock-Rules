@@ -43,16 +43,20 @@ if class > 10 (unsigned), go to other_class                      ; 0x452b7b-0x45
 switch on the index byte u8[0x452b8d + class] through jump table 0x452b98 (20 bytes)     # cases from d.sh func; classes 0, 1, 4, 6, 7, 8 go to other_class ; 0x452b80-0x452b86
     case 2: i32 death_sound = 0x1c     # artillery: sound 28 tankdie ; 0x452bac
         i32 explosion_group = 0x87     # sprite group 135        ; 0x452bb3
-        i32 smoke_group = 0x8b     # sprite group 139 smoke; then jumps to effects ; 0x452bb8-0x452bbd
+        i32 smoke_group = 0x8b     # sprite group 139 smoke ; 0x452bb8
+        go to effects                                            ; 0x452bbd
     case 3, 5: death_sound = 0x1c     # aircraft, warship: sound 28 tankdie ; 0x452bbf
         explosion_group = 0x89     # sprite group 137            ; 0x452bc6
-        smoke_group = -1     # no smoke; then jumps to effects   ; 0x452bcb-0x452bce
+        smoke_group = -1     # no smoke                          ; 0x452bcb
+        go to effects                                            ; 0x452bce
     case 9: death_sound = 0x32     # warhead: sound 50 missle    ; 0x452bd0
         explosion_group = 0x8a     # sprite group 138            ; 0x452bd7
-        smoke_group = -1     # no smoke; then jumps to effects   ; 0x452bdc-0x452bdf
+        smoke_group = -1     # no smoke                          ; 0x452bdc
+        go to effects                                            ; 0x452bdf
     case 10: death_sound = 0x1f     # fortification: sound 31 bldg (random variant) ; 0x452be1
         explosion_group = 0x88     # sprite group 136            ; 0x452be8
-        smoke_group = -1     # no smoke; then jumps to effects   ; 0x452bed-0x452bf0
+        smoke_group = -1     # no smoke                          ; 0x452bed
+        go to effects                                            ; 0x452bf0
 end
 other_class: death_sound = 0x19     # classes 0, 1, 4, 6, 7, 8 and above 10: sound 25 die (random variant) ; 0x452bf2
 explosion_group = 0x86     # sprite group 134                    ; 0x452bf9
