@@ -1,0 +1,136 @@
+file,original,game_use,samples_a_second,bits,channels,seconds
+sounds/air1.wav,WAV\AIR1.WAV,sound 8,11025,8,1,1.32
+sounds/air2.wav,WAV\AIR2.WAV,sound 9,11025,8,1,0.93
+sounds/air3.wav,WAV\AIR3.WAV,sound 10,11025,8,1,0.60
+sounds/art1.wav,WAV\ART1.WAV,sound 4,11025,8,1,0.81
+sounds/art2.wav,WAV\ART2.WAV,sound 5,11025,8,1,0.73
+sounds/art3.wav,WAV\ART3.WAV,sound 6,11025,8,1,0.93
+sounds/art4.wav,WAV\ART4.WAV,sound 7,11025,8,1,0.93
+sounds/berz_a.wav,WAV\BERZ_A.WAV,sound 36,11025,8,1,1.43
+sounds/berz_b.wav,WAV\BERZ_B.WAV,sound 37,11025,8,1,1.46
+sounds/berz_c.wav,WAV\BERZ_C.WAV,sound 38,11025,8,1,1.21
+sounds/berz_d.wav,WAV\BERZ_D.WAV,sound 39,11025,8,1,1.72
+sounds/berz_e.wav,WAV\BERZ_E.WAV,sound 40,11025,8,1,0.97
+sounds/berz_f.wav,WAV\BERZ_F.WAV,sound 41,11025,8,1,1.46
+sounds/berz_g.wav,WAV\BERZ_G.WAV,sound 42,11025,8,1,1.77
+sounds/berz_h.wav,WAV\BERZ_H.WAV,sound 43,11025,8,1,2.33
+sounds/berz_i.wav,WAV\BERZ_I.WAV,sound 44,11025,8,1,1.05
+sounds/berz_j.wav,WAV\BERZ_J.WAV,sound 45,11025,8,1,1.11
+sounds/birds_1.wav,WAV\BIRDS_1.WAV,sound 53,11025,8,1,4.00
+sounds/birds_2.wav,WAV\BIRDS_2.WAV,sound 54,11025,8,1,2.00
+sounds/bldghitr.wav,WAV\BLDGHITR.WAV,sound 29,11025,8,1,0.98
+sounds/bldghitt.wav,WAV\BLDGHITT.WAV,sound 30; sound 49,11025,8,1,0.67
+sounds/bldg_a.wav,WAV\BLDG_A.WAV,sound 31; variant of sound 31,11025,8,1,1.50
+sounds/bldg_b.wav,WAV\BLDG_B.WAV,variant of sound 31,11025,8,1,1.50
+sounds/bldg_c.wav,WAV\BLDG_C.WAV,variant of sound 31,11025,8,1,1.87
+sounds/bldg_d.wav,WAV\BLDG_D.WAV,variant of sound 31,11025,8,1,1.86
+sounds/bldg_e.wav,WAV\BLDG_E.WAV,variant of sound 31,11025,8,1,3.87
+sounds/bldg_f.wav,WAV\BLDG_F.WAV,variant of sound 31,11025,8,1,1.62
+sounds/bldg_g.wav,WAV\BLDG_G.WAV,variant of sound 31,11025,8,1,2.74
+sounds/col1.wav,WAV\COL1.WAV,sound 23,11025,8,1,0.57
+sounds/constr_1.wav,WAV\CONSTR_1.WAV,sound 69,11025,8,1,3.82
+sounds/constr_2.wav,WAV\CONSTR_2.WAV,sound 70,11025,8,1,4.00
+sounds/constr_3.wav,WAV\CONSTR_3.WAV,sound 71,11025,8,1,0.89
+sounds/constr_4.wav,WAV\CONSTR_4.WAV,sound 72,11025,8,1,0.52
+sounds/constr_5.wav,WAV\CONSTR_5.WAV,sound 73,11025,8,1,5.18
+sounds/constr_6.wav,WAV\CONSTR_6.WAV,none: the game never plays it,11025,8,1,2.29
+sounds/constr_7.wav,WAV\CONSTR_7.WAV,sound 75,11025,8,1,2.28
+sounds/constr_8.wav,WAV\CONSTR_8.WAV,sound 76,11025,8,1,4.00
+sounds/die_a.wav,WAV\DIE_A.WAV,sound 25; variant of sound 25,11025,8,1,0.59
+sounds/die_b.wav,WAV\DIE_B.WAV,variant of sound 25,11025,8,1,0.75
+sounds/die_c.wav,WAV\DIE_C.WAV,variant of sound 25,11025,8,1,0.61
+sounds/die_d.wav,WAV\DIE_D.WAV,variant of sound 25,11025,8,1,0.42
+sounds/die_e.wav,WAV\DIE_E.WAV,variant of sound 25,11025,8,1,0.29
+sounds/die_f.wav,WAV\DIE_F.WAV,variant of sound 25,11025,8,1,0.47
+sounds/die_g.wav,WAV\DIE_G.WAV,variant of sound 25,11025,8,1,1.34
+sounds/die_h.wav,WAV\DIE_H.WAV,variant of sound 25,11025,8,1,1.13
+sounds/die_i.wav,WAV\DIE_I.WAV,variant of sound 25,11025,8,1,0.99
+sounds/die_j.wav,WAV\DIE_J.WAV,variant of sound 25,11025,8,1,0.63
+sounds/die_k.wav,WAV\DIE_K.WAV,variant of sound 25,11025,8,1,0.59
+sounds/die_l.wav,WAV\DIE_L.WAV,variant of sound 25,11025,8,1,1.54
+sounds/die_m.wav,WAV\DIE_M.WAV,variant of sound 25,11025,8,1,0.99
+sounds/dpe1.wav,WAV\DPE1.WAV,sound 15; sound 16; sound 17; sound 52; sound 64; sound 65; sound 67; sound 74; sound 86; sound 87,11025,8,1,0.81
+sounds/eye_a.wav,WAV\EYE_A.WAV,sound 51; rare variant of sound 24,11025,8,1,1.10
+sounds/eye_b.wav,WAV\EYE_B.WAV,rare variant of sound 24,11025,8,1,1.26
+sounds/eye_c.wav,WAV\EYE_C.WAV,rare variant of sound 24,11025,8,1,1.37
+sounds/frt1.wav,WAV\FRT1.WAV,sound 18,11025,8,1,0.87
+sounds/frt2.wav,WAV\FRT2.WAV,sound 19,11025,8,1,0.94
+sounds/frt3.wav,WAV\FRT3.WAV,sound 20,11025,8,1,1.21
+sounds/gen1.wav,WAV\GEN1.WAV,sound 14,11025,8,1,1.21
+sounds/hit_a.wav,WAV\HIT_A.WAV,sound 24; variant of sound 24,11025,8,1,0.52
+sounds/hit_b.wav,WAV\HIT_B.WAV,variant of sound 24,11025,8,1,0.16
+sounds/hit_c.wav,WAV\HIT_C.WAV,variant of sound 24,11025,8,1,0.26
+sounds/hit_d.wav,WAV\HIT_D.WAV,variant of sound 24,11025,8,1,0.31
+sounds/hit_e.wav,WAV\HIT_E.WAV,variant of sound 24,11025,8,1,0.40
+sounds/hit_f.wav,WAV\HIT_F.WAV,variant of sound 24,11025,8,1,0.26
+sounds/hit_g.wav,WAV\HIT_G.WAV,variant of sound 24,11025,8,1,0.19
+sounds/hit_h.wav,WAV\HIT_H.WAV,variant of sound 24,11025,8,1,0.19
+sounds/hit_i.wav,WAV\HIT_I.WAV,variant of sound 24,11025,8,1,0.33
+sounds/indust_1.wav,WAV\INDUST_1.WAV,sound 77,11025,8,1,3.25
+sounds/indust_2.wav,WAV\INDUST_2.WAV,sound 78,11025,8,1,2.81
+sounds/indust_3.wav,WAV\INDUST_3.WAV,sound 79,11025,8,1,1.97
+sounds/indust_4.wav,WAV\INDUST_4.WAV,sound 80,11025,8,1,2.54
+sounds/indust_5.wav,WAV\INDUST_5.WAV,sound 81,11025,8,1,4.53
+sounds/indust_6.wav,WAV\INDUST_6.WAV,sound 82,11025,8,1,2.34
+sounds/indust_7.wav,WAV\INDUST_7.WAV,sound 83,11025,8,1,2.19
+sounds/indust_8.wav,WAV\INDUST_8.WAV,sound 84,11025,8,1,3.96
+sounds/indust_9.wav,WAV\INDUST_9.WAV,sound 85,11025,8,1,3.53
+sounds/inf1.wav,WAV\INF1.WAV,sound 0,11025,8,1,1.00
+sounds/inf2.wav,WAV\INF2.WAV,sound 1,11025,8,1,1.03
+sounds/inf3.wav,WAV\INF3.WAV,sound 2,11025,8,1,0.93
+sounds/inf4.wav,WAV\INF4.WAV,sound 3,11025,8,1,1.48
+sounds/jugg_a.wav,WAV\JUGG_A.WAV,sound 46,11025,8,1,2.93
+sounds/jugg_b.wav,WAV\JUGG_B.WAV,sound 47,11025,8,1,2.34
+sounds/jugg_c.wav,WAV\JUGG_C.WAV,sound 48,11025,8,1,2.69
+sounds/mil1.wav,WAV\MIL1.WAV,sound 21,11025,8,1,0.60
+sounds/mindblah.wav,WAV\MINDBLAH.WAV,sound 34,11025,8,1,0.99
+sounds/mindblas.wav,WAV\MINDBLAS.WAV,sound 32,11025,8,1,1.30
+sounds/mindconh.wav,WAV\MINDCONH.WAV,sound 35,11025,8,1,1.42
+sounds/mindcons.wav,WAV\MINDCONS.WAV,sound 33,11025,8,1,1.26
+sounds/missle.wav,WAV\MISSLE.WAV,sound 50,11025,8,1,4.57
+sounds/people_1.wav,WAV\PEOPLE_1.WAV,sound 61,11025,8,1,4.00
+sounds/people_2.wav,WAV\PEOPLE_2.WAV,sound 62,11025,8,1,3.96
+sounds/people_3.wav,WAV\PEOPLE_3.WAV,sound 63,11025,8,1,2.99
+sounds/people_6.wav,WAV\PEOPLE_6.WAV,sound 66,11025,8,1,3.04
+sounds/people_8.wav,WAV\PEOPLE_8.WAV,sound 68,11025,8,1,4.00
+sounds/sct1.wav,WAV\SCT1.WAV,sound 22,11025,8,1,1.21
+sounds/shp1.wav,WAV\SHP1.WAV,sound 11,11025,8,1,1.43
+sounds/shp2.wav,WAV\SHP2.WAV,sound 12,11025,8,1,2.33
+sounds/shp3.wav,WAV\SHP3.WAV,sound 13,11025,8,1,1.16
+sounds/tankdie.wav,WAV\TANKDIE.WAV,sound 28,11025,8,1,1.71
+sounds/tankhitr.wav,WAV\TANKHITR.WAV,sound 26,11025,8,1,0.74
+sounds/tankhitt.wav,WAV\TANKHITT.WAV,sound 27,11025,8,1,0.99
+sounds/traf_1.wav,WAV\TRAF_1.WAV,sound 55,11025,8,1,3.96
+sounds/traf_2.wav,WAV\TRAF_2.WAV,sound 56,11025,8,1,3.98
+sounds/traf_3.wav,WAV\TRAF_3.WAV,sound 57,11025,8,1,4.00
+sounds/truck_1.wav,WAV\TRUCK_1.WAV,sound 58,11025,8,1,8.06
+sounds/truck_2.wav,WAV\TRUCK_2.WAV,sound 59,11025,8,1,3.96
+sounds/truck_3.wav,WAV\TRUCK_3.WAV,sound 60,11025,8,1,3.19
+music/combat1.wav,MUSIC\COMBAT1.RAW,music 25: combat 1,11025,8,1,21.89
+music/combat2.wav,MUSIC\COMBAT2.RAW,music 26: combat 2,11025,8,1,16.68
+music/combat3.wav,MUSIC\COMBAT3.RAW,music 27: combat 3,11025,8,1,16.88
+music/cyth_1.wav,MUSIC\CYTH_1.RAW,"music 3: race 1 Cyth, track 1",11025,8,1,71.32
+music/cyth_2.wav,MUSIC\CYTH_2.RAW,"music 4: race 1 Cyth, track 2",11025,8,1,67.80
+music/cyth_3.wav,MUSIC\CYTH_3.RAW,"music 5: race 1 Cyth, track 3",11025,8,1,70.34
+music/human_1.wav,MUSIC\HUMAN_1.RAW,"music 6: race 2 Human, track 1",11025,8,1,68.13
+music/human_2.wav,MUSIC\HUMAN_2.RAW,"music 7: race 2 Human, track 2",11025,8,1,64.16
+music/human_3.wav,MUSIC\HUMAN_3.RAW,"music 8: race 2 Human, track 3",11025,8,1,53.66
+music/maug_1.wav,MUSIC\MAUG_1.RAW,"music 9: race 3 Maug, track 1",11025,8,1,78.79
+music/maug_2.wav,MUSIC\MAUG_2.RAW,"music 10: race 3 Maug, track 2",11025,8,1,73.09
+music/maug_3.wav,MUSIC\MAUG_3.RAW,"music 11: race 3 Maug, track 3",11025,8,1,77.17
+music/re_lu_1.wav,MUSIC\RE_LU_1.RAW,"music 12: race 4 Re'Lu, track 1",11025,8,1,67.86
+music/re_lu_2.wav,MUSIC\RE_LU_2.RAW,"music 13: race 4 Re'Lu, track 2",11025,8,1,63.63
+music/re_lu_3.wav,MUSIC\RE_LU_3.RAW,"music 14: race 4 Re'Lu, track 3",11025,8,1,59.38
+music/tarth_1.wav,MUSIC\TARTH_1.RAW,"music 15: race 5 Tarth, track 1",11025,8,1,76.57
+music/tarth_2.wav,MUSIC\TARTH_2.RAW,"music 16: race 5 Tarth, track 2",11025,8,1,76.70
+music/tarth_3.wav,MUSIC\TARTH_3.RAW,"music 17: race 5 Tarth, track 3",11025,8,1,76.02
+music/title1.wav,MUSIC\TITLE1.RAW,music 21: title 1,22050,8,2,29.99
+music/title2.wav,MUSIC\TITLE2.RAW,music 22: title 2,22050,8,2,37.43
+music/title3.wav,MUSIC\TITLE3.RAW,music 23: title 3,22050,8,2,39.87
+music/title4.wav,MUSIC\TITLE4.RAW,music 24: title 4,22050,8,2,24.39
+music/uvamosk1.wav,MUSIC\UVAMOSK1.RAW,"music 18: race 6 Uva Mosk, track 1",11025,8,1,72.90
+music/uvamosk2.wav,MUSIC\UVAMOSK2.RAW,"music 19: race 6 Uva Mosk, track 2",11025,8,1,71.26
+music/uvamosk3.wav,MUSIC\UVAMOSK3.RAW,"music 20: race 6 Uva Mosk, track 3",11025,8,1,71.85
+music/chcht_1.wav,MUSIC\_CHCHT_1.RAW,"music 0: race 0 ChCh-t, track 1",11025,8,1,61.56
+music/chcht_2.wav,MUSIC\_CHCHT_2.RAW,"music 1: race 0 ChCh-t, track 2",11025,8,1,76.59
+music/chcht_3.wav,MUSIC\_CHCHT_3.RAW,"music 2: race 0 ChCh-t, track 3",11025,8,1,70.46
