@@ -73,17 +73,19 @@ while row_y > -50 (signed)     # one pass per row of squares, from the picture's
         {
             SettlementPictureGroundWindowPixelsRead 0x4490a7(world_column, world_row, window_colors, window_heights)     # 7 x 7 pixels: the square's 5 x 5 block and a one-pixel border ; 0x449d09-0x449d1d
             i32 pixel_row = 4                                    ; 0x449d22
-            while pixel_row >= 0 (signed)     # tested at the end of each pass, after pixel_row = pixel_row - 1; the first pass always runs ; 0x449d9f-0x449da2
+            while pixel_row >= 0 (signed)     # tested at the end of each pass; the first pass always runs ; 0x449da0-0x449da2
             {
                 i32 pixel_column = 4                             ; 0x449d27
-                while pixel_column >= 0 (signed)     # tested at the end of each pass, after pixel_column = pixel_column - 1; the first pass always runs ; 0x449d9a-0x449d9d
+                while pixel_column >= 0 (signed)     # tested at the end of each pass; the first pass always runs ; 0x449d9b-0x449d9d
                 {
                     i32 patch_x = (pixel_column - pixel_row) * 10 + square_x     ; 0x449d2c-0x449d38
                     i32 patch_y = (pixel_row + pixel_column) * 5 + square_y      ; 0x449d3b-0x449d44
                     SettlementPictureGroundPatchHeightsMake 0x44916e(pixel_column + 1, pixel_row + 1, window_heights, patch_heights, detail)     ; 0x449d47-0x449d5e
                     SettlementPictureGroundPatchColorsMake 0x449506(pixel_column + 1, pixel_row + 1, window_colors, patch_colors, detail)     ; 0x449d63-0x449d7a
                     SettlementPictureGroundPatchDraw 0x448f8b(patch_x, patch_y, patch_colors, patch_heights, 10)     ; 0x449d7f-0x449d95
+                    pixel_column = pixel_column - 1              ; 0x449d9a
                 }
+                pixel_row = pixel_row - 1                        ; 0x449d9f
             }
         }
         square_x = square_x + 100                                ; 0x449da4

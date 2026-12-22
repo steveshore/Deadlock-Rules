@@ -34,15 +34,15 @@ Called at 0x443373 with 1 (first pass, before the economy step) and at 0x4433ca 
 ```
 frame push ebp; mov ebp, esp; add esp, -0x6c; push ebx; push esi; push edi     # locals include the 13-number price buffer at [ebp-0x6c] ; 0x451365-0x45136d
 i32 order_index = 0     # position in the unit order list        ; 0x45136e
-while order_index < 560     # order_index + 1, then the signed test, at the end of each pass (0x451c4e), where every continue below goes; the first pass always runs ; 0x451c4e-0x451c55
+while order_index < 560     # signed; tested at the end of each pass; the first pass always runs ; 0x451c4f-0x451c55
 {
     ptr unit = 0x56545e + i32[0x4de8e8 + order_index * 4] * 0x5c     # unit order list 0x4de8e8 (record numbers sorted by serial number, F27.1); unit records 0x56545e of 0x5c bytes; product signed, lower 32 bits kept ; 0x451370-0x451378
-    if u8[unit + 0x6] == 0, continue     # unit type 0: a free record ; 0x45137e-0x451382
+    if u8[unit + 0x6] == 0, go to next_order     # unit type 0: a free record ; 0x45137e-0x451382
     ptr territory = u32[unit + 0x3c]     # the territory where the unit stands ; 0x451388
     i32 owner_race = sx8(i8[0x4ed50e + sx8(i8[unit + 0x8]) * 0x25e])     # race of the unit's colony (player records + 2; the offset is imul 0x12f, doubled in the address) ; 0x45138b-0x45139d
     if argument 1 == 1     # the first pass; any other value runs the second pass (the callers pass 1 and 2) ; 0x4513a0-0x4513a4
         i32 mission = sx8(i8[unit + 0x25])                       ; 0x4513aa
-        if mission > 19 (unsigned), continue     # a negative mission too ; 0x4513ae-0x4513b1
+        if mission > 19 (unsigned), go to next_order     # a negative mission too ; 0x4513ae-0x4513b1
         switch mission     # case byte from the index table 0x4513c4 (20 bytes), target from the jump table 0x4513d8 (6 entries); checked against the tables: 6 Sabotage, 10 Repair, 11 Uncloak, 13-19 Transfer ; 0x4513b7-0x4513bd
         # cases 0 to 5, 7 to 9 and 12: nothing in the first pass (the table sends them to the next unit)
         # case 10, Repair (F27.2), 0x4513f5
@@ -51,31 +51,33 @@ while order_index < 560     # order_index + 1, then the signed test, at the end 
             EventMessagePost 0x437021(sx8(i8[unit + 0x8]), 24, unit + 0xb, 0, 0, 0)     # post message 24 to the unit's colony with the unit's name: repair finished ; 0x451402-0x451413
         end
         u8[unit + 0x25] = 0     # mission none, damaged or not   ; 0x451418
-        continue                                                 ; 0x45141c
+        go to next_order                                         ; 0x45141c
         # case 11, Uncloak (F27.3), 0x451421
         UncloakEnemyCovertUnitsInTerritory 0x4510df(sx8(i8[unit + 0x8]), territory)     # the mission stays ; 0x451421-0x451427
-        continue                                                 ; 0x45142c
+        go to next_order                                         ; 0x45142c
         # cases 13 to 19, Transfer to the colony of race mission - 13 (F27.7), 0x451431
         i32 receiver = -1                                        ; 0x451431
         i32 receiver_race = sx8(i8[unit + 0x25]) - 13            ; 0x451438-0x45143f
         i32 player = 0                                           ; 0x451442
-        while player < 7     # player + 1, then the signed test, at the end of each pass; at the end of each pass; the first pass always runs ; 0x45146c-0x451470
+        while player < 7     # signed; tested at the end of each pass; the first pass always runs ; 0x45146d-0x451470
         {
             if u8[0x4ed50d + player * 0x25e] != 0 and sx8(i8[0x4ed50e + player * 0x25e]) == receiver_race     # player records + 1 (not 0: the colony is in the game) and + 2 (race); offsets imul 0x12f, doubled in the address ; 0x451444-0x451465
                 receiver = player                                ; 0x451467
                 break     # the first such colony in slot order  ; 0x45146a
             end
+            player = player + 1                                  ; 0x45146c
         }
-        if receiver == -1, continue     # no colony of that race: nothing happens, the mission stays ; 0x451472-0x451476
+        if receiver == -1, go to next_order     # no colony of that race: nothing happens, the mission stays ; 0x451472-0x451476
         if (sx8(i8[territory + 0x20]) == -1 or sx8(i8[territory + 0x20]) == receiver) and not (sx8(i8[0x498551 + sx8(i8[unit + 0x6]) * 24]) == 1 and u8[territory + 0x21] == 0)     # unowned or the receiver's, and not a ground unit (unit table byte 17, move type 1) in an ocean territory (+ 0x21 terrain 0: aboard a ship) ; 0x45147c-0x4514a6
             i32 slot = 0                                         ; 0x4514ac-0x4514ae
-            while slot < 3     # slot + 1, then the signed test, at the end of each pass; at the end of each pass; the first pass always runs ; 0x451519-0x451520
+            while slot < 3     # signed; tested at the end of each pass; the first pass always runs ; 0x45151c-0x451520
             {
                 if u32[unit + 0x48 + slot * 4] != 0 and sx8(i8[unit + 0x7]) == 4     # a carried unit in this cargo slot, and the unit is a Sea Transport (class 4) ; 0x4514b1-0x4514c2
                     u8[u32[unit + 0x48 + slot * 4] + 0x8] = trunc8(receiver)     # the carried unit changes owner first ; 0x4514c4-0x4514ce
                     EventMessagePost 0x437021(sx8(i8[unit + 0x8]), 25, u32[unit + 0x48 + slot * 4] + 0xb, u32[0x4a1068 + receiver_race * 4], 0, 0)     # post message 25 to the giver: the carried unit's name, the receiver's race name ; 0x4514d1-0x4514f1
                     EventMessagePost 0x437021(receiver, 27, u32[0x4a1068 + receiver_race * 4], u32[unit + 0x48 + slot * 4] + 0xb, 0, 0)     # post message 27 to the receiver ; 0x4514f6-0x451514
                 end
+                slot = slot + 1                                  ; 0x451519
             }
             EventMessagePost 0x437021(sx8(i8[unit + 0x8]), 25, unit + 0xb, u32[0x4a1068 + receiver_race * 4], 0, 0)     # post message 25 to the giver: the unit's name, the receiver's race name ; 0x451522-0x45153b
             EventMessagePost 0x437021(receiver, 27, u32[0x4a1068 + receiver_race * 4], unit + 0xb, 0, 0)     # post message 27 to the receiver ; 0x451540-0x451557
@@ -84,9 +86,9 @@ while order_index < 560     # order_index + 1, then the signed test, at the end 
             if sx8(i8[territory + 0x20]) == receiver             ; 0x451566-0x45156d
                 UnitListMoveUnit 0x422318(unit, territory, territory + 0x7a, territory + 0x76)     # from the invaders to the defenders ; 0x45156f-0x451579
             end
-            if sx8(i8[unit + 0x6]) != 12, continue     # not a Sea Transport (unit type 12) ; 0x45157e-0x451585
+            if sx8(i8[unit + 0x6]) != 12, go to next_order     # not a Sea Transport (unit type 12) ; 0x45157e-0x451585
             i32 cargo_slot = 0     # esi is reused: the territory is not read again ; 0x45158b
-            while cargo_slot < 3     # cargo_slot + 1, then the signed test, at the end of each pass; at the end of each pass; the first pass always runs ; 0x4515ec-0x4515f0
+            while cargo_slot < 3     # signed; tested at the end of each pass; the first pass always runs ; 0x4515ed-0x4515f0
             {
                 if u32[unit + 0x48 + cargo_slot * 4] != 0        ; 0x45158d-0x451592
                     u8[u32[unit + 0x48 + cargo_slot * 4] + 0x8] = trunc8(receiver)     # owner again ; 0x451594-0x45159b
@@ -94,16 +96,17 @@ while order_index < 560     # order_index + 1, then the signed test, at the end 
                     EventMessagePost 0x437021(sx8(i8[u32[unit + 0x48 + cargo_slot * 4] + 0x8]), 25, u32[unit + 0x48 + cargo_slot * 4] + 0xb, u32[0x4a1068 + receiver_race * 4], 0, 0)     # post message 25 to the carried unit's owner, now the receiver ; 0x4515a6-0x4515c7
                     EventMessagePost 0x437021(receiver, 27, u32[0x4a1068 + receiver_race * 4], u32[unit + 0x48 + cargo_slot * 4] + 0xb, 0, 0)     # post message 27 to the receiver ; 0x4515cc-0x4515e7
                 end
+                cargo_slot = cargo_slot + 1                      ; 0x4515ec
             }
-            continue                                             ; 0x4515f2
+            go to next_order                                     ; 0x4515f2
         else
             EventMessagePost 0x437021(sx8(i8[unit + 0x8]), 26, unit + 0xb, u32[0x4a1068 + receiver_race * 4], u32[0x4a1068 + receiver_race * 4], 0)     # post message 26 to the unit's colony: the transfer is refused; the mission stays ; 0x4515f7-0x451618
-            continue                                             ; 0x45161d
+            go to next_order                                     ; 0x45161d
         end
         # case 6, Mechanical Sabotage (F27.4), 0x451622
-        if u8[territory + 0x20] == u8[unit + 0x8], continue     # the saboteur's own territory ; 0x451622-0x451628
-        if sx8(i8[territory + 0x20]) == -1, continue     # unowned  ; 0x45162e-0x451633
-        if SpyCaughtRollAndRemove 0x4511dc(territory, unit, 4) != 0, continue     # risk factor 4; a caught unit is removed ; 0x451639-0x451644
+        if u8[territory + 0x20] == u8[unit + 0x8], go to next_order     # the saboteur's own territory ; 0x451622-0x451628
+        if sx8(i8[territory + 0x20]) == -1, go to next_order     # unowned  ; 0x45162e-0x451633
+        if SpyCaughtRollAndRemove 0x4511dc(territory, unit, 4) != 0, go to next_order     # risk factor 4; a caught unit is removed ; 0x451639-0x451644
         ptr target_unit = SabotageTargetUnitOldest 0x4512c9(territory)     # the oldest artillery, aircraft or warhead among the defenders, or 0 ; 0x45164a-0x451650
         if target_unit != 0                                      ; 0x451653-0x451657
             EventMessagePost 0x437021(sx8(i8[unit + 0x8]), 20, unit + 0xb, target_unit + 0xb, territory, 0)     # post message 20 to the saboteur's colony: its name, the target's name, the territory ; 0x451659-0x45166e
@@ -129,30 +132,30 @@ while order_index < 560     # order_index + 1, then the signed test, at the end 
             end
         end
         MissionResultDebugLabelIgnore 0x4512c2(unit, 0x4a72cf)     # 'sabotaged'; also reached with no target; the mission stays and no experience is given ; 0x45179a-0x4517a0
-        continue                                                 ; 0x4517a5
+        go to next_order                                         ; 0x4517a5
     else
         i32 mission = sx8(i8[unit + 0x25])                       ; 0x4517aa
-        if mission > 8 (unsigned), continue     # a negative mission too ; 0x4517ae-0x4517b1
+        if mission > 8 (unsigned), go to next_order     # a negative mission too ; 0x4517ae-0x4517b1
         switch mission     # jump table 0x4517be (9 entries), checked against the table: 1 Spy, 2 Subvert, 3 Poison Land, 4 Steal Technology, 5 Steal Resources, 7 Shaman Dance, 8 Build Settlement ; 0x4517b7
         # cases 0 and 6: nothing in the second pass (the table sends them to the next unit)
         # case 7, Shaman Dance (F27.6), 0x4517e2: any territory, no caught check, no experience
-        if RandomBelowLimit 0x440678(100, 0x4a72d9) >= sx16(i16[0x4b88ca + owner_race * 2]) (unsigned), continue     # 'Shaman'; race table row 51 (Uva Mosk 50, the others 0) ; 0x4517e2-0x4517fb
+        if RandomBelowLimit 0x440678(100, 0x4a72d9) >= sx16(i16[0x4b88ca + owner_race * 2]) (unsigned), go to next_order     # 'Shaman'; race table row 51 (Uva Mosk 50, the others 0) ; 0x4517e2-0x4517fb
         i32 kind = RandomBelowLimit 0x440678(5, 0x4a72d9)     # 'Shaman'; 0 to 4 ; 0x451801-0x45180d
-        if ResourceBonusSquareAdd 0x43c4a4(territory, i32[0x4808a0 + kind * 4]) == 0, continue     # bonus codes 4 iron, 6 endurium, 2 energy, 1 food, 3 wood; 0: no square fits ; 0x451810-0x451822
+        if ResourceBonusSquareAdd 0x43c4a4(territory, i32[0x4808a0 + kind * 4]) == 0, go to next_order     # bonus codes 4 iron, 6 endurium, 2 energy, 1 food, 3 wood; 0: no square fits ; 0x451810-0x451822
         EventMessagePost 0x437021(sx8(i8[unit + 0x8]), 15, unit + 0xb, u32[0x4a10c4 + i32[0x4808a0 + kind * 4] * 4], territory, 0)     # post message 15 with the unit's name and the resource name ('iron', 'endurium', ...) ; 0x451828-0x451847
-        continue                                                 ; 0x45184c
+        go to next_order                                         ; 0x45184c
         # case 1, Spy (F27.6), 0x451851
-        if u8[territory + 0x20] == u8[unit + 0x8], continue     # the spy's own territory ; 0x451851-0x451857
-        if sx8(i8[territory + 0x20]) == -1, continue     # unowned  ; 0x45185d-0x451862
-        if SpyCaughtRollAndRemove 0x4511dc(territory, unit, 1) != 0, continue     # risk factor 1 ; 0x451868-0x451873
+        if u8[territory + 0x20] == u8[unit + 0x8], go to next_order     # the spy's own territory ; 0x451851-0x451857
+        if sx8(i8[territory + 0x20]) == -1, go to next_order     # unowned  ; 0x45185d-0x451862
+        if SpyCaughtRollAndRemove 0x4511dc(territory, unit, 1) != 0, go to next_order     # risk factor 1 ; 0x451868-0x451873
         EventMessagePost 0x437021(sx8(i8[unit + 0x8]), 5, unit + 0xb, territory, 0, 0)     # post message 5 to the spy's colony ; 0x451879-0x451889
         UnitExperienceGain 0x451067(unit)                        ; 0x45188e-0x45188f
         MissionResultDebugLabelIgnore 0x4512c2(unit, 0x4a72e0)     # 'spied' ; 0x451894-0x45189a
-        continue                                                 ; 0x45189f
+        go to next_order                                         ; 0x45189f
         # case 4, Steal Technology (F27.6), 0x4518a4
-        if u8[territory + 0x20] == u8[unit + 0x8], continue     # the thief's own territory ; 0x4518a4-0x4518aa
-        if sx8(i8[territory + 0x20]) == -1, continue     # unowned  ; 0x4518b0-0x4518b5
-        if SpyCaughtRollAndRemove 0x4511dc(territory, unit, 2) != 0, continue     # risk factor 2 ; 0x4518bb-0x4518c6
+        if u8[territory + 0x20] == u8[unit + 0x8], go to next_order     # the thief's own territory ; 0x4518a4-0x4518aa
+        if sx8(i8[territory + 0x20]) == -1, go to next_order     # unowned  ; 0x4518b0-0x4518b5
+        if SpyCaughtRollAndRemove 0x4511dc(territory, unit, 2) != 0, go to next_order     # risk factor 2 ; 0x4518bb-0x4518c6
         if RandomBelowLimit 0x440678(100, 0x4a72e6) < sx16(i16[0x4b8868 + owner_race * 2]) (unsigned)     # 'StealTechM'; race table row 44, 20 for every race ; 0x4518cc-0x4518e5
             i32 technology = TechnologyToStealPick 0x450fc8(sx8(i8[unit + 0x8]), sx8(i8[territory + 0x20]))     # thief, victim; 0 when there is none ; 0x4518eb-0x4518fa
             if technology != 0                                   ; 0x4518fd-0x451901
@@ -164,54 +167,55 @@ while order_index < 560     # order_index + 1, then the signed test, at the end 
             MissionResultDebugLabelIgnore 0x4512c2(unit, 0x4a72f1)     # 'stole tech' ; 0x451982-0x451988
         end
         UnitExperienceGain 0x451067(unit)     # after a failed roll too ; 0x45198d-0x45198e
-        continue                                                 ; 0x451993
+        go to next_order                                         ; 0x451993
         # case 2, Subvert (F27.6), 0x451998
-        if u8[territory + 0x20] == u8[unit + 0x8], continue     # the subverter's own territory ; 0x451998-0x45199e
-        if sx8(i8[territory + 0x20]) == -1, continue     # unowned  ; 0x4519a4-0x4519a9
-        if SpyCaughtRollAndRemove 0x4511dc(territory, unit, 2) != 0, continue     # risk factor 2 ; 0x4519af-0x4519ba
+        if u8[territory + 0x20] == u8[unit + 0x8], go to next_order     # the subverter's own territory ; 0x451998-0x45199e
+        if sx8(i8[territory + 0x20]) == -1, go to next_order     # unowned  ; 0x4519a4-0x4519a9
+        if SpyCaughtRollAndRemove 0x4511dc(territory, unit, 2) != 0, go to next_order     # risk factor 2 ; 0x4519af-0x4519ba
         EventMessagePost 0x437021(sx8(i8[unit + 0x8]), 13, unit + 0xb, u32[0x4a1068 + sx8(i8[0x4ed50e + sx8(i8[territory + 0x20]) * 0x25e]) * 4], territory, 0)     # post message 13 to the subverter's colony: its name, the victim's race name, the territory ; 0x4519c0-0x4519e7
         EventMessagePostWithLogValues 0x437118(sx8(i8[territory + 0x20]), 14, u32[0x4a1068 + sx8(i8[0x4ed50e + sx8(i8[unit + 0x8]) * 0x25e]) * 4], territory, 0, 0, sx8(i8[unit + 0x8]), sx16(i16[territory + 0x1a]))     # post message 14 to the territory's owner: the subverter's race name, the territory; log fields: the subverter's colony, the territory number ; 0x4519ec-0x451a1b
         i32 lowered = sx8(i8[territory + 0x27]) - 20     # morale - 20 ; 0x451a20-0x451a27
         u8[territory + 0x27] = trunc8(lowered if lowered >= 0 else 0)     # signed compare with 0 (a local holding 0); not below 0 ; 0x451a2a-0x451a41
         UnitExperienceGain 0x451067(unit)                        ; 0x451a44-0x451a45
         MissionResultDebugLabelIgnore 0x4512c2(unit, 0x4a72fc)     # ' subverted' ; 0x451a4a-0x451a50
-        continue                                                 ; 0x451a55
+        go to next_order                                         ; 0x451a55
         # case 3, Poison Land (F27.5, F27.6), 0x451a5a
-        if u8[territory + 0x20] == u8[unit + 0x8], continue     # the poisoner's own territory ; 0x451a5a-0x451a60
-        if sx8(i8[territory + 0x20]) == -1, continue     # unowned  ; 0x451a66-0x451a6b
-        if SpyCaughtRollAndRemove 0x4511dc(territory, unit, 4) != 0, continue     # risk factor 4 ; 0x451a71-0x451a7c
+        if u8[territory + 0x20] == u8[unit + 0x8], go to next_order     # the poisoner's own territory ; 0x451a5a-0x451a60
+        if sx8(i8[territory + 0x20]) == -1, go to next_order     # unowned  ; 0x451a66-0x451a6b
+        if SpyCaughtRollAndRemove 0x4511dc(territory, unit, 4) != 0, go to next_order     # risk factor 4 ; 0x451a71-0x451a7c
         EventMessagePost 0x437021(sx8(i8[unit + 0x8]), 17, unit + 0xb, territory, 0, 0)     # post message 17 to the poisoner's colony ; 0x451a82-0x451a92
         EventMessagePostWithLogValues 0x437118(sx8(i8[territory + 0x20]), 16, u32[0x4a1068 + sx8(i8[0x4ed50e + sx8(i8[unit + 0x8]) * 0x25e]) * 4], territory, 0, 0, sx8(i8[unit + 0x8]), sx16(i16[territory + 0x1a]))     # post message 16 to the territory's owner: the poisoner's race name, the territory; log fields: the poisoner's colony, the territory number ; 0x451a97-0x451ac6
         EventRecordCreateInTerritory 0x447e60(3, territory, 2)     # crop plague, length 2; its result (0 when all 50 event slots are taken) is not tested ; 0x451acb-0x451ad0
         UnitExperienceGain 0x451067(unit)                        ; 0x451ad5-0x451ad6
         MissionResultDebugLabelIgnore 0x4512c2(unit, 0x4a7307)     # 'poisoned' ; 0x451adb-0x451ae1
-        continue                                                 ; 0x451ae6
+        go to next_order                                         ; 0x451ae6
         # case 5, Steal Resources (F27.6), 0x451aeb
-        if u8[territory + 0x20] == u8[unit + 0x8], continue     # the thief's own territory; an unowned one is not refused ; 0x451aeb-0x451af1
-        if SpyCaughtRollAndRemove 0x4511dc(territory, unit, 4) != 0, continue     # risk factor 4 ; 0x451af7-0x451b02
+        if u8[territory + 0x20] == u8[unit + 0x8], go to next_order     # the thief's own territory; an unowned one is not refused ; 0x451aeb-0x451af1
+        if SpyCaughtRollAndRemove 0x4511dc(territory, unit, 4) != 0, go to next_order     # risk factor 4 ; 0x451af7-0x451b02
         i32 best = 0     # 3/4 of the stock of the resource picked so far ; 0x451b08-0x451b0a
         i32 picked = 0     # the resource picked, 0 for none     ; 0x451b0d-0x451b0f
         i32 destination = StolenResourcesDestinationTerritory 0x45115a(sx8(i8[unit + 0x8]), territory)     # number of the thief's territory nearest by the route search, or -1 ; 0x451b12-0x451b18
-        if destination == -1, continue     # nothing is taken, no experience ; 0x451b1d-0x451b24
+        if destination == -1, go to next_order     # nothing is taken, no experience ; 0x451b1d-0x451b24
         i32 resource = 1     # 1 food to 10 art                  ; 0x451b2a
-        while resource < 11     # resource + 1, then the signed test, at the end of each pass; at the end of each pass; the first pass always runs ; 0x451b4f-0x451b53
+        while resource < 11     # signed; tested at the end of each pass; the first pass always runs ; 0x451b50-0x451b53
         {
             if i32[territory + 0x3a + resource * 4] > best (signed)     # the stock is more than 3/4 of the picked one's ; 0x451b2f-0x451b36
                 best = (i32[territory + 0x3a + resource * 4] * 3) / 4     # 3 x stock wraps; signed, rounds toward zero (3 added before the shift when negative) ; 0x451b38-0x451b49
                 picked = resource                                ; 0x451b4c
             end
+            resource = resource + 1                              ; 0x451b4f
         }
-        if picked == 0, continue     # every stock is 0 or less ; 0x451b55-0x451b59
+        if picked == 0, go to next_order     # every stock is 0 or less ; 0x451b55-0x451b59
         i32[territory + 0x3a + picked * 4] = i32[territory + 0x3a + picked * 4] - sx16(trunc16(best))     # only the low 16 bits of the amount, sign-extended ; 0x451b5f-0x451b66
         i32[0x4f2458 + destination * 0x6ce + picked * 4] = i32[0x4f2458 + destination * 0x6ce + picked * 4] + sx16(trunc16(best))     # the destination's stock (territory records 0x4f241e of 0x6ce bytes, + 0x3a; offset imul 0x367, doubled in the address) ; 0x451b6a-0x451b7f
         EventMessagePost 0x437021(sx8(i8[unit + 0x8]), 18, unit + 0xb, best, u32[0x4a111c + picked * 4], territory)     # post message 18 to the thief's colony: its name, the full 32-bit amount, the resource name ('tons of food', ...), the territory ; 0x451b82-0x451b9b
         EventMessagePostWithLogValues 0x437118(sx8(i8[territory + 0x20]), 19, best, u32[0x4a111c + picked * 4], territory, 0, sx8(i8[unit + 0x8]), sx16(i16[territory + 0x1a]))     # post message 19 to the territory's owner (-1 for an unowned one); log fields: the thief's colony, the territory number ; 0x451ba0-0x451bc1
         UnitExperienceGain 0x451067(unit)                        ; 0x451bc6-0x451bc7
         MissionResultDebugLabelIgnore 0x4512c2(unit, 0x4a7310)     # 'stole resources' ; 0x451bcc-0x451bd2
-        continue                                                 ; 0x451bd7
+        go to next_order                                         ; 0x451bd7
         # case 8, Build Settlement (F27.6), 0x451bd9
-        if call 0x41f3e0(territory) == 0, continue     # the count of squares whose type 16-bit value (+ 0x142 + 32 x square) is not 0xfff: no building square, the mission stays ; 0x451bd9-0x451be1
-        if u8[territory + 0x20] != u8[unit + 0x8] and sx8(i8[territory + 0x20]) != -1, continue     # another colony's territory: the mission stays ; 0x451be3-0x451bf0
+        if call 0x41f3e0(territory) == 0, go to next_order     # the count of squares whose type 16-bit value (+ 0x142 + 32 x square) is not 0xfff: no building square, the mission stays ; 0x451bd9-0x451be1
+        if u8[territory + 0x20] != u8[unit + 0x8] and sx8(i8[territory + 0x20]) != -1, go to next_order     # another colony's territory: the mission stays ; 0x451be3-0x451bf0
         if u8[territory + 0x20] != u8[unit + 0x8]     # unowned     ; 0x451bf2-0x451bf8
             TerritoryOwnerChange 0x441f8e(territory, sx8(i8[unit + 0x8]))     # the Colonizer's colony ; 0x451bfa-0x451c00
         end
@@ -224,6 +228,7 @@ while order_index < 560     # order_index + 1, then the signed test, at the end 
         end
         UnitDisband 0x4227a4(unit)     # a Colonizer on land adds 100 colonists; the unit is removed ; 0x451c48-0x451c49
     end
+    next_order: order_index = order_index + 1                    ; 0x451c4e
 }
 frame pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp; ret 4    ; 0x451c5b-0x451c61
 ```

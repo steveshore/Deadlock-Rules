@@ -45,10 +45,11 @@ if u32[0x47a748] countdown_running != 0                       ; 0x436137-0x43613
     if seconds_left <= 0 (signed)     # the countdown has run out ; 0x436166-0x436168
         u32[0x47a748] countdown_running = 0                    ; 0x43616a-0x43616c
         i32 slot = 0                                           ; 0x436171
-        while slot < 7 (signed)     # tested at the end of each pass; the first pass always runs ; 0x436199-0x43619d
+        while slot < 7 (signed)     # tested at the end of each pass; the first pass always runs ; 0x43619a-0x43619d
             if i8[0x4ed50d + slot * 0x25e] != 0 and u8[0x4ed514 + slot * 0x25e] == 0     # player record + 1 player type (in play), + 8 turn done ; 0x436173-0x436191
                 SendEndTurn 0x4464b1(slot)     # ends that colony's turn and sends command 48 ; 0x436193-0x436194
             end
+            slot = slot + 1                                     ; 0x436199
         end
     end
     if seconds_left != u32[0x47a744] seconds_left_shown       ; 0x43619f-0x4361a5

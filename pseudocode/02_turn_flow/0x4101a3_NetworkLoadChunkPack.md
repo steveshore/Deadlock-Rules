@@ -80,8 +80,9 @@ while remaining > 0 (signed)     # tested again at the end of each pass ; 0x4101
         literal_count = literal_count - piece                   ; 0x410248
         u8[output] = trunc8(piece - 1)     # control byte piece - 1 ; 0x41024a-0x41024f
         output = output + 1                                     ; 0x410251
-        while piece != 0     # piece is tested, then lowered by 1 ; 0x410252, 0x41025a-0x410261
+        while piece != 0     # tested before each pass ; 0x410252, 0x41025a, 0x41025f-0x410261
         {
+            piece = piece - 1     # lowered with every test, the last one too; not read after the loop ; 0x41025c
             u8[output] = u8[input]                              ; 0x410254-0x410256
             input = input + 1                                   ; 0x410258
             output = output + 1                                 ; 0x410259

@@ -74,7 +74,8 @@ if target != source                                          ; 0x433be5-0x433be7
                 i8 room = trunc8(call 0x4280c8(target) - u8[target + 0x18])     # WorkerLimitOfBuilding minus the target's workers, after the first move; 8-bit, wraps ; 0x433c55-0x433c5e
                 i32 count = sx8(min(i8[source + 0x18], room))     # the smaller, compared signed 8-bit ; 0x433c61-0x433c74
                 count = max(count, 1)     # signed               ; 0x433c77-0x433c90
-                while count > 0 (signed)     # the test comes first; count is lowered after it ; 0x433c93, 0x433ca2-0x433cab
+                while count > 0 (signed)     # tested before each pass ; 0x433c93, 0x433ca2, 0x433ca9-0x433cab
+                    count = count - 1     # lowered with every test, the last one too; not read after the loop ; 0x433ca5
                     call 0x44597f(u32[0x577f7c], source, target)     # one more worker ; 0x433c95-0x433c9d
                 end
             end

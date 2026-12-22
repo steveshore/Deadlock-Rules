@@ -46,8 +46,9 @@ while unpacked_count < argument 3 (unsigned)     # argument 3 = length of the un
         unpacked_count = unpacked_count + zx8(count)            ; 0x410166-0x41016a
         u8 run_byte = u8[input]                                 ; 0x41016c
         input = input + 1                                       ; 0x41016e
-        while count != 0     # count is tested, then lowered by 1 (8-bit) ; 0x41016f, 0x410174-0x41017d
+        while count != 0     # tested before each pass ; 0x41016f, 0x410174, 0x410179-0x41017d
         {
+            count = trunc8(count - 1)     # 8-bit; lowered with every test, the last one too; not read after the loop ; 0x410176
             u8[output] = run_byte                               ; 0x410171
             output = output + 1                                 ; 0x410173
         }
@@ -57,8 +58,9 @@ while unpacked_count < argument 3 (unsigned)     # argument 3 = length of the un
         # literals: the next control + 1 bytes (1 to 128) are copied as they are
         u8 count = control + 1                                  ; 0x41017f
         unpacked_count = unpacked_count + zx8(count)            ; 0x410180-0x410184
-        while count != 0     # count is tested, then lowered by 1 (8-bit) ; 0x410186, 0x41018e-0x410195
+        while count != 0     # tested before each pass ; 0x410186, 0x41018e, 0x410193-0x410195
         {
+            count = trunc8(count - 1)     # 8-bit; lowered with every test, the last one too; not read after the loop ; 0x410190
             u8[output] = u8[input]                              ; 0x410188-0x41018a
             input = input + 1                                   ; 0x41018c
             output = output + 1                                 ; 0x41018d

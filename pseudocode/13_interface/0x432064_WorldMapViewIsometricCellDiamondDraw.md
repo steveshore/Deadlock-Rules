@@ -56,7 +56,8 @@ while row < 0x20 (signed)     # tested at the end of each pass; the first pass a
                 i32[0x575468 + pixel_x * 4] = top_row ; 0x4320ec-0x4320ef
                 ptr destination = i32[u32[0x4d2d70] current surface row table + top_row * 4] + u32[0x4d2d6c] current surface pixels + pixel_x ; 0x4320f6-0x43210a
                 u8 color = u8[color_pointer] ; 0x43210d-0x432112
-                while rows_left >= 0 (signed)     # each test also lowers rows_left by 1 (0x43212c), so the body runs rows_left + 1 times ; 0x432115, 0x43212a-0x432131
+                while rows_left >= 0 (signed)     # tested before each pass: rows_left + 1 passes ; 0x432115, 0x43212a, 0x43212f-0x432131
+                    rows_left = rows_left - 1     # lowered with every test, the last one too; not read after the loop ; 0x43212c
                     u8[destination] = color ; 0x432117-0x43211f
                     destination = destination + i32[0x4d2d7c] current surface row step ; 0x432121-0x432127
                 end
@@ -84,7 +85,8 @@ while row < 0x20 (signed)     # tested at the end of each pass; the first pass a
                 i32[0x575468 + pixel_x * 4] = top_row ; 0x4321b0-0x4321b3
                 destination = i32[u32[0x4d2d70] + top_row * 4] + u32[0x4d2d6c] + pixel_x ; 0x4321ba-0x4321ce
                 color = u8[color_pointer] ; 0x4321d1-0x4321d6
-                while rows_left >= 0 (signed)     # each test also lowers rows_left by 1 (0x4321f0): rows_left + 1 passes ; 0x4321d9, 0x4321ee-0x4321f5
+                while rows_left >= 0 (signed)     # tested before each pass: rows_left + 1 passes ; 0x4321d9, 0x4321ee, 0x4321f3-0x4321f5
+                    rows_left = rows_left - 1     # lowered with every test, the last one too; not read after the loop ; 0x4321f0
                     u8[destination] = color ; 0x4321db-0x4321e3
                     destination = destination + i32[0x4d2d7c] ; 0x4321e5-0x4321eb
                 end
@@ -106,7 +108,8 @@ while row < 0x20 (signed)     # tested at the end of each pass; the first pass a
                 i32[0x575468 + pixel_x * 4] = top_row ; 0x432256-0x432259
                 destination = i32[u32[0x4d2d70] + top_row * 4] + u32[0x4d2d6c] + pixel_x ; 0x432260-0x432274
                 color = u8[color_pointer] ; 0x432277-0x43227c
-                while rows_left >= 0 (signed)     # each test also lowers rows_left by 1 (0x432296): rows_left + 1 passes ; 0x43227f, 0x432294-0x43229b
+                while rows_left >= 0 (signed)     # tested before each pass: rows_left + 1 passes ; 0x43227f, 0x432294, 0x432299-0x43229b
+                    rows_left = rows_left - 1     # lowered with every test, the last one too; not read after the loop ; 0x432296
                     u8[destination] = color ; 0x432281-0x432289
                     destination = destination + i32[0x4d2d7c] ; 0x43228b-0x432291
                 end
@@ -130,7 +133,8 @@ while row < 0x20 (signed)     # tested at the end of each pass; the first pass a
                 i32[0x575468 + pixel_x * 4] = top_row ; 0x4322fe
                 destination = i32[u32[0x4d2d70] + top_row * 4] + u32[0x4d2d6c] + pixel_x ; 0x432305-0x432314
                 color = u8[color_pointer] ; 0x432316-0x432319
-                while rows_left >= 0 (signed)     # each test also lowers rows_left by 1 (0x432327): rows_left + 1 passes; on exit 0x43232e jumps past the else ; 0x43231b, 0x432325-0x43232e
+                while rows_left >= 0 (signed)     # tested before each pass: rows_left + 1 passes; on exit 0x43232e jumps past the else ; 0x43231b, 0x432325, 0x43232a-0x43232e
+                    rows_left = rows_left - 1     # lowered with every test, the last one too; not read after the loop ; 0x432327
                     u8[destination] = color ; 0x43231d
                     destination = destination + i32[0x4d2d7c] ; 0x43231f
                 end
