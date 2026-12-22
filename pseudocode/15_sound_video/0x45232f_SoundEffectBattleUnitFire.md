@@ -56,9 +56,9 @@ case 12: shot_group = 0x121; shots = 1; go to shot_sprite_make     # Sea Transpo
 case 13: shot_group = 0x122; shots = 1; go to shot_sprite_make     # Shockwave Dreadnought, group 290 ; 0x452456-0x45245f
 case 14: shot_group = 0x123; shots = 1; go to shot_sprite_make     # Shockwave Carrier, group 291 ; 0x452464-0x45246d
 case 24: shot_group = 0x124; shots = 1; go to shot_sprite_make     # Colonizer, group 292 ; 0x452472-0x45247b
-case 4: shots = shots + 1     # Assault Trooper, 4 shots: inc esi, then falls through the next two ; 0x45247d
-case 3: shots = shots + 1     # Battle Trooper, 3 shots: inc esi, falls through ; 0x45247e
-case 2: shots = shots + 1     # SAM Trooper, 2 shots: inc esi, falls through to own_sprite_fires ; 0x45247f
+case 4: shots = shots + 3     # Assault Trooper, 4 shots: inc esi three times ; 0x45247d-0x45247f
+case 3: shots = shots + 2     # Battle Trooper, 3 shots: enters at the second inc esi ; 0x45247e-0x45247f
+case 2: shots = shots + 1     # SAM Trooper, 2 shots: enters at the last inc esi; all three go on to own_sprite_fires ; 0x45247f
 end
 # the unit fires with its own sprite
 own_sprite_fires: if u16[u32[unit + 0x24] + 0x2c] == 2, return     # sprite variable 0 (state) 2: destroyed ; 0x452480-0x452488

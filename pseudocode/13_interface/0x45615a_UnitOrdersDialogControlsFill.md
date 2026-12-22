@@ -34,25 +34,25 @@ Called once, from 0x4564a2, the WM_INITDIALOG step of the Unit Orders procedure 
 ```
 frame push ebp; mov ebp, esp; add esp, 0xfffffedc; push ebx; push esi; push edi ; 0x45615a-0x456165
 # local_0x124 is experience_text: a 16-byte text buffer at [ebp - 0x124]; local_0x114 is readout_text: a 272-byte text buffer at [ebp - 0x114]
-# unit below stands for u32[0x57e9cc] orders_unit, the unit record the dialog is for (set by 0x4564a2); the code reads the cell again at each use
+# u32[0x57e9cc] orders_unit is the unit record the dialog is for (set by 0x4564a2); the code reads the cell again at each use
 ptr dialog = argument 1     # window of the Unit Orders dialog 12900 ; 0x456166
 ptr unit_type_record = 0x498540 + sx8(i8[u32[0x57e9cc] orders_unit + 0x6]) * 24     # unit table record of the unit's type (shift by 3, then times 3) ; 0x456169-0x45617a
-i32 defense = DefenseOfMapUnit 0x423b46(unit)     # at least 1, halved when the colony is unpaid ; 0x456180-0x456186
-i32 health = 100 - (sx16(i16[unit + 0x2c]) * 100) / defense     # damage taken as a share of the defense; signed multiply, lower 32 bits kept; signed divide, rounds toward zero, quotient kept ; 0x45618b-0x4561a3
-i32 hit_chance = BaseHitChanceOfMapUnit 0x423bca(unit)     # the Accuracy line ; 0x4561a6-0x4561ac
-ptr experience_shown = NumberToTextWithThousandsCommas 0x441405(sx16(i16[unit + 0x28]) experience, address of experience_text)     # returns the buffer's address ; 0x4561c2-0x4561d3
-call 0x461e8c(address of readout_text, 0x4aef69 "%s\n%s\n%s\n%d%%\n%d%%", u32[unit_type_record + 0] type name, experience_shown, u32[0x4a1834 + sx16(i16[unit + 0x2a]) rank * 4] rank name, hit_chance, health)     # C runtime sprintf; cdecl, the caller removes 28 bytes ; 0x4561a5, 0x4561b1-0x4561bb, 0x4561d8-0x4561ec
+i32 defense = DefenseOfMapUnit 0x423b46(u32[0x57e9cc])     # at least 1, halved when the colony is unpaid ; 0x456180-0x456186
+i32 health = 100 - (sx16(i16[u32[0x57e9cc] + 0x2c]) * 100) / defense     # damage taken as a share of the defense; signed multiply, lower 32 bits kept; signed divide, rounds toward zero, quotient kept ; 0x45618b-0x4561a3
+i32 hit_chance = BaseHitChanceOfMapUnit 0x423bca(u32[0x57e9cc])     # the Accuracy line ; 0x4561a6-0x4561ac
+ptr experience_shown = NumberToTextWithThousandsCommas 0x441405(sx16(i16[u32[0x57e9cc] + 0x28]) experience, address of experience_text)     # returns the buffer's address ; 0x4561c2-0x4561d3
+call 0x461e8c(address of readout_text, 0x4aef69 "%s\n%s\n%s\n%d%%\n%d%%", u32[unit_type_record + 0] type name, experience_shown, u32[0x4a1834 + sx16(i16[u32[0x57e9cc] + 0x2a]) rank * 4] rank name, hit_chance, health)     # C runtime sprintf; cdecl, the caller removes 28 bytes ; 0x4561a5, 0x4561b1-0x4561bb, 0x4561d8-0x4561ec
 SetDlgItemTextA 0x465a55(dialog, 11, address of readout_text)     # Type, Experience, Rank, Accuracy, Health ; 0x4561ef-0x4561f9
-UnitDetailsTextFill 0x455e35(dialog, unit)     # fills the second readout, control 15 (Attack to Upkeep) ; 0x4561fe-0x456205
-i32 owner_race = sx8(i8[0x4ed50e + sx8(i8[unit + 0x8]) * 0x25e])     # race of the unit's owner (player records of 0x25e bytes; the code multiplies by 0x12f, then by 2) ; 0x45620a-0x456221
+UnitDetailsTextFill 0x455e35(dialog, u32[0x57e9cc])     # fills the second readout, control 15 (Attack to Upkeep) ; 0x4561fe-0x456205
+i32 owner_race = sx8(i8[0x4ed50e + sx8(i8[u32[0x57e9cc] + 0x8]) * 0x25e])     # race of the unit's owner (player records of 0x25e bytes; the code multiplies by 0x12f, then by 2) ; 0x45620a-0x456221
 # the Mission list, control 23: missions 0 to 19 (13 to 19 are Transfer to the colony of race 0 to 6)
 i32 mission = 0                                                  ; 0x456224
 while mission < 20 (signed)     # tested at the end of each pass; the first pass always runs ; 0x4562fe-0x456301
 {
     if u32[0x57e9c8] group_orders != 0                           ; 0x456226-0x45622d
-        i32 offered = MissionAllowedForUnitGroup 0x4560ad(unit, mission, owner_race) ; 0x45622f-0x456239
+        i32 offered = MissionAllowedForUnitGroup 0x4560ad(u32[0x57e9cc], mission, owner_race) ; 0x45622f-0x456239
     else
-        offered = MissionAllowedForUnit 0x455cde(unit, mission, owner_race) ; 0x456244-0x45624e
+        offered = MissionAllowedForUnit 0x455cde(u32[0x57e9cc], mission, owner_race) ; 0x456244-0x45624e
     end
     if offered != 0     # the test is made in each branch; the group branch then jumps over the other ; 0x45623e-0x456242, 0x456253-0x456255
     {
@@ -76,45 +76,45 @@ while mission < 20 (signed)     # tested at the end of each pass; the first pass
     }
     if offered == 0     # not offered: the jumps above land at 0x4562a1, which loads the unit record address ; 0x4562a1
     {
-        if mission == sx8(i8[unit + 0x25]), u8[unit + 0x25] = 0     # the unit's mission becomes No Mission; then jumps to the next pass ; 0x4562a6-0x4562b7
+        if mission == sx8(i8[u32[0x57e9cc] + 0x25]), u8[u32[0x57e9cc] + 0x25] = 0     # the unit's mission becomes No Mission; then jumps to the next pass ; 0x4562a6-0x4562b7
     }
     else
     {
         i32 entry = SendDlgItemMessageA 0x4659f5(dialog, 23, 0x143 CB_ADDSTRING, 0, u32[0x4aec58 + mission * 4] mission name) ; 0x4562b9-0x4562cf
         SendDlgItemMessageA 0x4659f5(dialog, 23, 0x151 CB_SETITEMDATA, entry, mission) ; 0x4562d1-0x4562db
-        if mission == sx8(i8[unit + 0x25])     # the unit's mission ; 0x4562e0-0x4562eb
+        if mission == sx8(i8[u32[0x57e9cc] + 0x25])     # the unit's mission ; 0x4562e0-0x4562eb
             SendDlgItemMessageA 0x4659f5(dialog, 23, 0x14e CB_SETCURSEL, entry, 0) ; 0x4562ed-0x4562f8
         end
     }
     mission = mission + 1                                        ; 0x4562fd
 }
 # the Battle Orders list, control 25: orders 0 to 18
-i32 is_infantry = (sx8(i8[0x49854b + sx8(i8[unit + 0x6]) * 24]) == 1)     # unit table byte 11 class 1; 1 or 0 (dec, then sete) ; 0x456307-0x45631f
-i32 is_warhead = (sx8(i8[0x49854b + sx8(i8[unit + 0x6]) * 24]) == 9)     # class 9; 1 or 0 ; 0x456322-0x456340
-i32 is_ship = (sx8(i8[0x498551 + sx8(i8[unit + 0x6]) * 24]) == 2)     # unit table byte 17 move type 2, sea; 1 or 0 ; 0x456343-0x456361
-i32 berserk_offered = 1 if is_infantry != 0 and u16[0x4b877a + owner race * 2] != 0, else 0     # race table row 27 Berserk switch, of the race of the unit's owner (read again from the player record) ; 0x456364-0x456394
-i32 juggernaut_offered = 1 if is_infantry != 0 and u16[0x4b8788 + owner race * 2] != 0, else 0     # race table row 28 Juggernaut switch ; 0x456397-0x4563c6
+i32 is_infantry = (sx8(i8[0x49854b + sx8(i8[u32[0x57e9cc] + 0x6]) * 24]) == 1)     # unit table byte 11 class 1; 1 or 0 (dec, then sete) ; 0x456307-0x45631f
+i32 is_warhead = (sx8(i8[0x49854b + sx8(i8[u32[0x57e9cc] + 0x6]) * 24]) == 9)     # class 9; 1 or 0 ; 0x456322-0x456340
+i32 is_ship = (sx8(i8[0x498551 + sx8(i8[u32[0x57e9cc] + 0x6]) * 24]) == 2)     # unit table byte 17 move type 2, sea; 1 or 0 ; 0x456343-0x456361
+i32 berserk_offered = 1 if is_infantry != 0 and u16[0x4b877a + sx8(i8[0x4ed50e + sx8(i8[u32[0x57e9cc] + 0x8]) * 0x25e]) * 2] != 0, else 0     # race table row 27 Berserk switch, of the race of the unit's owner (read again from the player record) ; 0x456364-0x456394
+i32 juggernaut_offered = 1 if is_infantry != 0 and u16[0x4b8788 + sx8(i8[0x4ed50e + sx8(i8[u32[0x57e9cc] + 0x8]) * 0x25e]) * 2] != 0, else 0     # race table row 28 Juggernaut switch ; 0x456397-0x4563c6
 i32 order = 0                                                    ; 0x4563c9
 while order < 19 (signed)     # tested at the end of each pass; the first pass always runs ; 0x456462-0x456465
 {
     if (order == 1 and berserk_offered == 0) or (order == 2 and juggernaut_offered == 0) or (is_warhead != 0 and order != 18) or (is_ship != 0 and order != 0)     # not offered ; 0x4563cb-0x4563f4
     {
-        if order == sx8(i8[unit + 0x24]), u8[unit + 0x24] = 0     # the unit's battle order becomes Attack Normal ; 0x4563f6-0x456408
-        if is_warhead != 0, u8[unit + 0x24] = 18     # Attack Forts, written again at every pass not offered; then jumps to the next pass ; 0x45640c-0x45641b
+        if order == sx8(i8[u32[0x57e9cc] + 0x24]), u8[u32[0x57e9cc] + 0x24] = 0     # the unit's battle order becomes Attack Normal ; 0x4563f6-0x456408
+        if is_warhead != 0, u8[u32[0x57e9cc] + 0x24] = 18     # Attack Forts, written again at every pass not offered; then jumps to the next pass ; 0x45640c-0x45641b
     }
     else
     {
         entry = SendDlgItemMessageA 0x4659f5(dialog, 25, 0x143 CB_ADDSTRING, 0, u32[0x4aeca8 + order * 4] battle order name) ; 0x45641d-0x456433
         SendDlgItemMessageA 0x4659f5(dialog, 25, 0x151 CB_SETITEMDATA, entry, order) ; 0x456435-0x45643f
-        if order == sx8(i8[unit + 0x24])     # the unit's battle order ; 0x456444-0x45644f
+        if order == sx8(i8[u32[0x57e9cc] + 0x24])     # the unit's battle order ; 0x456444-0x45644f
             SendDlgItemMessageA 0x4659f5(dialog, 25, 0x14e CB_SETCURSEL, entry, 0) ; 0x456451-0x45645c
         end
     }
     order = order + 1                                            ; 0x456461
 }
 if u32[0x57e9c8] group_orders == 0     # one unit: the name box shows its name (in group orders 0x4564a2 has put "Group orders" there) ; 0x45646b-0x456472
-    SetDlgItemTextA 0x465a55(dialog, 10, unit + 0xb)     # the unit's name, up to 24 characters ; 0x456474-0x456480
+    SetDlgItemTextA 0x465a55(dialog, 10, u32[0x57e9cc] + 0xb)     # the unit's name, up to 24 characters ; 0x456474-0x456480
 end
-SetDlgItemInt 0x465a5b(dialog, 16, sx8(i8[unit + 0x26]) retreat setting, 0)     # Retreat at n % damage, shown unsigned ; 0x456485-0x456494
+SetDlgItemInt 0x465a5b(dialog, 16, sx8(i8[u32[0x57e9cc] + 0x26]) retreat setting, 0)     # Retreat at n % damage, shown unsigned ; 0x456485-0x456494
 frame pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp; ret 4    ; 0x456499-0x45649f
 ```

@@ -31,11 +31,11 @@ The colonist strength step of the territory counts 0x4206f5 (spec .344005): each
 frame push ebp; mov ebp, esp; add esp, -8; push ebx, esi, edi     ; 0x420567-0x42056f
 i32 viewer = argument 1     # player number of the computer player whose view is counted ; 0x420570
 ptr territory = 0x4f2aec     # territory record 1 ; 0x420573
-while territory <= 0x4f241e + sx16(i16[0x47fb68]) * 0x6ce (unsigned)     # territories 1 to the territory count; tested before each pass; continue goes to the step at the end ; 0x420578, 0x4205db-0x4205f0
+while territory <= 0x4f241e + sx16(i16[0x47fb68]) * 0x6ce (unsigned)     # territories 1 to the territory count; tested before each pass ; 0x420578, 0x4205db-0x4205f0
 {
-    if sx8(i8[territory + 0x20]) == -1, continue     # no owner ; 0x42057a-0x42057f
-    if u16[territory + 0x30] == 0, continue     # no colonists ; 0x420581-0x420586
-    if sx8(i8[territory + 0x66 + viewer]) < 3 (signed), continue     # seen level of the viewer below 3 ; 0x420588-0x420590
+    if sx8(i8[territory + 0x20]) == -1, go to next_territory     # no owner ; 0x42057a-0x42057f
+    if u16[territory + 0x30] == 0, go to next_territory     # no colonists ; 0x420581-0x420586
+    if sx8(i8[territory + 0x66 + viewer]) < 3 (signed), go to next_territory     # seen level of the viewer below 3 ; 0x420588-0x420590
     HappyAndUnhappyColonistIcons 0x440114(territory, address of i32 happy_icons, address of i32 unhappy_icons)     # icons of 100 colonists; unhappy_icons is not used ; 0x420592-0x42059b
     i32 militia_strength = StrengthOfNewUnitOfType 0x423a76(sx8(i8[territory + 0x20]), 22)     # a Militia (unit type 22) of the territory's owner ; 0x4205a0-0x4205ac
     i32 colonist_strength = militia_strength * happy_icons     # signed, lower 32 bits kept ; 0x4205ae
@@ -48,7 +48,7 @@ while territory <= 0x4f241e + sx16(i16[0x47fb68]) * 0x6ce (unsigned)     # terri
     {
         i32[territory + 0x640] = i32[territory + 0x640] + colonist_strength     # other players' defense and colonist strength ; 0x4205cf
     }
-    territory = territory + 0x6ce                                ; 0x4205d5
+    next_territory: territory = territory + 0x6ce                                ; 0x4205d5
 }
 frame pop edi; pop esi; pop ebx; pop ecx; pop ecx; pop ebp; ret 4 ; 0x4205f2-0x4205f8
 ```

@@ -37,7 +37,7 @@ u32 command_word = argument 2     # WM_COMMAND wParam: control id in the low 16 
 ptr dialog = argument 1     # the Skirineen technology dialog (template 10250, procedure 0x4279cc) ; 0x42782d
 u32 control = zx16(trunc16(command_word))                        ; 0x427830
 if control > 0xa (unsigned), go to done     # ids above 10: nothing ; 0x427833-0x427836
-switch control     # jump table 0x427843: 1 -> buy; 2 -> cancel; 6 -> list; 9 -> buying_technology_help; 10 -> advice; 0, 3, 4, 5, 7, 8 -> done ; 0x42783c
+switch control (table 0x427843): case 1 -> buy; case 2 -> cancel; case 6 -> list; case 9 -> buying_technology_help; case 10 -> advice; cases 0, 3, 4, 5, 7, 8 -> done ; 0x42783c
 # table 0x427843, 44 bytes (jump)
 
 # control 1, Buy

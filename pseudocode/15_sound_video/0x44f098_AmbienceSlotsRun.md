@@ -47,7 +47,7 @@ if u32[0x4a04b8] == 0     # sound not paused; while paused nothing is done (jump
             u32[slots + slot * 16 + 0xc] = wait + timeGetTime 0x465b81() + 1000     # wait end, 1 to 3 seconds from now; edx is saved around the call; wraps ; 0x44f106-0x44f11a
         end
         if state == 1     # waiting: (old state - 1) == 0               ; 0x44f11e-0x44f121
-            if timeGetTime 0x465b81() <= u32[slots + slot * 16 + 0xc] (unsigned), continue     # the wait is not over ; 0x44f139-0x44f147
+            if timeGetTime 0x465b81() <= u32[slots + slot * 16 + 0xc] (unsigned), go to next_slot     # the wait is not over ; 0x44f139-0x44f147
             u32[slots + slot * 16] = 0     # state 0: draw an entry in this pass ; 0x44f14d-0x44f154
             state = 0     # then jumps to the draw test               ; 0x44f157-0x44f159
         else if state == 2     # fading up                            ; 0x44f123-0x44f124
@@ -68,7 +68,7 @@ if u32[0x4a04b8] == 0     # sound not paused; while paused nothing is done (jump
                 state = 3     # then jumps to the draw test, which this state skips ; 0x44f1f6-0x44f1f8
             end
         else if state == 3     # holding at full volume              ; 0x44f126-0x44f127
-            if timeGetTime 0x465b81() <= u32[slots + slot * 16 + 0xc] (unsigned), continue     # the hold is not over ; 0x44f1fd-0x44f20b
+            if timeGetTime 0x465b81() <= u32[slots + slot * 16 + 0xc] (unsigned), go to next_slot     # the hold is not over ; 0x44f1fd-0x44f20b
             u32[slots + slot * 16] = 4     # state 4: fade down       ; 0x44f211-0x44f21b
             state = 4     # then jumps to the draw test, which this state skips ; 0x44f21e-0x44f220
         else if state == 4     # fading down; any other state (0, 5) jumps on to the draw test (0x44f134) ; 0x44f12d-0x44f134
@@ -86,13 +86,13 @@ if u32[0x4a04b8] == 0     # sound not paused; while paused nothing is done (jump
                 u32[slots + slot * 16] = 5     # state 5: the next pass sees the sample done and starts the wait; the copy stays 4 ; 0x44f28b-0x44f290
             end
         end
-        if state != 0, continue     # only a slot in state 0 draws an entry ; 0x44f297-0x44f299
+        if state != 0, go to next_slot     # only a slot in state 0 draws an entry ; 0x44f297-0x44f299
         u32 entry_draw = FirstGeneratorNext 0x440696()     # 0 to 32,767 ; 0x44f29f
         i32 entry = i32[u32[0x57e0f8] + (entry_draw & 0x1f) * 4]     # entry 0 to 31 of the active ambience list: a sound number, or -6000 for silence ; 0x44f2a4-0x44f2ad
         if entry < 0 (signed)     # silence                               ; 0x44f2b0-0x44f2b2
             u32[slots + slot * 16] = 1     # state 1: wait            ; 0x44f2b4-0x44f2b9
             u32[slots + slot * 16 + 0xc] = timeGetTime 0x465b81() - entry     # wait end 6 seconds from now; wraps ; 0x44f2c0-0x44f2cc
-            continue                                                 ; 0x44f2d0
+            go to next_slot                                                 ; 0x44f2d0
         end
         u32 pan_draw = FirstGeneratorNext 0x440696()     # 0 to 32,767 ; 0x44f2d5
         u32 side = pan_draw % 3     # div (unsigned): the remainder is kept, 0 to 2 ; 0x44f2da-0x44f2e1
@@ -112,7 +112,7 @@ if u32[0x4a04b8] == 0     # sound not paused; while paused nothing is done (jump
         end
         i32 new_channel = SoundEffectPlayAtVolumeAndRandomPitch 0x44ede2(entry, pan, start_volume_percent)     # draws the pitch; the channel 1 to 6, or -1 when not started ; 0x44f31f-0x44f326
         u32[slots + slot * 16 + 0x4] = new_channel                   ; 0x44f32b-0x44f330
-        if i32[slots + slot * 16 + 0x4] == -1, continue     # not started: the state stays 0 and the slot draws again in the next pass ; 0x44f334-0x44f33e
+        if i32[slots + slot * 16 + 0x4] == -1, go to next_slot     # not started: the state stays 0 and the slot draws again in the next pass ; 0x44f334-0x44f33e
         if u8[0x4a03e0 + entry] != 0     # looping sound              ; 0x44f340-0x44f347
             call through u32[0x4a021c](u32[0x57e0d0 + i32[slots + slot * 16 + 0x4] * 4], 100)     # AIL_set_sample_loop_count: 100 plays ; 0x44f349-0x44f35b
             u32[slots + slot * 16] = 2     # state 2: fade up         ; 0x44f361-0x44f366
@@ -127,7 +127,7 @@ if u32[0x4a04b8] == 0     # sound not paused; while paused nothing is done (jump
             end
             other = other + 1                                        ; 0x44f3a9
         end
-        slot = slot + 1     # every continue lands here              ; 0x44f3b2
+        next_slot: slot = slot + 1              ; 0x44f3b2
     end
 end
 frame pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp; ret     ; 0x44f3bf-0x44f3c5

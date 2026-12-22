@@ -37,7 +37,7 @@ u32 word_parameter = argument 2     # wParam of WM_COMMAND: control id in the lo
 u32 control = zx16(trunc16(word_parameter))                      ; 0x458595
 if control > 0x16 (unsigned), go to done     # ids above 22: nothing ; 0x458598-0x45859b
 u8 case_index = u8[0x4585ae + control]     # index table 0x4585ae; the upper bits of the register stay 0 ; 0x4585a1
-switch case_index     # jump table 0x4585c5: ids 0, 3, 4, 5, 7, 8, 17, 21 -> done; 1, 2 -> close; 6 -> list; 9 -> advice; 10 to 16 -> race_box; 18, 19, 20, 22 -> view_box ; 0x4585a7
+switch case_index (table 0x4585c5): case 0 -> done; case 1 -> view_box; case 2 -> race_box; case 3 -> advice; case 4 -> list; case 5 -> close     # by control id: 0, 3, 4, 5, 7, 8, 17, 21 done; 1, 2 close; 6 list; 9 advice; 10 to 16 race_box; 18, 19, 20, 22 view_box ; 0x4585a7
 # table 0x4585ae, 23 bytes (index)
 # table 0x4585c5, 24 bytes (jump)
 close: EndDialog 0x4659a7(argument 1 dialog, zx16(trunc16(word_parameter)))     # OK (1) ends with 1; Esc and the close box (2) end with 2 ; 0x4585dd-0x4585e4

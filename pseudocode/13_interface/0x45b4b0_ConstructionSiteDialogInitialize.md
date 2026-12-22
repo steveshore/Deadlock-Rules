@@ -23,7 +23,7 @@
 
 ## What it does
 
-Initializes the construction-site box (template 10400): keeps the building and its territory in 0x57f2bc and 0x57f2c0, titles the box with the building's name and fills text 8 with 'Materials Collected', an empty line, and for each of resources 1 to 10 that the price names the resource's name and 'collected/needed' (Iron collected as metal value, 0x443684; the price from PriceOfCityCenterByNumber 0x429641 for a City Center, else the local colony's PriceOfBuildingType 0x4295cd). It removes OK, relabels Cancel 'OK' and makes it the default, labels Shut Down (10) and checks it while the building's switched-on bit (+0x2 bit 0x4) is clear, then centers the box in the upper third; with a 0 building it closes the box with 0 instead.
+Initializes the construction-site box (template 10400): keeps the building and its territory in 0x57f2bc and 0x57f2c0, titles the box with the building's name and fills text 8 with 'Materials Collected', an empty line, and for each of resources 1 to 10 that the price names the resource's name and 'collected/needed' (Iron collected as metal value, 0x443684; the price from PriceOfCityCenterByNumber 0x429641 for a City Center, else the local colony's PriceOfBuildingType 0x4295cd). It removes OK, relabels Cancel 'OK' and makes it the default, labels Shut Down (10) and checks it while the building's switched-on bit (+0x2 bit 0x4) is clear, then centers the box in the upper third; the code also has a branch that closes the box with 0 for a 0 building, but it reads the building's territory number (+0x8) before that test, so the branch cannot help.
 
 ## How it is used
 

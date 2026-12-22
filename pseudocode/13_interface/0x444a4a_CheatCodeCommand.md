@@ -37,7 +37,7 @@ if u32[0x47fab0] != -1, go to done     # connection kind: a network game; the co
 if u32[0x479338] != 0x42fdf4, go to done     # version limits routine: not the full version (0x42fdf4); the command does nothing ; 0x444a5a-0x444a65
 i32 code = DialogBoxParamA 0x465ab5(u32[0x4dd8bc] program handle, 0x2260 (Command Code Input, dialog 8800), u32[0x4dd8c4] main window, 0x444894 CommandCodeInputDialogProcedure, 0)     # 1 to 5 for the code typed, -1 for any other text, Esc or the close box ; 0x444a6b-0x444a83
 if code > 5 (unsigned), go to done     # -1 (a wrong code, Esc or the close box): nothing, and no message ; 0x444a88-0x444a8b
-switch code     # jump table 0x444a94: case 0 -> done; 1 -> make_it_so; 2 -> ghoti; 3 -> frodo; 4 -> touche; 5 -> sage_rat ; 0x444a8d
+switch code (table 0x444a94): case 0 -> done; case 1 -> make_it_so; case 2 -> ghoti; case 3 -> frodo; case 4 -> touche; case 5 -> sage_rat ; 0x444a8d
 # table 0x444a94, 24 bytes (jump)
 make_it_so: StocksAndCreditsCheat 0x4447b3()     # MAKE IT SO: 100 of each resource in the home territory, 5,000 credits ; 0x444aac
 frame pop ebp; ret                                               ; 0x444ab1-0x444ab2

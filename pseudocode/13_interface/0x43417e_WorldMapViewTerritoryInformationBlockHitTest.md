@@ -70,8 +70,8 @@ case 4, 5, 6, 7: if u32[0x47fa98] stockpile_display_switch != 0     # middle row
         if sx8(i8[unit + 8]) != u32[0x4dd920] local_player and argument 3 == 0, return -1 ; 0x434313-0x434323
         return zx16(u16[unit + 0])                               ; 0x434325-0x434328
     end
-case 11: slot = 9     # the bottom row's last cell stands for stockpile slot 9; goes on into case 8 ; 0x43432a
-case 8: if u32[0x47fa98] stockpile_display_switch == 0, return -1     # stockpiles mode only ; 0x43432f-0x434336
+case 8, 11: if slot == 11, slot = 9     # the bottom row's last cell stands for stockpile slot 9; the jump table sends 11 here and 8 past it ; 0x43432a
+    if u32[0x47fa98] stockpile_display_switch == 0, return -1     # stockpiles mode only ; 0x43432f-0x434336
     if sx8(i8[territory + 0x20]) != u32[0x4dd920] local_player and argument 3 == 0, return -1 ; 0x434338-0x434348
     if WorldMapViewStockpileSlotHasStock 0x434158(territory, slot) == 0, return -1 ; 0x43434a-0x434353
     return slot | 0xf000                                         ; 0x434355-0x43435c

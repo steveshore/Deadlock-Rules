@@ -57,8 +57,9 @@ case 1: if u32[0x47fa9c] == 1     # OK; 0x47fa9c view: 1 the settlement view ; 0
     u32[0x47fadc] = u32[0x57f628]     # Use Enlarged Talking Heads ; 0x45d601-0x45d607
     u32[0x47fac8] = u32[0x57f630]     # Force Small Sprites ; 0x45d60d-0x45d613
     u32[0x47fae0] = u32[0x57f634]     # Use Large Cinematics ; 0x45d619-0x45d61f
-    # OK falls through into case 2
-case 2: EndDialog 0x4659a7(argument 1, command_word)     # Cancel, and the end of OK; argument 1 the dialog window; the whole wParam is the result ; 0x45d625-0x45d629
+    go to close_box     # OK runs on into the steps of case 2      ; 0x45d61f-0x45d625
+case 2: nothing     # Cancel: the jump table goes straight to the next line ; 0x45d535
+    close_box: EndDialog 0x4659a7(argument 1, command_word)     # Cancel, and the end of OK; argument 1 the dialog window; the whole wParam is the result ; 0x45d625-0x45d629
     if detail_changed_in_settlement_view != 0 and u32[0x577f7c] != 0     # 0x577f7c territory of the settlement view ; 0x45d62e-0x45d63d
     {
         ptr territory = u32[0x577f7c]                              ; 0x45d643

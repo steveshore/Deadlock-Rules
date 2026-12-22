@@ -42,7 +42,7 @@ if u32[0x4b5330 + player * 4] != 0     # the player's enemy mask holds at least 
         if (1 << enemy) & u32[0x4b5330 + player * 4] != 0 and enemy != player and u8[0x4ed50d + enemy * 0x25e] != 0     # in the mask (read again each pass), not the player itself, player type not 0 (signed multiply, lower 32 bits kept) ; 0x41cd83-0x41cdaf
             i32 index = 0                                        ; 0x41cdb5
             while index < 8 (signed)     # tested at the end of each pass; the first pass always runs ; 0x41ce20-0x41ce23
-                # record = task_forces + player * 0x420 + index * 0x84 (index * 33 * 4; signed multiplies, lower 32 bits kept)
+                ptr record = task_forces + player * 0x420 + index * 0x84     # index * 33 * 4; signed multiplies, lower 32 bits kept ; 0x41cdb7-0x41cdc4
                 if (u32[record + 0] == 3 or u32[record + 0] == 9) and sx16(i16[record + 8]) == enemy     # an Attack (3) or Ghosts (9) task force aimed at this enemy ; 0x41cdb7-0x41cdfa
                     if kept == 0                                 ; 0x41cdfc-0x41ce00
                         kept = kept + 1                          ; 0x41ce02

@@ -48,34 +48,34 @@ if u32[0x499c20] tutorial_runs != 0 and u32[0x499c34] current_tutorial_step == 2
     u32[0x499c30] = 1     # the step's action is done (set before the selection test and the warhead refusal below) ; 0x434450
 end
 if u32[0x4d1e70] selected_unit == 0, go to done     # no unit is selected ; 0x43445a-0x434461
-# ptr unit: u32[0x4d1e70], the selected unit, the one on the pointer (the code reads 0x4d1e70 again before each use)
-if sx8(i8[unit + 0x7]) == 9 and u8[unit + 0x8] == u8[destination + 0x20] and destination != u32[unit + 0x3c] and destination != u32[unit + 0x38]     # a warhead (class 9) sent to a territory of its own colony that is neither its current (+ 0x3c) nor its start-of-turn (+ 0x38) territory ; 0x434467-0x434494
+# u32[0x4d1e70] is the selected unit, the one on the pointer (the code reads 0x4d1e70 again before each use)
+if sx8(i8[u32[0x4d1e70] + 0x7]) == 9 and u8[u32[0x4d1e70] + 0x8] == u8[destination + 0x20] and destination != u32[u32[0x4d1e70] + 0x3c] and destination != u32[u32[0x4d1e70] + 0x38]     # a warhead (class 9) sent to a territory of its own colony that is neither its current (+ 0x3c) nor its start-of-turn (+ 0x38) territory ; 0x434467-0x434494
 {
     MessageBoxShow 0x45a5fc(u32[0x4a1054], u32[0x4a1584], 4, 0, 0x481b6c)     # message box "Oolan's Advice": "Missiles can only be launched into neutral or enemy territories." (buttons 4, OK; help 0; picture record 0x481b6c) ; 0x434496-0x4344ab
     go to done     # no order, no redraw                            ; 0x4344b0
 }
-if destination == u32[unit + 0x3c]     # dropped on the unit's current territory ; 0x4344b5-0x4344bd
+if destination == u32[u32[0x4d1e70] + 0x3c]     # dropped on the unit's current territory ; 0x4344b5-0x4344bd
 {
-    u32[unit + 0x44] = 0     # its destination is cleared (with Alt too, only the selected unit's) ; 0x4344bf-0x4344c6
+    u32[u32[0x4d1e70] + 0x44] = 0     # its destination is cleared (with Alt too, only the selected unit's) ; 0x4344bf-0x4344c6
     go to finish                                                 ; 0x4344c9
 }
 if (GetKeyState 0x46596b(0x12) & 0x8000) != 0     # Alt (virtual key 0x12) held: bit 7 of ah; no tutorial test ; 0x4344ce-0x4344d8
 {
-    ptr here = u32[unit + 0x3c]     # the selected unit's current territory ; 0x4344de-0x4344e3
+    ptr here = u32[u32[0x4d1e70] + 0x3c]     # the selected unit's current territory ; 0x4344de-0x4344e3
     i32 terrain = sx8(i8[here + 0x21])     # local_0x14: 0 ocean, else land ; 0x4344e6-0x4344ea
     # i32 category: local_0x18, the selected unit's stack-limit category (spec F12.2)
     if terrain == 0                                              ; 0x4344ed-0x4344f1
-        category = SeaStackCategoryOfUnit 0x430b7a(unit)         ; 0x4344f3-0x4344fe
+        category = SeaStackCategoryOfUnit 0x430b7a(u32[0x4d1e70])         ; 0x4344f3-0x4344fe
     else
-        category = LandStackCategoryOfUnit 0x430dea(unit)        ; 0x434500-0x434506
+        category = LandStackCategoryOfUnit 0x430dea(u32[0x4d1e70])        ; 0x434500-0x434506
     end
     # both branches store category at 0x43450b
     category = the result above     # the store into local_0x18     ; 0x43450b
     ptr next_unit = 0     # edi: the next unit of the list to look at ; 0x43450e
-    if UnitListContainsUnit 0x42277d(unit, here + 0x76) != 0     # the selected unit is in its territory's defenders list ; 0x434510-0x434529
+    if UnitListContainsUnit 0x42277d(u32[0x4d1e70], here + 0x76) != 0     # the selected unit is in its territory's defenders list ; 0x434510-0x434529
         next_unit = u32[here + 0x76]     # first unit of the defenders list ; 0x43452b-0x434533
     end
-    if UnitListContainsUnit 0x42277d(unit, here + 0x7a) != 0     # the selected unit is in its territory's invaders list ; 0x434536-0x43454f
+    if UnitListContainsUnit 0x42277d(u32[0x4d1e70], here + 0x7a) != 0     # the selected unit is in its territory's invaders list ; 0x434536-0x43454f
         next_unit = u32[here + 0x7a]     # first unit of the invaders list ; 0x434551-0x434559
     end
     while next_unit != 0     # in neither list: no unit gets an order, not even the selected one ; 0x43455c-0x43455e, 0x4345ae-0x4345b0
@@ -88,7 +88,7 @@ if (GetKeyState 0x46596b(0x12) & 0x8000) != 0     # Alt (virtual key 0x12) held:
         else
             member_category = LandStackCategoryOfUnit 0x430dea(member)     ; 0x434573-0x434574
         end
-        if u8[unit + 0x8] != u8[member + 0x8], continue     # another colony's unit ; 0x434579-0x434585
+        if u8[u32[0x4d1e70] + 0x8] != u8[member + 0x8], continue     # another colony's unit ; 0x434579-0x434585
         if member_category != category, continue     # another stack-limit category ; 0x434587-0x43458a
         if sx8(i8[member + 0x7]) == 9 and destination != u32[member + 0x38] and u8[destination + 0x20] == u8[member + 0x8], continue     # a warhead that would go to a territory of its own colony other than its start-of-turn territory is skipped (no message) ; 0x43458c-0x4345a0
         u32[member + 0x44] = destination     # the member's destination ; 0x4345a2
@@ -96,8 +96,8 @@ if (GetKeyState 0x46596b(0x12) & 0x8000) != 0     # Alt (virtual key 0x12) held:
     }
     go to finish                                                 ; 0x4345b2
 }
-u32[unit + 0x44] = destination     # Alt up: only the selected unit's destination ; 0x4345b4-0x4345b9
-UnitMoveTowardDestination 0x412293(unit, destination, 0)     # move order toward the destination ; 0x4345bc-0x4345c5
+u32[u32[0x4d1e70] + 0x44] = destination     # Alt up: only the selected unit's destination ; 0x4345b4-0x4345b9
+UnitMoveTowardDestination 0x412293(u32[0x4d1e70], destination, 0)     # move order toward the destination ; 0x4345bc-0x4345c5
 finish: FlagBitsOfAllTerritoriesClear 0x4350f5(2)     # clears the reach marks (flag bit 2) that the press 0x434bed set through 0x422f48 ; 0x4345ca-0x4345cc
 MapAreaRedraw 0x425168()     # redraw the map ; 0x4345d1
 done: frame pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp; ret 8     # the selection 0x4d1e70 is kept ; 0x4345d6-0x4345dc

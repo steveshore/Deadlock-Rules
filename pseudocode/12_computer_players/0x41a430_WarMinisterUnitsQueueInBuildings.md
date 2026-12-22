@@ -220,11 +220,11 @@ while pass < 2 (signed)     # tested at the end of each pass; the first pass alw
                     PriceOfUnitType 0x429547(u32[0x4b5f98], warhead_rank + 16, price) ; 0x41aae5-0x41aaf3
                     refusal = ComputerPlayerBudgetCoversCostCheck 0x41242e(u32[0x4b5f98], slot, territory, price, 0) ; 0x41aaf8-0x41ab08
                     if (refusal & 0xf000) == 0     # not a technology refusal ; 0x41ab0d-0x41ab10
-                        if refusal != 0, continue     # to the next task force (the loop test at 0x41ab41) ; 0x41ab12-0x41ab14
+                        if refusal != 0, break     # leaves the rank loop: on to the next task force (the loop test at 0x41ab41) ; 0x41ab12-0x41ab14
                         ComputerPlayerBudgetSpendOnCost 0x4124cc(slot, price) ; 0x41ab16-0x41ab1d
                         SendQueueUnit 0x445b6b(territory, u32[0x4b5f98], building, warhead_rank + 16)     # result not looked at ; 0x41ab22-0x41ab2e
                         i16[0x4b5cbe] = trunc16(i16[0x4b5cbe] - 1)     # the need is not tested again in this loop and can go below 0 ; 0x41ab33
-                        continue     # to the next task force    ; 0x41ab3a
+                        break     # leaves the rank loop: on to the next task force ; 0x41ab3a
                     end
                     warhead_rank = warhead_rank - 1              ; 0x41ab3c
                 end

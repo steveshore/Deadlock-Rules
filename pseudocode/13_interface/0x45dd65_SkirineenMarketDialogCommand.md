@@ -37,7 +37,7 @@ u32 command_word = argument 2     # WM_COMMAND wParam: control id in the low 16 
 u32 dialog = argument 1     # window of the black market dialog 13000 Choose Your Poison ; 0x45dd6c
 u32 control = zx16(trunc16(command_word))     # the control id; the notification code is not tested ; 0x45dd6f
 if control > 0xd (unsigned), go to done     # ids above 13: nothing ; 0x45dd72-0x45dd75
-switch control     # jump table 0x45dd82: 2 -> done_button; 9 -> advice; 10 -> purchase_resources; 11 -> purchase_information; 12 -> purchase_technology; 13 -> purchase_arms; 0, 1, 3, 4, 5, 6, 7, 8 -> done ; 0x45dd7b
+switch control (table 0x45dd82): case 2 -> done_button; case 9 -> advice; case 10 -> purchase_resources; case 11 -> purchase_information; case 12 -> purchase_technology; case 13 -> purchase_arms; cases 0, 1, 3, 4, 5, 6, 7, 8 -> done ; 0x45dd7b
 # table 0x45dd82, 56 bytes (jump)
 
 # control 10, Purchase Resources...

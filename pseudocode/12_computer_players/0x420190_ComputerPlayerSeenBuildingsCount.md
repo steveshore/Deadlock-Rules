@@ -31,22 +31,22 @@ The building counts step of the territory counts 0x4206f5 (spec .344005): every 
 frame push ebp; mov ebp, esp; add esp, -0xc; push ebx, esi, edi ; 0x420190-0x420198
 # i32 viewer = argument 1 ([ebp + 8], player number of the computer player whose view is counted), read where it is used
 ptr building = 0x521e3e     # building records, 1,000 of 0x114 bytes; the address is used as a number ; 0x420199
-while building < 0x56545e (unsigned)     # 0x56545e end of the building records; tested before each pass; continue goes to the step at the end ; 0x42019e, 0x42031d-0x420323
+while building < 0x56545e (unsigned)     # 0x56545e end of the building records; tested before each pass ; 0x42019e, 0x42031d-0x420323
 {
-    if u8[building + 0x4] == 0, continue     # unused record (building type 0) ; 0x4201a3-0x4201a7
+    if u8[building + 0x4] == 0, go to next_building     # unused record (building type 0) ; 0x4201a3-0x4201a7
     ptr territory = 0x4f241e + sx16(i16[building + 0x8]) * 0x6ce     # the building's territory; signed product, lower 32 bits ; 0x4201ad-0x4201b7
-    if sx8(i8[territory + 0x20]) == -1, continue     # the territory has no owner ; 0x4201bd-0x4201c2
-    if sx8(i8[territory + 0x66 + viewer]) < 3 and sx8(i8[building + 0x4]) != 0x21, continue     # seen level of the viewer below 3 (signed) and not a City Center (type 33) ; 0x4201c8-0x4201dc
-    if sx8(i8[territory + 0x22]) >= 0x20 (unsigned), continue     # continent number -1 or 32 or more: the building is not counted at all ; 0x4201e2-0x4201e9
+    if sx8(i8[territory + 0x20]) == -1, go to next_building     # the territory has no owner ; 0x4201bd-0x4201c2
+    if sx8(i8[territory + 0x66 + viewer]) < 3 and sx8(i8[building + 0x4]) != 0x21, go to next_building     # seen level of the viewer below 3 (signed) and not a City Center (type 33) ; 0x4201c8-0x4201dc
+    if sx8(i8[territory + 0x22]) >= 0x20 (unsigned), go to next_building     # continent number -1 or 32 or more: the building is not counted at all ; 0x4201e2-0x4201e9
     ptr continent = 0x4b8f78 + sx8(i8[territory + 0x22]) * 0x14e     # continent record; signed product, lower 32 bits ; 0x4201ef-0x4201ff
     i32 owner = sx8(i8[territory + 0x20])     # the territory's owner ; 0x420202
     u16[continent + 0x34 + owner * 30 + sx8(i8[building + 0x5]) * 2] = trunc16(u16[continent + 0x34 + owner * 30 + sx8(i8[building + 0x5]) * 2] + 1)     # the continent's count of the building's family for that owner (15 16-bit values per owner) ; 0x420206-0x420217
     u16[territory + 0x5da + sx8(i8[building + 0x5]) * 2] = trunc16(u16[territory + 0x5da + sx8(i8[building + 0x5]) * 2] + 1)     # the territory's count of the family ; 0x42021c-0x420220
-    if sx8(i8[territory + 0x66 + viewer]) < 3 (signed), continue     # a City Center seen below level 3 adds only the two counts ; 0x420228-0x420233
+    if sx8(i8[territory + 0x66 + viewer]) < 3 (signed), go to next_building     # a City Center seen below level 3 adds only the two counts ; 0x420228-0x420233
     u8 family = u8[building + 0x5]                               ; 0x420239
     if family == 4 or family is 7, 8 or 9     # factories, Shipyard and Hydroport, Airport and Military Airbase, City Center (unsigned byte arithmetic: family - 7 below 3) ; 0x42023c-0x420244
     {
-        if sx8(i8[territory + 0x66 + viewer]) < 4 (signed), continue     # the queue is counted only at seen level 4 ; 0x42027f-0x42028a
+        if sx8(i8[territory + 0x66 + viewer]) < 4 (signed), go to next_building     # the queue is counted only at seen level 4 ; 0x42027f-0x42028a
         i32 place = 0                                            ; 0x420290
         while place < 4 (signed)     # tested at the end of each pass; the first pass always runs ; 0x42030e-0x420311
         {
@@ -79,7 +79,7 @@ while building < 0x56545e (unsigned)     # 0x56545e end of the building records;
             i32[territory + 0x640] = i32[territory + 0x640] + defense_strength     # other players' defense and colonist strength ; 0x420274-0x42027a
         }
     }
-    building = building + 0x114                                  ; 0x420317
+    next_building: building = building + 0x114                                  ; 0x420317
 }
 frame pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp; ret 4    ; 0x420329-0x42032f
 ```

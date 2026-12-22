@@ -33,7 +33,7 @@ The WM_COMMAND step of the Unit Orders procedure 0x4567a7, opened by the world v
 
 ```
 frame push ebp; mov ebp, esp; add esp, -0x24; push ebx; push esi; push edi ; 0x456535-0x45653d
-# unit below stands for u32[0x57e9cc] orders_unit, the unit record the dialog is for (set by 0x4564a2); the code reads the cell again at each use
+# u32[0x57e9cc] orders_unit is the unit record the dialog is for (set by 0x4564a2); the code reads the cell again at each use
 u32 dialog = argument 1     # window of the Unit Orders dialog 12900 ; 0x45653e
 u16 control = trunc16(argument 2)     # lower 16 bits of the WM_COMMAND wParam: the control id; the upper 16 bits (notification code) is not tested ; 0x456541
 if control == 1     # OK (also Enter): trunc16(control - 1) == 0 ; 0x456545-0x456548
@@ -59,25 +59,25 @@ if control == 1     # OK (also Enter): trunc16(control - 1) == 0 ; 0x456545-0x45
     i32 order_entry = SendDlgItemMessageA 0x4659f5(dialog, 25, 0x147 CB_GETCURSEL, 0, 0)     # Battle Orders list; -1 (CB_ERR) when no entry is selected ; 0x456617-0x456628
     i32 battle_order = SendDlgItemMessageA 0x4659f5(dialog, 25, 0x150 CB_GETITEMDATA, order_entry, 0)     # the entry's battle order number; entry -1 gives -1 ; 0x45662b-0x45663d
     if u32[0x57e9c8] group_orders == 0     # orders for this unit only ; 0x456640-0x456647
-        GetDlgItemTextA 0x465971(dialog, 10, unit + 0xb, 25)     # the name box into the unit's name: at most 24 characters and the ending zero ; 0x456649-0x456657
-        u8[unit + 0x25] mission = trunc8(mission)                ; 0x45665c-0x456665
-        u8[unit + 0x26] retreat_setting = trunc8(retreat)        ; 0x456668-0x456671
-        u8[unit + 0x24] battle_order = trunc8(battle_order)      ; 0x456674-0x45667d
-        SendUnitOrdersAndName 0x4463e1(unit, 1)     # 1: the name is sent too; then to the close ; 0x456680-0x45668d
+        GetDlgItemTextA 0x465971(dialog, 10, u32[0x57e9cc] + 0xb, 25)     # the name box into the unit's name: at most 24 characters and the ending zero ; 0x456649-0x456657
+        u8[u32[0x57e9cc] + 0x25] mission = trunc8(mission)                ; 0x45665c-0x456665
+        u8[u32[0x57e9cc] + 0x26] retreat_setting = trunc8(retreat)        ; 0x456668-0x456671
+        u8[u32[0x57e9cc] + 0x24] battle_order = trunc8(battle_order)      ; 0x456674-0x45667d
+        SendUnitOrdersAndName 0x4463e1(u32[0x57e9cc], 1)     # 1: the name is sent too; then to the close ; 0x456680-0x45668d
     else
         # group orders: every unit of the clicked unit's list in its territory with the same owner and stack category
-        i32 terrain = sx8(i8[u32[unit + 0x3c] + 0x21])     # unit + 0x3c territory; territory + 0x21 terrain, 0 ocean ; 0x456692-0x45669e
+        i32 terrain = sx8(i8[u32[u32[0x57e9cc] + 0x3c] + 0x21])     # unit + 0x3c territory; territory + 0x21 terrain, 0 ocean ; 0x456692-0x45669e
         if terrain == 0                                          ; 0x4566a1-0x4566a5
-            i32 unit_category = SeaStackCategoryOfUnit 0x430b7a(unit)     # kept in local_0x24 ; 0x4566a7-0x4566b2, 0x4566bf
+            i32 unit_category = SeaStackCategoryOfUnit 0x430b7a(u32[0x57e9cc])     # kept in local_0x24 ; 0x4566a7-0x4566b2, 0x4566bf
         else
-            unit_category = LandStackCategoryOfUnit 0x430dea(unit)     # kept in local_0x24 ; 0x4566b4-0x4566bf
+            unit_category = LandStackCategoryOfUnit 0x430dea(u32[0x57e9cc])     # kept in local_0x24 ; 0x4566b4-0x4566bf
         end
         ptr next_unit = 0                                        ; 0x4566c2
-        if UnitListContainsUnit 0x42277d(unit, u32[unit + 0x3c] + 0x76) != 0     # the territory's defenders list ; 0x4566c4-0x4566dd
-            next_unit = u32[u32[unit + 0x3c] + 0x76]     # first defender ; 0x4566df-0x4566e7
+        if UnitListContainsUnit 0x42277d(u32[0x57e9cc], u32[u32[0x57e9cc] + 0x3c] + 0x76) != 0     # the territory's defenders list ; 0x4566c4-0x4566dd
+            next_unit = u32[u32[u32[0x57e9cc] + 0x3c] + 0x76]     # first defender ; 0x4566df-0x4566e7
         end
-        if UnitListContainsUnit 0x42277d(unit, u32[unit + 0x3c] + 0x7a) != 0     # the territory's invaders list (taken over the defenders when the unit is in both) ; 0x4566ea-0x456703
-            next_unit = u32[u32[unit + 0x3c] + 0x7a]     # first invader ; 0x456705-0x45670d
+        if UnitListContainsUnit 0x42277d(u32[0x57e9cc], u32[u32[0x57e9cc] + 0x3c] + 0x7a) != 0     # the territory's invaders list (taken over the defenders when the unit is in both) ; 0x4566ea-0x456703
+            next_unit = u32[u32[u32[0x57e9cc] + 0x3c] + 0x7a]     # first invader ; 0x456705-0x45670d
         end
         while next_unit != 0     # tested before the first pass, then at the end of each pass ; 0x456710-0x456712, 0x45675a-0x45675c
             ptr list_unit = next_unit                            ; 0x456714
@@ -87,7 +87,7 @@ if control == 1     # OK (also Enter): trunc16(control - 1) == 0 ; 0x456545-0x45
             else
                 category = LandStackCategoryOfUnit 0x430dea(list_unit) ; 0x456727-0x456728
             end
-            if u8[unit + 0x8] == u8[list_unit + 0x8] and category == unit_category     # same owner and same stack category (the clicked unit itself included) ; 0x45672d-0x45673e
+            if u8[u32[0x57e9cc] + 0x8] == u8[list_unit + 0x8] and category == unit_category     # same owner and same stack category (the clicked unit itself included) ; 0x45672d-0x45673e
                 u8[list_unit + 0x25] mission = trunc8(mission)   ; 0x456740-0x456743
                 u8[list_unit + 0x26] retreat_setting = trunc8(retreat) ; 0x456746-0x456749
                 u8[list_unit + 0x24] battle_order = trunc8(battle_order) ; 0x45674c-0x45674f

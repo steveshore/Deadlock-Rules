@@ -43,7 +43,7 @@ while territory <= 0x4f241e + sx16(i16[0x47fb68]) * 0x6ce (unsigned)     # terri
             while category < 4 (signed, 16-bit)     # tested at the end of each pass; the first pass always runs ; 0x41cb29-0x41cb2d
                 if category != 1     # sea category 1 (other non-air units) is never handled ; 0x41c9fe-0x41ca02
                     i32 excess = u32[address of counts + sx16(i16[territory + 0x1a]) * 16 + sx16(category) * 4] - u32[0x498530 + sx16(category) * 4]     # count minus the sea stack limit; shift wraps; local at [ebp - 0x10] ; 0x41ca08-0x41ca29
-                    if excess > 0 (signed) or (category == 0 and ((1 << (u16[territory + 0x1a] and 0xf)) and sx16(i16[0x4b5208 + (sx16(i16[territory + 0x1a]) sar 4) * 2])) != 0)     # over the limit, or ships in an ocean marked next to a War-owned Shipyard or Hydroport ; 0x41ca2c-0x41ca5e
+                    if excess > 0 (signed) or (category == 0 and ((1 << (u16[territory + 0x1a] & 0xf)) & sx16(i16[0x4b5208 + (sx16(i16[territory + 0x1a]) >> 4 (signed)) * 2])) != 0)     # over the limit, or ships in an ocean marked next to a War-owned Shipyard or Hydroport ; 0x41ca2c-0x41ca5e
                         i32 tries = 0     # local at [ebp - 0xc] ; 0x41ca64-0x41ca66
                         while (excess if excess > 1 (signed) else 1) > tries (signed)     # at least one try; the jump at 0x41ca69 enters the loop at this test; the 1 is the local at [ebp - 0x14] ; 0x41ca69, 0x41cb06-0x41cb22
                             ptr unit = u32[territory + 0x76]     # first defender ; 0x41ca6e-0x41ca71
@@ -68,8 +68,8 @@ while territory <= 0x4f241e + sx16(i16[0x47fb68]) * 0x6ce (unsigned)     # terri
                                 ptr destination = WarMinisterStackLimitDestinationFind 0x41c894(argument 1, unit, address of counts)     # local at [ebp - 8] ; 0x41cab7-0x41cac7
                                 if destination != 0              ; 0x41caca-0x41cace
                                     UnitMoveTowardDestination 0x412293(unit, destination, 0)     # result not read ; 0x41cad0-0x41cad6
-                                    u32[address of counts + sx16(i16[territory + 0x1a]) * 16 + unit_category * 4] = u32[...] - 1 ; 0x41cadb-0x41caec
-                                    u32[address of counts + sx16(i16[destination + 0x1a]) * 16 + unit_category * 4] = u32[...] + 1 ; 0x41caef-0x41cb00
+                                    u32[address of counts + sx16(i16[territory + 0x1a]) * 16 + unit_category * 4] = u32[address of counts + sx16(i16[territory + 0x1a]) * 16 + unit_category * 4] - 1 ; 0x41cadb-0x41caec
+                                    u32[address of counts + sx16(i16[destination + 0x1a]) * 16 + unit_category * 4] = u32[address of counts + sx16(i16[destination + 0x1a]) * 16 + unit_category * 4] + 1 ; 0x41caef-0x41cb00
                                 end
                             end
                             tries = tries + 1                    ; 0x41cb03
@@ -95,8 +95,8 @@ while territory <= 0x4f241e + sx16(i16[0x47fb68]) * 0x6ce (unsigned)     # terri
                             ptr destination = WarMinisterStackLimitDestinationFind 0x41c894(argument 1, unit, address of counts)     # local at [ebp - 8] ; 0x41cb91-0x41cba1
                             if destination != 0                  ; 0x41cba4-0x41cba8
                                 UnitMoveTowardDestination 0x412293(unit, destination, 0)     # result not read ; 0x41cbaa-0x41cbb0
-                                u32[address of counts + sx16(i16[territory + 0x1a]) * 16 + unit_category * 4] = u32[...] - 1 ; 0x41cbb5-0x41cbc6
-                                u32[address of counts + sx16(i16[destination + 0x1a]) * 16 + unit_category * 4] = u32[...] + 1 ; 0x41cbc9-0x41cbda
+                                u32[address of counts + sx16(i16[territory + 0x1a]) * 16 + unit_category * 4] = u32[address of counts + sx16(i16[territory + 0x1a]) * 16 + unit_category * 4] - 1 ; 0x41cbb5-0x41cbc6
+                                u32[address of counts + sx16(i16[destination + 0x1a]) * 16 + unit_category * 4] = u32[address of counts + sx16(i16[destination + 0x1a]) * 16 + unit_category * 4] + 1 ; 0x41cbc9-0x41cbda
                             end
                         end
                         tries = tries + 1                        ; 0x41cbdd

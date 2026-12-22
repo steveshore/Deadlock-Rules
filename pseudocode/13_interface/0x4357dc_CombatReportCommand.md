@@ -49,7 +49,7 @@ else
 end
 if battle_record == 0 and u32[0x4d1d14] developer_see_all == 0     # no battle to watch this turn ; 0x435834-0x43583f
     MessageBoxShow 0x45a5fc(u32[0x4a15cc] 'Good News', u32[0x4a15d0] "There aren't any battles to watch this turn.", 4 (buttons: template 10402), 0 (no help entry), 0x481b5c (picture: frame 8 of table 0x481adc)) ; 0x43593a-0x43594f
-    # the routine ends here: the call falls through to the frame exit
+    return     # the call falls through to the frame exit         ; 0x435954
 end
 u32[0x4af4d8] combat_report_picker_flag = 1     # the picker's map draw 0x45ed10 uses overview map mode 2 while it is set ; 0x435845
 i32 result = DialogBoxParamA 0x465ab5(u32[0x4dd8bc] program_instance, 0x2693 (template 9875), u32[0x4dd8c4] main_window, CombatReportPickerDialogProcedure 0x457f11, 0) ; 0x43584f-0x435867

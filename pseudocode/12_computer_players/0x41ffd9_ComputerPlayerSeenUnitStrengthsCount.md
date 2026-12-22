@@ -31,10 +31,10 @@ The unit counts step of the territory counts 0x4206f5 (spec .461704): for every 
 frame push ebp; mov ebp, esp; add esp, -8; push ebx, esi, edi     ; 0x41ffd9-0x41ffe1
 # i32 viewer = argument 1 ([ebp + 8], player number of the computer player whose view is counted), read where it is used
 ptr unit = 0x56545e     # unit records, 560 of 0x5c bytes; the address is used as a number ; 0x41ffe2
-while unit < 0x571d9e (unsigned)     # 0x571d9e end of the unit records; tested before each pass; continue goes to the step at the end ; 0x41ffe7, 0x42017b-0x420181
+while unit < 0x571d9e (unsigned)     # 0x571d9e end of the unit records; tested before each pass ; 0x41ffe7, 0x42017b-0x420181
 {
     ptr territory = TerritoryWherePlayerSeesUnit 0x41ff97(unit, viewer)     # 0 for an empty record or a unit the viewer does not see ; 0x41ffec-0x41fff5
-    if territory == 0, continue                                  ; 0x41fff8-0x41fffa
+    if territory == 0, go to next_unit                                  ; 0x41fff8-0x41fffa
     ptr continent = 0x4b8f78 + sx8(i8[territory + 0x22]) * 0x14e     # continent record of the territory; signed product, lower 32 bits; the continent number is not checked ; 0x420000-0x420013
     i32 strength = StrengthOfMapUnit 0x4239ff(unit)              ; 0x420016-0x42001c
     i32 ground_or_sea = (sx8(i8[0x498551 + sx8(i8[unit + 0x6]) * 24]) == 1)     # unit table byte 17 move type 1 ground: 1, else 0 ; 0x42001e-0x420034
@@ -74,7 +74,7 @@ while unit < 0x571d9e (unsigned)     # 0x571d9e end of the unit records; tested 
         }
         reached = reached + 0x6ce                                ; 0x42015c
     }
-    unit = unit + 0x5c                                           ; 0x420178
+    next_unit: unit = unit + 0x5c                                           ; 0x420178
 }
 frame pop edi; pop esi; pop ebx; pop ecx; pop ecx; pop ebp; ret 4 ; 0x420187-0x42018d
 ```
