@@ -1,6 +1,5 @@
-# Formula of 0x435171 WorldMapViewTopDownOriginSet, from the draft pseudocode
-# rewrite\pseudocode\13_interface\0x435171_WorldMapViewTopDownOriginSet.md (Status drafted: the arguments are
-# named 1 and 2 by the harness, from the draft Arguments cell)
+# Formula of 0x435171 WorldMapViewTopDownOriginSet, from
+# rewrite\pseudocode\13_interface\0x435171_WorldMapViewTopDownOriginSet.md
 ADDRESS = 0x435171
 KEEP = 30
 ORIGIN_COLUMN, ORIGIN_ROW = 0x478018, 0x47801c        # u32 top-down view scroll position
@@ -20,7 +19,7 @@ def formula(m, column, row):
 
 
 def case(random, column, row, width, height, columns, rows):
-    return {'arguments': {'1': column, '2': row},
+    return {'arguments': {'column': column, 'row': row},
             'globals': [[WORLD_WIDTH, 'i8', width], [WORLD_HEIGHT, 'i8', height],
                         [VISIBLE_COLUMNS, 'u32', columns], [VISIBLE_ROWS, 'u32', rows]]}
 

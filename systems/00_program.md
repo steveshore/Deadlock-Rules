@@ -1,6 +1,6 @@
 # 0 Program structure
 
-<!-- made by rewrite/tools/docs.py from spec rev 2398, UI doc rev 917, tracker rev 304; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2400, UI doc rev 917, tracker rev 304; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/00_program/README.md](../pseudocode/00_program/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -138,6 +138,7 @@ Blocks of other systems that name this system's rules or code:
 - [.217570] system 4, 22. Shipping costs (answers R5): F22.1 Shipping in code (Exe). Price per unit (0x443e91, route tier and player): 0 ... (names DEBUG.TXT)
 - [.197021] system 2, 23. End-of-turn order (answers T6): F23.2 Turn loop (Exe, main routine 0x442dd1, loop 0x443188–0x443416; the step labels "0.1"–"0.8" and ... (names main routine)
 - [.947530] system 2, 23. End-of-turn order (answers T6): The two network sync points of a turn are the same routine 0x4424e5 (called ... (names main routine)
+- [.201624] system 2, 23. End-of-turn order (answers T6): Unit placement checks (0x42351d, for each territory from the refresh at 0x4420a5), in order. ... (names DEBUG.TXT)
 - [.208341] system 2, 23. End-of-turn order (answers T6): Automatic shipping, L-6 (0x44427c, 0x4440a0 "Collect Material"). It runs over resources 1 to 10 ... (names main routine)
 - [.211730] system 7, 24. Technology visibility and the Maug bonus: F24.1 Technology table at a new game (Exe, 0x44dfdc; race flag 0x44dd0e). A new ... (names main routine)
 - [.212611] system 7, 24. Technology visibility and the Maug bonus: F24.2 Automatic research choice (Exe, start-of-turn step "0.6", 0x442b65; pick 0x44ddb9). At the start ... (names 0x446945)

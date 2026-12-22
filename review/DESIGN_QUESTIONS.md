@@ -1,6 +1,6 @@
 # Design questions for a later design chat
 
-How the remake should behave is not asked of Steve while the original game is being documented (Steve, 2026-12-17). Each question found on the way is written here for a later design chat, not to REVIEW_QUEUE.md. The decisions already taken are in the Remake decisions document (rules\remake_decisions_rev5.md in the package; Remake notes and Decision log tables).
+How the remake should behave is not asked of Steve while the original game is being documented (Steve, 2026-12-17). Each question found on the way is written here for a later design chat, not to REVIEW_QUEUE.md. The decisions already taken are in the Remake decisions document (rules\remake_decisions_rev6.md in the package; Remake notes and Decision log tables).
 
 Columns: Id, Source, Question, State.
 

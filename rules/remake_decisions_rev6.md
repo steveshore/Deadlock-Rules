@@ -67,6 +67,7 @@ Steve decided the rule on 2026-12-19: do what was meant. The last column applies
 | 4.14 | Energy supply divides by zero with a negative stock and no need (.51784); a route search can start from an address that was never set (.323992). | With no need, the supply is 100%. Without a start, no player and no territory are named. |
 | 4.15 | From the 26th Poison Land mission with Random Events off, the event overwrites the Skirineen deal log (O008). | The event is dropped and the deal log stays intact. Messages and experience are given as before. |
 | 4.17 | No music starts while Windows has been up for about 25 to 50 days (.736495). | Does not arise: the remake uses its own clock. |
+| 4.21 | The unit limit check of a sea territory repeats without end when more than 9 non-air units go down with the ships it disbands, for example with 7 full Sea Transports (.201624). | The check of a category ends when no unit of it is left to disband. Every other result stays the same. |
 
 ## Faults the remake copies
 
@@ -88,6 +89,7 @@ These are the candidates for later improvement. The first version behaves as the
 | 4.18 | William queues a Colonizer in an unfinished City Center. | O009 |
 | 4.18 | An upgrade from a 2 x 2 building can produce twice in one turn. | O013 |
 | 4.18 | A scandal can push morale below 0. | O065 |
+| 4.21 | When too many full Sea Transports share a sea territory, squads on the 3 ships that stay are disbanded too. | .201624 |
 
 ## Decision log
 
@@ -97,3 +99,4 @@ These are the candidates for later improvement. The first version behaves as the
 | 2026-12-06 | Network play uses SignalR; the new version plays only against copies of itself, never an original copy. The original's byte-level network transport does not need tracing. |
 | 2026-12-17 | Five remake decisions from the review queue (Remake notes rows): guard the endless border-battle rescan and the off-field path flood; a separate random stream for timer and interface draws; 0 for stack bytes the code never wrote; hold an early command 50 until the world and world picture are built; screen recordings of the original as the timing reference, with the play runs. |
 | 2026-12-19 | Design chat: all open rows of DESIGN\_QUESTIONS.md, the Proposed and Open rows of the Remake notes, and Part 4 of the gap review decided (see Decisions of the design chat). |
+| 2026-12-22 | Item 4.21, found in the check of the rules, added under the two rules of 2026-12-19: the endless unit limit check at sea is corrected; the extra squads it disbands are copied. |

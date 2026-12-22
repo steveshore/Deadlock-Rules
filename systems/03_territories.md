@@ -1,6 +1,6 @@
 # 3 Territories, settlement grid, squares, roads
 
-<!-- made by rewrite/tools/docs.py from spec rev 2398, UI doc rev 917, tracker rev 304; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2400, UI doc rev 917, tracker rev 304; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/03_territories/README.md](../pseudocode/03_territories/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 

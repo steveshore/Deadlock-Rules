@@ -1,6 +1,5 @@
-# Formula of 0x435205 WorldMapViewIsometricOriginSet, from the draft pseudocode
-# rewrite\pseudocode\13_interface\0x435205_WorldMapViewIsometricOriginSet.md (Status drafted: the arguments are
-# named 1 and 2 by the harness, from the draft Arguments cell)
+# Formula of 0x435205 WorldMapViewIsometricOriginSet, from
+# rewrite\pseudocode\13_interface\0x435205_WorldMapViewIsometricOriginSet.md
 ADDRESS = 0x435205
 KEEP = 30
 LOWEST_X, HIGHEST_X, LOWEST_Y, HIGHEST_Y = 0x4d1e48, 0x4d1e4c, 0x4d1e50, 0x4d1e54   # i32 limits
@@ -23,7 +22,7 @@ def formula(m, x, y):
 
 
 def case(random, x, y, limits):
-    return {'arguments': {'1': x, '2': y},
+    return {'arguments': {'x': x, 'y': y},
             'globals': [[a, 'i32', v] for a, v in zip((LOWEST_X, HIGHEST_X, LOWEST_Y, HIGHEST_Y), limits)]}
 
 

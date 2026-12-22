@@ -681,7 +681,7 @@ def TimeDilationBonusPay():
                 t = TE + n * TES
                 if u8(t + 0x7e) and u8(t + 0x21) and u16(t + 0x30) and not u8(t + 0x1d) & 1 and i8(t + 0x20) == s:
                     for r in range(1, 11): w32(t + r * 4 + 0x3a, i32(t + r * 4 + 0x3a) + 100)
-                w32(0x4ed518 + s * PLS, i32(0x4ed518 + s * PLS) + 500)
+            w32(0x4ed518 + s * PLS, i32(0x4ed518 + s * PLS) + 500)
 @F(0x441fd2)
 def TerritoriesRefreshAtEndOfTurn(loading):
     RefuelCoverageOfAllPlayersRefresh()
