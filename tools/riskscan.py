@@ -2,8 +2,8 @@
 
 Scores every routine still to be reviewed by reading (status written, drafted or to do) from signals already in
 the project files; no model is used. The score sets how much checking the routine gets:
-  7 or more: high (a blind second reading by a Fable helper, and the emulator test where it can run on its own);
-  4 to 6: medium (a blind second reading by an Opus helper); 3 or less: low (the claim check, and a reading of
+  7 or more: high (a blind second reading by a top-level reviewer, and the emulator test where it can run on its own);
+  4 to 6: medium (a blind second reading by a mid-level reviewer); 3 or less: low (the claim check, and a reading of
   one in ten picked at random).
 Signals and weights (WEIGHTS below; REVIEW_DESIGN.md says how they are tuned after the first round):
   random draws in the Random cell +3; a gameplay system (1, 3 to 12) +2; much arithmetic in its machine code

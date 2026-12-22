@@ -1,4 +1,6 @@
-# Emulator harness: design (review step 3; Fable helper, session 175)
+# Emulator harness: design (review step 3; top-level reviewer, session 175)
+
+Reviewer levels, used in all review notes: a top-level reviewer is the most capable model available, a mid-level reviewer is a strong general model, a light reviewer is a fast, low-cost model.
 
 The review's emulator test (REVIEW_DESIGN.md, step 3) runs the game's own machine code for a routine in the Unicorn CPU emulator on many inputs and compares the outputs with the routine's formula function, written in Python from its pseudocode. The inputs and outputs become the rewrite's test vectors (Rewrite plan T2 and T3). Tools: rewrite\tools\emulator.py (the harness) and rewrite\tools\emulator_runnable.py (which high-risk routines can run on their own). Needs unicorn 2.1.4 and capstone; imports pseudocode.py.
 
@@ -95,7 +97,7 @@ Nine deliberate errors put into the formulas were each caught within 49 runs: a 
 
 In 0x443e91, a tier of 4 gives the note "reads a stack byte it never wrote: instruction 0x443f13", as the pseudocode's remark on tiers above 3 says.
 
-## Round 1 (session 175, four Opus lots, brief s175\BRIEF_vectors.md)
+## Round 1 (session 175, four mid-level reviewer lots, brief s175\BRIEF_vectors.md)
 - The 19 high routines that run whole all agree with their pseudocode, and so do 19 callees run as their own formula files (vector files beside each). There were no pseudocode differences.
 - Fixed in emulator.py: a write to unmapped memory used to crash the collection of written bytes. Now such a byte is left out, and the outcome is the fault.
 - Formula files of C runtime routines with no Name cell are named here and have no vector file. They cannot be called on their own, because their Arguments cell is empty:
@@ -113,7 +115,7 @@ In 0x443e91, a tier of 4 gives the note "reads a stack byte it never wrote: inst
   - 0x42aa11 has no end when every play count of the range is above 10,000.
   - A player count of 0 in 0x4140a9 faults on both sides.
 
-## Round 2 (session 175, four Opus lots, brief s175\BRIEF_vectors2.md)
+## Round 2 (session 175, four mid-level reviewer lots, brief s175\BRIEF_vectors2.md)
 - All 19 routines of the lots agree with their pseudocode: random events, riots, artifacts, spies, computer-player diplomacy, world growth, interface. So do 15 callees run as their own formula files. There were no pseudocode differences.
 - Fixed in emulator.py: the shadow call stack dropped a returned frame only at the next routine start, and only when that start's stack pointer was not lower. A callee's draws after an earlier call with fewer arguments were then credited to the earlier call site. Three lots found this on their own.
   - Now, at every block, a frame whose entry stack pointer is below the current one is dropped.
@@ -125,7 +127,7 @@ In 0x443e91, a tier of 4 gives the note "reads a stack byte it never wrote: inst
   - The event step runs slots 0 to 24 only.
 - Vector files reach 677 KB (0x438ed2) when the cases set whole worlds.
 
-## Round 3 (session 175, four Opus lots, brief s175\BRIEF_vectors3.md; resumed once after a usage limit)
+## Round 3 (session 175, four mid-level reviewer lots, brief s175\BRIEF_vectors3.md; resumed once after a usage limit)
 - All 9 routines of the lots agree with their pseudocode, including 0x42a312 TerritoryProductionBarsApply (625 runs, with the forecast argument 0 and the 16-bit wraps). So do about 40 callees. The lots were riots and defections, the game reset, unit missions, sprite scripts, building sends, task-force splits, unit moves and production bars.
 - One pseudocode difference (lot L), fixed in the code's favor: 0x429ad6 BuildingBarKindsSet reads the five technology known-by fields sign-extended (movsx at 0x429b8d, 0x429b9c, 0x429bab, 0x429bba, 0x429bc9). The pseudocode read them as unsigned 16-bit values.
   - Bit 15 therefore also answers for owner bits 16 to 31, which has no effect for players 0 to 6.
@@ -133,7 +135,7 @@ In 0x443e91, a tier of 4 gives the note "reads a stack byte it never wrote: inst
 - Network library calls through pointers (0x44195c): each case points them at game routines that are never reached, with the same argument count, and stubs those routines, so both sides log the calls.
 - Routines whose only input is the memory they clear get few runs and small KEEP values. Their vector files are still large: 0x44195c is 5.0 MB, 0x4289b2 1.1 MB. rewrite\tests is 16 MB after round 3.
 
-## Round 4 (session 175, four Opus lots, brief s175\BRIEF_vectors4.md)
+## Round 4 (session 175, four mid-level reviewer lots, brief s175\BRIEF_vectors4.md)
 - All 11 routines of the lots agree with their pseudocode. So do about 90 callees, each with its own vector file. The lots covered task-force actions, the colony summary, mission results (every mission kind) and battles.
 - The battle ticks (0x42fa99, 0x42f9eb) and everything they reach run as real code on both sides. So each battle's seed steps, unit fates, field and messages are compared.
 - Stubs answer from their arguments, as before. The same stub answers are used across files:
@@ -148,7 +150,7 @@ In 0x443e91, a tier of 4 gives the note "reads a stack byte it never wrote: inst
 - A deliberate floor-division error in 0x42c88a's formula was not caught: it only matters for a negative labor product, which the price table never gives.
 - rewrite\tests: 236 vector files, 21 MB.
 
-## Round 5 (session 176, three Opus lots, brief s176\BRIEF_vectors5.md)
+## Round 5 (session 176, three mid-level reviewer lots, brief s176\BRIEF_vectors5.md)
 - The last five high routines with vectors to make all agree with their pseudocode: the four computer-player turns 0x411652 SenatorBobTurn (422 runs), 0x411957 WilliamTheCoolTurn (419), 0x411d33 SpyderTheSpoilerTurn (449), 0x411f14 TechademusTurn (460), and 0x441680 NewGamePlayersAndWorldSetup (448). So do 15 callees with their own vector files. There were no pseudocode differences.
 - What these tests prove is the routine's own code: its tests of the turn, treasury, enemy and war state, its draws, its writes and the order and arguments of its calls. The large callees (the opening and build-up scripts, the ministers' phase 0x412eef, the black market 0x415cb8, the budget 0x412aa2, the world build 0x439737, the dialogs, the network wait 0x4424e5, the route search 0x422f48, the home settlement 0x4414c8) are stubbed on both sides, and their logged calls and arguments are compared.
 - Branches the cases cannot reach in 0x441680: a quit set during the run (a stub cannot write memory) and the network side (inside the stubbed 0x4424e5 and 0x45cd1c; the routine has no network test of its own).
@@ -156,7 +158,7 @@ In 0x443e91, a tier of 4 gives the note "reads a stack byte it never wrote: inst
 - Two lots wrote 0x412ea9 and 0x41452b at about the same time; the file on disk agrees and replays, and both turn tests that use it replay with 0 differences.
 - rewrite\tests: 256 vector files, all replaying with 0 differences. The 66 runnable high routines now all have vectors; the four not runnable (0x42aff0, 0x436b07, 0x43817a, 0x439737) are checked by the blind readings.
 
-## Round 6 (session 180, seven Opus lots, brief s180\BRIEF_vectors.md)
+## Round 6 (session 180, seven mid-level reviewer lots, brief s180\BRIEF_vectors.md)
 - The cold readers' requests (rewrite\review\cold: system 9 C2, system 12 C3, system 14 C2): all 39 routines agree with their pseudocode, and so do 36 callees run as their own formula files. Battle set-up 0x42b985, 0x42bb67, 0x42bcbc, 0x42c62a, 0x42c024, 0x42c2bd; battle runners 0x42ee56, 0x42ef7e, 0x42f142, 0x42f24a, 0x42f3cd, 0x42f5ee; computer players 0x412aa2, 0x412795, 0x416fcd, 0x416c7c, 0x417800, 0x41483c, 0x4163b4, 0x411ab0, 0x411b81; world picture 0x43e0b1, 0x43e296, 0x43e5b1, 0x43e9e9, 0x43ea14, 0x43ed8d, 0x43f039; drawing 0x454d8d, 0x432064, 0x432622, 0x432438, 0x4327ad; settlement ground 0x448f8b, 0x44916e, 0x449506, 0x4496e9, 0x4497d7, 0x449bd3 (165 to 540 runs each).
 - Whole battles: 0x42f5ee runs from the territory's unit lists through the set-up and the ticks to the results with no set-up routine stubbed (only messages, sound, sprites, view, route search, room test and validation). Aircraft battles take about 40,000 blocks; ground and sea battles 375,000 to 860,000 and pass the 2,000,000-block limit when the enemy is aircraft they cannot reach, or in two-ship and Militia duels, so the random cases are mostly aircraft and warheads. 0x42f3cd runs with --runs 148. A Militia keeps the stack address of its template in the battle unit, so the formulas set 0x42c62a's template address to the exe's at their call depth.
 - Three findings, checked in the code (s180\checkB\checked.md): the border-battle scan of 0x42f5ee also never ends when a covert unit names the attacking side (spec .620249); 0x42f24a's remark at 0x42f331 was wrong for an invading colony numbered at or above the player count (only a damaged save); 0x42ee56 reads the record pointer again for each field, which matters only at a record count of 32 (never reached). The pseudocode was corrected.

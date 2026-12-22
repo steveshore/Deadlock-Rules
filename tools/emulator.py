@@ -1,4 +1,4 @@
-# Emulator harness (review step 3; designed by a Fable helper in session 175, design in rewrite\review\EMULATOR_DESIGN.md):
+# Emulator harness (review step 3; designed by a top-level reviewer in session 175, design in rewrite\review\EMULATOR_DESIGN.md):
 # runs one routine of DEADLOCK.exe v1.31 in Unicorn and compares it with the routine's formula function
 # written from its pseudocode (rewrite\tests\<system folder>\0xADDR_Name.py); the vectors go to the .json beside it.
 #
