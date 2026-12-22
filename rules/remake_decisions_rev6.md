@@ -49,7 +49,7 @@ Steve decided every row. D numbers are rows of DESIGN\_QUESTIONS.md; other numbe
 
 ## Faults the remake corrects
 
-Steve decided the rule on 2026-12-19: do what was meant. The last column applies it to each case; Claude wrote it and Steve has not reviewed it case by case.
+Steve decided the rule on 2026-12-19: do what was meant. The last column applies it to each case; Steve has not reviewed it case by case.
 
 | Item | Fault of the original | What the remake does |
 | --- | --- | --- |

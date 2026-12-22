@@ -20,7 +20,7 @@ Document revisions: rules spec 2400, Original UI Spec 917, tracker 304, Remake d
 | `systems/` | **Read this first for any topic.** One document for each of 17 game systems, with every rule, screen and table of that system. Start at `systems/index.md` | 2 MB |
 | `pseudocode/` | One file for each routine of the original program that the remake needs: what it does, its inputs, what it reads and writes, its random draws, and its steps. `routines.tsv` is the index of all 2,063 routines; `layouts/` describes the records in memory | 14 MB |
 | `data/` | The game's own tables as JSON and CSV: buildings, units, technologies, races, formulas, text, dialogs, menus and keys, events, palette, fonts, sprites, the save-file layout | 4 MB |
-| `tests/` | Known inputs and outputs of 331 routines, taken from the original code, and fifty whole turns played in the original game (`tests/turns/`) | 48 MB |
+| `tests/` | Known inputs and outputs of 338 routines, taken from the original code, and fifty whole turns played in the original game (`tests/turns/`) | 48 MB |
 | `screens/` | Pictures of the original's screens; the exact ones are in `screens/exact/` | 55 MB |
 | `recordings/` | Twelve exact screen recordings with their timing: battles, movement, turn ends, intro, setup screens | 760 MB |
 | `media/` | All pictures, videos, sounds and music of the original in usable formats, with CSV lists | 795 MB |
