@@ -1,0 +1,5 @@
+sound: first sample at 61.6620 s, 48000 Hz, 2 channels of 2, 16 bit
+sound: 443898 samples of silence put in at 73.600 s
+sound: 645954 samples of silence put in at 91.217 s
+time 0 is 647127.889193 s on the computer clock (QueryPerformanceCounter)
+window area 0,0 1024x768; grabs 5991, changed frames 776, longest time between grabs 0.0419 s, game not in front at 0 looks, length 126.84 s

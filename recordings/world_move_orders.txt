@@ -1,0 +1,2 @@
+sound: first sample at 0.0818 s, 48000 Hz, 2 channels of 2, 16 bit
+window area 0,0 1024x768; grabs 2975, changed frames 192, longest time between grabs 0.0334 s, game not in front at 0 looks, length 60.04 s

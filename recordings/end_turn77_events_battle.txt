@@ -1,0 +1,3 @@
+sound: first sample at 2.0585 s, 48000 Hz, 2 channels of 2, 16 bit
+sound: 750876 samples of silence put in at 21.882 s
+window area 0,0 1024x768; grabs 4941, changed frames 403, longest time between grabs 0.0306 s, game not in front at 0 looks, length 99.51 s

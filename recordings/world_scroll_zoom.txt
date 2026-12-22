@@ -1,0 +1,2 @@
+time 0 is 646995.978398 s on the computer clock (QueryPerformanceCounter)
+window area 0,0 1024x768; grabs 2919, changed frames 434, longest time between grabs 0.0389 s, game not in front at 0 looks, length 60.02 s

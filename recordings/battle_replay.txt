@@ -1,0 +1,3 @@
+sound: first sample at 0.0892 s, 48000 Hz, 2 channels of 2, 16 bit
+time 0 is 645870.006855 s on the computer clock (QueryPerformanceCounter)
+window area 0,0 1024x768; grabs 2087, changed frames 84, longest time between grabs 0.0276 s, game not in front at 0 looks, length 44.05 s
