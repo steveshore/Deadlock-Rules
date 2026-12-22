@@ -1,0 +1,107 @@
+file	kind	width	height	capture	window
+8900_start_menu.png	dialog	395	231	1/126	class #32770  title 'Deadlock: Planetary Conquest'  window 314,179  size 395 x 231  style 0x94c800c0  client origin in window 3,26  saved because: still
+9000_game_options_first.png	dialog	643	361	1/127	class #32770  title 'Game Options'  window 190,135  size 643 x 361  style 0x94c800c0  client origin in window 3,26  saved because: still
+9000_game_options_three_players.png	dialog	643	361	1/131	class #32770  title 'Game Options'  window 190,135  size 643 x 361  style 0x94c800c0  client origin in window 3,26  saved because: still
+18200_custom_difficulty.png	dialog	549	227	1/129	class #32770  title 'Custom Difficulty Settings'  window 237,180  size 549 x 227  style 0x94c800c0  client origin in window 3,26  saved because: still
+9700_planet_type_medium.png	dialog	342	229	1/132	class #32770  title 'Planet Type'  window 341,179  size 342 x 229  style 0x94c800c0  client origin in window 3,26  saved because: still
+9700_planet_type_custom.png	dialog	342	229	1/134	class #32770  title 'Planet Type'  window 341,179  size 342 x 229  style 0x94c800c0  client origin in window 3,26  saved because: still
+9750_world_creation_tropical.png	dialog	438	348	1/135	class #32770  title 'World Creation'  window 293,140  size 438 x 348  style 0x94c800c0  client origin in window 3,26  saved because: still
+9750_world_creation_martian.png	dialog	438	348	1/136	class #32770  title 'World Creation'  window 293,140  size 438 x 348  style 0x94c800c0  client origin in window 3,26  saved because: moving
+9750_world_creation_icy.png	dialog	438	348	1/138	class #32770  title 'World Creation'  window 293,140  size 438 x 348  style 0x94c800c0  client origin in window 3,26  saved because: still
+9750_world_creation_dry.png	dialog	438	348	1/139	class #32770  title 'World Creation'  window 293,140  size 438 x 348  style 0x94c800c0  client origin in window 3,26  saved because: moving
+9750_world_creation_earth_like.png	dialog	438	348	1/141	class #32770  title 'World Creation'  window 293,140  size 438 x 348  style 0x94c800c0  client origin in window 3,26  saved because: moving
+9800_select_race_chcht.png	dialog	428	435	1/147	class #32770  title 'Select Your Race'  window 298,111  size 428 x 435  style 0x94c000c0  client origin in window 3,26  saved because: moving
+9800_select_race_cyth.png	dialog	428	435	1/148	class #32770  title 'Select Your Race'  window 298,111  size 428 x 435  style 0x94c000c0  client origin in window 3,26  saved because: moving
+9800_select_race_maug.png	dialog	428	435	1/149	class #32770  title 'Select Your Race'  window 298,111  size 428 x 435  style 0x94c000c0  client origin in window 3,26  saved because: moving
+9800_select_race_relu.png	dialog	428	435	1/150	class #32770  title 'Select Your Race'  window 298,111  size 428 x 435  style 0x94c000c0  client origin in window 3,26  saved because: moving
+9800_select_race_tarth.png	dialog	428	435	1/145	class #32770  title 'Select Your Race'  window 298,111  size 428 x 435  style 0x94c000c0  client origin in window 3,26  saved because: moving
+9800_select_race_other_player_choosing.png	dialog	428	435	2/034	class #32770  title 'Select Your Race'  window 298,111  size 428 x 435  style 0x94c000c0  client origin in window 3,26  saved because: moving
+9875_landing_site_other_player_choosing.png	dialog	395	443	1/151	class #32770  title 'Select Landing Sites'  window 314,108  size 395 x 443  style 0x94c800c0  client origin in window 3,26  saved because: still
+9875_landing_site_own_choice.png	dialog	395	443	1/153	class #32770  title 'Select Landing Sites'  window 314,108  size 395 x 443  style 0x94c800c0  client origin in window 3,26  saved because: still
+9875_landing_site_territory_selected.png	dialog	395	443	1/155	class #32770  title 'Select Landing Sites'  window 314,108  size 395 x 443  style 0x94c800c0  client origin in window 3,26  saved because: moving
+9875_combat_reports_one_battle.png	dialog	395	443	1/007	class #32770  title 'Combat Reports'  window 314,108  size 395 x 443  style 0x94c800c0  client origin in window 3,26  saved because: still
+9875_combat_reports_two_battles.png	dialog	395	443	1/220	class #32770  title 'Combat Reports'  window 314,108  size 395 x 443  style 0x94c800c0  client origin in window 3,26  saved because: still
+9875_skirineen_spy_report.png	dialog	395	443	1/039	class #32770  title 'Skirineen Spy Report Selection'  window 314,108  size 395 x 443  style 0x94c800c0  client origin in window 3,26  saved because: still
+9875_purchased_units_arriving.png	dialog	395	443	1/044	class #32770  title 'Purchased Units Arriving'  window 314,108  size 395 x 443  style 0x94c800c0  client origin in window 3,26  saved because: still
+10000_about.png	dialog	319	250	1/022	class #32770  title 'About Deadlock'  window 352,172  size 319 x 250  style 0x94c800c0  client origin in window 3,26  saved because: still
+10100_event_log.png	dialog	493	305	1/010	class #32770  title 'Events for turn 78'  window 265,154  size 493 x 305  style 0x94c800c0  client origin in window 3,26  saved because: still
+10100_event_log_one_event.png	dialog	493	305	2/014	class #32770  title 'Events for turn 2'  window 265,154  size 493 x 305  style 0x94c800c0  client origin in window 3,26  saved because: still
+10150_events_building_built.png	dialog	479	318	1/167	class #32770  title 'Events for turn 1'  window 272,150  size 479 x 318  style 0x94c800c0  client origin in window 3,26  saved because: still
+10150_events_territory_taken.png	dialog	479	318	1/173	class #32770  title 'Events for turn 2'  window 272,150  size 479 x 318  style 0x94c800c0  client origin in window 3,26  saved because: still
+10150_events_new_orders.png	dialog	479	318	1/178	class #32770  title 'Events for turn 3'  window 272,150  size 479 x 318  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10150_events_two_battles.png	dialog	479	318	1/207	class #32770  title 'Events for turn 78'  window 272,150  size 479 x 318  style 0x94c800c0  client origin in window 3,26  saved because: still
+10150_events_attack_lost.png	dialog	479	318	1/211	class #32770  title 'Events for turn 78'  window 272,150  size 479 x 318  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10150_events_defense_held.png	dialog	479	318	1/216	class #32770  title 'Events for turn 78'  window 272,150  size 479 x 318  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10200_surrender_question.png	dialog	479	318	1/119	class #32770  title 'Surrender Now or Die!'  window 272,150  size 479 x 318  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10200_tutorial_first_message.png	dialog	479	318	2/025	"class #32770  title ""Oolan's Advice""  window 272,150  size 479 x 318  style 0x94c800c0  client origin in window 3,26  saved because: moving"
+10200_tutorial_second_message.png	dialog	479	318	2/035	"class #32770  title ""Oolan's Advice""  window 272,150  size 479 x 318  style 0x94c800c0  client origin in window 3,26  saved because: moving"
+10200_tutorial_landing_message.png	dialog	479	318	2/039	"class #32770  title ""Oolan's Advice""  window 272,150  size 479 x 318  style 0x94c800c0  client origin in window 3,26  saved because: still"
+10250_assign_research_turn78.png	dialog	573	362	1/009	class #32770  title 'Assign Research Project'  window 225,135  size 573 x 362  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10250_assign_research_turn1.png	dialog	573	362	1/159	class #32770  title 'Assign Research Project'  window 225,135  size 573 x 362  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10250_skirineen_technologies.png	dialog	573	362	1/041	class #32770  title 'Skirineen Technologies for Sale'  window 225,135  size 573 x 362  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10300_help_contents.png	dialog	610	370	1/025	class #32770  title 'Deadlock Help'  window 207,132  size 610 x 370  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10300_help_contents_buildings_selected.png	dialog	610	370	1/028	class #32770  title 'Deadlock Help'  window 207,132  size 610 x 370  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10300_help_buildings.png	dialog	610	370	1/029	class #32770  title 'Deadlock Help'  window 207,132  size 610 x 370  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10300_help_housing.png	dialog	610	370	1/030	class #32770  title 'Deadlock Help'  window 207,132  size 610 x 370  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10300_help_production_bars.png	dialog	610	370	1/090	class #32770  title 'Deadlock Help'  window 207,132  size 610 x 370  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10300_help_assault_armor.png	dialog	610	370	1/244	class #32770  title 'Deadlock Help'  window 207,132  size 610 x 370  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10401_demolish_building.png	dialog	377	244	1/098	class #32770  title 'Demolish Building'  window 323,174  size 377 x 244  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10401_disband_unit.png	dialog	377	244	1/118	class #32770  title 'Disband Unit'  window 323,174  size 377 x 244  style 0x94c800c0  client origin in window 3,26  saved because: still
+10402_unit_purchase_cancelled.png	dialog	377	244	1/045	class #32770  title 'Unit Purchase Cancelled'  window 323,174  size 377 x 244  style 0x94c800c0  client origin in window 3,26  saved because: still
+10402_mineral_survey.png	dialog	377	244	1/081	class #32770  title 'Mineral Survey'  window 323,174  size 377 x 244  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10402_colonist_empty_square.png	dialog	377	244	2/008	"class #32770  title ""Oolan's Advice""  window 323,174  size 377 x 244  style 0x94c800c0  client origin in window 3,26  saved because: moving"
+10402_building_on_building.png	dialog	377	244	2/010	"class #32770  title ""Oolan's Advice""  window 323,174  size 377 x 244  style 0x94c800c0  client origin in window 3,26  saved because: still"
+10402_no_battles.png	dialog	377	244	2/011	class #32770  title 'Good News'  window 323,174  size 377 x 244  style 0x94c800c0  client origin in window 3,26  saved because: moving
+10402_morale_no_population.png	dialog	377	244	2/016	"class #32770  title ""Oolan's Advice""  window 323,174  size 377 x 244  style 0x94c800c0  client origin in window 3,26  saved because: still"
+10500_save_game_question.png	dialog	316	193	1/124	class #32770  title 'Save Game'  window 354,191  size 316 x 193  style 0x94c800c0  client origin in window 3,26  saved because: still
+11000_set_tax_rates.png	dialog	435	354	1/012	class #32770  title 'Set Tax Rates'  window 294,138  size 435 x 354  style 0x94c800c0  client origin in window 3,26  saved because: still
+12500_city_center_production.png	dialog	557	365	1/075	class #32770  title 'City Center Production'  window 233,134  size 557 x 365  style 0x94c800c0  client origin in window 3,26  saved because: moving
+12600_laser_defense_production.png	dialog	356	365	1/088	class #32770  title 'Laser Defense Production'  window 334,134  size 356 x 365  style 0x94c800c0  client origin in window 3,26  saved because: still
+12600_collective_tech_lab_production.png	dialog	356	365	1/095	class #32770  title 'Collective Tech Lab Production'  window 334,134  size 356 x 365  style 0x94c800c0  client origin in window 3,26  saved because: moving
+12600_farm_under_construction.png	dialog	356	365	2/005	class #32770  title 'Farm Production'  window 334,134  size 356 x 365  style 0x94c800c0  client origin in window 3,26  saved because: still
+12700_build_unit.png	dialog	437	339	1/079	class #32770  title 'Build Unit'  window 293,143  size 437 x 339  style 0x94c800c0  client origin in window 3,26  saved because: still
+12700_skirineen_units_for_sale.png	dialog	437	339	1/043	class #32770  title 'Skirineen Units for Sale'  window 293,143  size 437 x 339  style 0x94c800c0  client origin in window 3,26  saved because: still
+12800_select_building_tarth.png	dialog	564	404	1/084	class #32770  title 'Select Building'  window 230,121  size 564 x 404  style 0x84c800c0  client origin in window 3,26  saved because: moving
+12800_select_building_human.png	dialog	564	404	1/163	class #32770  title 'Select Building'  window 230,121  size 564 x 404  style 0x94c800c0  client origin in window 3,26  saved because: still
+12800_select_building_farm_selected.png	dialog	564	404	1/165	class #32770  title 'Select Building'  window 230,121  size 564 x 404  style 0x94c800c0  client origin in window 3,26  saved because: still
+12900_unit_orders.png	dialog	426	253	1/111	class #32770  title 'Unit Orders'  window 299,171  size 426 x 253  style 0x94c800c0  client origin in window 3,26  saved because: still
+12900_unit_orders_battle_orders_list.png	dialog	426	253	1/113	class #32770  title 'Unit Orders'  window 299,171  size 426 x 253  style 0x94c800c0  client origin in window 3,26  saved because: still
+12900_unit_orders_mission_list.png	dialog	426	253	1/115	class #32770  title 'Unit Orders'  window 299,171  size 426 x 253  style 0x94c800c0  client origin in window 3,26  saved because: still
+13000_choose_your_poison.png	dialog	407	318	1/032	class #32770  title 'Choose Your Poison'  window 308,150  size 407 x 318  style 0x94c800c0  client origin in window 3,26  saved because: moving
+13050_purchasing_food.png	dialog	351	232	1/047	class #32770  title 'Purchasing food'  window 336,178  size 351 x 232  style 0x94c800c0  client origin in window 3,26  saved because: still
+13050_selling_food.png	dialog	351	232	1/049	class #32770  title 'Selling food'  window 336,178  size 351 x 232  style 0x94c800c0  client origin in window 3,26  saved because: still
+13100_personal_settings.png	dialog	547	323	1/014	class #32770  title 'Personal Settings'  window 238,148  size 547 x 323  style 0x94c800c0  client origin in window 3,26  saved because: still
+13400_statistics.png	dialog	545	348	1/008	class #32770  title 'Statistics'  window 239,140  size 545 x 348  style 0x94c800c0  client origin in window 3,26  saved because: still
+13600_send_message.png	dialog	582	331	1/011	class #32770  title 'Send Message'  window 221,145  size 582 x 331  style 0x94c800c0  client origin in window 3,26  saved because: still
+13900_black_market_resources.png	dialog	510	408	1/037	class #32770  title 'Black Market Resources'  window 257,120  size 510 x 408  style 0x94c800c0  client origin in window 3,26  saved because: still
+14100_transferring_materials.png	dialog	354	255	1/055	class #32770  title 'Transferring Materials'  window 335,171  size 354 x 255  style 0x94c800c0  client origin in window 3,26  saved because: still
+14100_selling_materials.png	dialog	354	255	1/070	class #32770  title 'Selling Materials'  window 335,171  size 354 x 255  style 0x94c800c0  client origin in window 3,26  saved because: still
+14500_message_viewing_options.png	dialog	487	336	1/013	class #32770  title 'Message Viewing Options'  window 268,144  size 487 x 336  style 0x94c800c0  client origin in window 3,26  saved because: still
+18000_game_options_view.png	dialog	421	258	1/016	class #32770  title 'Game Options'  window 301,170  size 421 x 258  style 0x94c800c0  client origin in window 3,26  saved because: still
+18300_territory_morale.png	dialog	307	237	1/108	class #32770  title 'Morale in Tarth Landing'  window 358,177  size 307 x 237  style 0x94c800c0  client origin in window 3,26  saved because: moving
+18300_territory_morale_turn2.png	dialog	307	237	2/012	class #32770  title 'Morale in Human Landing'  window 358,177  size 307 x 237  style 0x94c800c0  client origin in window 3,26  saved because: still
+world_view_turn78.png	screen	1024	768	1/001	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+menu_file.png	screen	1024	768	1/254	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+menu_reports.png	screen	1024	768	1/002	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+menu_diplomacy.png	screen	1024	768	1/003	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+menu_taxes.png	screen	1024	768	1/004	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+menu_help.png	screen	1024	768	1/005	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+world_view_stockpiles.png	screen	1024	768	1/052	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+world_view_from_above.png	screen	1024	768	1/058	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+world_view_from_above_borders.png	screen	1024	768	1/059	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+world_view_smaller_map_1.png	screen	1024	768	1/062	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+world_view_smaller_map_2.png	screen	1024	768	1/063	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+world_view_smaller_map_3.png	screen	1024	768	1/064	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+settlement_view_tarth_landing.png	screen	1024	768	1/072	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+turn1_colony_leader_speaking.png	screen	1024	768	1/156	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+turn1_world_view.png	screen	1024	768	1/158	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+settlement_view_turn1.png	screen	1024	768	1/162	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+settlement_view_two_sites.png	screen	1024	768	1/166	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+settlement_view_turn2.png	screen	1024	768	1/169	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+settlement_view_farm_built.png	screen	1024	768	1/192	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+settlement_view_flat_buildings.png	screen	1024	768	1/193	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+battle_view_swamp_of_joys_end.png	screen	1024	768	1/210	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+battle_view_swamp_of_joys_explosions.png	screen	1024	768	1/224	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+battle_view_tarth_landing_paused.png	screen	1024	768	1/227	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+battle_view_tarth_landing.png	screen	1024	768	1/241	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x16cb0000  client origin in window 3,46  saved because: main window changed
+world_view_turn79_after_battle.png	screen	1024	768	1/219	class XenoMainWnd  title 'Deadlock: Planetary Conquest'  window -1,-1  size 1026 x 770  style 0x1ecb0000  client origin in window 3,46  saved because: main window changed
