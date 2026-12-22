@@ -1,0 +1,41 @@
+{
+ "harness_version": 1,
+ "exe_sha256": "c60867df5699bdd45be7574d6e53cb9218e436c744e100446c3ec5509a926bac",
+ "address": "0x44f592",
+ "name": "MusicModeSetStopped",
+ "system": 15,
+ "routine_sha256": "b1c34213f91979ba828f45c66192b1f120e88f89e92c05caa1cd664b16651256",
+ "arguments_cell": "none",
+ "returns_cell": "none",
+ "formula_file": "0x44f592_MusicModeSetStopped.py",
+ "stubbed_routines": [
+  "0x44eee3"
+ ],
+ "runs_compared": 304,
+ "case_seed": 175,
+ "result": "agrees",
+ "notes": [],
+ "memory_rule": "memory a vector does not name holds the exe's initial value; record bytes not named are 0; writes are the final bytes of every place the routine wrote outside its stack",
+ "vectors": [
+  {"inputs": {"note": "music mode 0x0 before", "globals": [["0x4a04b4", "u32", 0]], "first_seed": 489438026, "second_seed": 81985529216486895, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [["0x4a04b4", "00000000"]], "first_seed_after": 489438026, "second_seed_after": 81985529216486895, "draws": [], "calls": [["0x44eee3", []]]}},
+  {"inputs": {"note": "music mode 0x1 before", "globals": [["0x4a04b4", "u32", 1]], "first_seed": 489438026, "second_seed": 81985529216486895, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [["0x4a04b4", "00000000"]], "first_seed_after": 489438026, "second_seed_after": 81985529216486895, "draws": [], "calls": [["0x44eee3", []]]}},
+  {"inputs": {"note": "music mode 0x2 before", "globals": [["0x4a04b4", "u32", 2]], "first_seed": 489438026, "second_seed": 81985529216486895, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [["0x4a04b4", "00000000"]], "first_seed_after": 489438026, "second_seed_after": 81985529216486895, "draws": [], "calls": [["0x44eee3", []]]}},
+  {"inputs": {"note": "music mode 0xffffffff before", "globals": [["0x4a04b4", "u32", 4294967295]], "first_seed": 489438026, "second_seed": 81985529216486895, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [["0x4a04b4", "00000000"]], "first_seed_after": 489438026, "second_seed_after": 81985529216486895, "draws": [], "calls": [["0x44eee3", []]]}},
+  {"inputs": {"globals": [["0x4a04b4", "u32", 1906791089]], "first_seed": 489438026, "second_seed": 81985529216486895, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [["0x4a04b4", "00000000"]], "first_seed_after": 489438026, "second_seed_after": 81985529216486895, "draws": [], "calls": [["0x44eee3", []]]}},
+  {"inputs": {"globals": [["0x4a04b4", "u32", 3998925754]], "first_seed": 489438026, "second_seed": 81985529216486895, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [["0x4a04b4", "00000000"]], "first_seed_after": 489438026, "second_seed_after": 81985529216486895, "draws": [], "calls": [["0x44eee3", []]]}},
+  {"inputs": {"globals": [["0x4a04b4", "u32", 183099599]], "first_seed": 489438026, "second_seed": 81985529216486895, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [["0x4a04b4", "00000000"]], "first_seed_after": 489438026, "second_seed_after": 81985529216486895, "draws": [], "calls": [["0x44eee3", []]]}},
+  {"inputs": {"globals": [["0x4a04b4", "u32", 822728333]], "first_seed": 489438026, "second_seed": 81985529216486895, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [["0x4a04b4", "00000000"]], "first_seed_after": 489438026, "second_seed_after": 81985529216486895, "draws": [], "calls": [["0x44eee3", []]]}},
+  {"inputs": {"globals": [["0x4a04b4", "u32", 4286150713]], "first_seed": 489438026, "second_seed": 81985529216486895, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [["0x4a04b4", "00000000"]], "first_seed_after": 489438026, "second_seed_after": 81985529216486895, "draws": [], "calls": [["0x44eee3", []]]}},
+  {"inputs": {"globals": [["0x4a04b4", "u32", 3469395186]], "first_seed": 489438026, "second_seed": 81985529216486895, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [["0x4a04b4", "00000000"]], "first_seed_after": 489438026, "second_seed_after": 81985529216486895, "draws": [], "calls": [["0x44eee3", []]]}}
+ ]
+}

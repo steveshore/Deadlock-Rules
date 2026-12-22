@@ -1,0 +1,65 @@
+# races.csv - DEADLOCK.exe v1.31 (GOG, SHA-256 c60867df...), made by rewrite/tools/races.py
+# One row per row of the race table 0x499184 (16 bytes); row = row number. Bytes 2k-2k+1 = race k as a signed 16-bit little-endian word:
+#   0 chch_t, 1 cyth, 2 human, 3 maug, 4 relu, 5 tarth, 6 uva_mosk, 7 neutral (race names: rewrite/data/names.tsv race).
+# At game start 0x41f02c fills the working table 0x4b8600 (row r, player race k at 0x4b8600 + 14r + 2k; saved as block 5) by the
+#   racial-abilities option 0x47fb88 (spec Formulas 29): 0 Standard = columns 0-6; 1 None = the neutral column for every race;
+#   2 All have best = the all_best column for every race; 3-9 One race for all = column (option - 3) for every race.
+# all_best: best_pick "lowest" = the lowest of the 7 races but at most 100 (rows 21, 22, 40, 42, 45, 47), "highest" = the highest but at least 0.
+# field, reader and spec_ref are this script's labels: reader = code that reads the row in the working table (0x4b8600 + 14 x row);
+#   rows 0-17 are read by bar code (0x429ea5, 0x429ff7), bar names as in rewrite/data/names.tsv bar. A computer-player handicap or advantage
+#   (+-20) is added later to rows 0-17 and 20 (0x441497), not in this table.
+row,field,chch_t,cyth,human,maug,relu,tarth,uva_mosk,neutral,all_best,best_pick,reader,spec_ref
+0,"rate %, bar code 0 (no bar uses it)",100,100,100,100,100,100,100,100,100,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+1,"rate %, bar code 1 (no bar uses it)",100,100,100,100,100,100,100,100,100,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+2,"rate %, bar code 2 construction",120,100,100,100,100,100,100,100,120,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+3,"rate %, bar code 3 iron",100,100,100,100,100,100,150,100,150,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+4,"rate %, bar code 4 endurium",100,100,100,100,100,100,150,100,150,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+5,"rate %, bar code 5 research",75,100,100,150,100,100,100,100,150,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+6,"rate %, bar code 6 electronic parts",100,100,100,150,100,100,100,100,150,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+7,"rate %, bar code 7 culture",100,100,100,100,100,100,100,100,100,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+8,"rate %, bar code 8 art",100,100,150,100,100,100,100,100,150,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+9,"rate %, bar code 9 steel",100,100,100,100,100,100,100,100,100,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+10,"rate %, bar code 10 triidium",100,100,100,100,100,100,100,100,100,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+11,"rate %, bar code 11 units (unit building)",110,100,100,125,100,100,100,100,125,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+12,"rate %, bar code 12 food",100,100,100,100,100,150,125,100,150,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+13,"rate %, bar code 13 wood",100,100,100,100,100,100,150,100,150,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+14,"rate %, bar code 14 trade",100,100,150,100,100,100,100,100,150,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+15,"rate %, bar code 15 energy",100,100,100,100,100,100,150,100,150,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+16,"rate %, bar code 16 anti-matter pods",100,100,100,100,100,100,100,100,100,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+17,"rate %, bar code 17 upgrade",100,100,100,100,100,100,100,100,100,highest,"0x429ea5, 0x429ff7 (by bar code)",Formulas 8
+18,housing and overpopulation limit %,200,100,100,100,100,100,100,100,200,highest,"0x418c5a, 0x428149, 0x43f80d","Formulas 8, .50870"
+19,population growth %,150,100,100,100,100,100,100,100,150,highest,0x43f8d9,Formulas 8
+20,tax income %,70,75,125,100,100,100,80,100,125,highest,"0x43f621, 0x4414bb",Formulas 8
+21,riot threshold (morale %; 0 = never riots),20,0,20,30,20,20,20,20,0,lowest,0x413f72 and 17 more,Formulas 8
+22,half the riot threshold (never read),10,0,10,15,10,10,10,10,0,lowest,none,.139729
+23,"attack: infantry, Command Corps, Scouts, Colonizers",0,0,0,0,0,1,0,0,1,highest,0x423cc2,F11.1
+24,"defense: infantry, Command Corps, Scouts, Colonizers",-1,0,0,0,0,1,0,0,1,highest,0x423e01,F11.1
+25,Mind Blast (Command Corps; damage of a hit),0,3,0,0,0,0,0,0,3,highest,"0x42407a, 0x43bdae",F11.1
+26,"Mind Control (Command Corps; range squared, sub-grid steps)",0,0,0,0,9,0,0,0,9,highest,"0x4240e3, 0x43bddd",F11.1
+27,Berserk order (infantry; switch),0,0,100,0,0,0,0,0,100,highest,"0x424122, 0x45037a, 0x456380",F11.1
+28,Juggernaut order (infantry; switch),0,0,0,0,0,1,0,0,1,highest,"0x424161, 0x4503a7, 0x4563b2",F11.1
+29,attack: artillery,0,0,0,0,0,0,0,0,0,highest,0x423ce9,F11.1
+30,defense: artillery,0,0,0,0,-1,2,0,0,2,highest,0x423e28,F11.1
+31,attack: aircraft,0,0,0,0,0,0,0,0,0,highest,0x423cf6,F11.1
+32,defense: aircraft,0,0,0,0,0,0,0,0,0,highest,0x423e35,F11.1
+33,attack: Sea Transports and warships,0,0,0,0,0,-1,0,0,0,highest,0x423d03,F11.1
+34,defense: Sea Transports and warships,0,0,0,0,0,-2,0,0,0,highest,0x423e42,F11.1
+35,attack: warheads,0,0,0,0,0,0,0,0,0,highest,0x423d2a,F11.1
+36,defense: warheads,0,0,0,0,0,0,0,0,0,highest,0x423e69,F11.1
+37,attack: fortifications,0,0,0,0,-1,1,0,0,1,highest,0x423d37,F11.1
+38,defense: fortifications,0,0,0,0,-1,1,0,0,1,highest,0x423e76,F11.1
+39,base hit chance,0,0,0,0,0,0,0,0,0,highest,0x424018,F11.1
+40,battle move delay,-1,0,0,0,0,0,0,0,-1,lowest,0x423ed6,F11.1
+41,Subvert mission (Scouts; switch),0,0,0,0,1,0,0,0,1,highest,0x455d62,.139729
+42,spy caught base,10,10,10,10,10,30,10,10,10,lowest,0x450f6e,".54301, Formulas 13"
+43,spy catching bonus,0,0,0,10,0,0,0,0,10,highest,0x450f88,".54301, Formulas 13"
+44,Steal Technology success %,20,20,20,20,20,20,20,20,20,highest,0x4518db,.54301
+45,black-market scandal chance %,100,100,150,100,100,100,100,100,100,lowest,0x4485b7,Formulas 8
+46,see everything (switch),0,0,0,0,1,0,0,0,1,highest,0x441ca4,".139729, F23.6"
+47,shipping price change per unit,0,0,-1,0,0,0,0,0,-1,lowest,0x443f0b,F22.1
+48,infantry Spy mission (switch),0,0,0,0,0,0,1,0,1,highest,0x455c8a,.139729
+49,two-level technology view (switch),0,0,0,1,0,0,0,0,1,highest,0x44dd21,F24.1
+50,Poison Land mission (Scouts; switch),0,1,0,0,0,0,0,0,1,highest,0x455d41,.139729
+51,Shaman Dance mission (Command Corps; success %),0,0,0,0,0,0,50,0,50,highest,"0x455dbd, 0x4517f1",.139729
+52,Mechanical Sabotage mission (Scouts; switch),0,0,0,1,0,0,0,0,1,highest,0x455d83,.139729
+53,Steal Resources mission (Scouts; switch),1,0,0,0,0,0,0,0,1,highest,0x455da4,.139729

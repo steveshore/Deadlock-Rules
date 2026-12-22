@@ -1,0 +1,27 @@
+{
+ "harness_version": 1,
+ "exe_sha256": "c60867df5699bdd45be7574d6e53cb9218e436c744e100446c3ec5509a926bac",
+ "address": "0x418054",
+ "name": "CommerceMinisterNewGameStepEmpty",
+ "system": 12,
+ "routine_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+ "arguments_cell": "cdecl; none",
+ "returns_cell": "none",
+ "formula_file": "0x418054_CommerceMinisterNewGameStepEmpty.py",
+ "stubbed_routines": [],
+ "runs_compared": 4,
+ "case_seed": 175,
+ "result": "agrees",
+ "notes": [],
+ "memory_rule": "memory a vector does not name holds the exe's initial value; record bytes not named are 0; writes are the final bytes of every place the routine wrote outside its stack",
+ "vectors": [
+  {"inputs": {"note": "the exe image", "first_seed": 489438026, "second_seed": 81985529216486895, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [], "first_seed_after": 489438026, "second_seed_after": 81985529216486895, "draws": [], "calls": []}},
+  {"inputs": {"first_seed": 1906791089, "second_seed": 955848455951054410, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [], "first_seed_after": 1906791089, "second_seed_after": 955848455951054410, "draws": [], "calls": []}},
+  {"inputs": {"first_seed": 3111342339, "second_seed": 12711155280630207975, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [], "first_seed_after": 3111342339, "second_seed_after": 12711155280630207975, "draws": [], "calls": []}},
+  {"inputs": {"first_seed": 3439977219, "second_seed": 9276282987476050330, "arguments": {}},
+   "expected": {"outcome": "returned", "returns": null, "writes": [], "first_seed_after": 3439977219, "second_seed_after": 9276282987476050330, "draws": [], "calls": []}}
+ ]
+}

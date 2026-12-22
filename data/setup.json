@@ -1,0 +1,661 @@
+{
+  "file": "setup.json",
+  "source": "DEADLOCK.exe v1.31 (GOG), SHA-256 c60867df...",
+  "made_by": "rewrite/tools/setup.py",
+  "notes": [
+    "Values as stored in the exe; addresses are virtual addresses (image base 0x400000).",
+    "readers: [address of the instruction that reads the table, routine, how it indexes].",
+    "World block 0x47fb60 (20 bytes): +0 world seed 1, +4 world seed 2, +8 territory count (word), +0xa width, +0xb height, +0xc terrain colour, +0xd-0x11 oceans, plains, forests, marshes, mountains, +0x12 territory size, +0x13 unused (F18.2, save-file world block)."
+  ],
+  "tables": {
+    "planet_type_presets": {
+      "title": "Planet Type presets Small to Huge (Custom opens World Creation instead)",
+      "addresses": {
+        "size": "0x47f3da",
+        "terrain": "0x47f3e2",
+        "selection": "0x47f3c4"
+      },
+      "element": "int16 tables; only the low byte of each word is read",
+      "index": ["Planet Type 0-3 (0x47f3c4; 4 Custom has no preset: 0x43d84c)"],
+      "readers": [
+        [
+          "0x43d85a",
+          "0x43d7fc Planet Type screen OK (F29.3)",
+          "size word [type] -> width 0x47fb6a and height 0x47fb6b"
+        ],
+        [
+          "0x43d882",
+          "0x43d7fc (F18.1)",
+          "terrain word [5 x type + k] -> 0x47fb6d + k, k = 0-4"
+        ],
+        ["0x43d17d", "0x43d13b Quick Start (limited version only)", "the same size read"],
+        ["0x43d1a5", "0x43d13b Quick Start", "the same terrain read"]
+      ],
+      "derived": {
+        "territory_size": "12 + 2 x type (0x43d896: add eax,eax; add al,12) -> 0x47fb72",
+        "terrain_color": "random % 5 (0x43d89f rand, 0x43d8a4) -> 0x47fb6c",
+        "territory_count": "width x height / max(territory size, 12), at least 2 x players + 1, at most 104 (F18.2)"
+      },
+      "spec": "F18.1 .229273, table .229680",
+      "default_selection": 1,
+      "columns": ["width_height", "oceans", "plains", "forests", "marshes", "mountains", "territory_size"],
+      "rows": {
+        "Small": [20, 20, 30, 15, 15, 20, 12],
+        "Medium": [25, 25, 25, 15, 15, 20, 14],
+        "Large": [35, 30, 25, 14, 14, 17, 16],
+        "Huge": [40, 35, 20, 17, 12, 16, 18]
+      }
+    },
+    "terrain_color_paintings": {
+      "title": "Planet paintings by Terrain Color: one 5-record list (148x148 frames, 16-byte frame records) per colour",
+      "address": "0x4af448",
+      "element": "uint32 pointer",
+      "shape": [5],
+      "index": ["Terrain Color 0-4 (0x57f80c in World Creation; 0x47fb6c in the world block)"],
+      "names": ["Earth like", "Tropical", "Martian", "Icy", "Dry"],
+      "readers": [
+        [
+          "0x45ecd7",
+          "0x45ec40 World Creation proc, WM_DRAWITEM control 7",
+          "list[colour] + 0x20 (record 2) when Small Spr. 0x47fa80 = 0"
+        ],
+        [
+          "0x45ece8",
+          "0x45ec40",
+          "list[colour] record 0 when Small Spr. is on"
+        ]
+      ],
+      "spec": "UI paintings .270416",
+      "note": "The Planet Type dialog (0x43d678) and the start menu (0x45e01e) use the first list 0x484a8c directly (record = Planet Type; start menu record 2). Each list has five records and an empty end record; the table does not follow memory order (colour 1 -> the third list, colour 2 -> the second).",
+      "values": ["0x484a8c", "0x484b4c", "0x484aec", "0x484bac", "0x484c0c"],
+      "lists": {
+        "Earth like": {
+          "list": "0x484a8c",
+          "end_marker_empty": true,
+          "paintings": [
+            {
+              "record": "0x484a8c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0xfa6d0"
+            },
+            {
+              "record": "0x484a9c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0xffc60"
+            },
+            {
+              "record": "0x484aac",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x1051f0"
+            },
+            {
+              "record": "0x484abc",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x10a780"
+            },
+            {
+              "record": "0x484acc",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x10fd10"
+            }
+          ]
+        },
+        "Tropical": {
+          "list": "0x484b4c",
+          "end_marker_empty": true,
+          "paintings": [
+            {
+              "record": "0x484b4c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x14aa40"
+            },
+            {
+              "record": "0x484b5c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x14ffd0"
+            },
+            {
+              "record": "0x484b6c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x155560"
+            },
+            {
+              "record": "0x484b7c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x15aaf0"
+            },
+            {
+              "record": "0x484b8c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x160080"
+            }
+          ]
+        },
+        "Martian": {
+          "list": "0x484aec",
+          "end_marker_empty": true,
+          "paintings": [
+            {
+              "record": "0x484aec",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x12fe70"
+            },
+            {
+              "record": "0x484afc",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x135400"
+            },
+            {
+              "record": "0x484b0c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x13a990"
+            },
+            {
+              "record": "0x484b1c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x13ff20"
+            },
+            {
+              "record": "0x484b2c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x1454b0"
+            }
+          ]
+        },
+        "Icy": {
+          "list": "0x484bac",
+          "end_marker_empty": true,
+          "paintings": [
+            {
+              "record": "0x484bac",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x1152a0"
+            },
+            {
+              "record": "0x484bbc",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x11a830"
+            },
+            {
+              "record": "0x484bcc",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x11fdc0"
+            },
+            {
+              "record": "0x484bdc",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x125350"
+            },
+            {
+              "record": "0x484bec",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0x12a8e0"
+            }
+          ]
+        },
+        "Dry": {
+          "list": "0x484c0c",
+          "end_marker_empty": true,
+          "paintings": [
+            {
+              "record": "0x484c0c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0xdfb00"
+            },
+            {
+              "record": "0x484c1c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0xe5090"
+            },
+            {
+              "record": "0x484c2c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0xea620"
+            },
+            {
+              "record": "0x484c3c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0xefbb0"
+            },
+            {
+              "record": "0x484c4c",
+              "w": 148,
+              "h": 148,
+              "spritelg_offset": "0xf5140"
+            }
+          ]
+        }
+      }
+    },
+    "world_creation_sliders": {
+      "title": "World Creation (dialog 9750) slider rows",
+      "address": "0x4af45c",
+      "element": "14-byte records: +0 min, +2 max, +4 value, +6 old value (int16), +8 percent flag (int16), +0xa control window (dword, set at open)",
+      "shape": [8],
+      "readers": [
+        ["0x45eadf", "0x45ead6 dialog init", "value <- world block bytes; +0xa <- GetDlgItem(16 + row)"],
+        ["0x45e750", "0x45e724 slider drag", "min +0, max +2, value +4 per row"],
+        ["0x45ea52", "0x45ea2f button down", "rows 3-7: old +6 <- value +4"],
+        ["0x45e9d2", "0x45e926 paint", "'%d' (0x4af4cc), then '%' (0x4af4cf) when +8 != 0"],
+        ["0x45eba2", "0x45eb74 OK", "value low bytes -> world block"]
+      ],
+      "spec": "F18.1 .229965",
+      "note": "Values in the exe are placeholders: the dialog fills them from the world block when it opens. The five terrain rows always total 100 (F18.1).",
+      "rows": [
+        {
+          "row": 0,
+          "label": "Width",
+          "control": 16,
+          "min": 20,
+          "max": 40,
+          "value_in_exe": 20,
+          "old_in_exe": 0,
+          "percent": 0,
+          "hwnd_in_exe": 0,
+          "world_block_field": "0x47fb6a"
+        },
+        {
+          "row": 1,
+          "label": "Height",
+          "control": 17,
+          "min": 20,
+          "max": 40,
+          "value_in_exe": 20,
+          "old_in_exe": 0,
+          "percent": 0,
+          "hwnd_in_exe": 0,
+          "world_block_field": "0x47fb6b"
+        },
+        {
+          "row": 2,
+          "label": "Territory Size",
+          "control": 18,
+          "min": 12,
+          "max": 20,
+          "value_in_exe": 12,
+          "old_in_exe": 0,
+          "percent": 0,
+          "hwnd_in_exe": 0,
+          "world_block_field": "0x47fb72"
+        },
+        {
+          "row": 3,
+          "label": "Oceans",
+          "control": 19,
+          "min": 0,
+          "max": 75,
+          "value_in_exe": 15,
+          "old_in_exe": 0,
+          "percent": 1,
+          "hwnd_in_exe": 0,
+          "world_block_field": "0x47fb6d"
+        },
+        {
+          "row": 4,
+          "label": "Plains",
+          "control": 20,
+          "min": 0,
+          "max": 100,
+          "value_in_exe": 15,
+          "old_in_exe": 0,
+          "percent": 1,
+          "hwnd_in_exe": 0,
+          "world_block_field": "0x47fb6e"
+        },
+        {
+          "row": 5,
+          "label": "Forests",
+          "control": 21,
+          "min": 0,
+          "max": 100,
+          "value_in_exe": 15,
+          "old_in_exe": 0,
+          "percent": 1,
+          "hwnd_in_exe": 0,
+          "world_block_field": "0x47fb6f"
+        },
+        {
+          "row": 6,
+          "label": "Marshes",
+          "control": 22,
+          "min": 0,
+          "max": 100,
+          "value_in_exe": 15,
+          "old_in_exe": 0,
+          "percent": 1,
+          "hwnd_in_exe": 0,
+          "world_block_field": "0x47fb70"
+        },
+        {
+          "row": 7,
+          "label": "Mountains",
+          "control": 23,
+          "min": 0,
+          "max": 100,
+          "value_in_exe": 15,
+          "old_in_exe": 0,
+          "percent": 1,
+          "hwnd_in_exe": 0,
+          "world_block_field": "0x47fb71"
+        }
+      ]
+    },
+    "victory_cities": {
+      "title": "Victory Condition: City Centers to win, by choice",
+      "address": "0x4af08c",
+      "element": "int32",
+      "shape": [5],
+      "index": ["choice 0x4af088 (Game Options radios 0x2a-0x2e)"],
+      "default_index": 1,
+      "readers": [
+        ["0x459750", "0x45957c Game Options command 42-46", "choice -> 0x47fb4c"],
+        ["0x4592da", "0x459273 Game Options init", "finds 0x47fb4c among entries 0-3 only"],
+        ["0x4592fc", "0x459273", "choice -> 0x47fb4c"],
+        ["0x43d215", "0x43d13b Quick Start", "choice capped by version key 4 - 1"]
+      ],
+      "spec": "V1 .174451, Game Options .431347",
+      "note": "The init loop checks only entries 0-3, so a target of 10 (from DEADLOCK.PRF) leaves the choice as it was (1 at the first opening: 3 Cities) and resets 0x47fb4c to it.",
+      "values": [2, 3, 5, 7, 10]
+    },
+    "difficulty_rating_victory": {
+      "title": "Current Difficulty Rating: term by Victory choice",
+      "address": "0x4af0a4",
+      "element": "int16",
+      "shape": [5],
+      "index": ["choice 0x4af088"],
+      "readers": [
+        ["0x45917d", "0x45915c rating (Game Options control 0x3e)", "5 x players + term - 5 + flag terms (F18.1 .431347)"]
+      ],
+      "spec": "Game Options .431347",
+      "values": [0, 10, 25, 20, 10]
+    },
+    "skill_flags": {
+      "title": "Computer skill preset -> computer flags 0x47fb5c",
+      "address": "0x4af074",
+      "element": "int32",
+      "shape": [5],
+      "index": ["skill 0x47fb58 0-4 (5 Custom keeps its own flags)"],
+      "names": ["Hog Tied", "Hindered", "Fair Fight", "Boosted", "Supercharged"],
+      "readers": [
+        ["0x459729", "0x45957c Game Options command 36-40", "skill picked"],
+        ["0x45943c", "0x459273 Game Options init", "skill < 5"],
+        ["0x43d24d", "0x43d13b Quick Start", "skill capped by version key 5 - 1"],
+        ["0x4416d8", "0x441680 game setup (every new game, tutorial too)", "skill < 5"]
+      ],
+      "spec": "F29.2 .247763, presets .83458, flag bits .397667",
+      "flag_bits": {
+        "0x8": "-20% production",
+        "0x20": "AI doesn't research techs",
+        "0x40": "Computers Ally vs. Humans",
+        "0x80": "Extra Starting Resources",
+        "0x100": "+20% production",
+        "0x200": "Start with extra people",
+        "0x400": "Have Orbital Surveillance",
+        "0x800": "Start with Technology"
+      },
+      "values": ["0x28", "0x8", "0x0", "0x380", "0xfc0"],
+      "value_bits": [
+        ["-20% production", "AI doesn't research techs"],
+        ["-20% production"],
+        [],
+        ["Extra Starting Resources", "+20% production", "Start with extra people"],
+        ["Computers Ally vs. Humans", "Extra Starting Resources", "+20% production", "Start with extra people", "Have Orbital Surveillance", "Start with Technology"]
+      ]
+    },
+    "skill_names": {
+      "title": "Computer skill names (game options summary 0x433511)",
+      "address": "0x4a1148",
+      "element": "uint32 pointer to string",
+      "shape": [6],
+      "index": ["skill 0x47fb58 0-5"],
+      "readers": [
+        ["0x433511", "0x433420 game options summary (dialog 18000)", "skill"]
+      ],
+      "values": ["Hog Tied", "Hindered", "Fair Fight", "Boosted", "Supercharged", "Custom"]
+    },
+    "racial_abilities_names": {
+      "title": "Racial Abilities choices (Game Options combo box 6)",
+      "address": "0x4a1410",
+      "element": "uint32 pointer to string",
+      "shape": [10],
+      "index": ["option 0x47fb88 0-9"],
+      "readers": [
+        ["0x4594de", "0x459273 Game Options init", "fills combo box 6"],
+        ["0x433529", "0x433420 game options summary", "option"]
+      ],
+      "spec": "Game Options .431347",
+      "values": ["Standard abilities", "No abilities", "All have best", "All use ChCht", "All use Cyth", "All use Human", "All use Maug", "All use Relu", "All use Tarth", "All use Uva Mosk"]
+    },
+    "version_limits": {
+      "title": "Version limits: game option getter, pointer 0x479338(key)",
+      "address": "0x479338",
+      "element": "pointer to function(key), values are code constants",
+      "pointer_in_exe": "0x42fd99",
+      "keys": {
+        "1": "players cap: key + 1 (0x43d1c4)",
+        "2": "last Planet Type that can be chosen (0x43d73f, 0x43d152)",
+        "3": "visible technology level cap; black market tech and arms buttons need 10",
+        "4": "key - 1 = last Victory choice index (0x43d1eb)",
+        "5": "key - 1 = last computer skill (0x43d223); Custom enabled only if key = 6",
+        "6": "0 disables Load Game on the start menu (0x45e0c4)"
+      },
+      "functions": {
+        "full": {
+          "function": "0x42fdf4",
+          "jump_table": "0x42fe15",
+          "keys_1_6": [7, 5, 10, 5, 6, 1],
+          "key_0_or_above_6": "0x42fdf4 calls 0x42fd99 (0)"
+        },
+        "limited": {
+          "function": "0x42fd99",
+          "jump_table": "0x42fdab",
+          "keys_1_6": [2, 2, 3, 2, 4, 0],
+          "key_0_or_above_6": 0
+        }
+      },
+      "spec": "Appendix .138917, T8 .150875",
+      "note": "The full function returns its constants only while 0x479338 points to it, else it calls the limited one. Startup always sets the full one (0x4407fc), so v1.31 plays as the full game."
+    },
+    "setup_defaults": {
+      "title": "Game option values the exe starts with (then DEADLOCK.PRF, F29.2)",
+      "spec": "F29.2 .247763, timers .230556",
+      "fields": [
+        {
+          "address": "0x47fb44",
+          "name": "prf_version",
+          "value": "0x131"
+        },
+        {
+          "address": "0x47fb48",
+          "name": "players",
+          "value": 3
+        },
+        {
+          "address": "0x47fb4c",
+          "name": "city_centers_to_win",
+          "value": 5
+        },
+        {
+          "address": "0x47fb50",
+          "name": "random_events",
+          "value": 1
+        },
+        {
+          "address": "0x47fb54",
+          "name": "fast_production",
+          "value": 0
+        },
+        {
+          "address": "0x47fb58",
+          "name": "computer_skill",
+          "value": 0
+        },
+        {
+          "address": "0x47fb5c",
+          "name": "computer_flags",
+          "value": "0x0",
+          "note": "replaced from skill_flags at every new game while skill < 5 (0x4416ca)"
+        },
+        {
+          "address": "0x47fb74",
+          "name": "send_message_recipients",
+          "value": "0x7f"
+        },
+        {
+          "address": "0x47fb78",
+          "name": "auto_end_on",
+          "value": 0
+        },
+        {
+          "address": "0x47fb7c",
+          "name": "auto_end_seconds",
+          "value": 30
+        },
+        {
+          "address": "0x47fb80",
+          "name": "last_player_on",
+          "value": 0
+        },
+        {
+          "address": "0x47fb84",
+          "name": "last_player_seconds",
+          "value": 60
+        },
+        {
+          "address": "0x47fb88",
+          "name": "racial_abilities",
+          "value": 0
+        },
+        {
+          "address": "0x47f3c4",
+          "name": "planet_type",
+          "value": 1
+        }
+      ],
+      "world_block": {
+        "address": "0x47fb60",
+        "values": {
+          "world_seed_1": "0x12345678",
+          "world_seed_2": "0x12345678",
+          "territory_count": 0,
+          "width": 25,
+          "height": 25,
+          "terrain_color": 0,
+          "oceans": 30,
+          "plains": 25,
+          "forests": 15,
+          "marshes": 10,
+          "mountains": 20,
+          "territory_size": 12,
+          "unused": 0
+        }
+      },
+      "timer_limits": {
+        "min": 3,
+        "max": 960,
+        "readers": [
+          ["0x459631", "0x45957c Game Options OK", "Last Player seconds (control 0x32) min(v, max)"],
+          ["0x459653", "0x45957c", "max(v, min)"],
+          ["0x459688", "0x45957c", "Auto End seconds (control 0x31) min(v, max)"],
+          ["0x4596aa", "0x45957c", "max(v, min)"]
+        ]
+      }
+    },
+    "message_switches": {
+      "title": "Message Viewing Options switches (dialog 14500), values the exe starts with",
+      "address": "0x47fafc",
+      "element": "int32",
+      "shape": [16],
+      "index": ["message category 0-15"],
+      "names": [
+        "Combat Results",
+        "Technology Results",
+        "Special Events",
+        "Building Completions",
+        "Unit Completions",
+        "Unit Mission Updates",
+        "Transportation Records",
+        "New Turn Announcement",
+        "Morale Warnings",
+        "Empty Queue Warnings",
+        "Spy Mission Results",
+        "New Settlement Built",
+        "Population Warnings",
+        "Energy Shortage Warnings",
+        null,
+        null
+      ],
+      "states": {
+        "0": "unchecked (ignore)",
+        "1": "checked (log and show)",
+        "2": "gray (log only)"
+      },
+      "spec": "Message categories .245134",
+      "values": [1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    "tutorial_setup": {
+      "title": "Tutorial's fixed setup (0x44d018, from start menu button 15)",
+      "spec": "F29.2 .249289, F37.12",
+      "set_by_code": {
+        "computer_flags": "0x8",
+        "city_centers_to_win": 5,
+        "players": 2,
+        "random_events": 1,
+        "computer_skill": 0,
+        "auto_end_on": 0,
+        "last_player_on": 0,
+        "racial_abilities": 0
+      },
+      "effective_computer_flags": "0x28",
+      "note": "Game setup 0x441680 then runs as for any new game: skill 0 < 5, so 0x4416ca replaces the flags with skill_flags[0] (Hog Tied). The generator is seeded with 0 (0x4416ab) and the world seeds are not redrawn (0x4416e4).",
+      "world_block": {
+        "address": "0x499c0c",
+        "copied_to": "0x47fb60 (20 bytes, 0x44d04f)",
+        "values": {
+          "world_seed_1": "0x12345678",
+          "world_seed_2": "0x12345678",
+          "territory_count": 0,
+          "width": 25,
+          "height": 25,
+          "terrain_color": 0,
+          "oceans": 10,
+          "plains": 35,
+          "forests": 25,
+          "marshes": 10,
+          "mountains": 20,
+          "territory_size": 12,
+          "unused": 0
+        }
+      },
+      "message_switches": {
+        "address": "0x499bcc",
+        "copied_to": "0x47fafc (64 bytes, 0x44d063)",
+        "values": [1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      }
+    }
+  }
+}

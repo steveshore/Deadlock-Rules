@@ -1,0 +1,47 @@
+# structures.tsv: one row per structure that gets a record-layout page (DESIGN.md section 8). Hand-written; layouts.py reads it.
+# base: memory address of record 0 (block: address ranges, | between them); save: save_layout.json path (records.<key>, a list of fields such as records.computer_players.pieces[0].record_fields, /<field name> for a record nested in a field: its square_fields or slot_fields); words: object words that always mean this structure (| between them); pointers: globals whose following cell items continue this structure; complete: systems in which every field item must be placed
+id	title	kind	base	size	count	save	words	pointers	complete
+battle_record	Battle record	record	0x4d03c4	104	32		battle record|battle records|current battle record	0x4d10c4	9|15|14|13
+battle_unit	Battle unit	record	0x4bfdd4	56	840		battle unit|battle unit record|candidate battle unit|other battle units|last battle unit	0x4d10c8	9|15|14|13
+battle_building	Battle building	record	0x4cb59c	20	1000		battle building|battle building entry|last battle building		9|13
+battle_block	Battle block (the battle step's globals)	block	0x4bfdb8-0x4bfdd4|0x4cb594-0x4cb59c|0x4d03bc-0x4d03c4|0x4d10c4-0x4d1c78						9|13
+territory_square	Territory square	record	territory + 0x140	32	36 per territory	records.territories/Squares	square|square record|anchor square record		9|13|1|2|3|4
+map_unit	Map unit	record	0x56545e	92	560	records.units	map unit|map_unit|unit record		9|13|12|0|2|16|8|10|11|4|5
+building	Building	record	0x521e3e	276	1000	records.buildings	building record		9|15|14|13|12|1|2|16|8|10|3|4|5|6|7
+territory	Territory	record	0x4f241e	1742	112	records.territories	territory|territory records|neighbor|came-from territory		9|15|13|12|1|2|16|8|10|11|3|4|5|6|7
+ambience_slot	Ambience slot	record	0x57e104	16	3		ambience slots		15
+sprite	Sprite	record	0x4bce8c	64	150				15|14|13
+smacker_movie	Smacker movie record (made by the Smacker library, SmackOpen)	record							15
+video_clip	Video clip record	record	0x4a7724	8	1464		video clip table		15|13|10|11
+player	Player record	record	0x4ed50c	606	7	records.player		0x47fa78	15|14|13|12|1|2|16|10|11|3|4|6|7
+frame_record	Sprite frame record (SPRITELG.DAT frame records, in the frame lists of the exe's data)	record		16			frame record|frame_record|the chosen frame record		14|13
+screen_surface	Drawing surface record	record	0x4dcd84	28	10		surface record|surface records		14
+toolbar_item	Toolbar item record (the world, settlement and battle toolbar lists 0x480c84, 0x4810a4 and 0x4814f4, one after the other, each ended by an item of kind 0)	record	0x480c84	48	55		toolbar record		13
+traffic_mover	Settlement road traffic mover record	record	0x57e4b4	28	32				13
+help_entry	Help tree entry (the topics' child lists from 0x47d9a0, the 12 topics from 0x47efd4 and the root 0x47f124)	record	0x47d9a0	28	216				13
+advisor_question	Advisor question record (the dialog gets the caller's copy of 0x47a728, 0x47fcc0 or 0x47fcda)	record		26			question record		13
+minister_slot	Minister slot (inside the player record from + 0x5a; saved with it: save_layout.json records.player, Minister slots)	record	player + 0x5a	86	6 per player	records.player/Minister slots			13|12
+task_force	Computer task force record (8 per player; record i of player p at 0x4b6904 + 0x420 x p + 0x84 x i)	record	0x4b6904	132	56	records.computer_players.pieces[0].record_fields			13|12|16
+screen_part	Screen part record (part 0 the map view, 1 Satellite Map, 2 Morale, 3 Research, 4 Production)	record	0x477ed4	32	5		screen parts		13
+network_capsule	Network command capsule (the receive ring 0x5728c4 to 0x5748cc; a receiver may get a copy)	record	0x5728c4	82	100				13|0|2|8|10|3|4|6|7
+network_game_entry	Announced network game record (as NetGetGameInfo returns it; the Join a Network Game list holds one per slot)	record	0x57ebe0	82	20				13
+production_control_group	Global Production control group record	record	0x4af3bc	16	6				13
+world_creation_slider	World Creation slider row	record	0x4af45c	14	8				13
+world_cell	World cell	record	0x4ee59e	10	1600	records.world_cells	world cell		13|1|16|3
+technology	Technology record	record	0x498be4	40	36	records.technologies	technology table		13|12|2|10|3|5|6|7
+world_settings	World settings (seeds and World Creation settings)	record	0x47fb60	20	1	records.world_seeds			13|1|10
+continent	Continent record (the computer players' counts per continent, rebuilt each turn; continent c at 0x4b8f78 + 0x14e x c)	record	0x4b8f78	334	32		0x4b8f78		12|1
+region	Region record (one per land group, territory + 0x5d8; region r at 0x4bb938 + 0x6a x r)	record	0x4bb938	106	32		0x4bb938		12
+territory_list_entry	Territory list entry (the colony's territory list ring 0x4b4d60, one entry per owned territory, built by 0x412200)	record	0x4b4d60	10	112				12
+colony_summary	Colony summary record (0x4b4ce8 or a caller's copy; ColonySummaryBuild 0x43f4b5 fills it)	record	0x4b4ce8	120	1				12
+price	Price record (labor, 11 resource amounts and the technology needed; the caller's buffer, filled by PriceOfUnitType 0x429547 or PriceOfBuildingType 0x4295cd)	record		52					12|3|4|6
+build_up_script_step	Build-up script step (the computer players' build-up scripts in the exe's data, such as 0x470770 and 0x47079c; a step of kind 0 ends a script)	record		4					12
+minister_kind	Minister kind record (exe data 0x470b88: minister ids 0 to 5 with their score, orders and follow-up routines)	record	0x470b88	16	6				12
+diplomacy_message	Diplomacy message ring entry (0x4bf91c to 0x4bfdb4; write position 0x478eac, read position 0x478ea8)	record	0x4bf91c	28	42				12
+settings_file_record	Settings file record (DEADLOCK.PRF, read and written whole at the buffer 0x4dd7f4)	record	0x4dd7f4	134	1		settings file record		1|16
+unit_list_head	Unit list head (a territory's defender list + 0x76 or invader list + 0x7a: the first unit of the list; the unit list routines get its address)	record	territory + 0x76	4	2 per territory				8
+event_record	Random event record (25 from 0x5749a0, run by RandomEventTurnStep 0x448774; the create routines 0x447e60 and 0x447eb7 scan 50, the last 25 on the deal log 0x574c5c)	record	0x5749a0	28	25		event records		10
+skirineen_deal_log_entry	Skirineen deal log entry (7 rows of 25, one row per player: entry e of player p at 0x574c5c + 200 x p + 8 x e)	record	0x574c5c	8	175		deal log		10
+materials_record	Materials record (11 i32 amounts in resource order, credits first: a building's Materials received at building + 0x30 and its four Queue materials records at building + 0x5c + 0x2c x place)	record	building + 0x30	44	5 per building				4
+message_box_record	Message box record (the five arguments of MessageBoxShow 0x45a5fc, kept in the caller's stack frame while the box is open; the dialog holds its address)	record		20			message box record		
+modem_port_record	Modem record of a serial port (kept by the network library; the game holds the address of the first at 0x57ebd8; record 0, COM 1, is also the working copy of the Modem/Serial Link Configuration dialog)	record		788			modem record|modem records|modem record of the port	0x57ebd8	

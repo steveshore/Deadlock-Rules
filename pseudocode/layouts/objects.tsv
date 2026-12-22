@@ -1,0 +1,477 @@
+# objects.tsv: object words whose structure depends on the routine or the system (DESIGN.md section 8). Hand-written; layouts.py reads it.
+# scope: a routine address, or 'system N'; word: the object word as the cell writes it ('(none)' for items with no word and no global before them); structure: an id of structures.tsv, or '-' for something that is not one (a table, a stack buffer)
+scope	word	structure
+system 9	unit	battle_unit
+system 9	shooter	battle_unit
+system 9	warhead	battle_unit
+system 9	unit target	battle_unit
+system 9	target unit	battle_unit
+system 9	target	battle_unit
+system 9	chooser	battle_unit
+system 9	defender unit	battle_unit
+system 9	entry	battle_building
+system 9	building	battle_building
+0x423aa7	record	battle_unit
+0x42c024	building	building
+0x42ef3b	unit	map_unit
+0x42ef7e	unit	map_unit
+0x42f142	unit	map_unit
+0x42f24a	unit	map_unit
+0x42f3cd	unit	map_unit
+0x42f5ee	unit	map_unit
+0x423a76	then	map_unit
+0x42c024	then	map_unit
+0x42c62a	local template	map_unit
+0x42d7ae	sprite	-
+0x42bcbc	BattleUnitStartCellChoose 0x42b985 also writes battle unit	-
+system 15	building	building
+system 15	unit	battle_unit
+system 15	target	battle_unit
+system 15	shooter	battle_unit
+system 15	battle	battle_record
+system 15	record	battle_record
+system 15	territory record	territory
+system 15	local player record	player
+system 15	0x57e104	ambience_slot
+system 15	sprite	sprite
+system 15	unit sprite	sprite
+system 15	target sprite	sprite
+system 15	shot_sprite	sprite
+system 15	effect_sprite	sprite
+system 15	effect sprite	sprite
+system 15	explosion sprite	sprite
+system 15	smoke sprite	sprite
+system 15	smack	smacker_movie
+system 15	movie	smacker_movie
+system 15	clip	video_clip
+0x452b50	then	sprite
+system 14	sprite	sprite
+system 14	slot	sprite
+system 14	parent	sprite
+system 14	each passed sprite	sprite
+system 14	each listed sprite	sprite
+system 14	previous sprite	sprite
+system 14	next sprite	sprite
+system 14	new free head	sprite
+system 14	old free head	sprite
+system 14	unit sprite	sprite
+system 14	effect sprite	sprite
+0x421790	(none)	sprite
+0x421ac3	(none)	sprite
+0x43c940	(none)	frame_record
+0x43ca91	frames	frame_record
+0x442c84	frame	frame_record
+0x43acea	record	frame_record
+0x43b39b	record	frame_record
+0x452709	unit	battle_unit
+0x452778	unit	battle_unit
+system 14	each battle unit	battle_unit
+system 14	replayed battle record	battle_record
+system 14	building	building
+0x44a494	(none)	building
+0x44a5fe	(none)	building
+system 14	0x4ed50c	player
+system 14	0x4dcd84	screen_surface
+0x44a494	and through 0x42f731	-
+0x43ed8d	cell	-
+0x449506	(none)	-
+0x43a8e2	point	-
+0x439be5	previous_bitmap_out	-
+0x442c84	memory_status at [ebp-0x20]	-
+0x4216e5	script_pointer_address	-
+0x4242c8	summary	colony_summary
+0x4242c8	technology record	-
+system 13	building	building
+0x452ab9	building	battle_building
+system 13	unit	map_unit
+0x4477f8	local unit_record	map_unit
+system 13	mover	traffic_mover
+system 13	frame	frame_record
+system 13	cell	world_cell
+system 13	marker cell	world_cell
+system 13	sprite	sprite
+system 13	effect sprite	sprite
+system 13	player	player
+system 13	local player	player
+system 13	local player record	player
+system 13	technology	technology
+0x427695	record	technology
+0x42f7fc	record	battle_record
+0x44a66f	record	battle_record
+system 13	clip	video_clip
+system 13	clip record	video_clip
+system 13	the picked clip record	video_clip
+0x43b4d7	entry	help_entry
+0x43b4d7	child	help_entry
+0x43b7cf	help entry	help_entry
+0x43b318	topic entry	help_entry
+0x43b318	child entry of each topic	help_entry
+0x43b318	Technology topic child entry	help_entry
+0x414af8	slot	minister_slot
+0x410886	message	network_capsule
+0x45541a	offer	network_capsule
+0x459d68	announced	network_game_entry
+system 13	0x4af3bc	production_control_group
+system 13	0x4af45c	world_creation_slider
+system 13	0x47fb60	world_settings
+0x433e99	building's territory	territory
+0x434904	source	territory
+0x434904	destination	territory
+0x434bed	cell territory	territory
+0x44fd5f	terr	territory
+0x45541a	source territory	territory
+0x45541a	target territory	territory
+0x45e517	shown_territory	territory
+0x45e30e	read back for sprintf and its	territory
+0x41d32c	(none)	task_force
+0x425069	(none)	territory
+0x434052	(none)	territory
+0x434bed	(none)	territory
+0x42f361	(none)	territory_square
+0x44a66f	(none)	territory_square
+0x44ac60	(none)	territory_square
+0x43161d	(none)	screen_part
+0x432b3a	(none)	screen_part
+system 13	lParam	-
+system 13	draw-item record	-
+system 13	draw_item	-
+system 13	the DRAWITEMSTRUCT at lParam	-
+0x4586fe	item	-
+0x44c701	screen_point	-
+0x44b740	column_out	-
+0x44b740	row_out	-
+system 13	summary	colony_summary
+0x42abf6	record	-
+0x4247b3	the forecast	-
+0x45ac91	through ColonySummaryBuild 0x43f4b5 the local player record	-
+system 13	the selected territory 0x478014 and the territory flags	-
+system 13	through 0x435117 the selected territory 0x478014 and the territory flags	-
+system 13	in the settlement view through 0x435117 the selected territory 0x478014 and the territory flags	-
+0x44279a	the selected territory and the territory flags	-
+system 12	building	building
+system 12	housing	building
+system 12	unit	map_unit
+system 12	transport	map_unit
+system 12	lead	map_unit
+system 12	player	player
+system 12	player record	player
+system 12	slot	minister_slot
+system 12	0x4ed566	minister_slot
+system 12	0x4ed566 slot	minister_slot
+system 12	task force	task_force
+system 12	task_force	task_force
+system 12	new task force	task_force
+system 12	new task forces	task_force
+system 12	each new task force's	task_force
+system 12	helped task force	task_force
+system 12	platform	task_force
+system 12	continent	continent
+system 12	region	region
+system 12	list entry	territory_list_entry
+system 12	list node	territory_list_entry
+system 12	entry	territory_list_entry
+system 12	node	territory_list_entry
+system 12	summary	colony_summary
+system 12	price	price
+system 12	cost	price
+system 12	script step	build_up_script_step
+system 12	destination	territory
+system 12	site	territory
+system 12	site territory	territory
+system 12	route territory	territory
+system 12	route entry territory	territory
+0x41cec4	then	task_force
+0x43f4b5	then summary	colony_summary
+0x41634e	step	build_up_script_step
+0x41893e	[ebp - 0x7ec] (i32 price	price
+0x412795	(none)	minister_slot
+0x412aa2	(none)	minister_slot
+0x41b97b	(none)	minister_slot
+0x412de5	(none)	minister_kind
+0x4129a9	(none)	territory_list_entry
+0x413583	(none)	territory_list_entry
+0x4176bd	(none)	territory_list_entry
+0x418a68	(none)	territory_list_entry
+0x418a96	(none)	territory_list_entry
+0x418d21	(none)	territory_list_entry
+0x418e08	(none)	territory_list_entry
+0x4138e1	(none)	territory
+0x413a44	(none)	territory
+0x413bae	(none)	territory
+0x41afa1	(none)	territory
+0x41c2f8	(none)	task_force
+0x41c6c3	(none)	map_unit
+0x41fe57	(none)	continent
+0x42b384	(none)	diplomacy_message
+system 12	lParam	-
+system 12	territory_out	-
+system 12	wanted_strength_out	-
+system 12	shares	-
+0x41893e	[ebp - 0x20] (u32 counts	-
+0x4506ff	the first member's slot and unit	-
+system 0	unit	map_unit
+system 0	capsule	network_capsule
+0x446945	(none)	network_capsule
+system 1	building	building
+system 1	world cell	world_cell
+system 1	cell	world_cell
+system 1	0x47fb60	world_settings
+system 1	0x4b8f78	continent
+system 1	0x4ed50c	player
+system 1	0x4f241e	territory
+system 1	player record	player
+0x441680	record	player
+0x43ce4f	record	settings_file_record
+system 1	lParam	-
+0x43c89c	memory_status at [ebp-0x20]	-
+0x439737	at least 2 x players	-
+0x44195c	value per owner	-
+system 2	unit	map_unit
+system 2	ship	map_unit
+system 2	building	building
+system 2	player	player
+system 2	0x4ed50c	player
+system 2	0x4f241e	territory
+system 2	command	network_capsule
+system 2	command_record	network_capsule
+system 2	message	network_capsule
+system 2	capsule	network_capsule
+0x4469f6	(none)	network_capsule
+0x446ac6	(none)	network_capsule
+0x4466d8	(none)	network_capsule
+0x41027d	record	player
+0x4102b6	record	player
+0x410565	record	player
+0x441f8e	(none)	territory
+0x443684	amounts	-
+0x42a13c	(none)	-
+system 16	building	building
+system 16	unit	map_unit
+system 16	world cell	world_cell
+system 16	the building pointed to	building
+system 16	the unit pointed to	map_unit
+system 16	the territory pointed to	territory
+system 16	0x4b6904	task_force
+system 16	0x4ed50c	player
+0x43ccf8	record	settings_file_record
+0x437be7	(none)	map_unit
+0x437d05	(none)	map_unit
+0x437ea3	(none)	territory
+system 8	unit	map_unit
+system 8	transport	map_unit
+system 8	ship	map_unit
+system 8	moving unit	map_unit
+system 8	previous unit	map_unit
+system 8	next unit	map_unit
+system 8	entry	map_unit
+system 8	old first unit	map_unit
+system 8	to_list's old first unit	map_unit
+system 8	free head	map_unit
+system 8	new free head	map_unit
+system 8	old free head	map_unit
+0x422204	record	map_unit
+0x422191	(none)	map_unit
+0x4224ef	each carried unit's list links and	map_unit
+system 8	destination	territory
+system 8	came_from	territory
+system 8	current territory	territory
+system 8	building	building
+system 8	list_head	unit_list_head
+system 8	from_list	unit_list_head
+system 8	to_list	unit_list_head
+system 8	command	network_capsule
+system 10	unit	map_unit
+system 10	carried unit	map_unit
+system 10	target unit	map_unit
+system 10	defender unit	map_unit
+system 10	spy	map_unit
+system 10	player	player
+system 10	local player record	player
+system 10	building	building
+system 10	clip	video_clip
+system 10	0x4f241e	territory
+system 10	0x47fb60	world_settings
+system 10	command	network_capsule
+system 10	record	event_record
+0x448491	(none)	skirineen_deal_log_entry
+0x448525	then	skirineen_deal_log_entry
+0x4267b6	cost	-
+system 11	0x4ed50c	player
+system 11	local player record	player
+system 11	clip	video_clip
+system 11	0x4f241e	territory
+system 3	building	building
+system 4	building	building
+system 5	building	building
+system 6	building	building
+system 7	building	building
+system 3	player	player
+system 3	command	network_capsule
+system 4	player	player
+system 4	command	network_capsule
+system 6	player	player
+system 6	command	network_capsule
+system 7	player	player
+system 7	command	network_capsule
+system 4	unit	map_unit
+system 5	unit	map_unit
+system 3	source	territory
+system 3	destination	territory
+system 4	source	territory
+system 4	destination	territory
+system 3	0x4f241e	territory
+system 3	cell	world_cell
+system 3	world cell	world_cell
+system 3	price	price
+system 4	cost	price
+system 6	price	price
+0x4437dc	indexed by cost	price
+0x443aec	paid	materials_record
+system 5	candidate	territory
+system 5	receiver	territory
+system 6	target	building
+system 6	from_building	building
+system 6	to_building	building
+0x4286cd	the source housing	building
+0x433b44	source	building
+0x4289b2	then	building
+0x428a36	(none)	building
+0x428ad8	record	building
+0x428ad8	new free head	building
+0x428ad8	taken record	building
+0x428ad8	old head of the list in use	building
+0x428b39	record	building
+0x428b39	previous record	building
+0x428b39	next record	building
+0x428b39	old free head	building
+0x442b34	(none)	building
+0x428caa	(none)	territory
+0x4297cc	(none)	territory
+0x428f5b	(none)	territory_square
+0x448cc1	(none)	territory_square
+0x448e01	(none)	territory_square
+0x429c1e	anchor	territory_square
+0x429c1e	(none)	territory_square
+0x4284eb	shares	-
+0x43c39e	counts	-
+0x410148	output	-
+0x4101a3	input	-
+0x4101a3	output	-
+0x412555	granted_totals	-
+0x412555	requested_totals	-
+0x412de5	list	-
+0x412e7a	type record	-
+0x4138e1	counts	-
+0x413a44	counts	-
+0x415084	record	task_force
+0x415727	reply_table	-
+0x4162f0	record	task_force
+0x416edc	wanted	-
+0x417800	script entry	-
+0x41983b	list	-
+0x419ae0	list	-
+0x41a076	0x498540	-
+0x452d33	0x498540	-
+0x41b78c	0x4b59ee	-
+0x41b78c	0x4b6d24	-
+0x45020c	0x4b6d24	-
+0x41b864	minister	minister_slot
+0x41bccf	record	task_force
+0x41c00e	0x4b6880	task_force
+0x41c5b7	counts	-
+0x41c6c3	counts	-
+0x41c894	counts	-
+0x41c995	counts	-
+0x41cfcb	record	task_force
+0x41d0f1	record	task_force
+0x41d1d3	record	task_force
+0x41d32c	record	task_force
+0x437ffe	record	task_force
+0x43806e	record	task_force
+0x43817a	record	task_force
+0x421288	the neighbors'	sprite
+0x4213ef	the old and new neighbors'	sprite
+0x4216e5	script pointer	-
+system 13	0x479470	-
+system 14	0x479470	-
+0x42212f	then	map_unit
+0x4227fb	the ship's cargo slot and unit	map_unit
+0x422886	the unit's list links and	map_unit
+0x422c72	route_list	-
+0x4247b3	the local player record	player
+0x4247b3	the wanted levels	territory
+0x428bea	(none)	territory_square
+0x429057	(none)	territory_square
+0x429057	of square	-
+0x44aed7	(none)	territory_square
+0x4586fe	(none)	territory_square
+0x4586fe	the local player's	player
+0x42b830	rows row to row	-
+0x42b876	then	-
+0x42c2bd	squares	territory_square
+0x42ed4e	else the unit before the chosen one	battle_unit
+0x42f7fc	then	-
+0x4356eb	player record	player
+0x4453e2	player record	player
+0x45f184	player record	player
+0x437831	0x571db8	-
+0x437a58	(none)	building
+0x437dbe	(none)	territory
+0x437ea3	then	territory
+0x439d1e	row_table	-
+0x43b318	(none)	help_entry
+0x43b318	topic entries	help_entry
+0x43c170	(none)	world_cell
+0x43c170	then	territory
+0x43c940	colors	-
+0x43c940	frames	frame_record
+0x4406c7	buffer	-
+0x4435f8	totals	-
+0x443935	cost	price
+0x443935	paid	materials_record
+0x443b45	amounts	-
+0x443b8f	amounts	-
+0x445f7b	amounts	-
+0x4440a0	supplier	territory
+0x444316	needed	-
+0x4447b3	home territory	territory
+0x446945	the other bytes up to	-
+0x448cc1	square records territory	territory
+0x448e01	square records territory	territory
+0x449506	patch	-
+0x44b09d	settlement toolbar record	toolbar_item
+0x44ce6c	frame records	frame_record
+0x44de3b	(none)	technology
+0x44de3b	technology	technology
+0x44df27	technology	technology
+0x44e038	(none)	-
+0x454473	(none)	video_clip
+0x45b4b0	resource k at	building
+0x45d955	local building record	building
+0x410148	packed	-
+system 13	rectangle	-
+system 13	measure_item	-
+system 13	long_parameter	-
+system 13	resource	-
+system 13	panel window extra bytes	-
+system 13	the panel's window data	-
+system 13	0x498540	-
+system 13	then sprite	sprite
+system 13	entry	help_entry
+system 13	child	help_entry
+system 13	parent	help_entry
+system 13	0x48276c	frame_record
+system 13	source and target territory	territory
+system 13	0x4f241e	territory
+0x427b12	(none)	map_unit
+0x427bbb	0x4bf890	-
+0x436463	first_entry	-
+0x436463	second_entry	-
+0x43746c	(none)	-
+0x458efa	0x571db8	-
+0x45866a	(none)	-
+0x458d43	(none)	-
+0x458f4a	(none)	-
+0x4598ac	(none)	modem_port_record
+0x4599ee	(none)	modem_port_record
+0x459aca	(none)	modem_port_record

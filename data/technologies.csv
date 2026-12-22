@@ -1,0 +1,51 @@
+# technologies.csv - DEADLOCK.exe v1.31 (GOG, SHA-256 c60867df...), made by rewrite/tools/technologies.py
+# One row per record of the technology table 0x498be4 (40 bytes); index = record number = technology number (0 = Nothing, no technology).
+# Record bytes (spec Formulas 24, Appendix .526746): 0-1 known_mask (bit p = player p knows it); 2-3 visible_mask (bit p = player p can research it);
+#   4-5 list_index (Research dialog list position, -1 when not listed; 0x45ade8); 6-19 progress_p0..progress_p6 (research points per player);
+#   20-23 name_ptr (name = the string it points to); 24-27 text_ptr (every record points to "Huh?" at 0x4977a4; no reader found);
+#   28-29 level; 30-31 cost (research points); 32-39 leads_to1..leads_to4 (technology numbers, 0 = none).
+#   Words are signed 16-bit little-endian. Bytes 0-19 are game state: the exe holds 0 in every record; a new game resets
+#   them (0x44dfdc, F24.1) and the save file stores them (block 6) except bytes 4-5, the list position (0x437763);
+#   bytes 20-39 are fixed data, not saved.
+# A technology's parents are the records whose leads_to lists it ("A or B": either parent opens it). Time Dilation has none:
+#   it opens when all 34 others are known (0x44def2).
+# Paintings (spec .268103): painting_frame = frame of sprite group 020 for technologies 1-18, from the byte table 0x4af170 indexed by t - 1
+#   (it swaps the order: Starflare Bombs is frame 12, technologies 13-15 frames 13-15); painting_entry = address of the 16-byte painting entry
+#   (0x48437c + 16 x frame for 1-18, 0x48484c + 16 x (t - 1) for 19-35, the list at 0x48496c). Record 0 has none.
+index,name,name_ptr,level,cost,leads_to1,leads_to1_name,leads_to2,leads_to2_name,leads_to3,leads_to3_name,leads_to4,leads_to4_name,painting_frame,painting_entry,text_ptr,text,known_mask,visible_mask,list_index,progress_p0,progress_p1,progress_p2,progress_p3,progress_p4,progress_p5,progress_p6
+0,Nothing,0x499997,0,0,0,,0,,0,,0,,,,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+1,Nuclear Fusion,0x49999f,1,50,5,Fusion Cannon,6,Shockwave Projector,0,,0,,0,0x48437c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+2,Synthetic Fertilizer,0x4999ae,1,50,7,Molecular Bonding,0,,0,,0,,1,0x48438c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+3,Electronics,0x4999c3,1,50,8,Surface to Air Missiles,9,Rocketry,10,Chaos Computers,0,,2,0x48439c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+4,Metallurgy,0x4999cf,1,50,11,Automation,12,Hoverway,0,,0,,3,0x4843ac,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+5,Fusion Cannon,0x49989a,2,100,13,Anti-Matter Containment,14,Energy Deflectors,15,Endurium Mining,0,,4,0x4843bc,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+6,Shockwave Projector,0x4999da,2,100,0,,0,,0,,0,,5,0x4843cc,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+7,Molecular Bonding,0x4999ee,2,100,13,Anti-Matter Containment,14,Energy Deflectors,15,Endurium Mining,0,,6,0x4843dc,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+8,Surface to Air Missiles,0x499a00,2,100,0,,0,,0,,0,,7,0x4843ec,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+9,Rocketry,0x499a18,2,100,17,Neutrionic Fuel,22,Orbital Surveillance,16,Starflare Bombs,0,,8,0x4843fc,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+10,Chaos Computers,0x499a21,2,100,23,Metal Replication,18,Artificial Intelligence,0,,0,,9,0x48440c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+11,Automation,0x499a31,2,100,23,Metal Replication,18,Artificial Intelligence,0,,0,,10,0x48441c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+12,Hoverway,0x499a3c,2,100,0,,0,,0,,0,,11,0x48442c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+13,Anti-Matter Containment,0x499a45,3,250,19,Anti-Matter Rifles,20,Ion Weapons,0,,0,,13,0x48444c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+14,Energy Deflectors,0x499a5d,3,250,0,,0,,0,,0,,14,0x48445c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+15,Endurium Mining,0x499a6f,3,250,21,Triidium Processing,0,,0,,0,,15,0x48446c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+16,Starflare Bombs,0x499a7f,3,250,0,,0,,0,,0,,12,0x48443c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+17,Neutrionic Fuel,0x499a8f,3,250,0,,0,,0,,0,,16,0x48447c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+18,Artificial Intelligence,0x499a9f,3,250,24,Cortex Scanner,0,,0,,0,,17,0x48448c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+19,Anti-Matter Rifles,0x499ab7,4,500,25,Disruptor Beams,0,,0,,0,,,0x48496c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+20,Ion Weapons,0x499aca,4,500,0,,0,,0,,0,,,0x48497c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+21,Triidium Processing,0x499ad6,4,500,26,Food Replication,0,,0,,0,,,0x48498c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+22,Orbital Surveillance,0x499aea,4,500,27,Anti-Matter Deflectors,0,,0,,0,,,0x48499c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+23,Metal Replication,0x499aff,4,500,0,,0,,0,,0,,,0x4849ac,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+24,Cortex Scanner,0x499b11,4,500,28,Sub-Space Scanner,29,Assault Armor,30,Cloaking,0,,,0x4849bc,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+25,Disruptor Beams,0x499b20,5,1000,31,Anti-Matter Beams,0,,0,,0,,,0x4849cc,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+26,Food Replication,0x499b30,5,1000,0,,0,,0,,0,,,0x4849dc,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+27,Anti-Matter Deflectors,0x499b41,5,1000,0,,0,,0,,0,,,0x4849ec,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+28,Sub-Space Scanner,0x499b58,5,1000,0,,0,,0,,0,,,0x4849fc,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+29,Assault Armor,0x499b6a,5,1000,0,,0,,0,,0,,,0x484a0c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+30,Cloaking,0x499b78,5,1000,32,Advanced Cloaking,33,Uncloaking,0,,0,,,0x484a1c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+31,Anti-Matter Beams,0x499b81,6,2000,34,Transporters,0,,0,,0,,,0x484a2c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+32,Advanced Cloaking,0x499b93,6,2000,34,Transporters,0,,0,,0,,,0x484a3c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+33,Uncloaking,0x499ba5,6,2000,0,,0,,0,,0,,,0x484a4c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+34,Transporters,0x499bb0,7,5000,0,,0,,0,,0,,,0x484a5c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0
+35,Time Dilation,0x499bbd,8,5000,0,,0,,0,,0,,,0x484a6c,0x4977a4,Huh?,0,0,0,0,0,0,0,0,0,0

@@ -1,0 +1,308 @@
+# fields.tsv: fields of the structures that are not saved, and the type and value meanings of the fields of the saved task_force and minister_slot, whose names come from save_layout.json (DESIGN.md section 8, D2). Hand-written; layouts.py reads it. offset: hex (a block's field: its address); size: bytes
+structure	offset	size	type	name
+battle_record	0x0	2	i16	Battle seed
+battle_record	0x2	4	ptr	Territory record of the battle
+battle_record	0x6	2	i16	Defending player
+battle_record	0x8	2	i16	Attacking player
+battle_record	0xa	1	u8	Player mask of the colonies in the battle
+battle_record	0xb	1	u8	Settlement field flag
+battle_record	0xc	1	u8	Defenders have a Command Corps
+battle_record	0xd	1	u8	Attackers have a Command Corps
+battle_record	0x10	72	i16	Road links of the 36 squares (a word each, at + 0x10 + 2 x square)
+battle_record	0x58	4	ptr	First battle unit
+battle_record	0x5c	4	ptr	Last battle unit
+battle_record	0x60	4	ptr	First battle building
+battle_record	0x64	4	ptr	Last battle building
+battle_unit	0x0	4	ptr	Map unit record (building record for a fortification; for a Militia the address of 0x42c62a's map unit template on its stack, which nothing reads)
+battle_unit	0x4	4	u32	Unit type
+battle_unit	0x8	1	u8	Side at the start
+battle_unit	0x9	1	u8	Battle order
+battle_unit	0xa	2	u16	Experience
+battle_unit	0xc	1	u8	Start column
+battle_unit	0xd	1	u8	Start row
+battle_unit	0xe	1	u8	Start heading
+battle_unit	0x10	2	u16	Damage at the start
+battle_unit	0x12	2	i16	Retreat damage
+battle_unit	0x14	2	i16	Retreat territory number
+battle_unit	0x16	1	u8	Unpaid flag
+battle_unit	0x17	1	u8	Alive
+battle_unit	0x18	1	u8	Side (player number)
+battle_unit	0x19	1	i8	Column
+battle_unit	0x1a	1	i8	Row
+battle_unit	0x1b	1	u8	Previous column
+battle_unit	0x1c	1	u8	Previous row
+battle_unit	0x1d	1	u8	Heading
+battle_unit	0x1e	2	i16	Damage
+battle_unit	0x20	1	u8	Move countdown
+battle_unit	0x21	1	u8	Fire countdown
+battle_unit	0x22	1	u8	Failed-move count
+battle_unit	0x24	4	ptr	Sprite
+battle_unit	0x28	4	ptr	Unit target
+battle_unit	0x2c	4	ptr	Building target (battle building)
+battle_unit	0x30	4	ptr	Next battle unit
+battle_unit	0x34	4	ptr	Next unit in the waiting list
+battle_building	0x0	4	ptr	Building record
+battle_building	0x4	2	i16	Building type
+battle_building	0x6	1	u8	Top-left column
+battle_building	0x7	1	u8	Top-left row
+battle_building	0x8	2	i16	Battle damage
+battle_building	0xa	2	u16	Construction site picture value (0x449ed5)
+battle_building	0xc	1	u8	Race byte
+battle_building	0xe	2	i16	Battle hit points
+battle_building	0x10	4	ptr	Next battle building
+battle_block	0x4bfdb8	4	u32	Battle record count
+battle_block	0x4bfdbc	4	u32	Colony order seed (the turn number)
+battle_block	0x4bfdc0	4	u32	Battle tick
+battle_block	0x4bfdc4	4	i32	End tick
+battle_block	0x4bfdc8	4	u32	Warhead share level
+battle_block	0x4bfdcc	4	u32	Attackers alive
+battle_block	0x4bfdd0	4	u32	Defenders alive
+battle_block	0x4cb594	4	u32	Next battle unit index
+battle_block	0x4cb598	4	u32	Battle unit index limit
+battle_block	0x4d03bc	4	u32	Next battle building index
+battle_block	0x4d03c0	4	u32	Battle building index limit
+battle_block	0x4d10c4	4	ptr	Current battle record
+battle_block	0x4d10c8	4	ptr	First battle unit of the waiting list
+battle_block	0x4d10cc	486	u8	Battle field cells (27 x 18)
+battle_block	0x4d12b2	486	u8	Fortification cover layer (27 x 18)
+battle_block	0x4d1498	972	u16	Battle path cost grid (27 x 18)
+battle_block	0x4d1864	4	u32	Battle random seed
+battle_block	0x4d1868	4	u32	Squared distance of the last target search
+battle_block	0x4d186c	4	u32	Movement type of the unit acting
+battle_block	0x4d1870	1024	u8	Battle path queue (512 entries: column, row)
+battle_block	0x4d1c70	4	i32	Battle path queue head
+battle_block	0x4d1c74	4	i32	Battle path queue tail
+ambience_slot	0x0	4	u32	State (0 draw an entry, 1 wait, 2 fade up, 3 hold, 4 fade down, 5 playing once)
+ambience_slot	0x4	4	i32	Channel (1 to 6, or -1 after a failed start)
+ambience_slot	0x8	4	i32	Volume percent (0 to 100)
+ambience_slot	0xc	4	u32	Time (wait or hold end, timeGetTime milliseconds)
+sprite	0x0	2	u16	Flags
+sprite	0x4	2	i16	Depth
+sprite	0x6	4	i32	x (x 256)
+sprite	0xa	4	i32	y (x 256)
+sprite	0xe	2	i16	Window x
+sprite	0x16	4	ptr	Current frame record
+sprite	0x22	2	u16	Step x per frame
+sprite	0x24	2	u16	Step y per frame
+sprite	0x2c	2	u16	Script variable 0
+sprite	0x2e	2	u16	Script variable 1
+sprite	0x30	2	u16	Frame set (script variable 2)
+sprite	0x32	2	u16	Parent sprite slot
+sprite	0x34	4	ptr	Script
+smacker_movie	0x4	4	u32	Width
+smacker_movie	0x8	4	u32	Height
+smacker_movie	0xc	4	u32	Frame count
+smacker_movie	0x68	4	u32	Palette-changed flag
+smacker_movie	0x6c	768	u8	Palette (256 entries of red, green, blue)
+smacker_movie	0x370	4	u32	Current frame number
+smacker_movie	0x374	4	u32	Changed rectangle x
+smacker_movie	0x378	4	u32	Changed rectangle y
+smacker_movie	0x37c	4	u32	Changed rectangle width
+smacker_movie	0x380	4	u32	Changed rectangle height
+video_clip	0x0	2	i16	Play count
+video_clip	0x2	4	ptr	Clip file name
+video_clip	0x6	2	i16	Transcript string number (0 = none)
+frame_record	0x0	2	i16	Hot spot x
+frame_record	0x2	2	i16	Hot spot y
+frame_record	0x4	2	i16	Width
+frame_record	0x6	2	i16	Height
+frame_record	0x8	4	ptr	Loaded picture (0 when not loaded)
+frame_record	0xc	4	u32	File offset of the pixels in SPRITELG.DAT
+screen_surface	0x0	4	ptr	Pixels (0: no surface)
+screen_surface	0x8	4	i32	Row step (negative: rows run upward)
+screen_surface	0x18	4	u32	Device context (0 when the surface is not made)
+sprite	0x2	2	i16	Group
+sprite	0x10	2	i16	Window y
+sprite	0x12	2	i16	Width
+sprite	0x14	2	i16	Height
+sprite	0x1a	4	ptr	Frame list
+sprite	0x1e	2	u16	Wait
+sprite	0x20	2	u16	Frame delay
+sprite	0x2a	2	u16	Move delay
+sprite	0x38	4	ptr	Next sprite
+sprite	0x3c	4	ptr	Previous sprite
+screen_surface	0x14	4	u32	Previous bitmap of the device context
+toolbar_item	0x0	1	i8	Help entry in the Interface topic (-1 none)
+toolbar_item	0x2	4	ptr	Tooltip name
+toolbar_item	0x6	2	i16	Button id (-1 a gap)
+toolbar_item	0x8	2	u16	Kind (0 ends the list, 1 gap, 2 readout, 3 button)
+toolbar_item	0xa	2	i16	Icon frame (-1 none)
+toolbar_item	0xc	2	u16	Flags (0x8000 toggle, 0x4000 disabled, 1 pressed)
+toolbar_item	0xe	2	i16	Width in units (an item is units x (bar height - 10) + 4 pixels wide)
+toolbar_item	0x10	2	i16	Left
+toolbar_item	0x12	2	i16	Top
+toolbar_item	0x14	2	i16	Width
+toolbar_item	0x16	2	i16	Height
+toolbar_item	0x18	4	ptr	Icon picture (the icon frame's pixels; stays 0 for an item with no icon)
+toolbar_item	0x1c	16	text	Readout text (at most 15 bytes copied by 0x44c1ef)
+toolbar_item	0x2c	4	ptr	Button routine (0 none)
+traffic_mover	0x0	4	i32	Square (0 to 35)
+traffic_mover	0x4	4	u32	Direction bit (1 up, 2 right, 4 down, 8 left)
+traffic_mover	0x8	4	i32	Column sub-cell (0 to 2)
+traffic_mover	0xc	4	i32	Row sub-cell (0 to 2)
+traffic_mover	0x10	4	i32	Countdown to the next step
+traffic_mover	0x14	4	i32	Speed (ticks per sub-cell step, 8 to 15)
+traffic_mover	0x18	4	ptr	Sprite
+help_entry	0x0	2	i16	Name string number
+help_entry	0x2	2	i16	Side-panel text string number
+help_entry	0x4	2	i16	Body text string number
+help_entry	0x6	2	i16	Oolan clip number
+help_entry	0x8	4	ptr	Picture
+help_entry	0xc	1	u8	Button flags (0x10 Previous, 0x8 Next, 0x2 Detail, 0x4 Overview)
+help_entry	0xe	4	ptr	Children
+help_entry	0x12	4	ptr	Parent (0 for the root)
+help_entry	0x16	2	i16	Number of children
+help_entry	0x18	2	u16	Place among the parent's children
+advisor_question	0x0	4	i32	Speaker (race 0 to 6)
+advisor_question	0x4	4	i32	Situation
+advisor_question	0x8	4	ptr	Title
+advisor_question	0xc	4	ptr	Text
+advisor_question	0x10	2	i16	Picture frame of sprite group 14 (-1 none)
+advisor_question	0x12	4	ptr	Label of button 10 (0 removes the button)
+advisor_question	0x16	4	ptr	Label of button 2
+minister_slot	0xe	24	i16	Granted (granted amounts, 12 words)
+minister_slot	0x26	24	i16	Requested (requested amounts, 12 words)
+minister_slot	0x3e	2	i16	Power share (the minister's part of the spare power, less the energy upkeep of the buildings placed since)
+minister_slot	0x42	2	i16	Labor
+minister_slot	0x44	2	i16	Wanted building (a building type)
+task_force	0x8	2	i16	Enemy (the enemy player; -1 none)
+task_force	0x10	4	ptr	Destination (a territory; 0 none)
+task_force	0x24	32	i16	Members (member words, 16)
+screen_part	0x0	4	u32	On flag
+screen_part	0x8	4	i32	Left
+screen_part	0xc	4	i32	Top
+screen_part	0x10	4	i32	Width
+screen_part	0x14	4	i32	Height
+network_capsule	0x12	64	u8	Command data (its layout depends on the command)
+network_game_entry	0x0	1	u8	Slot (0 to 19)
+network_game_entry	0x12	32	u8	Game name (text ending in 0)
+production_control_group	0x4	2	u16	Bars shown
+production_control_group	0x6	6	i16	Starting value of each bar (3 words)
+world_creation_slider	0x4	2	u16	Value
+world_creation_slider	0xa	4	u32	Slider control window
+continent	0x0	2	i16	Continent number (the record's index)
+continent	0x4	2	u16	Terrain mask (bit per terrain found on the continent)
+continent	0x6	2	i16	Territories on the continent
+continent	0x8	4	u32	Neighbor continents (bit c = continent c)
+continent	0xc	4	u32	Continents two steps away, not itself (bit c = continent c)
+continent	0x10	2	i16	Territories owned by other players than the viewer
+continent	0x12	2	i16	Territories owned by the viewer
+continent	0x14	2	i16	Unowned territories
+continent	0x16	2	i16	Continent value
+continent	0x18	28	i32	Level of each player on the continent (7 values, + 4 x player)
+continent	0x34	210	u16	Building counts by owner and family (7 x 15 words, + 30 x owner + 2 x family)
+continent	0x106	28	i32	Ground and sea unit strength of each player (7 values)
+continent	0x122	28	i32	Unit strength of each player (7 values)
+continent	0x13e	4	i32	Queued ground unit strength
+continent	0x142	4	i32	Queued unit strength
+continent	0x146	4	i32	Highest ground and sea unit strength among the players of the mask
+continent	0x14a	4	i32	Highest unit strength among the players of the mask
+region	0x0	2	i16	Continent number (-1 at the start)
+region	0x2	2	u16	Region number
+region	0x4	2	i16	Owner (-1 at the start)
+region	0x6	2	u16	Territories
+region	0x8	10	u16	Territories by terrain (5 words, + 2 x terrain)
+region	0x12	2	u16	Unowned land territories bordering the region
+region	0x14	2	u16	Bordering territories owned by other players
+region	0x16	2	u16	Owners of those territories (bit 1 << owner)
+region	0x18	10	u8	Ten bytes set to 0 with the neighbor counts
+region	0x22	14	u16	Neighbor bits (7 words, bit b of word w = territory 16 x w + b)
+region	0x30	2	u16	Buildings
+region	0x32	2	i16	Colonists
+region	0x34	30	u16	Buildings by family (15 words, + 2 x family)
+region	0x52	22	u16	Net change per turn of each resource (11 words, + 2 x resource; entry 0 always 0)
+territory_list_entry	0x0	4	ptr	Territory
+territory_list_entry	0x4	4	ptr	Next entry (the newest entry points back to the first)
+territory_list_entry	0x8	2	u16	Word set to 0 when the list is built
+colony_summary	0x0	4	u32	Territories counted
+colony_summary	0x4	4	i32	Colonists
+colony_summary	0x8	4	i32	Tax level
+colony_summary	0xc	4	i32	Tax income
+colony_summary	0x10	4	i32	Research points
+colony_summary	0x14	4	i32	Current research
+colony_summary	0x1c	4	i32	Turns to finish the current research
+colony_summary	0x20	44	i32	Stock of each resource (11 values, + 4 x resource; resource 0 credits)
+colony_summary	0x4c	44	i32	Net change of each resource this turn (11 values, + 4 x resource)
+price	0x0	4	i32	Labor
+price	0x4	44	i32	Resource amounts (11 values, + 4 x resource; resource 0 credits)
+price	0x30	4	i32	Technology needed
+build_up_script_step	0x0	1	u8	Kind (0 ends the script)
+build_up_script_step	0x1	1	i8	Building type, unit type or task-force kind
+build_up_script_step	0x2	1	i8	Owning minister
+build_up_script_step	0x3	1	i8	Count
+minister_kind	0x4	4	ptr	Score routine
+minister_kind	0x8	4	ptr	Orders routine
+minister_kind	0xc	4	ptr	Follow-up routine
+diplomacy_message	0x0	4	u32	Sender
+diplomacy_message	0x4	4	u32	Recipients mask
+diplomacy_message	0x8	4	i32	Kind
+diplomacy_message	0xc	4	u32	First value (for kind -2 the pointer to the text copy)
+diplomacy_message	0x10	4	u32	Second value
+diplomacy_message	0x14	4	u32	Third value
+diplomacy_message	0x18	4	u32	Fourth value
+minister_slot	0x0	1	u8	Position (minister number: 0 Defense, 1 War, 2 Government, 3 Commerce, 4 Technology, 5 Labor)
+minister_slot	0x1	1	i8	Weight
+minister_slot	0x2	4	ptr	Score routine
+minister_slot	0x6	4	ptr	Orders routine
+minister_slot	0xa	4	ptr	Follow-up routine
+minister_slot	0x40	2	i16	Upkeep copy (the upkeep request at the start: the score routine's first upkeep request)
+minister_slot	0x46	2	u16	First tried (the turn a poor building site was first met; 0 none)
+task_force	0x0	4	u32	Kind (0 none to 14 Suicide)
+task_force	0x4	4	u32	Purpose (an Expand task force's: 0 housing to 5 mine for endurium)
+task_force	0xa	2	i16	Player
+task_force	0xc	2	i16	Region (the region number of a territory; -1 none)
+task_force	0xe	2	i16	Weight
+task_force	0x14	4	i32	Target continent (a Suicide task force's countdown)
+task_force	0x18	4	u32	Counter (by kind: state, turns waited, committed flag, or the value a target must beat)
+task_force	0x1c	4	u32	Value (by kind: unit count last seen, struck or target flag, or the Sea Transport escorted)
+task_force	0x20	4	u32	Wait turns (wait or split countdown)
+task_force	0x44	64	ptr	Member pointers (member unit pointers, 16)
+network_capsule	0x0	1	u8	Session of the game
+network_capsule	0x1	1	u8	Sender byte (the sending slot's network number; the player number in a text command; 0xff in the host's game setup and save transfer commands)
+network_capsule	0x2	1	u8	Destination (0xfe every machine)
+network_capsule	0x3	1	u8	Command type
+network_capsule	0x8	4	u32	Size (0x52)
+network_capsule	0x10	2	u16	Player number of the command (the game setup command 12 holds a 32-bit game seed at + 0x10 to + 0x13)
+settings_file_record	0x0	4	u32	Magic "DEAD" (0x44414544)
+settings_file_record	0x4	2	u16	Version (0x131)
+settings_file_record	0x6	12	u8	Interface switches (+ 0x6 Use Large Cinematics, + 0x7 Use Enlarged Talking Heads, + 0x8 Force Small Sprites, + 0x9 Video Playback, + 0xa Background Music, + 0xb Sound Effects, + 0xc Settlement Detail, + 0xd Personal Settings control 0x12, + 0xe Video Subtitles, + 0xf Balloon Help, + 0x10 View Stats Bar, + 0x11 isometric world view)
+settings_file_record	0x12	16	u8	Message switches (16)
+settings_file_record	0x22	2	u16	Music volume
+settings_file_record	0x24	2	u16	Sound volume
+settings_file_record	0x26	56	u8	Player name (text ending in 0; copied with no length limit)
+settings_file_record	0x5e	1	u8	Tutorial done
+settings_file_record	0x5f	1	u8	Map width
+settings_file_record	0x60	1	u8	Map height
+settings_file_record	0x61	5	u8	Terrain percentages (Oceans, Plains, Forests, Marshes, Mountains)
+settings_file_record	0x66	1	u8	Player count
+settings_file_record	0x67	1	u8	City Centers to win
+settings_file_record	0x68	1	u8	Random Events
+settings_file_record	0x69	1	u8	Fast Production
+settings_file_record	0x6a	1	u8	Computer skill level
+settings_file_record	0x6b	1	u8	Auto End timer on
+settings_file_record	0x6c	2	u16	Auto End seconds
+settings_file_record	0x6e	1	u8	Last Player timer on
+settings_file_record	0x70	2	u16	Last Player seconds
+settings_file_record	0x72	1	u8	Racial abilities
+settings_file_record	0x74	2	u16	Territory size
+unit_list_head	0x0	4	ptr	First unit (0 for an empty list)
+event_record	0x0	4	u32	Event type (0 a free slot, 1 to 8; the handler is 0x4808e4 + 4 x type)
+event_record	0x4	4	ptr	Territory (0 for a new event)
+event_record	0x8	4	i32	Turns left (0 for a new event)
+skirineen_deal_log_entry	0x0	2	u16	Player number (0xffff a free entry)
+skirineen_deal_log_entry	0x2	2	i16	Territory number
+skirineen_deal_log_entry	0x4	2	i16	Kind of deal
+skirineen_deal_log_entry	0x6	2	i16	Credits (never written, 0)
+materials_record	0x0	4	i32	Credits (resource 0; resources 1 to 10 follow, 4 bytes each)
+message_box_record	0x0	4	ptr	Title text
+message_box_record	0x4	4	ptr	Message text
+message_box_record	0x8	4	i32	Help place (topic in the low 16 bits, entry in the high 16 bits)
+message_box_record	0xc	4	i32	Buttons (2 Cancel, 4 OK, 6 OK and Cancel, 0x18 Yes and No)
+message_box_record	0x10	4	ptr	Picture (a frame record)
+modem_port_record	0x278	4	u32	Rate
+modem_port_record	0x284	4	u32	Connect mode
+modem_port_record	0x294	32	u8	Init text
+modem_port_record	0x2b4	32	u8	Answer text
+modem_port_record	0x2d4	32	u8	Number To Call
+modem_port_record	0x2f4	32	u8	Dial text
+production_control_group	0x0	2	i16	Building type

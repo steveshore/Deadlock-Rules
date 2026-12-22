@@ -1,0 +1,2891 @@
+{
+  "source": "DEADLOCK.exe v1.31 (GOG), SHA-256 c60867df...",
+  "made_by": "rewrite/tools/computer_players.py",
+  "notes": [
+    "Rewrite plan data file 10: the computer players' tables (rules spec Formulas 33).",
+    "Addresses are exe virtual addresses. Routine = the nearest push ebp; mov ebp,esp before the instruction.",
+    "For the tables added in session 80 (build_up_lists onward) the instructions holding a table's address are taken from the exe's base relocation table: every dword it lists whose value lies inside the table must be in a known instruction form of the code section, and one in data stops the script."
+  ],
+  "tables": {
+    "personalities": {
+      "title": "Personality table: the five computer personalities, by player type 3-7",
+      "address": "0x470b10",
+      "element": "24-byte records of 6 dwords: +0x0 name, +0x4 setup, +0x8 per_turn, +0xc clip_reply, +0x10 custom_message, +0x14 message_reaction",
+      "shape": [5, 6],
+      "index": ["player type - 3 (player +0x1): 3 Senator Bob, 4 William the Cool, 5 Psycho Psusie, 6 Techademus, 7 Spyder the Spoiler"],
+      "readers": [
+        ["0x4120cf", "0x4120a4", "type x 24 + 0x470ac8 (player +0x1, only when 3 or more: 0x4120bc)", "copies the whole record to player +0x42 to +0x59, then calls the copy's setup (player +0x46, 0x412146)"],
+        ["0x436395", "0x4362ca", "type x 24 + 0x470ad0 = record +0x8 (type 3 or more: 0x43635c)", "calls the per-turn routine for each computer colony, on the host (F23.2, F33.16)"],
+        ["0x42aee2", "0x42ad8b", "(type - 3) x 24 + 0x470b1c = record +0xc (skipped when type < 3: 0x42aed3)", "calls the clip reply routine for each recipient of a diplomacy clip (F33.16)"],
+        ["0x42afd6", "0x42aefc", "(type - 3) x 24 + 0x470b20 = record +0x10 (skipped when type < 3: 0x42afca)", "calls the custom message routine for each recipient of a custom message (an empty routine)"],
+        ["0x437104", "0x437021", "(type - 3) x 24 + 0x470b24 = record +0x14 (host only; skipped when type < 3: 0x4370ed)", "calls the message reaction for an event message posted to a computer colony (F33.16)"],
+        ["0x43719b", "0x437118", "(type - 3) x 24 + 0x470b24 = record +0x14 (host only; skipped when type < 3: 0x437180)", "the same for a message posted with the other colony and a territory number"]
+      ],
+      "spec": "Computer personalities .87638; F33.16 Setup .364794, Message reactions .376168; save layout player +0x42 .510929",
+      "note": [
+        "The name is read only by the Minister Stats debug dialog (0x414be8, through the copy at player +0x42); 'William the Cool.' is stored with a full stop.",
+        "clip_reply 0x415775 is the same routine in all five records; custom_message 0x415a7a is an empty routine (push ebp; mov ebp,esp; pop ebp; ret 0xc) in all five.",
+        "message_reaction: Psycho Psusie 0x415138; the other four 0x4153dd, which ends by running 0x415138 too."
+      ],
+      "records": [
+        {
+          "index": 0,
+          "player_type": 3,
+          "name_address": "0x470ce8",
+          "name": "Senator Bob",
+          "setup": "0x4115ba",
+          "per_turn": "0x411652",
+          "clip_reply": "0x415775",
+          "custom_message": "0x415a7a",
+          "message_reaction": "0x4153dd"
+        },
+        {
+          "index": 1,
+          "player_type": 4,
+          "name_address": "0x470cf4",
+          "name": "William the Cool.",
+          "setup": "0x4117b0",
+          "per_turn": "0x411957",
+          "clip_reply": "0x415775",
+          "custom_message": "0x415a7a",
+          "message_reaction": "0x4153dd"
+        },
+        {
+          "index": 2,
+          "player_type": 5,
+          "name_address": "0x470d06",
+          "name": "Psycho Psusie",
+          "setup": "0x411c9d",
+          "per_turn": "0x411b81",
+          "clip_reply": "0x415775",
+          "custom_message": "0x415a7a",
+          "message_reaction": "0x415138"
+        },
+        {
+          "index": 3,
+          "player_type": 6,
+          "name_address": "0x470d14",
+          "name": "Techademus",
+          "setup": "0x411ea8",
+          "per_turn": "0x411f14",
+          "clip_reply": "0x415775",
+          "custom_message": "0x415a7a",
+          "message_reaction": "0x4153dd"
+        },
+        {
+          "index": 4,
+          "player_type": 7,
+          "name_address": "0x470d1f",
+          "name": "Spyder the Spoiler",
+          "setup": "0x411ce8",
+          "per_turn": "0x411d33",
+          "clip_reply": "0x415775",
+          "custom_message": "0x415a7a",
+          "message_reaction": "0x4153dd"
+        }
+      ]
+    },
+    "personality_setup": {
+      "title": "Personality setup: the constants each setup routine stores, per player",
+      "address": "instruction constants in the five setup routines (personality table +0x4)",
+      "element": "one row per personality; the arrays are indexed by player number (ebx x 4)",
+      "index": ["player type - 3"],
+      "readers": [
+        ["0x412146", "0x4120a4", "call d[ebx+0x46]: the setup of the record copied to the player", "new game 0x41214f for each player of type 3 or more; again after a load (0x4387a1)"]
+      ],
+      "spec": "F33.16 Setup .364794; F33.1 .291722; F33.2 .294953; F33.15 .303382; personality table .88488",
+      "note": [
+        "Each setup routine was walked instruction by instruction to its ret 4; it writes only the arrays listed, calls only 0x412de5 (minister slots from the list; third argument 1 = clear each slot first), 0x417774 (race opening script) and the random generator 0x440696.",
+        "null = the setup does not write that array (it keeps the value cleared at a new game, 0x41214f)."
+      ],
+      "arrays": [
+        {
+          "name": "research_building_cap",
+          "address": "0x470c30",
+          "element": "int32 x 7, index = player number",
+          "where": "initialised data (7 dwords, all 4 in the file)",
+          "holds": "most research buildings the Tech minister asks for (F33.2)",
+          "setup_writes": ["0x4115c1", "0x4117b7", "0x411ca4", "0x411cef", "0x411eaf"],
+          "other_writes": [],
+          "reads": [
+            ["0x4199f4", "0x4199cb", "mov eax,d[ebx*4+a]"]
+          ],
+          "address_taken": [],
+          "file_values": [4, 4, 4, 4, 4, 4, 4]
+        },
+        {
+          "name": "research_list",
+          "address": "0x4b5218",
+          "element": "int32 x 7, index = player number",
+          "where": "uninitialised data",
+          "holds": "address of the personality's research list, 0 = none (F33.1); each per-turn routine swaps in the override list of 0x415084 for the turn and puts the setup's value back at its end",
+          "setup_writes": ["0x4115cc", "0x4117c4", "0x411cb1", "0x411cfa", "0x411ec3", "0x411ed0"],
+          "other_writes": [
+            ["0x4116d9", "0x411652", "mov d[ebx*4+a],eax"],
+            ["0x4116ea", "0x411652", "mov d[ebx*4+a],esi"],
+            ["0x4117a3", "0x411652", "mov d[ebx*4+a],esi"],
+            ["0x4119b3", "0x411957", "mov d[ebx*4+a],eax"],
+            ["0x4119c4", "0x411957", "mov d[ebx*4+a],esi"],
+            ["0x411a9f", "0x411957", "mov d[ebx*4+a],esi"],
+            ["0x411be4", "0x411b81", "mov d[ebx*4+a],eax"],
+            ["0x411bf5", "0x411b81", "mov d[ebx*4+a],esi"],
+            ["0x411c8f", "0x411b81", "mov d[ebx*4+a],esi"],
+            ["0x411dc2", "0x411d33", "mov d[ebx*4+a],eax"],
+            ["0x411dd3", "0x411d33", "mov d[ebx*4+a],esi"],
+            ["0x411e98", "0x411d33", "mov d[ebx*4+a],esi"],
+            ["0x411fd0", "0x411f14", "mov d[ebx*4+a],eax"],
+            ["0x411fe1", "0x411f14", "mov d[ebx*4+a],esi"],
+            ["0x412093", "0x411f14", "mov d[ebx*4+a],esi"]
+          ],
+          "reads": [
+            ["0x41165a", "0x411652", "mov esi,d[ebx*4+a]"],
+            ["0x4116cc", "0x411652", "mov esi,d[ebx*4+a]"],
+            ["0x4116e0", "0x411652", "cmp d[ebx*4+a],imm8"],
+            ["0x411960", "0x411957", "mov esi,d[ebx*4+a]"],
+            ["0x4119a6", "0x411957", "mov esi,d[ebx*4+a]"],
+            ["0x4119ba", "0x411957", "cmp d[ebx*4+a],imm8"],
+            ["0x411b8a", "0x411b81", "mov esi,d[ebx*4+a]"],
+            ["0x411bd7", "0x411b81", "mov esi,d[ebx*4+a]"],
+            ["0x411beb", "0x411b81", "cmp d[ebx*4+a],imm8"],
+            ["0x411d3c", "0x411d33", "mov esi,d[ebx*4+a]"],
+            ["0x411db5", "0x411d33", "mov esi,d[ebx*4+a]"],
+            ["0x411dc9", "0x411d33", "cmp d[ebx*4+a],imm8"],
+            ["0x411f1d", "0x411f14", "mov esi,d[ebx*4+a]"],
+            ["0x411fc3", "0x411f14", "mov esi,d[ebx*4+a]"],
+            ["0x411fd7", "0x411f14", "cmp d[ebx*4+a],imm8"],
+            ["0x419875", "0x41983b", "cmp d[edx*4+a],imm8"],
+            ["0x41987f", "0x41983b", "mov eax,d[edx*4+a]"]
+          ],
+          "address_taken": []
+        },
+        {
+          "name": "defense_level",
+          "address": "0x4b5234",
+          "element": "int32 x 7, index = player number",
+          "where": "uninitialised data",
+          "holds": "picks the Defense thresholds (F33.15)",
+          "setup_writes": ["0x4115d9", "0x4117cd", "0x411cb8", "0x411d05", "0x411edb"],
+          "other_writes": [],
+          "reads": [
+            ["0x413cde", "0x413bae", "mov eax,d[eax*4+a]"],
+            ["0x417de8", "0x417c5c", "mov eax,d[eax*4+a]"]
+          ],
+          "address_taken": [
+            ["0x4121a1", "0x41214f", "push a"]
+          ]
+        },
+        {
+          "name": "aggression",
+          "address": "0x4b5250",
+          "element": "int32 x 7, index = player number",
+          "where": "uninitialised data",
+          "holds": "set and never read as such; 0x41447d with q = -1 writes -1 to it as 0x4b526c[-1][p] (F33.15 .342651)",
+          "setup_writes": ["0x4115e0", "0x4117d4", "0x411cc3", "0x411d10", "0x411ee6"],
+          "other_writes": [],
+          "reads": [],
+          "address_taken": [
+            ["0x412190", "0x41214f", "push a"]
+          ]
+        },
+        {
+          "name": "worker_mask",
+          "address": "0x4b534c",
+          "element": "int32 x 7, index = player number",
+          "where": "uninitialised data",
+          "holds": "extra worker mask (F33.7); only Techademus's setup sets it, Spyder's turn also writes 0x20 or 0x4000",
+          "setup_writes": ["0x411ef1"],
+          "other_writes": [
+            ["0x411e35", "0x411d33", "mov d[ebx*4+a],imm32"],
+            ["0x411e42", "0x411d33", "mov d[ebx*4+a],imm32"]
+          ],
+          "reads": [
+            ["0x41710c", "0x4170ea", "mov eax,d[eax*4+a]"]
+          ],
+          "address_taken": [
+            ["0x4121b2", "0x41214f", "push a"]
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "player_type": 3,
+          "name": "Senator Bob",
+          "setup": "0x4115ba",
+          "end": "0x411652",
+          "research_building_cap": 2,
+          "research_list": "0x47071c",
+          "defense_level": 0,
+          "aggression": 40,
+          "worker_mask": null,
+          "minister_list": "0x4707b4",
+          "clear_slots_first": 0,
+          "opening": {
+            "random bit 0 (0x440696 & 1) = 0": "race script (0x417774)",
+            "random bit 0 = 1": {
+              "race 0-6 (player +0x2)": "own script 0x470814: 0x4b56c4 = script, 0x4b56fc = 1",
+              "any other race": "no script: 0x4b56fc = 0"
+            }
+          }
+        },
+        {
+          "player_type": 4,
+          "name": "William the Cool.",
+          "setup": "0x4117b0",
+          "end": "0x4117f7",
+          "research_building_cap": 3,
+          "research_list": null,
+          "defense_level": 0,
+          "aggression": 40,
+          "worker_mask": null,
+          "minister_list": "0x4708b0",
+          "clear_slots_first": 0,
+          "opening": "race script (0x417774)"
+        },
+        {
+          "player_type": 5,
+          "name": "Psycho Psusie",
+          "setup": "0x411c9d",
+          "end": "0x411ce6",
+          "research_building_cap": 4,
+          "research_list": null,
+          "defense_level": -1,
+          "aggression": 70,
+          "worker_mask": null,
+          "minister_list": "0x470940",
+          "clear_slots_first": 1,
+          "opening": "race script (0x417774)"
+        },
+        {
+          "player_type": 6,
+          "name": "Techademus",
+          "setup": "0x411ea8",
+          "end": "0x411f14",
+          "research_building_cap": 5,
+          "research_list": {
+            "random bit 0 (0x440696 & 1) = 0": "0x470a34",
+            "random bit 0 = 1": "0x470a78"
+          },
+          "defense_level": 1,
+          "aggression": 10,
+          "worker_mask": "0x20",
+          "minister_list": "0x470ae0",
+          "clear_slots_first": 0,
+          "opening": "race script (0x417774)"
+        },
+        {
+          "player_type": 7,
+          "name": "Spyder the Spoiler",
+          "setup": "0x411ce8",
+          "end": "0x411d33",
+          "research_building_cap": 4,
+          "research_list": "0x4709b0",
+          "defense_level": 1,
+          "aggression": 10,
+          "worker_mask": null,
+          "minister_list": "0x470a04",
+          "clear_slots_first": 0,
+          "opening": "race script (0x417774)"
+        }
+      ]
+    },
+    "ministers": {
+      "title": "Minister table: the three routines of each of the six ministers",
+      "address": "0x470b88",
+      "element": "16-byte entries of 4 dwords: +0x0 id, +0x4 score, +0x8 orders, +0xc follow_up",
+      "shape": [6, 4],
+      "index": ["minister id 0-5, taken from a weight list entry (minister_weight_lists)"],
+      "readers": [
+        [
+          "0x412e10",
+          "0x412de5",
+          "list[i].id x 16 + 0x470b88, i = 0-5 (0x412e0a, 0x412e0d)",
+          "copies +0x4, +0x8, +0xc to the minister slot i of the player (player +0x5a + 0x56 x i: +0x2 score, +0x6 orders, +0xa follow_up); slot +0x0 = i, slot +0x1 = the list's weight byte"
+        ]
+      ],
+      "spec": "Computer personalities .88396; F33.9 to F33.14 (.302473, .303941, .305243, .305974, .308430, .311612); save layout minister slot .511431",
+      "note": [
+        "The id field +0x0 is never read: the slot number written to the slot is the position in the weight list, and every list holds ids 0-5 in order.",
+        "Names are those of the Minister Stats debug dialog columns (rewrite/data/names.tsv minister)."
+      ],
+      "records": [
+        {
+          "id": 0,
+          "name": "Defense",
+          "score": "0x417f4b",
+          "orders": "0x41800c",
+          "follow_up": "0x41804c"
+        },
+        {
+          "id": 1,
+          "name": "War",
+          "score": "0x41b97b",
+          "orders": "0x41ba63",
+          "follow_up": "0x41bbb3"
+        },
+        {
+          "id": 2,
+          "name": "Gov.",
+          "score": "0x41893e",
+          "orders": "0x418a06",
+          "follow_up": "0x418a41"
+        },
+        {
+          "id": 3,
+          "name": "Commerce",
+          "score": "0x4186cc",
+          "orders": "0x41875c",
+          "follow_up": "0x41881c"
+        },
+        {
+          "id": 4,
+          "name": "Tech",
+          "score": "0x419e21",
+          "orders": "0x419eb9",
+          "follow_up": "0x419f75"
+        },
+        {
+          "id": 5,
+          "name": "Labor",
+          "score": "0x41956e",
+          "orders": "0x419696",
+          "follow_up": "0x41970e"
+        }
+      ]
+    },
+    "minister_order": {
+      "title": "Minister order: the order in which the six ministers run in each phase",
+      "address": "0x470be8",
+      "element": "int32 x 6: minister slot number",
+      "shape": [6],
+      "index": ["step 0-5 of the phase runner"],
+      "readers": [
+        [
+          "0x412f06",
+          "0x412eef",
+          "d[step x 4 + 0x470be8] x 0x56 + player +0x5a (0x412efe adds player +0x42, 0x412f10 adds 0x18)",
+          "phase 0 calls slot +0x2 (score), 1 slot +0x6 (orders), 2 slot +0xa (follow_up), each with (player, slot address); any other phase calls nothing"
+        ]
+      ],
+      "spec": "F33.6 .297342",
+      "note": ["The phase runner is called three times, with phases 0, 1 and 2 in that order, by each of the five per-turn routines (phase_calls)."],
+      "values": [0, 5, 1, 2, 3, 4],
+      "names": ["Defense", "Labor", "War", "Gov.", "Commerce", "Tech"],
+      "phase_calls": [
+        ["0x4116fa", "0x411652", "score"],
+        ["0x411755", "0x411652", "orders"],
+        ["0x411768", "0x411652", "follow_up"],
+        ["0x411a38", "0x411957", "score"],
+        ["0x411a57", "0x411957", "orders"],
+        ["0x411a6a", "0x411957", "follow_up"],
+        ["0x411c05", "0x411b81", "score"],
+        ["0x411c47", "0x411b81", "orders"],
+        ["0x411c5a", "0x411b81", "follow_up"],
+        ["0x411de3", "0x411d33", "score"],
+        ["0x411e50", "0x411d33", "orders"],
+        ["0x411e63", "0x411d33", "follow_up"],
+        ["0x411ff1", "0x411f14", "score"],
+        ["0x41204b", "0x411f14", "orders"],
+        ["0x41205e", "0x411f14", "follow_up"]
+      ]
+    },
+    "minister_weight_lists": {
+      "title": "Minister weight lists: the six ministers with their weights, per personality and situation",
+      "address": "eight lists: 0x4707b4, 0x4707e4, 0x4708b0, 0x4708e0, 0x470910, 0x470940, 0x470a04, 0x470ae0",
+      "element": "6 pairs of dwords: +0x0 minister id, +0x4 weight (only its low byte is read)",
+      "shape": [8, 6, 2],
+      "index": ["list", "slot position 0-5 = minister id (0 Defense, 1 War, 2 Gov., 3 Commerce, 4 Tech, 5 Labor)"],
+      "readers": [
+        ["0x412e0a", "0x412de5", "d[list + 8 x i]: minister id -> minister table entry", "i = 0-5"],
+        ["0x412e2c", "0x412de5", "b[list + 8 x i + 4]: weight -> slot byte +0x1", "i = 0-5"]
+      ],
+      "spec": "Personality settings table .88488; F33.5 .296520; William's turn .360058; Psusie's turn .361463; Spyder's turn .362799; Techademus's turn .363763; F33.16 Setup .364794",
+      "note": ["Every call of 0x412de5 in the exe pushes one of these eight lists (pushed_at: the push instruction, its routine, the clear argument).", "The weights of a list do not always sum to 100 (sum)."],
+      "lists": [
+        {
+          "address": "0x4707b4",
+          "personality": "Senator Bob",
+          "used": "setup; each turn while credits (player +0xc) are 1,000 or less",
+          "ids": [0, 1, 2, 3, 4, 5],
+          "weights": [20, 15, 10, 15, 20, 20],
+          "sum": 100,
+          "pushed_at": [
+            ["0x41144a", "0x411420", "push 0x4707b4; clear = 0 (called at 0x411668 in 0x411652)"],
+            ["0x4115ed", "0x4115ba", "push 0x4707b4; clear = 0"]
+          ]
+        },
+        {
+          "address": "0x4707e4",
+          "personality": "Senator Bob",
+          "used": "each turn while credits are above 1,000",
+          "ids": [0, 1, 2, 3, 4, 5],
+          "weights": [25, 5, 25, 20, 5, 20],
+          "sum": 100,
+          "pushed_at": [
+            ["0x41143b", "0x411420", "push 0x4707e4; clear = 0 (called at 0x411668 in 0x411652)"]
+          ]
+        },
+        {
+          "address": "0x4708b0",
+          "personality": "William the Cool",
+          "used": "setup; each turn while credits are 1,000 or less and the enemy mask 0x4b5330 is 0",
+          "ids": [0, 1, 2, 3, 4, 5],
+          "weights": [20, 15, 5, 25, 15, 20],
+          "sum": 100,
+          "pushed_at": [
+            ["0x4117e1", "0x4117b0", "push 0x4708b0; clear = 0"],
+            ["0x41183a", "0x4117f7", "push 0x4708b0; clear = 0 (called at 0x41196e in 0x411957)"]
+          ]
+        },
+        {
+          "address": "0x4708e0",
+          "personality": "William the Cool",
+          "used": "each turn while credits are 1,000 or less and the enemy mask is not 0",
+          "ids": [0, 1, 2, 3, 4, 5],
+          "weights": [20, 20, 0, 15, 15, 20],
+          "sum": 90,
+          "pushed_at": [
+            ["0x41182b", "0x4117f7", "push 0x4708e0; clear = 0 (called at 0x41196e in 0x411957)"]
+          ]
+        },
+        {
+          "address": "0x470910",
+          "personality": "William the Cool",
+          "used": "each turn while credits are above 1,000",
+          "ids": [0, 1, 2, 3, 4, 5],
+          "weights": [25, 0, 25, 25, 5, 20],
+          "sum": 100,
+          "pushed_at": [
+            ["0x411812", "0x4117f7", "push 0x470910; clear = 0 (called at 0x41196e in 0x411957)"]
+          ]
+        },
+        {
+          "address": "0x470940",
+          "personality": "Psycho Psusie",
+          "used": "setup only (the one call that clears the slots first)",
+          "ids": [0, 1, 2, 3, 4, 5],
+          "weights": [30, 20, 0, 15, 15, 20],
+          "sum": 100,
+          "pushed_at": [
+            ["0x411cd0", "0x411c9d", "push 0x470940; clear = 1"]
+          ]
+        },
+        {
+          "address": "0x470a04",
+          "personality": "Spyder the Spoiler",
+          "used": "setup; every turn",
+          "ids": [0, 1, 2, 3, 4, 5],
+          "weights": [15, 20, 5, 20, 20, 20],
+          "sum": 100,
+          "pushed_at": [
+            ["0x411d1d", "0x411ce8", "push 0x470a04; clear = 0"],
+            ["0x411d8b", "0x411d33", "push 0x470a04; clear = 0"]
+          ]
+        },
+        {
+          "address": "0x470ae0",
+          "personality": "Techademus",
+          "used": "setup; every turn",
+          "ids": [0, 1, 2, 3, 4, 5],
+          "weights": [15, 15, 10, 15, 25, 20],
+          "sum": 100,
+          "pushed_at": [
+            ["0x411efe", "0x411ea8", "push 0x470ae0; clear = 0"],
+            ["0x411f2c", "0x411f14", "push 0x470ae0; clear = 0"]
+          ]
+        }
+      ]
+    },
+    "research_lists": {
+      "title": "Research lists: the technologies a personality researches first, in order",
+      "address": "four lists: 0x47071c, 0x4709b0, 0x470a34, 0x470a78",
+      "element": "int32 technology numbers, ended by a 0",
+      "shape": [4, "variable"],
+      "index": ["list", "position (first researchable entry wins)"],
+      "readers": [
+        ["0x419875", "0x41983b", "d[player x 4 + 0x4b5218]: the list pointer; 0 = no list", "Tech minister's research choice (called at 0x419ef7 in the orders 0x419eb9)"],
+        ["0x419891", "0x41983b", "d[pointer], pointer += 4 until d[pointer] = 0 (0x4198b2)", "starts the first technology whose word +0x2 (0x498be6 + 40 x number) has the player's bit: 0x4197d4(player, number)"]
+      ],
+      "spec": "F33.1 .291722; F33.16 Setup .364794",
+      "note": [
+        "The pointer 0x4b5218 is set by the personality's setup (personality_setup); William the Cool and Psycho Psusie get 0. Each per-turn routine swaps in the override list for the turn (research_list_override).",
+        "end = the address after the list's 0; each list ends where the next table starts."
+      ],
+      "lists": [
+        {
+          "address": "0x47071c",
+          "personality": "Senator Bob",
+          "chosen": "setup 0x4115ba",
+          "count": 20,
+          "end": "0x470770",
+          "technologies": [1, 10, 4, 12, 2, 5, 3, 14, 9, 18, 19, 13, 24, 11, 15, 23, 31, 27, 22, 25],
+          "names": [
+            "Nuclear Fusion",
+            "Chaos Computers",
+            "Metallurgy",
+            "Hoverway",
+            "Synthetic Fertilizer",
+            "Fusion Cannon",
+            "Electronics",
+            "Energy Deflectors",
+            "Rocketry",
+            "Artificial Intelligence",
+            "Anti-Matter Rifles",
+            "Anti-Matter Containment",
+            "Cortex Scanner",
+            "Automation",
+            "Endurium Mining",
+            "Metal Replication",
+            "Anti-Matter Beams",
+            "Anti-Matter Deflectors",
+            "Orbital Surveillance",
+            "Disruptor Beams"
+          ]
+        },
+        {
+          "address": "0x4709b0",
+          "personality": "Spyder the Spoiler",
+          "chosen": "setup 0x411ce8",
+          "count": 8,
+          "end": "0x4709d4",
+          "technologies": [3, 9, 12, 10, 4, 18, 24, 29],
+          "names": ["Electronics", "Rocketry", "Hoverway", "Chaos Computers", "Metallurgy", "Artificial Intelligence", "Cortex Scanner", "Assault Armor"]
+        },
+        {
+          "address": "0x470a34",
+          "personality": "Techademus",
+          "chosen": "setup 0x411ea8, random bit 0 (0x440696 & 1) = 0",
+          "count": 16,
+          "end": "0x470a78",
+          "technologies": [1, 10, 5, 14, 3, 4, 12, 13, 19, 25, 24, 11, 15, 18, 23, 31],
+          "names": [
+            "Nuclear Fusion",
+            "Chaos Computers",
+            "Fusion Cannon",
+            "Energy Deflectors",
+            "Electronics",
+            "Metallurgy",
+            "Hoverway",
+            "Anti-Matter Containment",
+            "Anti-Matter Rifles",
+            "Disruptor Beams",
+            "Cortex Scanner",
+            "Automation",
+            "Endurium Mining",
+            "Artificial Intelligence",
+            "Metal Replication",
+            "Anti-Matter Beams"
+          ]
+        },
+        {
+          "address": "0x470a78",
+          "personality": "Techademus",
+          "chosen": "setup 0x411ea8, random bit 0 = 1",
+          "count": 9,
+          "end": "0x470aa0",
+          "technologies": [10, 3, 1, 14, 18, 24, 29, 4, 11],
+          "names": ["Chaos Computers", "Electronics", "Nuclear Fusion", "Energy Deflectors", "Artificial Intelligence", "Cortex Scanner", "Assault Armor", "Metallurgy", "Automation"]
+        }
+      ]
+    },
+    "research_list_override": {
+      "title": "Research list override: the list a personality uses for the turn while it wants Shockwave Projector",
+      "address": "0x470c00",
+      "element": "int32 technology numbers, ended by a 0",
+      "shape": [2],
+      "index": ["position (first researchable entry wins)"],
+      "readers": [
+        [
+          "0x415126",
+          "0x415084",
+          "mov eax,0x470c00: the routine returns the list's address or 0",
+          "returned when one of the player's 8 task forces has a slot word 0xfffc (task force +0x24 + 2 x slot, 16 slots; -4 = an empty slot asking for unit class 4, Sea Transport) or a unit (pointer +0x44 + 4 x slot) whose class byte +0x7 is 4, and the player's bit is not in technology 6's word +0x0 (0x498cd4: Shockwave Projector not known)"
+        ]
+      ],
+      "spec": "F33.1 .291722",
+      "note": [
+        "Each per-turn routine saves 0x4b5218[player] at its start, stores this routine's result (uses), and puts the saved pointer back at its end (personality_setup, research_list other_writes).",
+        "The list is then read like any research list (research_lists readers)."
+      ],
+      "technologies": [6, 1],
+      "names": ["Shockwave Projector", "Nuclear Fusion"],
+      "end": "0x470c0c",
+      "uses": [
+        ["0x4116d4", "0x411652", "0x4b5218[player] = result; when 0, the saved pointer (esi) is put back at once"],
+        ["0x4119ae", "0x411957", "0x4b5218[player] = result; when 0, the saved pointer (esi) is put back at once"],
+        ["0x411bdf", "0x411b81", "0x4b5218[player] = result; when 0, the saved pointer (esi) is put back at once"],
+        ["0x411dbd", "0x411d33", "0x4b5218[player] = result; when 0, the saved pointer (esi) is put back at once"],
+        ["0x411fcb", "0x411f14", "0x4b5218[player] = result; when 0, the saved pointer (esi) is put back at once"]
+      ]
+    },
+    "opening_script_operations": {
+      "title": "Opening script operations: what the runner does with each 12-byte script entry",
+      "address": "runner 0x417800, jump table 0x41783f (12 cases)",
+      "element": "script entry = 12 signed bytes: b0 operation, b1-b9 arguments, b10-b11 never read",
+      "shape": [12],
+      "index": ["operation 0-11 (b0; a value outside 0-11 ends the script like 11: unsigned compare at 0x41782f)"],
+      "readers": [
+        ["0x417825", "0x417800", "esi = d[player x 4 + 0x4b56c4]: the current entry", "while 0x4b56fc[player] is not 0 and no end of turn was met"],
+        ["0x41782c", "0x417800", "movsx eax,b[esi]; jmp d[eax x 4 + 0x41783f]", "the operation"],
+        ["0x417c17", "0x417800", "add d[player x 4 + 0x4b56c4],0xc", "next entry, only while the script is still running (0x4b56fc not 0)"]
+      ],
+      "spec": "F33.16 Opening script runner .366860",
+      "note": [
+        "The argument bytes of each operation were taken from the instructions of its case (argument_bytes) and every script entry was checked to have 0 in the bytes its operation does not read.",
+        "The runner is called once a turn by each of the five per-turn routines (calls).",
+        "state: the three per-player arrays of a running script (uninitialised data), with every instruction that holds their address."
+      ],
+      "operations": [
+        {
+          "op": 0,
+          "does": "start a building",
+          "case": "0x41786f",
+          "argument_bytes": [1, 2, 3],
+          "arguments": "b1 building type, b2 minister, b3 purpose for the site finder 0x4176bd"
+        },
+        {
+          "op": 1,
+          "does": "add workers",
+          "case": "0x4178dd",
+          "argument_bytes": [1, 2],
+          "arguments": "b1 building type, b2 number of workers"
+        },
+        {
+          "op": 2,
+          "does": "set production bars",
+          "case": "0x4179af",
+          "argument_bytes": [1, 2, 3],
+          "arguments": "b1 building type, then up to four pairs (bar code, value) in b2-b9, ended by a bar code of 0 (read as b[esi+edi+2], b[esi+edi+3], edi = 0, 2, 4, 6)"
+        },
+        {
+          "op": 3,
+          "does": "queue a unit",
+          "case": "0x417a66",
+          "argument_bytes": [1, 2],
+          "arguments": "b1 building type, b2 unit type"
+        },
+        {
+          "op": 4,
+          "does": "Expand task force",
+          "case": "0x417ab9",
+          "argument_bytes": [2, 3],
+          "arguments": "b2 purpose code, b3 lowest score (0x41bc04(player, 1, b2, b3))"
+        },
+        {
+          "op": 5,
+          "does": "new task force",
+          "case": "0x417ae1",
+          "argument_bytes": [2],
+          "arguments": "b2 task-force kind (0x41cec4(player, -1, -1, 0, b2, 100))"
+        },
+        {
+          "op": 6,
+          "does": "start research",
+          "case": "0x417b0a",
+          "argument_bytes": [2],
+          "arguments": "b2 technology"
+        },
+        {
+          "op": 7,
+          "does": "set the tax level",
+          "case": "0x417b1a",
+          "argument_bytes": [2],
+          "arguments": "b2 tax level"
+        },
+        {
+          "op": 8,
+          "does": "Skirineen trade",
+          "case": "0x417b2a",
+          "argument_bytes": [2, 3],
+          "arguments": "b2 resource, b3 amount: 0 or more buys, negative sells"
+        },
+        {
+          "op": 9,
+          "does": "buy a mercenary",
+          "case": "0x417bc4",
+          "argument_bytes": [2],
+          "arguments": "b2 mercenary"
+        },
+        {
+          "op": 10,
+          "does": "end of turn",
+          "case": "0x417bfb",
+          "argument_bytes": [],
+          "arguments": "none"
+        },
+        {
+          "op": 11,
+          "does": "end of script",
+          "case": "0x417c04",
+          "argument_bytes": [],
+          "arguments": "none"
+        }
+      ],
+      "calls": [
+        ["0x41167f", "0x411652"],
+        ["0x41198e", "0x411957"],
+        ["0x411ba3", "0x411b81"],
+        ["0x411da8", "0x411d33"],
+        ["0x411f52", "0x411f14"]
+      ],
+      "state": [
+        {
+          "name": "script_pointer",
+          "address": "0x4b56c4",
+          "element": "int32 x 7, index = player number",
+          "holds": "address of the player's current script entry",
+          "writes": [
+            ["0x411637", "0x4115ba", "mov d[ebx*4+a],imm32"],
+            ["0x4177e9", "0x417774", "mov d[ebx*4+a],eax"],
+            ["0x417c17", "0x417800", "add d[ebx*4+a],imm8"]
+          ],
+          "reads": [
+            ["0x417825", "0x417800", "mov esi,d[ebx*4+a]"]
+          ],
+          "address_taken": []
+        },
+        {
+          "name": "script_index",
+          "address": "0x4b56e0",
+          "element": "int32 x 7, index = player number",
+          "holds": "index of the race script chosen (0-11)",
+          "writes": [
+            ["0x4177d4", "0x417774", "mov d[ebx*4+a],eax"]
+          ],
+          "reads": [
+            ["0x4177db", "0x417774", "mov eax,d[ebx*4+a]"]
+          ],
+          "address_taken": []
+        },
+        {
+          "name": "script_running",
+          "address": "0x4b56fc",
+          "element": "int32 x 7, index = player number",
+          "holds": "1 while the player's opening script runs; not saved: the load clears it (0x4381ed)",
+          "writes": [
+            ["0x41162c", "0x4115ba", "mov d[ebx*4+a],imm32"],
+            ["0x411646", "0x4115ba", "mov d[ebx*4+a],eax"],
+            ["0x41779e", "0x417774", "mov d[ebx*4+a],imm32"],
+            ["0x4177f4", "0x417774", "mov d[ebx*4+a],eax"],
+            ["0x4178c3", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x4178d1", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x417995", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x4179a3", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x417a08", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x417a5a", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x417a9f", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x417aad", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x417ad5", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x417afe", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x417b7a", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x417bbb", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x417bf2", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x417c06", "0x417800", "mov d[ebx*4+a],eax"],
+            ["0x438286", "0x43817a", "mov d[edi*4+a],eax"]
+          ],
+          "reads": [
+            ["0x413d0a", "0x413bae", "cmp d[eax*4+a],imm8"],
+            ["0x413d5c", "0x413bae", "cmp d[eax*4+a],imm8"],
+            ["0x413da1", "0x413bae", "cmp d[eax*4+a],imm8"],
+            ["0x417a36", "0x417800", "cmp d[ebx*4+a],imm8"],
+            ["0x417c0d", "0x417800", "cmp d[ebx*4+a],imm8"],
+            ["0x417c27", "0x417800", "cmp d[ebx*4+a],imm8"],
+            ["0x417c3b", "0x417800", "cmp d[ebx*4+a],imm8"],
+            ["0x417c4b", "0x417800", "mov eax,d[ebx*4+a]"]
+          ],
+          "address_taken": [
+            ["0x4381ed", "0x43817a", "push a"]
+          ]
+        }
+      ]
+    },
+    "bob_opening_script": {
+      "title": "Senator Bob's own opening script",
+      "address": "0x470814",
+      "element": "12-byte entries (opening_script_operations), ended by an entry with operation 11",
+      "shape": [13, 12],
+      "index": ["entry"],
+      "readers": [
+        ["0x411637", "0x4115ba", "mov d[player x 4 + 0x4b56c4],0x470814", "Senator Bob's setup, when random bit 0 is 1 and the race is 0-6 (personality_setup); then read entry by entry by the runner 0x417800"]
+      ],
+      "spec": "F33.16 Senator Bob's own opening script .369182; choice .365891",
+      "note": ["rows: [entry address, the 12 bytes, what the entry does]."],
+      "entries": 13,
+      "turns": 3,
+      "end": "0x4708b0",
+      "rows": [
+        ["0x470814", [4, 0, 3, 20, 0, 0, 0, 0, 0, 0, 0, 0], "Expand task force of the War minister, purpose 3 (mine for iron), lowest score 20"],
+        ["0x470820", [0, 28, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "start building 28 Laser Defense for minister 0 Defense, purpose 1"],
+        ["0x47082c", [0, 1, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 1 Housing for minister 5 Labor, purpose 0"],
+        ["0x470838", [0, 4, 5, 12, 0, 0, 0, 0, 0, 0, 0, 0], "start building 4 Farm for minister 5 Labor, purpose 12 (food)"],
+        ["0x470844", [0, 10, 5, 12, 0, 0, 0, 0, 0, 0, 0, 0], "start building 10 Nuclear Plant for minister 5 Labor, purpose 12"],
+        ["0x470850", [1, 10, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 10 Nuclear Plant"],
+        ["0x47085c", [7, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "set the tax level to 3"],
+        ["0x470868", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+        ["0x470874", [0, 7, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0], "start building 7 Surface Mine for minister 3 Commerce, purpose 3 (iron)"],
+        ["0x470880", [1, 7, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 2 workers to the first building 7 Surface Mine"],
+        ["0x47088c", [1, 28, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 28 Laser Defense"],
+        ["0x470898", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+        ["0x4708a4", [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of script"]
+      ]
+    },
+    "race_script_addresses": {
+      "title": "Race opening scripts: the 12 script addresses",
+      "address": "0x476704",
+      "element": "uint32 x 12: address of a script's first entry",
+      "shape": [12],
+      "index": ["script index 0-11 (a value of the choice table, kept in 0x4b56e0[player])"],
+      "readers": [
+        ["0x4177e2", "0x417774", "d[index x 4 + 0x476704] -> 0x4b56c4[player]", "the race script choice, called by the five setups (calls)"]
+      ],
+      "spec": "F33.16 Opening script choice .365891; Race opening scripts .371133",
+      "note": ["The scripts lie one after another from 0x475aa4; the last entry of the last script is 0x4766f8 and the table follows it."],
+      "values": ["0x475aa4", "0x475b4c", "0x475bf4", "0x475d5c", "0x475e10", "0x475f18", "0x475f90", "0x4760c8", "0x476230", "0x47638c", "0x4764e8", "0x4765cc"],
+      "calls": [
+        ["0x411602", "0x4115ba"],
+        ["0x4117ed", "0x4117b0"],
+        ["0x411cdc", "0x411c9d"],
+        ["0x411d29", "0x411ce8"],
+        ["0x411f0a", "0x411ea8"]
+      ]
+    },
+    "race_script_choice": {
+      "title": "Race opening script choice: 12 script indexes per race",
+      "address": "0x476734",
+      "element": "int32, 12 per race",
+      "shape": [9, 12],
+      "index": ["race 0-6 (player +0x2); rows 7 and 8 lie in the table's block but cannot be reached", "random number % 12 (0x4177a9 call 0x440696, 0x4177b5 div)"],
+      "readers": [
+        ["0x4177ca", "0x417774", "lea eax,[race x 48 + 0x476734]; 0x4177d1 mov eax,d[eax + 4 x (random % 12)]", "only for a race of 0-6 (0x417781 jl, 0x417799 cmp 7, jge): otherwise 0x4b56fc[player] = 0 and no script runs"]
+      ],
+      "spec": "F33.16 Opening script choice .365891",
+      "note": [
+        "Rows 7 and 8 (0x476884, 0x4768b4) repeat the Human row and the Cyth row; the code never indexes them, because the race is held to 0-6 and nothing in the exe (code or data) holds an address in 0x476735-0x4768e3 (scanned).",
+        "rows: one per row of the table, in address order; race: the race number the row is read for (its address is 0x476734 + 48 x race), 7 and 8 for the two rows no race reaches; race_name: its name (rewrite/data/names.tsv race), null for rows 7 and 8; script_indexes: the 12 entries."
+      ],
+      "rows": [
+        {
+          "race": 0,
+          "race_name": "ChCh-t",
+          "address": "0x476734",
+          "script_indexes": [1, 1, 3, 3, 4, 4, 1, 3, 4, 1, 10, 10]
+        },
+        {
+          "race": 1,
+          "race_name": "Cyth",
+          "address": "0x476764",
+          "script_indexes": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 11, 11]
+        },
+        {
+          "race": 2,
+          "race_name": "Human",
+          "address": "0x476794",
+          "script_indexes": [0, 1, 2, 3, 4, 1, 6, 7, 8, 9, 10, 10]
+        },
+        {
+          "race": 3,
+          "race_name": "Maug",
+          "address": "0x4767c4",
+          "script_indexes": [0, 1, 2, 3, 4, 1, 6, 7, 8, 9, 10, 10]
+        },
+        {
+          "race": 4,
+          "race_name": "Re'Lu",
+          "address": "0x4767f4",
+          "script_indexes": [0, 1, 2, 3, 4, 1, 6, 7, 8, 9, 10, 10]
+        },
+        {
+          "race": 5,
+          "race_name": "Tarth",
+          "address": "0x476824",
+          "script_indexes": [0, 1, 2, 3, 4, 1, 6, 7, 8, 9, 10, 10]
+        },
+        {
+          "race": 6,
+          "race_name": "Uva Mosk",
+          "address": "0x476854",
+          "script_indexes": [0, 1, 2, 3, 4, 1, 6, 7, 8, 9, 10, 10]
+        },
+        {
+          "race": 7,
+          "race_name": null,
+          "address": "0x476884",
+          "script_indexes": [0, 1, 2, 3, 4, 1, 6, 7, 8, 9, 10, 10]
+        },
+        {
+          "race": 8,
+          "race_name": null,
+          "address": "0x4768b4",
+          "script_indexes": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 11, 11]
+        }
+      ]
+    },
+    "race_opening_scripts": {
+      "title": "Race opening scripts 0-11",
+      "address": "0x475aa4 to 0x4766f8 (264 entries)",
+      "element": "12-byte entries (opening_script_operations), each script ended by an entry with operation 11",
+      "shape": [12, "variable", 12],
+      "index": ["script index 0-11", "entry"],
+      "readers": [
+        ["0x417825", "0x417800", "esi = d[player x 4 + 0x4b56c4], stepped by 12", "the runner; the pointer is set from the address table by 0x417774"]
+      ],
+      "spec": "F33.16 Race opening scripts .371133, scripts 0-11 .371897 to .375268, .375596",
+      "note": ["rows: [entry address, the 12 bytes, what the entry does]. chosen: how many of a race's 12 choice entries name the script."],
+      "scripts": [
+        {
+          "index": 0,
+          "address": "0x475aa4",
+          "entries": 14,
+          "last_entry": "0x475b40",
+          "end": "0x475b4c",
+          "turns": 4,
+          "rows": [
+            ["0x475aa4", [0, 17, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0], "start building 17 University for minister 4 Tech, purpose 5"],
+            ["0x475ab0", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x475abc", [4, 0, 4, 20, 0, 0, 0, 0, 0, 0, 0, 0], "Expand task force of the War minister, purpose 4 (Nuclear Plant for energy), lowest score 20"],
+            ["0x475ac8", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475ad4", [0, 10, 3, 15, 0, 0, 0, 0, 0, 0, 0, 0], "start building 10 Nuclear Plant for minister 3 Commerce, purpose 15"],
+            ["0x475ae0", [2, 17, 5, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 17 University: bar 5 research = 100; its other bars 0"],
+            ["0x475aec", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x475af8", [6, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start researching technology 2 Synthetic Fertilizer"],
+            ["0x475b04", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475b10", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x475b1c", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475b28", [0, 5, 5, 12, 0, 0, 0, 0, 0, 0, 0, 0], "start building 5 Hydroponic Farm for minister 5 Labor, purpose 12 (food)"],
+            ["0x475b34", [1, 5, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 5 Hydroponic Farm"],
+            ["0x475b40", [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of script"]
+          ],
+          "chosen": {
+            "Human": "1 in 12",
+            "Maug": "1 in 12",
+            "Re'Lu": "1 in 12",
+            "Tarth": "1 in 12",
+            "Uva Mosk": "1 in 12"
+          }
+        },
+        {
+          "index": 1,
+          "address": "0x475b4c",
+          "entries": 14,
+          "last_entry": "0x475be8",
+          "end": "0x475bf4",
+          "turns": 5,
+          "rows": [
+            ["0x475b4c", [0, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 3 Luxury Housing for minister 5 Labor, purpose 0"],
+            ["0x475b58", [1, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 3 Luxury Housing"],
+            ["0x475b64", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475b70", [0, 4, 5, 12, 0, 0, 0, 0, 0, 0, 0, 0], "start building 4 Farm for minister 5 Labor, purpose 12 (food)"],
+            ["0x475b7c", [1, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 4 Farm"],
+            ["0x475b88", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475b94", [0, 17, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0], "start building 17 University for minister 4 Tech, purpose 5"],
+            ["0x475ba0", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x475bac", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475bb8", [4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Expand task force of the War minister, purpose 0 (housing), lowest score 0"],
+            ["0x475bc4", [0, 10, 3, 15, 0, 0, 0, 0, 0, 0, 0, 0], "start building 10 Nuclear Plant for minister 3 Commerce, purpose 15"],
+            ["0x475bd0", [1, 10, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 10 Nuclear Plant"],
+            ["0x475bdc", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475be8", [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of script"]
+          ],
+          "chosen": {
+            "ChCh-t": "4 in 12",
+            "Human": "2 in 12",
+            "Maug": "2 in 12",
+            "Re'Lu": "2 in 12",
+            "Tarth": "2 in 12",
+            "Uva Mosk": "2 in 12"
+          }
+        },
+        {
+          "index": 2,
+          "address": "0x475bf4",
+          "entries": 30,
+          "last_entry": "0x475d50",
+          "end": "0x475d5c",
+          "turns": 10,
+          "rows": [
+            ["0x475bf4", [7, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "set the tax level to 3"],
+            ["0x475c00", [2, 33, 14, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 33 City Center: bar 14 trade = 100; its other bars 0"],
+            ["0x475c0c", [0, 17, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0], "start building 17 University for minister 4 Tech, purpose 5"],
+            ["0x475c18", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x475c24", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475c30", [2, 17, 5, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 17 University: bar 5 research = 100; its other bars 0"],
+            ["0x475c3c", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x475c48", [6, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start researching technology 1 Nuclear Fusion"],
+            ["0x475c54", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475c60", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x475c6c", [4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Expand task force of the War minister, purpose 4 (Nuclear Plant for energy), lowest score 0"],
+            ["0x475c78", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475c84", [0, 10, 3, 15, 0, 0, 0, 0, 0, 0, 0, 0], "start building 10 Nuclear Plant for minister 3 Commerce, purpose 15"],
+            ["0x475c90", [1, 10, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 10 Nuclear Plant"],
+            ["0x475c9c", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475ca8", [7, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], "set the tax level to 2"],
+            ["0x475cb4", [2, 10, 17, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 10 Nuclear Plant: bar 17 upgrade = 100; its other bars 0"],
+            ["0x475cc0", [1, 10, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 10 Nuclear Plant"],
+            ["0x475ccc", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475cd8", [1, 10, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 10 Nuclear Plant"],
+            ["0x475ce4", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475cf0", [1, 10, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 10 Nuclear Plant"],
+            ["0x475cfc", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475d08", [1, 10, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 10 Nuclear Plant"],
+            ["0x475d14", [0, 17, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0], "start building 17 University for minister 4 Tech, purpose 5"],
+            ["0x475d20", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475d2c", [0, 4, 5, 12, 0, 0, 0, 0, 0, 0, 0, 0], "start building 4 Farm for minister 5 Labor, purpose 12 (food)"],
+            ["0x475d38", [1, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 4 Farm"],
+            ["0x475d44", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475d50", [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of script"]
+          ],
+          "chosen": {
+            "Human": "1 in 12",
+            "Maug": "1 in 12",
+            "Re'Lu": "1 in 12",
+            "Tarth": "1 in 12",
+            "Uva Mosk": "1 in 12"
+          }
+        },
+        {
+          "index": 3,
+          "address": "0x475d5c",
+          "entries": 15,
+          "last_entry": "0x475e04",
+          "end": "0x475e10",
+          "turns": 5,
+          "rows": [
+            ["0x475d5c", [2, 33, 14, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 33 City Center: bar 14 trade = 100; its other bars 0"],
+            ["0x475d68", [0, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 3 Luxury Housing for minister 5 Labor, purpose 0"],
+            ["0x475d74", [1, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 3 Luxury Housing"],
+            ["0x475d80", [4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Expand task force of the War minister, purpose 0 (housing), lowest score 0"],
+            ["0x475d8c", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475d98", [0, 25, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 25 Airport for minister 1 War, purpose 0"],
+            ["0x475da4", [1, 25, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 25 Airport"],
+            ["0x475db0", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475dbc", [1, 25, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 25 Airport"],
+            ["0x475dc8", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475dd4", [2, 25, 14, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 25 Airport: bar 14 trade = 100; its other bars 0"],
+            ["0x475de0", [0, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 4 Farm for minister 5 Labor, purpose 0 (food)"],
+            ["0x475dec", [1, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 4 Farm"],
+            ["0x475df8", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475e04", [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of script"]
+          ],
+          "chosen": {
+            "ChCh-t": "3 in 12",
+            "Human": "1 in 12",
+            "Maug": "1 in 12",
+            "Re'Lu": "1 in 12",
+            "Tarth": "1 in 12",
+            "Uva Mosk": "1 in 12"
+          }
+        },
+        {
+          "index": 4,
+          "address": "0x475e10",
+          "entries": 22,
+          "last_entry": "0x475f0c",
+          "end": "0x475f18",
+          "turns": 7,
+          "rows": [
+            ["0x475e10", [2, 33, 14, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 33 City Center: bar 14 trade = 100; its other bars 0"],
+            ["0x475e1c", [7, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "set the tax level to 3"],
+            ["0x475e28", [0, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 3 Luxury Housing for minister 5 Labor, purpose 0"],
+            ["0x475e34", [1, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 3 Luxury Housing"],
+            ["0x475e40", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475e4c", [0, 13, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 13 Factory for minister 1 War, purpose 0"],
+            ["0x475e58", [1, 13, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 13 Factory"],
+            ["0x475e64", [4, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Expand task force of the War minister, purpose 3 (mine for iron), lowest score 0"],
+            ["0x475e70", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475e7c", [3, 13, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], "queue unit 5 Laser Cannon at the first finished building 13 Factory"],
+            ["0x475e88", [1, 13, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 13 Factory"],
+            ["0x475e94", [2, 13, 11, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 13 Factory: bar 11 units = 100; its other bars 0"],
+            ["0x475ea0", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475eac", [1, 13, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 13 Factory"],
+            ["0x475eb8", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475ec4", [7, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], "set the tax level to 2"],
+            ["0x475ed0", [1, 13, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 13 Factory"],
+            ["0x475edc", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475ee8", [0, 7, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0], "start building 7 Surface Mine for minister 3 Commerce, purpose 3 (iron)"],
+            ["0x475ef4", [1, 7, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 7 Surface Mine"],
+            ["0x475f00", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475f0c", [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of script"]
+          ],
+          "chosen": {
+            "ChCh-t": "3 in 12",
+            "Human": "1 in 12",
+            "Maug": "1 in 12",
+            "Re'Lu": "1 in 12",
+            "Tarth": "1 in 12",
+            "Uva Mosk": "1 in 12"
+          }
+        },
+        {
+          "index": 5,
+          "address": "0x475f18",
+          "entries": 10,
+          "last_entry": "0x475f84",
+          "end": "0x475f90",
+          "turns": 3,
+          "rows": [
+            ["0x475f18", [2, 33, 14, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 33 City Center: bar 14 trade = 100; its other bars 0"],
+            ["0x475f24", [0, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 3 Luxury Housing for minister 5 Labor, purpose 0"],
+            ["0x475f30", [1, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 3 workers to the first building 3 Luxury Housing"],
+            ["0x475f3c", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475f48", [1, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 3 Luxury Housing"],
+            ["0x475f54", [0, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 3 Luxury Housing for minister 5 Labor, purpose 0"],
+            ["0x475f60", [0, 2, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 2 Apartment Complex for minister 5 Labor, purpose 0"],
+            ["0x475f6c", [1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 2 workers to the first building 2 Apartment Complex"],
+            ["0x475f78", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475f84", [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of script"]
+          ],
+          "chosen": {
+            "Cyth": "10 in 12"
+          }
+        },
+        {
+          "index": 6,
+          "address": "0x475f90",
+          "entries": 26,
+          "last_entry": "0x4760bc",
+          "end": "0x4760c8",
+          "turns": 9,
+          "rows": [
+            ["0x475f90", [2, 33, 14, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 33 City Center: bar 14 trade = 100; its other bars 0"],
+            ["0x475f9c", [0, 17, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0], "start building 17 University for minister 4 Tech, purpose 5"],
+            ["0x475fa8", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x475fb4", [4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Expand task force of the War minister, purpose 4 (Nuclear Plant for energy), lowest score 0"],
+            ["0x475fc0", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x475fcc", [0, 10, 3, 15, 0, 0, 0, 0, 0, 0, 0, 0], "start building 10 Nuclear Plant for minister 3 Commerce, purpose 15"],
+            ["0x475fd8", [0, 4, 5, 12, 0, 0, 0, 0, 0, 0, 0, 0], "start building 4 Farm for minister 5 Labor, purpose 12 (food)"],
+            ["0x475fe4", [2, 17, 5, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 17 University: bar 5 research = 100; its other bars 0"],
+            ["0x475ff0", [6, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start researching technology 3 Electronics"],
+            ["0x475ffc", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x476008", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476014", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x476020", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x47602c", [6, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start researching technology 9 Rocketry"],
+            ["0x476038", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x476044", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476050", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x47605c", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476068", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x476074", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476080", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x47608c", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476098", [0, 31, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 31 Missile Base for minister 1 War, purpose 0"],
+            ["0x4760a4", [1, 31, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 31 Missile Base"],
+            ["0x4760b0", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x4760bc", [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of script"]
+          ],
+          "chosen": {
+            "Human": "1 in 12",
+            "Maug": "1 in 12",
+            "Re'Lu": "1 in 12",
+            "Tarth": "1 in 12",
+            "Uva Mosk": "1 in 12"
+          }
+        },
+        {
+          "index": 7,
+          "address": "0x4760c8",
+          "entries": 30,
+          "last_entry": "0x476224",
+          "end": "0x476230",
+          "turns": 8,
+          "rows": [
+            ["0x4760c8", [2, 33, 14, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 33 City Center: bar 14 trade = 100; its other bars 0"],
+            ["0x4760d4", [0, 17, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0], "start building 17 University for minister 4 Tech, purpose 5"],
+            ["0x4760e0", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x4760ec", [4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Expand task force of the War minister, purpose 4 (Nuclear Plant for energy), lowest score 0"],
+            ["0x4760f8", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476104", [2, 17, 5, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 17 University: bar 5 research = 100; its other bars 0"],
+            ["0x476110", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x47611c", [6, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start researching technology 1 Nuclear Fusion"],
+            ["0x476128", [0, 10, 3, 15, 0, 0, 0, 0, 0, 0, 0, 0], "start building 10 Nuclear Plant for minister 3 Commerce, purpose 15"],
+            ["0x476134", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x476140", [0, 13, 1, 11, 0, 0, 0, 0, 0, 0, 0, 0], "start building 13 Factory for minister 1 War, purpose 11"],
+            ["0x47614c", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476158", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x476164", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x476170", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x47617c", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x476188", [2, 10, 17, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 10 Nuclear Plant: bar 17 upgrade = 100; its other bars 0"],
+            ["0x476194", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x4761a0", [6, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start researching technology 5 Fusion Cannon"],
+            ["0x4761ac", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x4761b8", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x4761c4", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x4761d0", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x4761dc", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x4761e8", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x4761f4", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476200", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x47620c", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x476218", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476224", [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of script"]
+          ],
+          "chosen": {
+            "Human": "1 in 12",
+            "Maug": "1 in 12",
+            "Re'Lu": "1 in 12",
+            "Tarth": "1 in 12",
+            "Uva Mosk": "1 in 12"
+          }
+        },
+        {
+          "index": 8,
+          "address": "0x476230",
+          "entries": 29,
+          "last_entry": "0x476380",
+          "end": "0x47638c",
+          "turns": 8,
+          "rows": [
+            ["0x476230", [2, 33, 14, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 33 City Center: bar 14 trade = 100; its other bars 0"],
+            ["0x47623c", [0, 17, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0], "start building 17 University for minister 4 Tech, purpose 5"],
+            ["0x476248", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x476254", [4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Expand task force of the War minister, purpose 4 (Nuclear Plant for energy), lowest score 0"],
+            ["0x476260", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x47626c", [2, 17, 5, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 17 University: bar 5 research = 100; its other bars 0"],
+            ["0x476278", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x476284", [6, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start researching technology 3 Electronics"],
+            ["0x476290", [0, 10, 3, 15, 0, 0, 0, 0, 0, 0, 0, 0], "start building 10 Nuclear Plant for minister 3 Commerce, purpose 15"],
+            ["0x47629c", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x4762a8", [0, 13, 1, 11, 0, 0, 0, 0, 0, 0, 0, 0], "start building 13 Factory for minister 1 War, purpose 11"],
+            ["0x4762b4", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x4762c0", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x4762cc", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x4762d8", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x4762e4", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x4762f0", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x4762fc", [6, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start researching technology 8 Surface to Air Missiles"],
+            ["0x476308", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476314", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x476320", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x47632c", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476338", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x476344", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x476350", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x47635c", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x476368", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x476374", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476380", [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of script"]
+          ],
+          "chosen": {
+            "Human": "1 in 12",
+            "Maug": "1 in 12",
+            "Re'Lu": "1 in 12",
+            "Tarth": "1 in 12",
+            "Uva Mosk": "1 in 12"
+          }
+        },
+        {
+          "index": 9,
+          "address": "0x47638c",
+          "entries": 29,
+          "last_entry": "0x4764dc",
+          "end": "0x4764e8",
+          "turns": 8,
+          "rows": [
+            ["0x47638c", [2, 33, 14, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 33 City Center: bar 14 trade = 100; its other bars 0"],
+            ["0x476398", [0, 17, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0], "start building 17 University for minister 4 Tech, purpose 5"],
+            ["0x4763a4", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x4763b0", [4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Expand task force of the War minister, purpose 4 (Nuclear Plant for energy), lowest score 0"],
+            ["0x4763bc", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x4763c8", [2, 17, 5, 100, 0, 0, 0, 0, 0, 0, 0, 0], "set the bars of the first building 17 University: bar 5 research = 100; its other bars 0"],
+            ["0x4763d4", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x4763e0", [6, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start researching technology 4 Metallurgy"],
+            ["0x4763ec", [0, 10, 3, 15, 0, 0, 0, 0, 0, 0, 0, 0], "start building 10 Nuclear Plant for minister 3 Commerce, purpose 15"],
+            ["0x4763f8", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x476404", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476410", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x47641c", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x476428", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476434", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x476440", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x47644c", [6, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start researching technology 11 Automation"],
+            ["0x476458", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476464", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x476470", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x47647c", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476488", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x476494", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x4764a0", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x4764ac", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x4764b8", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x4764c4", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x4764d0", [0, 14, 1, 11, 0, 0, 0, 0, 0, 0, 0, 0], "start building 14 Automated Factory for minister 1 War, purpose 11"],
+            ["0x4764dc", [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of script"]
+          ],
+          "chosen": {
+            "Human": "1 in 12",
+            "Maug": "1 in 12",
+            "Re'Lu": "1 in 12",
+            "Tarth": "1 in 12",
+            "Uva Mosk": "1 in 12"
+          }
+        },
+        {
+          "index": 10,
+          "address": "0x4764e8",
+          "entries": 19,
+          "last_entry": "0x4765c0",
+          "end": "0x4765cc",
+          "turns": 6,
+          "rows": [
+            ["0x4764e8", [0, 1, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 1 Housing for minister 5 Labor, purpose 0"],
+            ["0x4764f4", [0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 28 Laser Defense for minister 0 Defense, purpose 0"],
+            ["0x476500", [1, 28, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 28 Laser Defense"],
+            ["0x47650c", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476518", [0, 13, 1, 11, 0, 0, 0, 0, 0, 0, 0, 0], "start building 13 Factory for minister 1 War, purpose 11"],
+            ["0x476524", [1, 13, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 13 Factory"],
+            ["0x476530", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x47653c", [0, 17, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0], "start building 17 University for minister 4 Tech, purpose 5"],
+            ["0x476548", [1, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 17 University"],
+            ["0x476554", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476560", [0, 10, 3, 15, 0, 0, 0, 0, 0, 0, 0, 0], "start building 10 Nuclear Plant for minister 3 Commerce, purpose 15"],
+            ["0x47656c", [1, 10, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 10 Nuclear Plant"],
+            ["0x476578", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476584", [0, 4, 5, 12, 0, 0, 0, 0, 0, 0, 0, 0], "start building 4 Farm for minister 5 Labor, purpose 12 (food)"],
+            ["0x476590", [1, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 4 workers to the first building 4 Farm"],
+            ["0x47659c", [4, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Expand task force of the War minister, purpose 3 (mine for iron), lowest score 0"],
+            ["0x4765a8", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x4765b4", [0, 7, 3, 11, 0, 0, 0, 0, 0, 0, 0, 0], "start building 7 Surface Mine for minister 3 Commerce, purpose 11 (iron)"],
+            ["0x4765c0", [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of script"]
+          ],
+          "chosen": {
+            "ChCh-t": "2 in 12",
+            "Human": "2 in 12",
+            "Maug": "2 in 12",
+            "Re'Lu": "2 in 12",
+            "Tarth": "2 in 12",
+            "Uva Mosk": "2 in 12"
+          }
+        },
+        {
+          "index": 11,
+          "address": "0x4765cc",
+          "entries": 26,
+          "last_entry": "0x4766f8",
+          "end": "0x476704",
+          "turns": 7,
+          "rows": [
+            ["0x4765cc", [7, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], "set the tax level to 5"],
+            ["0x4765d8", [0, 1, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 1 Housing for minister 5 Labor, purpose 0"],
+            ["0x4765e4", [0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "start building 28 Laser Defense for minister 0 Defense, purpose 0"],
+            ["0x4765f0", [1, 28, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 3 workers to the first building 28 Laser Defense"],
+            ["0x4765fc", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476608", [1, 28, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 28 Laser Defense"],
+            ["0x476614", [0, 13, 1, 11, 0, 0, 0, 0, 0, 0, 0, 0], "start building 13 Factory for minister 1 War, purpose 11"],
+            ["0x476620", [1, 13, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 2 workers to the first building 13 Factory"],
+            ["0x47662c", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476638", [1, 13, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 2 workers to the first building 13 Factory"],
+            ["0x476644", [0, 17, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0], "start building 17 University for minister 4 Tech, purpose 5"],
+            ["0x476650", [1, 17, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 17 University"],
+            ["0x47665c", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476668", [1, 17, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 3 workers to the first building 17 University"],
+            ["0x476674", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x476680", [0, 10, 3, 15, 0, 0, 0, 0, 0, 0, 0, 0], "start building 10 Nuclear Plant for minister 3 Commerce, purpose 15"],
+            ["0x47668c", [1, 10, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 3 workers to the first building 10 Nuclear Plant"],
+            ["0x476698", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x4766a4", [1, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 1 workers to the first building 10 Nuclear Plant"],
+            ["0x4766b0", [0, 4, 5, 12, 0, 0, 0, 0, 0, 0, 0, 0], "start building 4 Farm for minister 5 Labor, purpose 12 (food)"],
+            ["0x4766bc", [1, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 2 workers to the first building 4 Farm"],
+            ["0x4766c8", [4, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Expand task force of the War minister, purpose 3 (mine for iron), lowest score 0"],
+            ["0x4766d4", [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of turn"],
+            ["0x4766e0", [1, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], "add 2 workers to the first building 4 Farm"],
+            ["0x4766ec", [0, 7, 3, 11, 0, 0, 0, 0, 0, 0, 0, 0], "start building 7 Surface Mine for minister 3 Commerce, purpose 11 (iron)"],
+            ["0x4766f8", [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "end of script"]
+          ],
+          "chosen": {
+            "Cyth": "2 in 12"
+          }
+        }
+      ]
+    },
+    "build_up_lists": {
+      "title": "Build-up lists: the buildings, units and task forces a personality brings itself up to, in order",
+      "address": "seven lists: 0x470770, 0x47079c, 0x470970, 0x470994, 0x4709d4, 0x470aa0, 0x470acc",
+      "element": "4-byte steps of signed bytes: +0x0 kind, +0x1 type (building type, unit type or task-force kind), +0x2 minister (building steps only), +0x3 count",
+      "shape": [7, "variable", 4],
+      "index": ["list", "step, in the order run"],
+      "kinds": {
+        "0": "end",
+        "2": "building",
+        "3": "unit",
+        "4": "task force",
+        "5": "skip"
+      },
+      "readers": [
+        ["0x4163e1", "0x4163b4", "b[entry]: kind; entry += 4 (0x416697) until the kind is 0 (0x41669e)", "2 building, 3 unit, 4 task force, 5 skip; any other kind returns 0 (0x416693); a list address of 0 runs nothing (0x41669a)"],
+        [
+          "0x416404, 0x416445, 0x4164ef, 0x41650c, 0x416517, 0x41652e, 0x416539, 0x416553, 0x41656e, 0x41657a, 0x41658c, 0x416597, 0x4165ae, 0x4165b9, 0x4165cb, 0x4165ed, 0x41661a, 0x416631, 0x41663d, 0x41664c, 0x416663, 0x41667a",
+          "0x4163b4",
+          "movsx b[entry +0x1]: type",
+          "building steps: 21 (0x416408) and 4 (0x416449) have their own tests; the counts are 0x4b54a0[type] finished + 0x4b5590[type] under construction (buildings), 0x4b552c[type] owned + 0x4b561c[type] queued (units), 0x4b5680[kind] (task forces)"
+        ],
+        ["0x416522, 0x41652a, 0x41655e, 0x41656a, 0x4165a2, 0x4165aa, 0x416625, 0x41662d, 0x416657, 0x41665f", "0x4163b4", "movsx b[entry +0x3]: count", "the step is met when the counted number is at least this (signed compare)"],
+        ["0x416363, 0x41638a", "0x41634e", "movsx b[entry +0x1]: type", "cost (0x4295cd) and start (0x416039) of a building step; called at 0x416439, 0x416500 and 0x416547 with the entry"],
+        ["0x416381", "0x41634e", "movsx b[entry +0x2]: minister", "the minister that owns the started building; the runner itself never reads +0x2"]
+      ],
+      "spec": "F33.16 build-up script .355010; Psusie's turn .361463; Spyder's turn .362799; Techademus's turn .363763; task-force kinds .302196",
+      "note": [
+        "The runner is called once a turn by four per-turn routines (0x41174d Senator Bob, 0x411c3f Psycho Psusie, 0x411e1c Spyder, 0x412043 Techademus); William the Cool has no build-up list.",
+        "Each list's address is held by exactly one instruction (chosen_at: instruction, routine); no data in the exe holds an address inside a list.",
+        "Two other instructions hold an address inside Techademus's lists; both are readers of the personality table that index from a base below it (personalities): other_references.",
+        "Task-force kind names are the strings of the pointer table 0x476fa0 (strings.json).",
+        "A Farm step's count is not read (0x416449 branch); a unit step's minister byte is 0."
+      ],
+      "other_references": [
+        ["0x4120cf", "0x4120a4", "add eax,0x470ac8"],
+        ["0x436395", "0x4362ca", "mov eax,d[eax*8+0x470ad0]"]
+      ],
+      "task_force_kind_names": ["None", "Expand", "Explore", "Attack", "Colonize Cont.", "Transport Units", "Spy", "Soften", "Platform", "Ghosts", "Reserve", "Defend", "Pummel", "OwnSeas", "Suicide", "Unknown Goal"],
+      "lists": [
+        {
+          "address": "0x470770",
+          "personality": "Senator Bob",
+          "run_when": "the one-step list gives nothing and the enemy mask 0x4b5330 is 0",
+          "chosen_at": ["0x411746", "0x411652"],
+          "next_table": "0x47079c",
+          "end_entry": "0x470798",
+          "steps": [
+            ["0x470770", [4, 11, 1, 1], "task force: 1 x Defend"],
+            ["0x470774", [2, 4, 5, 1], "building: 1 x Farm, owner Labor"],
+            ["0x470778", [2, 7, 3, 1], "building: 1 x Surface Mine, owner Commerce"],
+            ["0x47077c", [2, 13, 1, 1], "building: 1 x Factory, owner War"],
+            ["0x470780", [3, 1, 0, 1], "unit: 1 x Laser Squad"],
+            ["0x470784", [2, 17, 4, 1], "building: 1 x University, owner Tech"],
+            ["0x470788", [3, 1, 0, 4], "unit: 4 x Laser Squad"],
+            ["0x47078c", [2, 23, 2, 1], "building: 1 x Shipyard, owner Gov."],
+            ["0x470790", [2, 4, 5, 2], "building: 2 x Farm, owner Labor"],
+            ["0x470794", [2, 25, 1, 1], "building: 1 x Airport, owner War"],
+            ["0x470798", [0, 0, 0, 0], "end"]
+          ]
+        },
+        {
+          "address": "0x47079c",
+          "personality": "Senator Bob",
+          "run_when": "the one-step list gives nothing and the enemy mask is not 0",
+          "chosen_at": ["0x41173f", "0x411652"],
+          "next_table": "0x4707b4",
+          "end_entry": null,
+          "steps": [
+            ["0x47079c", [2, 4, 5, 1], "building: 1 x Farm, owner Labor"],
+            ["0x4707a0", [2, 7, 3, 1], "building: 1 x Surface Mine, owner Commerce"],
+            ["0x4707a4", [2, 13, 1, 1], "building: 1 x Factory, owner War"],
+            ["0x4707a8", [4, 11, 1, 1], "task force: 1 x Defend"],
+            ["0x4707ac", [4, 3, 1, 1], "task force: 1 x Attack"],
+            ["0x4707b0", [4, 6, 1, 1], "task force: 1 x Spy"]
+          ],
+          "reads_on": [
+            ["0x4707b4", [0, 0, 0, 0], "end"]
+          ],
+          "reads_on_note": "no end entry of its own: the runner reads on into the next table; its first dword is 0 (minister id 0 of the weight list), which ends the run"
+        },
+        {
+          "address": "0x470970",
+          "personality": "Psycho Psusie",
+          "run_when": "the enemy mask is 0 (no one-step list)",
+          "chosen_at": ["0x411bd2", "0x411b81"],
+          "next_table": "0x470994",
+          "end_entry": "0x470990",
+          "steps": [
+            ["0x470970", [4, 11, 1, 1], "task force: 1 x Defend"],
+            ["0x470974", [2, 4, 5, 1], "building: 1 x Farm, owner Labor"],
+            ["0x470978", [2, 7, 3, 1], "building: 1 x Surface Mine, owner Commerce"],
+            ["0x47097c", [2, 13, 1, 1], "building: 1 x Factory, owner War"],
+            ["0x470980", [2, 10, 3, 1], "building: 1 x Nuclear Plant, owner Commerce"],
+            ["0x470984", [3, 15, 0, 1], "unit: 1 x Command Corps"],
+            ["0x470988", [2, 17, 4, 1], "building: 1 x University, owner Tech"],
+            ["0x47098c", [2, 23, 1, 1], "building: 1 x Shipyard, owner War"],
+            ["0x470990", [0, 0, 0, 0], "end"]
+          ]
+        },
+        {
+          "address": "0x470994",
+          "personality": "Psycho Psusie",
+          "run_when": "the enemy mask is not 0 (no one-step list)",
+          "chosen_at": ["0x411bcb", "0x411b81"],
+          "next_table": "0x4709b0",
+          "end_entry": null,
+          "steps": [
+            ["0x470994", [2, 4, 5, 1], "building: 1 x Farm, owner Labor"],
+            ["0x470998", [2, 7, 3, 1], "building: 1 x Surface Mine, owner Commerce"],
+            ["0x47099c", [2, 13, 1, 1], "building: 1 x Factory, owner War"],
+            ["0x4709a0", [2, 10, 3, 1], "building: 1 x Nuclear Plant, owner Commerce"],
+            ["0x4709a4", [3, 15, 0, 1], "unit: 1 x Command Corps"],
+            ["0x4709a8", [2, 23, 1, 1], "building: 1 x Shipyard, owner War"],
+            ["0x4709ac", [2, 31, 1, 1], "building: 1 x Missile Base, owner War"]
+          ],
+          "reads_on": [
+            ["0x4709b0", [3, 0, 0, 0], "unit: 0 x No Unit"],
+            ["0x4709b4", [9, 0, 0, 0], "kind 9: not a step kind, the run ends"]
+          ],
+          "reads_on_note": "no end entry of its own: the runner reads on into the next table; a unit step with count 0 is always met and skipped; a kind the runner does not know ends the run (it returns 0)"
+        },
+        {
+          "address": "0x4709d4",
+          "personality": "Spyder the Spoiler",
+          "run_when": "the one-step list gives nothing",
+          "chosen_at": ["0x411e15", "0x411d33"],
+          "next_table": "0x470a04",
+          "end_entry": "0x470a00",
+          "steps": [
+            ["0x4709d4", [4, 11, 1, 1], "task force: 1 x Defend"],
+            ["0x4709d8", [4, 12, 1, 1], "task force: 1 x Pummel"],
+            ["0x4709dc", [4, 6, 1, 1], "task force: 1 x Spy"],
+            ["0x4709e0", [2, 4, 5, 1], "building: 1 x Farm, owner Labor"],
+            ["0x4709e4", [2, 10, 3, 1], "building: 1 x Nuclear Plant, owner Commerce"],
+            ["0x4709e8", [2, 21, 5, 1], "building: 1 x Museum, owner Labor"],
+            ["0x4709ec", [2, 17, 4, 1], "building: 1 x University, owner Tech"],
+            ["0x4709f0", [2, 31, 1, 1], "building: 1 x Missile Base, owner War"],
+            ["0x4709f4", [2, 23, 2, 1], "building: 1 x Shipyard, owner Gov."],
+            ["0x4709f8", [2, 7, 3, 1], "building: 1 x Surface Mine, owner Commerce"],
+            ["0x4709fc", [2, 31, 1, 2], "building: 2 x Missile Base, owner War"],
+            ["0x470a00", [0, 0, 0, 0], "end"]
+          ]
+        },
+        {
+          "address": "0x470aa0",
+          "personality": "Techademus",
+          "run_when": "the one-step list gives nothing and Techademus knows neither technology 25 nor 29",
+          "chosen_at": ["0x411f7f", "0x411f14"],
+          "next_table": "0x470acc",
+          "end_entry": "0x470ac8",
+          "steps": [
+            ["0x470aa0", [4, 11, 1, 1], "task force: 1 x Defend"],
+            ["0x470aa4", [2, 4, 5, 1], "building: 1 x Farm, owner Labor"],
+            ["0x470aa8", [2, 10, 3, 1], "building: 1 x Nuclear Plant, owner Commerce"],
+            ["0x470aac", [2, 21, 5, 1], "building: 1 x Museum, owner Labor"],
+            ["0x470ab0", [2, 17, 4, 1], "building: 1 x University, owner Tech"],
+            ["0x470ab4", [2, 7, 3, 1], "building: 1 x Surface Mine, owner Commerce"],
+            ["0x470ab8", [2, 13, 1, 1], "building: 1 x Factory, owner War"],
+            ["0x470abc", [2, 10, 3, 2], "building: 2 x Nuclear Plant, owner Commerce"],
+            ["0x470ac0", [2, 17, 4, 2], "building: 2 x University, owner Tech"],
+            ["0x470ac4", [2, 23, 2, 1], "building: 1 x Shipyard, owner Gov."],
+            ["0x470ac8", [0, 0, 0, 0], "end"]
+          ]
+        },
+        {
+          "address": "0x470acc",
+          "personality": "Techademus",
+          "run_when": "the one-step list gives nothing and Techademus knows technology 25 or 29 (after declaring war, 0x41447d)",
+          "chosen_at": ["0x411fbe", "0x411f14"],
+          "next_table": "0x470ae0",
+          "end_entry": null,
+          "steps": [
+            ["0x470acc", [2, 4, 5, 1], "building: 1 x Farm, owner Labor"],
+            ["0x470ad0", [2, 7, 3, 1], "building: 1 x Surface Mine, owner Commerce"],
+            ["0x470ad4", [2, 13, 1, 1], "building: 1 x Factory, owner War"],
+            ["0x470ad8", [4, 11, 1, 1], "task force: 1 x Defend"],
+            ["0x470adc", [4, 3, 1, 1], "task force: 1 x Attack"]
+          ],
+          "reads_on": [
+            ["0x470ae0", [0, 0, 0, 0], "end"]
+          ],
+          "reads_on_note": "no end entry of its own: the runner reads on into the next table; its first dword is 0 (minister id 0 of the weight list), which ends the run"
+        }
+      ]
+    },
+    "build_up_one_step_list": {
+      "title": "One-step build-up list: the list the picker patches for an urgent Farm, Museum or Shipyard",
+      "address": "0x470cdc",
+      "element": "one 4-byte step (kind, type, minister, count) and its end entry (a 0 dword)",
+      "shape": [2, 4],
+      "index": ["entry 0 = the step, entry 1 = the end entry"],
+      "readers": [
+        [
+          "0x4148d7, 0x4148fb, 0x41492b",
+          "0x41483c",
+          "mov esi,0x470cdc: the routine returns the list's address, or 0 (0x414848) when no case applies",
+          "called at 0x41172c (Senator Bob), 0x411e0c (Spyder) and 0x411f74 (Techademus); a non-zero result is run by 0x4163b4 in place of the personality's own list"
+        ],
+        ["0x4148dc, 0x414900, 0x414930", "0x41483c", "mov b[0x470cdd],imm8: writes the type byte", "4, 21, 23"],
+        ["0x4148e3, 0x414907, 0x414937", "0x41483c", "mov b[0x470cde],imm8: writes the minister byte", "5, 5, 2"]
+      ],
+      "spec": "F33.16 build-up script .355010",
+      "note": [
+        "The kind byte (2, building) and the count byte (1) are never written: they are the file's values. The type and minister bytes in the file (file_values) are the Shipyard case's and are overwritten before every use.",
+        "The first case that applies wins (cases, in the code's order).",
+        "The dword after the end entry, 0x470ce4, is a variable (not_tables)."
+      ],
+      "file_values": [
+        ["0x470cdc", [2, 23, 2, 1], "building: 1 x Shipyard, owner Gov."],
+        ["0x470ce0", [0, 0, 0, 0], "end"]
+      ],
+      "cases": [
+        {
+          "at": "0x4148d7",
+          "writes": {
+            "0x470cdd": 4,
+            "0x470cde": 5
+          },
+          "step": [2, 4, 5, 1],
+          "text": "building: 1 x Farm, owner Labor",
+          "when": "the race's word 0x4b8726 + 2 x race is not 0, the food shortfall max(0, (0x4b4cec + 99) / 100 - 0x4b4d0c) is above 0 and 0x41468f(player, 12, shortfall, min(credits, 25), list 0x4b4d60) returns 0"
+        },
+        {
+          "at": "0x4148fb",
+          "writes": {
+            "0x470cdd": 21,
+            "0x470cde": 5
+          },
+          "step": [2, 21, 5, 1],
+          "text": "building: 1 x Museum, owner Labor",
+          "when": "else 0x41476c(player, list 0x4b4d60) returns non-zero"
+        },
+        {
+          "at": "0x41492b",
+          "writes": {
+            "0x470cdd": 23,
+            "0x470cde": 2
+          },
+          "step": [2, 23, 2, 1],
+          "text": "building: 1 x Shipyard, owner Gov.",
+          "when": "else the Gov. minister's wish (player +0x14a, word) is 23, or 0x4147e7(player) returns non-zero"
+        }
+      ]
+    },
+    "site_distances": {
+      "title": "Site distances: the distance number of each settlement square in the computer players' square score",
+      "address": "0x470c4c",
+      "element": "int32",
+      "shape": [6, 6],
+      "index": ["row 0-5", "column 0-5 (square = 6 x row + column, as in formula_tables.json placement_order)"],
+      "readers": [
+        ["0x41325e", "0x412f75", "d[square x 4 + 0x470c4c] x 50, taken from the square's score", "case 0x4131df: family 5 (University, Tech Lab, Collective Tech Lab)"],
+        ["0x4132c0", "0x412f75", "d[square x 4 + 0x470c4c] x 50, taken from the square's score", "case 0x41326e: family 4 (Factory, Automated Factory, Robotic Factory, Replication Station)"],
+        ["0x4132fe", "0x412f75", "d[square x 4 + 0x470c4c] x 100, added to the square's score", "case 0x4132d0: family 14 (Laser Defense, Energy Defense, Anti Matter Defense)"],
+        ["0x413353", "0x412f75", "d[square x 4 + 0x470c4c] x 50, taken from the square's score", "case 0x41330e: family 7 (Shipyard, Hydroport)"],
+        ["0x4133dc", "0x412f75", "d[square x 4 + 0x470c4c] x 50, taken from the square's score", "case 0x413393: family 10 (Missile Base, AntiColony Assault Silo)"],
+        ["0x413435", "0x412f75", "d[square x 4 + 0x470c4c] x 50, taken from the square's score", "case 0x4133ec: family 6 (Cultural Center, Museum)"],
+        ["0x413478", "0x412f75", "d[square x 4 + 0x470c4c] x 50, taken from the square's score", "case 0x413445: family 8 (Airport, Military Airbase)"],
+        [
+          "0x4134d8",
+          "0x412f75",
+          "d[square x 4 + 0x470c4c] x 50, taken from the square's score",
+          "case 0x4134a5: family 0 (No Building); family 9 (City Center); family 11 (Native Shrine); family 12 (Fuel Depot); family 13 (Housing, Apartment Complex, Luxury Housing)"
+        ]
+      ],
+      "spec": "F33.8 square score .312915",
+      "note": [
+        "Every value is column + min(row, 5 - row, 2), except the two corners of column 5, which hold 4 (the rule would give 5).",
+        "The family switch 0x413067 (15 cases, jump table 0x41306e) sends families 1, 2 and 3 to cases that do not read the table; families 0, 9, 11, 12 and 13 share the default case 0x4134a5.",
+        "The table lies between the 7 dwords of 0x470c30 (personality_setup) and the one-step build-up list 0x470cdc."
+      ],
+      "values": [[0, 1, 2, 3, 4, 4], [1, 2, 3, 4, 5, 6], [2, 3, 4, 5, 6, 7], [2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6], [0, 1, 2, 3, 4, 4]]
+    },
+    "personality_by_roll": {
+      "title": "Personality types the computer slots get at a new game, by the number of computers and the roll",
+      "address": "0x4994e4",
+      "end": "0x499634",
+      "element": "uint8",
+      "index": [
+        "computer count n 1-6 (0x4994ac + 56 n; the 56 bytes for n = 0 are never read)",
+        "roll 0-7: 'AiTeam', a random number below 8 (0x4417ea, kept at 0x4ed4f8); 7 bytes a roll",
+        "pass 0 to n - 1: the n-th slot filled takes entry n (only the first n bytes of a roll are read)"
+      ],
+      "readers": [
+        ["0x441897", "0x441680 NewGamePlayersAndWorldSetup", "b[0x4994ac + 56 x count + 7 x roll + pass]; the value goes to player +0x1 and 0x4120a4 runs"]
+      ],
+      "spec": "F33 personality at a new game .639921, personalities .364794",
+      "type_names": {
+        "3": "Senator Bob",
+        "4": "William the Cool",
+        "5": "Psycho Psusie",
+        "6": "Techademus",
+        "7": "Spyder the Spoiler"
+      },
+      "note": [
+        "Each pass gives its type to the slot from 1 up with the lowest route cost from the local player's home (route search 0x422f48, mode 3, budget 50, at 0x441815; only costs below 1,000 count). When no such slot is left the pass logs 'Bad Controller' (0x4418b9) and the slot keeps type 0x7f.",
+        "One computer never gets Spyder the Spoiler (type 7)."
+      ],
+      "rows": [
+        {
+          "computers": 1,
+          "types_by_roll": [[3], [4], [5], [6], [3], [4], [5], [6]]
+        },
+        {
+          "computers": 2,
+          "types_by_roll": [[5, 5], [5, 4], [5, 6], [7, 6], [7, 3], [5, 7], [5, 3], [6, 3]]
+        },
+        {
+          "computers": 3,
+          "types_by_roll": [[5, 3, 3], [5, 6, 4], [5, 5, 7], [7, 6, 3], [7, 4, 3], [5, 6, 3], [5, 6, 4], [5, 7, 6]]
+        },
+        {
+          "computers": 4,
+          "types_by_roll": [[5, 6, 4, 3], [5, 7, 6, 4], [5, 7, 6, 3], [7, 6, 4, 3], [5, 7, 4, 3], [5, 6, 6, 3], [7, 6, 6, 4], [5, 5, 7, 6]]
+        },
+        {
+          "computers": 5,
+          "types_by_roll": [[5, 7, 6, 4, 3], [5, 7, 7, 4, 3], [5, 7, 6, 6, 4], [5, 5, 7, 4, 3], [5, 7, 6, 4, 4], [5, 5, 7, 6, 6], [5, 7, 7, 6, 3], [5, 6, 4, 3, 3]]
+        },
+        {
+          "computers": 6,
+          "types_by_roll": [[5, 7, 6, 4, 3, 3], [5, 7, 6, 4, 4, 3], [5, 5, 7, 6, 4, 3], [5, 7, 6, 6, 4, 3], [5, 7, 7, 6, 4, 3], [5, 5, 5, 7, 6, 3], [5, 7, 7, 6, 4, 3], [5, 7, 6, 6, 6, 3]]
+        }
+      ]
+    },
+    "minister_wish_lists": {
+      "title": "Minister wish lists: the technologies each minister asks the Tech minister for, in order",
+      "address": "five lists: 0x4768f4, 0x476920, 0x476a0c, 0x476a44, 0x476aac",
+      "element": "int32 technology numbers, ended by a 0",
+      "shape": [5, "variable"],
+      "index": ["list (one per minister; the Gov. minister, 2, has none)", "position (the first entry the colony may research and does not know wins)"],
+      "readers": [
+        [
+          "0x419af6",
+          "0x419ae0",
+          "d[list + 4 x i], i = 0-35 (0x419b1c)",
+          "0x419ae0(player, minister, list): a 0 ends the list with no wish; an entry whose technology word +0x2 (0x498be6 + 40 x number) lacks the player's bit is passed over; the first other entry whose word +0x0 (0x498be4) lacks the bit is the wish"
+        ],
+        ["0x419ad9", "0x419ac3", "0x4b58f0[player x 6 + minister] = the wish (0 when the list ran out)", "called at 0x419b28 with the reader's result"]
+      ],
+      "spec": "F33.1 .293153",
+      "note": [
+        "Each list is pushed by one instruction, in its minister's orders routine (pushed_at: instruction, routine), and no data holds a list's address.",
+        "The reader stops after 36 entries; no list is that long, so each ends at its 0 (end = the address after it, where the next table starts).",
+        "Labor's list names Metallurgy twice (repeated)."
+      ],
+      "lists": [
+        {
+          "address": "0x4768f4",
+          "minister": 0,
+          "minister_name": "Defense",
+          "pushed_at": ["0x418017", "0x41800c"],
+          "count": 7,
+          "end": "0x476914",
+          "technologies": [14, 22, 27, 5, 1, 3, 9],
+          "names": ["Energy Deflectors", "Orbital Surveillance", "Anti-Matter Deflectors", "Fusion Cannon", "Nuclear Fusion", "Electronics", "Rocketry"],
+          "repeated": []
+        },
+        {
+          "address": "0x476920",
+          "minister": 3,
+          "minister_name": "Commerce",
+          "pushed_at": ["0x418784", "0x41875c"],
+          "count": 13,
+          "end": "0x476958",
+          "technologies": [1, 4, 12, 7, 11, 13, 15, 18, 21, 23, 28, 2, 24],
+          "names": [
+            "Nuclear Fusion",
+            "Metallurgy",
+            "Hoverway",
+            "Molecular Bonding",
+            "Automation",
+            "Anti-Matter Containment",
+            "Endurium Mining",
+            "Artificial Intelligence",
+            "Triidium Processing",
+            "Metal Replication",
+            "Sub-Space Scanner",
+            "Synthetic Fertilizer",
+            "Cortex Scanner"
+          ],
+          "repeated": []
+        },
+        {
+          "address": "0x476a0c",
+          "minister": 5,
+          "minister_name": "Labor",
+          "pushed_at": ["0x4196e8", "0x419696"],
+          "count": 13,
+          "end": "0x476a44",
+          "technologies": [2, 4, 12, 26, 34, 7, 15, 21, 4, 13, 19, 25, 31],
+          "names": [
+            "Synthetic Fertilizer",
+            "Metallurgy",
+            "Hoverway",
+            "Food Replication",
+            "Transporters",
+            "Molecular Bonding",
+            "Endurium Mining",
+            "Triidium Processing",
+            "Metallurgy",
+            "Anti-Matter Containment",
+            "Anti-Matter Rifles",
+            "Disruptor Beams",
+            "Anti-Matter Beams"
+          ],
+          "repeated": [4]
+        },
+        {
+          "address": "0x476a44",
+          "minister": 4,
+          "minister_name": "Tech",
+          "pushed_at": ["0x419ee9", "0x419eb9"],
+          "count": 4,
+          "end": "0x476a58",
+          "technologies": [10, 24, 3, 18],
+          "names": ["Chaos Computers", "Cortex Scanner", "Electronics", "Artificial Intelligence"],
+          "repeated": []
+        },
+        {
+          "address": "0x476aac",
+          "minister": 1,
+          "minister_name": "War",
+          "pushed_at": ["0x41ba94", "0x41ba63"],
+          "count": 18,
+          "end": "0x476af8",
+          "technologies": [3, 12, 9, 5, 8, 17, 6, 16, 18, 19, 25, 20, 29, 30, 31, 32, 33, 35],
+          "names": [
+            "Electronics",
+            "Hoverway",
+            "Rocketry",
+            "Fusion Cannon",
+            "Surface to Air Missiles",
+            "Neutrionic Fuel",
+            "Shockwave Projector",
+            "Starflare Bombs",
+            "Artificial Intelligence",
+            "Anti-Matter Rifles",
+            "Disruptor Beams",
+            "Ion Weapons",
+            "Assault Armor",
+            "Cloaking",
+            "Anti-Matter Beams",
+            "Advanced Cloaking",
+            "Uncloaking",
+            "Time Dilation"
+          ],
+          "repeated": []
+        }
+      ]
+    },
+    "minister_start_wishes": {
+      "title": "Starting wishes: each minister's technology wish at a new game",
+      "address": "0x476a58",
+      "element": "int32 technology number",
+      "shape": [6],
+      "index": ["minister 0-5"],
+      "readers": [
+        [
+          "0x419aa6",
+          "0x419a81",
+          "d[0x476a58 + 4 x minister] -> 0x4b58f0[player x 6 + minister], players 0-6 (0x419ab9), ministers 0-5 (0x419ab3)",
+          "also clears the 0x54 bytes of the turn counters 0x4b5998; called at 0x412dde (0x412dc2, the computer players' new-game reset)"
+        ]
+      ],
+      "spec": "F33.1 .293153",
+      "note": ["The table ends at the string 0x476a70 (strings.json)."],
+      "values": [14, 4, 3, 4, 3, 2],
+      "names": ["Energy Deflectors", "Metallurgy", "Electronics", "Metallurgy", "Electronics", "Synthetic Fertilizer"],
+      "minister_names": ["Defense", "War", "Gov.", "Commerce", "Tech", "Labor"]
+    },
+    "commerce_building_by_resource": {
+      "title": "Commerce minister: the building it adds for a resource whose forecast is below the demand",
+      "address": "0x4769a0",
+      "element": "int32 building type, 0 = none",
+      "shape": [12],
+      "index": ["resource 0-11 (11 = energy upkeep, word 11 of the ministers' requests)"],
+      "readers": [
+        [
+          "0x41835e",
+          "0x4181ad",
+          "d[resource x 4 + 0x4769a0], resource = 0x4b57a4[i], i = 0-11 in priority order (0x4183b4)",
+          "read when the forecast 0x4b5804[resource] is below the demand word 0x4b5758[resource]; a type of 0, or one already on the list (flag [ebp - 0xac + 4 x type]), adds nothing"
+        ]
+      ],
+      "spec": "F33.12 .306613",
+      "note": ["The table lies between the bar table 0x476958 (formula_tables.json bar_resource) and commerce_purpose_by_family."],
+      "values": [0, 4, 10, 4, 7, 13, 7, 13, 0, 10, 22, 10],
+      "names": [null, "Farm", "Nuclear Plant", "Farm", "Surface Mine", "Factory", "Surface Mine", "Factory", null, "Nuclear Plant", "Art Complex", "Nuclear Plant"],
+      "resource_names": ["Money", "Food", "Energy", "Wood", "Iron", "Steel", "Endurium", "Triidium", "Electronics", "Anti-matter", "Art", "energy upkeep (word 11 of minister requests)"]
+    },
+    "commerce_purpose_by_family": {
+      "title": "Commerce minister: the purpose it passes to the site finder, by building family",
+      "address": "0x4769d0",
+      "element": "int32 purpose (a bar code for families 1-3), 0 = none",
+      "shape": [15],
+      "index": ["building family 0-14 (building table byte +0x7)"],
+      "readers": [
+        [
+          "0x4183f6",
+          "0x4183cc",
+          "d[family x 4 + 0x4769d0], family = b[0x4979ab + 40 x type] of each type on the Commerce list 0x4b5834",
+          "a value of 3 becomes 4 when the player's bit is in technology 15's word +0x0 (0x498e3c, Endurium Mining); the purpose goes to 0x41372f(player, slot, 0, purpose)"
+        ]
+      ],
+      "spec": "F33.12 .307060; F33.8 square score .312915",
+      "note": [
+        "Only the families of the building types in commerce_building_by_resource can be on the list: families 1, 2, 3, 4 (reachable).",
+        "The square score reads a purpose only for families 1 (13 = wood), 2 (4 = endurium) and 7 (a side of the territory); the other entries have no effect.",
+        "The table has one entry for each of the 15 families and ends at Labor's wish list 0x476a0c."
+      ],
+      "values": [0, 13, 3, 15, 11, 5, 7, 11, 11, 11, 11, 5, 0, 0, 0],
+      "value_names": [null, "wood", "iron", "energy", "units", "research", "culture", "units", "units", "units", "units", "research", null, null, null],
+      "family_buildings": [
+        ["No Building"],
+        ["Farm", "Hydroponic Farm", "Food Replicator"],
+        ["Surface Mine", "Mantle Drill", "Sub Space Magnet"],
+        ["Nuclear Plant", "Fusion Plant", "Anti Matter Plant", "Art Complex"],
+        ["Factory", "Automated Factory", "Robotic Factory", "Replication Station"],
+        ["University", "Tech Lab", "Collective Tech Lab"],
+        ["Cultural Center", "Museum"],
+        ["Shipyard", "Hydroport"],
+        ["Airport", "Military Airbase"],
+        ["City Center"],
+        ["Missile Base", "AntiColony Assault Silo"],
+        ["Native Shrine"],
+        ["Fuel Depot"],
+        ["Housing", "Apartment Complex", "Luxury Housing"],
+        ["Laser Defense", "Energy Defense", "Anti Matter Defense"]
+      ],
+      "reachable": [1, 2, 3, 4]
+    },
+    "wanted_unit_types": {
+      "title": "Wanted unit types: the unit type whose strength stands for a task-force slot still wanting a unit class",
+      "address": "0x476b08",
+      "element": "int32 unit type",
+      "shape": [10],
+      "index": ["k = the class a slot wants (member word +0x24 + 2 x slot = -k), 0-9"],
+      "readers": [
+        ["0x41d254", "0x41d20c", "push d[k x 4 + 0x476b08], k = -(member word), slots 0-15 with a negative word", "0x423a76(owner word +0xa, type): the strength of a new unit of that type, added to the second sum (units still wanted)"],
+        ["0x41d2e1", "0x41d281", "mov eax,d[k x 4 + 0x476b08]", "the type's move type (unit table byte +0x11) is tested: 2 (sea) leaves the slot out"],
+        ["0x41d2ff", "0x41d281", "push d[k x 4 + 0x476b08]", "0x423a76 as in 0x41d20c, for the types that do not move by sea"]
+      ],
+      "spec": "F33.8 .302196 (.484419); F33.15 Attack task forces .326108; save layout members .524476",
+      "note": [
+        "The table has no entry for Sea Transport: from k = 4 on the type belongs to the class after k (rows: wanted_class against unit_class). A wanted Sea Transport (k = 4) counts as a Shockwave Dreadnought, a wanted warship (5) as a Command Corps, and so on.",
+        "k = 10 (fortification) would read the first dword of the task-force templates 0x476b30.",
+        "0x41d281 also leaves out members that move by sea; in a slot holding such a member it goes on to the wanted-slot test, which a filled slot (a positive word) fails."
+      ],
+      "values": [0, 1, 5, 9, 13, 15, 23, 24, 16, 19],
+      "rows": [
+        {
+          "wanted_class": 0,
+          "class_name": null,
+          "unit_type": 0,
+          "unit_name": "No Unit",
+          "unit_class": 0,
+          "move_type": 0,
+          "counted_without_ships": true
+        },
+        {
+          "wanted_class": 1,
+          "class_name": "infantry",
+          "unit_type": 1,
+          "unit_name": "Laser Squad",
+          "unit_class": 1,
+          "move_type": 1,
+          "counted_without_ships": true
+        },
+        {
+          "wanted_class": 2,
+          "class_name": "artillery",
+          "unit_type": 5,
+          "unit_name": "Laser Cannon",
+          "unit_class": 2,
+          "move_type": 1,
+          "counted_without_ships": true
+        },
+        {
+          "wanted_class": 3,
+          "class_name": "aircraft",
+          "unit_type": 9,
+          "unit_name": "Turbo Wing Fighter",
+          "unit_class": 3,
+          "move_type": 3,
+          "counted_without_ships": true
+        },
+        {
+          "wanted_class": 4,
+          "class_name": "Sea Transport",
+          "unit_type": 13,
+          "unit_name": "Shockwave Dreadnought",
+          "unit_class": 5,
+          "move_type": 2,
+          "counted_without_ships": false
+        },
+        {
+          "wanted_class": 5,
+          "class_name": "warship",
+          "unit_type": 15,
+          "unit_name": "Command Corps",
+          "unit_class": 6,
+          "move_type": 1,
+          "counted_without_ships": true
+        },
+        {
+          "wanted_class": 6,
+          "class_name": "Command Corps",
+          "unit_type": 23,
+          "unit_name": "Scout",
+          "unit_class": 7,
+          "move_type": 1,
+          "counted_without_ships": true
+        },
+        {
+          "wanted_class": 7,
+          "class_name": "Scout",
+          "unit_type": 24,
+          "unit_name": "Colonizer",
+          "unit_class": 8,
+          "move_type": 1,
+          "counted_without_ships": true
+        },
+        {
+          "wanted_class": 8,
+          "class_name": "Colonizer",
+          "unit_type": 16,
+          "unit_name": "Scatterpack Warhead",
+          "unit_class": 9,
+          "move_type": 3,
+          "counted_without_ships": true
+        },
+        {
+          "wanted_class": 9,
+          "class_name": "warhead",
+          "unit_type": 19,
+          "unit_name": "Laser Defense",
+          "unit_class": 10,
+          "move_type": 1,
+          "counted_without_ships": true
+        }
+      ]
+    },
+    "task_force_templates": {
+      "title": "Task-force templates: the unit class each of a task force's 16 slots wants, by kind",
+      "address": "0x476b30",
+      "element": "int32 unit class, 0 = the slot is not used",
+      "shape": [15, 16],
+      "index": ["task-force kind 0-14 (task force dword +0x0)", "member slot 0-15"],
+      "readers": [
+        ["0x41c327", "0x41c2f8", "d[kind x 64 + 0x476b30 + 4 x slot]", "filling: a slot whose member word (+0x24 + 2 x slot) is 0 wants the template's class; a negative word wants its own -word; 0 = nothing wanted"],
+        ["0x41c069", "0x41c00e", "w[kind x 64 + 0x476b30 + 4 x slot], negated into the member word", "a unit leaving its task force: its slot wants the template's class again"],
+        ["0x41c0f3", "0x41c0b8", "the same", "the check run before each task-force step and before saving: a slot whose unit is gone or changed owner"],
+        ["0x41ccc8", "0x41cc48", "the same", "task-force upkeep"],
+        ["0x41cd2a", "0x41cc48", "the same", "task-force upkeep"],
+        ["0x450c7f", "0x450b7e", "the same", "a member handed to another task force"]
+      ],
+      "spec": "F33.15 filling task forces .320042; kinds .302196; save layout members .524476",
+      "note": [
+        "The five routines that put a class back read only the low word of the dword.",
+        "Kinds 0 (None) and 14 (Suicide) want nothing. The table has no row for kind 15, the last name of the kind-name table: it would read the first rows of class_substitutes.",
+        "A filled slot holds the unit's number, so the stored classes are seen only as -class.",
+        "Six places in the exe hold the bytes 69 6e 47 00 (the end of the text 'XenoWinG'), which read as 0x476e69, an address inside the table; the relocation table lists none of them (lookalikes)."
+      ],
+      "lookalikes": ["0x47d99a", "0x47f429", "0x47fa42", "0x499e56", "0x4a7712", "0x4af4e9"],
+      "kind_names": ["None", "Expand", "Explore", "Attack", "Colonize Cont.", "Transport Units", "Spy", "Soften", "Platform", "Ghosts", "Reserve", "Defend", "Pummel", "OwnSeas", "Suicide"],
+      "values": [
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [1, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [4, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [7, 7, 7, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [9, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [7, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [2, 1, 2, 1, 9, 9, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0],
+        [2, 1, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [9, 9, 9, 9, 9, 9, 9, 9, 0, 0, 0, 0, 0, 0, 0, 0],
+        [5, 5, 5, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      ],
+      "classes": [
+        [],
+        ["Colonizer"],
+        ["infantry"],
+        ["infantry", "artillery", "infantry", "infantry"],
+        ["Sea Transport", "Colonizer"],
+        ["Sea Transport"],
+        ["Scout", "Scout", "Scout", "Scout"],
+        ["warhead", "warhead"],
+        ["Sea Transport"],
+        ["Scout", "Scout"],
+        ["artillery", "infantry", "artillery", "infantry", "warhead", "warhead", "aircraft", "aircraft"],
+        ["artillery", "infantry", "artillery", "infantry", "infantry"],
+        ["warhead", "warhead", "warhead", "warhead", "warhead", "warhead", "warhead", "warhead"],
+        ["warship", "warship", "warship", "aircraft", "aircraft", "aircraft"],
+        []
+      ]
+    },
+    "class_substitutes": {
+      "title": "Class substitutes: the unit classes a slot wanting a class accepts, in the order tried",
+      "address": "0x476ef0",
+      "element": "int32 unit class, 0 = no further substitute",
+      "shape": [11, 4],
+      "index": ["wanted unit class 0-10", "pass 0-3 (pass 0 is the class itself, except in the fortification row)"],
+      "readers": [
+        ["0x41c210", "0x41c1f7", "d[class x 16 + 0x476ef0 + 4 x pass]", "0x41c1f7(task force, pass, class), called at 0x41c340 by the fill routine: the class looked for in this pass; 0 = none"],
+        ["0x41c137", "0x41c110", "d[k x 16 + 0x476ef0 + 4 x i], i = 0-3, k = -(member word) of each of the 16 slots", "adding a unit to a task force: it takes the first wanting slot one of whose four classes is the unit's class (unit byte +0x7)"]
+      ],
+      "spec": "F33.15 filling task forces .320042",
+      "note": [
+        "The table ends at the task-force kind names 0x476fa0 (strings.json pointer_tables).",
+        "No template wants a fortification (class 10), so its row is never used. The fill routine writes the debug line 'Bad unit class in FillTaskForce' for a wanted class of 11 or more (0x41c477)."
+      ],
+      "class_names": [null, "infantry", "artillery", "aircraft", "Sea Transport", "warship", "Command Corps", "Scout", "Colonizer", "warhead", "fortification"],
+      "values": [[0, 0, 0, 0], [1, 2, 6, 0], [2, 1, 6, 0], [3, 0, 0, 0], [4, 0, 0, 0], [5, 3, 0, 0], [6, 1, 7, 0], [7, 0, 0, 0], [8, 0, 0, 0], [9, 3, 0, 0], [2, 1, 6, 7]],
+      "names": [
+        [],
+        ["infantry", "artillery", "Command Corps"],
+        ["artillery", "infantry", "Command Corps"],
+        ["aircraft"],
+        ["Sea Transport"],
+        ["warship", "aircraft"],
+        ["Command Corps", "infantry", "Scout"],
+        ["Scout"],
+        ["Colonizer"],
+        ["warhead", "aircraft"],
+        ["artillery", "infantry", "Command Corps", "Scout"]
+      ]
+    },
+    "expand_purposes": {
+      "title": "Expand purposes: the building type and site purpose an Expand task force values a territory by",
+      "address": "two tables: 0x4771a8 (building types), 0x4771b4 (purposes)",
+      "element": "int16",
+      "shape": [2, 6],
+      "index": ["table: 0 building type, 1 purpose (a bar code, -1 none)", "Expand purpose code 0-5"],
+      "readers": [
+        ["0x41def6", "0x41dedd", "movsx w[code x 2 + 0x4771a8]: building type", "0x41dedd(territory, code), called at 0x41e012 (0x41df7a): the type passed to the square score 0x412f75"],
+        ["0x41defe", "0x41dedd", "movsx w[code x 2 + 0x4771b4]: purpose", "the purpose passed to the square score"]
+      ],
+      "spec": "F33.8 Expand task forces .301634; opening script operation 4 .366860",
+      "note": ["The tables lie between two strings (0x477176 and 0x4771c0, strings.json).", "The opening scripts' operation 4 names an Expand purpose by the same code (opening_script_operations)."],
+      "building_types": [1, 4, 4, 7, 10, 7],
+      "building_names": ["Housing", "Farm", "Farm", "Surface Mine", "Nuclear Plant", "Surface Mine"],
+      "purposes": [-1, 12, 13, 3, 15, 4],
+      "purpose_names": [null, "food", "wood", "iron", "energy", "endurium"],
+      "code_names": ["housing", "farm for food", "farm for wood", "mine for iron", "Nuclear Plant for energy", "mine for endurium"]
+    },
+    "reply_tables": {
+      "title": "Reply tables: the weights of a computer player's answer to a diplomacy message, by the type received",
+      "address": "four tables: 0x4759c4, 0x4759f4, 0x475a24, 0x475a54",
+      "element": "int32 weight; rows of 4 (the fourth is never read)",
+      "shape": [4, 3, 4],
+      "index": ["table = the type received", "row = diplomacy value V + 1 (V = -1, 0, 1, after this message's change)", "column 0-3 = the answer: insult (35), threaten (36), brag (37), complain (38)"],
+      "readers": [
+        ["0x41575f", "0x415727", "r -= d[table + 16 x (V + 1) + 4 x i], i = 0-2 (0x415767)", "0x415727(p, q, table): r = random number mod 100 (0x41572f); the first i at which r is 0 or less gives answer 35 + i, else 38; V = 0x4b526c[p x 7 + q]"],
+        ["0x415806, 0x415868, 0x415914, 0x4159c0", "0x415775", "push table; push q; push p; call 0x415727", "one push in each of the cases of situations 35, 36, 37, 38 (0x4157b7, 0x415819, 0x41587b, 0x415927)"]
+      ],
+      "spec": "F33.16 replies to diplomacy messages .379612",
+      "note": [
+        "complain_share = 100 less the first three weights: the chance of the answer 38, since r is 0-99. It equals the stored fourth weight except where a row does not sum to 100 (row_sums).",
+        "The tables lie between the reaction table (message_reactions, ends 0x4759c4) and the string 0x475a84 (strings.json)."
+      ],
+      "answer_names": ["insult", "threaten", "brag", "complain"],
+      "tables": [
+        {
+          "address": "0x475a54",
+          "received": 35,
+          "received_name": "insult",
+          "pushed_at": "0x415806",
+          "weights": [[30, 50, 10, 10], [30, 30, 20, 20], [20, 20, 30, 30]],
+          "complain_share": [10, 20, 30],
+          "row_sums": [100, 100, 100]
+        },
+        {
+          "address": "0x4759c4",
+          "received": 36,
+          "received_name": "threaten",
+          "pushed_at": "0x415868",
+          "weights": [[25, 40, 20, 15], [30, 20, 30, 20], [10, 10, 50, 30]],
+          "complain_share": [15, 20, 30],
+          "row_sums": [100, 100, 100]
+        },
+        {
+          "address": "0x4759f4",
+          "received": 37,
+          "received_name": "brag",
+          "pushed_at": "0x415914",
+          "weights": [[60, 20, 15, 5], [40, 30, 20, 10], [20, 10, 50, 20]],
+          "complain_share": [5, 10, 20],
+          "row_sums": [100, 100, 100]
+        },
+        {
+          "address": "0x475a24",
+          "received": 38,
+          "received_name": "complain",
+          "pushed_at": "0x4159c0",
+          "weights": [[50, 30, 15, 5], [40, 20, 25, 5], [30, 10, 40, 5]],
+          "complain_share": [5, 15, 20],
+          "row_sums": [100, 90, 85]
+        }
+      ]
+    },
+    "message_reactions": {
+      "title": "Message reactions: the video comments a computer player sends on a game message, by race and comment kind",
+      "address": "0x470f1e",
+      "element": "0x82-byte entries: +0x0 int16 kind, +0x2 and +0x3 bytes (100 in every entry), +0x4 byte count, +0x5 byte 0, +0x6 int16 clip numbers x 62 (0 after the count)",
+      "shape": [7, 21, "entry"],
+      "index": ["race 0-6 (player byte +0x2)", "comment kind 0-20"],
+      "readers": [
+        ["0x415397", "0x415138", "entry = race x 0xaaa + kind x 0x82 + 0x470f1e (0x415389, 0x41538f)", "reached when the message has a reaction (reactions) and a random number mod 100 (0x415369) is below its chance"],
+        ["0x41539d, 0x4153aa", "0x415138", "b[entry +0x4]: count (unsigned)", "0 = no comment and the flag stays clear"],
+        ["0x4153b3", "0x415138", "movsx w[entry +0x6 + 2 x (random number mod count)]: clip number", "second draw 0x4153a3; 0x4b53c8[player] = 1, then the message queue 0x42b204(player, 0x7f, kind, clip, and the routine's arguments 4, 5 and 6)"]
+      ],
+      "spec": "F33.16 message reactions .377888",
+      "note": [
+        "reactions: the switch at 0x415197 (byte table 0x41519e for messages 0-88, jump table 0x4151f7) gives each message its chance (mov edi) and comment kind (mov ebx, or xor ebx,ebx for kind 0), read here from the instruction bytes; a message above 88 or without a case has no reaction.",
+        "Kind 1 has entries for every race but no message leads to it.",
+        "Entry bytes +0x0 to +0x3 (the kind and two bytes of 100) and +0x5 are never read.",
+        "Clip numbers are plain numbers here; audio_video.json will name them (rewrite plan, file 14).",
+        "entries rows: address, kind, count, clip numbers. The routine is Psusie's message reaction (personality table slot +0x14) and is also called at 0x415592, at the end of the other four's reaction 0x4153dd.",
+        "The table lies between the diplomatic notice table 0x470da4 (strings.json) and the reply tables.",
+        "The table is 19,110 bytes long, so many byte patterns in the exe read as an address inside it (lookalikes: 83 places, in other instructions, texts, colours and numbers); the relocation table lists only the reader's."
+      ],
+      "reactions": [
+        {
+          "message": 3,
+          "chance_percent": 5,
+          "kind": 0,
+          "case": "0x41524f"
+        },
+        {
+          "message": 8,
+          "chance_percent": 75,
+          "kind": 2,
+          "case": "0x41525b"
+        },
+        {
+          "message": 12,
+          "chance_percent": 75,
+          "kind": 2,
+          "case": "0x41526a"
+        },
+        {
+          "message": 14,
+          "chance_percent": 50,
+          "kind": 3,
+          "case": "0x415279"
+        },
+        {
+          "message": 16,
+          "chance_percent": 50,
+          "kind": 4,
+          "case": "0x415288"
+        },
+        {
+          "message": 19,
+          "chance_percent": 50,
+          "kind": 6,
+          "case": "0x4152a6"
+        },
+        {
+          "message": 21,
+          "chance_percent": 50,
+          "kind": 5,
+          "case": "0x415297"
+        },
+        {
+          "message": 22,
+          "chance_percent": 10,
+          "kind": 7,
+          "case": "0x4152b5"
+        },
+        {
+          "message": 31,
+          "chance_percent": 25,
+          "kind": 8,
+          "case": "0x4152c4"
+        },
+        {
+          "message": 32,
+          "chance_percent": 20,
+          "kind": 13,
+          "case": "0x415306"
+        },
+        {
+          "message": 33,
+          "chance_percent": 30,
+          "kind": 14,
+          "case": "0x415312"
+        },
+        {
+          "message": 37,
+          "chance_percent": 70,
+          "kind": 15,
+          "case": "0x41531e"
+        },
+        {
+          "message": 43,
+          "chance_percent": 10,
+          "kind": 9,
+          "case": "0x4152d3"
+        },
+        {
+          "message": 44,
+          "chance_percent": 5,
+          "kind": 10,
+          "case": "0x4152e2"
+        },
+        {
+          "message": 53,
+          "chance_percent": 50,
+          "kind": 11,
+          "case": "0x4152ee"
+        },
+        {
+          "message": 54,
+          "chance_percent": 80,
+          "kind": 12,
+          "case": "0x4152fa"
+        },
+        {
+          "message": 61,
+          "chance_percent": 5,
+          "kind": 16,
+          "case": "0x41532a"
+        },
+        {
+          "message": 63,
+          "chance_percent": 75,
+          "kind": 17,
+          "case": "0x415336"
+        },
+        {
+          "message": 64,
+          "chance_percent": 50,
+          "kind": 18,
+          "case": "0x415342"
+        },
+        {
+          "message": 84,
+          "chance_percent": 50,
+          "kind": 19,
+          "case": "0x41534e"
+        },
+        {
+          "message": 88,
+          "chance_percent": 50,
+          "kind": 20,
+          "case": "0x41535a"
+        }
+      ],
+      "races": [
+        {
+          "race": 0,
+          "race_name": "ChCh-t",
+          "address": "0x470f1e",
+          "lowest_clip": 86,
+          "highest_clip": 166,
+          "empty_kinds": [6],
+          "entries": [
+            ["0x470f1e", 0, 13, [106, 108, 110, 111, 112, 115, 116, 117, 118, 122, 123, 124, 125]],
+            ["0x470fa0", 1, 16, [86, 87, 89, 90, 93, 98, 100, 101, 103, 104, 105, 130, 135, 140, 141, 146]],
+            ["0x471022", 2, 18, [86, 87, 89, 93, 98, 103, 104, 105, 126, 128, 129, 130, 135, 137, 140, 141, 142, 145]],
+            ["0x4710a4", 3, 14, [106, 107, 108, 109, 110, 113, 114, 117, 118, 119, 121, 122, 123, 125]],
+            ["0x471126", 4, 23, [106, 107, 108, 109, 110, 113, 114, 117, 118, 119, 121, 122, 123, 125, 150, 152, 153, 158, 159, 161, 163, 165, 166]],
+            ["0x4711a8", 5, 13, [107, 109, 110, 118, 122, 124, 149, 151, 152, 159, 163, 164, 165]],
+            ["0x47122a", 6, 0, []],
+            ["0x4712ac", 7, 22, [126, 128, 134, 135, 137, 139, 144, 87, 89, 90, 91, 92, 94, 96, 97, 99, 100, 102, 108, 112, 117, 120]],
+            ["0x47132e", 8, 26, [127, 128, 131, 134, 138, 140, 141, 142, 145, 146, 86, 87, 88, 91, 92, 99, 105, 93, 98, 104, 126, 130, 133, 135, 137, 139]],
+            ["0x4713b0", 9, 10, [148, 153, 154, 155, 156, 157, 160, 161, 164, 166]],
+            ["0x471432", 10, 10, [148, 153, 154, 155, 156, 157, 160, 161, 164, 166]],
+            ["0x4714b4", 11, 40, [147, 149, 150, 153, 154, 156, 157, 158, 159, 160, 162, 148, 151, 152, 161, 164, 166, 106, 107, 108, 109, 111, 116, 118, 120, 121, 122, 124, 86, 87, 88, 90, 92, 94, 95, 96, 99, 101, 103, 104]],
+            ["0x471536", 12, 18, [126, 129, 132, 133, 134, 135, 136, 137, 138, 139, 142, 143, 144, 145, 102, 96, 97, 100]],
+            ["0x4715b8", 13, 29, [127, 129, 131, 137, 140, 141, 142, 145, 146, 86, 88, 91, 95, 98, 101, 103, 105, 107, 109, 110, 111, 114, 115, 116, 118, 119, 122, 124, 125]],
+            ["0x47163a", 14, 17, [88, 95, 101, 104, 147, 149, 150, 151, 152, 153, 158, 159, 162, 163, 164, 165, 166]],
+            ["0x4716bc", 15, 15, [147, 149, 150, 151, 152, 153, 155, 157, 158, 159, 162, 163, 164, 165, 166]],
+            ["0x47173e", 16, 8, [150, 154, 155, 156, 157, 159, 161, 166]],
+            ["0x4717c0", 17, 15, [147, 151, 152, 153, 158, 162, 165, 86, 88, 90, 92, 94, 95, 101, 104]],
+            ["0x471842", 18, 12, [126, 130, 131, 133, 136, 137, 138, 139, 142, 143, 144, 145]],
+            ["0x4718c4", 19, 12, [126, 129, 132, 133, 134, 136, 138, 139, 142, 143, 144, 145]],
+            ["0x471946", 20, 8, [127, 128, 131, 134, 138, 141, 146, 145]]
+          ]
+        },
+        {
+          "race": 1,
+          "race_name": "Cyth",
+          "address": "0x4719c8",
+          "lowest_clip": 260,
+          "highest_clip": 341,
+          "empty_kinds": [4, 9, 10, 16, 17],
+          "entries": [
+            ["0x4719c8", 0, 16, [280, 281, 285, 287, 288, 289, 290, 291, 294, 295, 296, 297, 298, 299, 300, 301]],
+            ["0x471a4a", 1, 37, [304, 306, 308, 310, 313, 314, 318, 320, 260, 261, 263, 264, 267, 268, 271, 272, 273, 276, 277, 279, 280, 281, 282, 283, 285, 286, 288, 289, 290, 291, 293, 294, 295, 296, 298, 299, 301]],
+            ["0x471acc", 2, 37, [304, 306, 308, 310, 313, 314, 318, 320, 260, 261, 263, 264, 267, 268, 271, 272, 273, 276, 277, 279, 280, 281, 282, 283, 285, 286, 288, 289, 290, 291, 293, 294, 295, 296, 298, 299, 301]],
+            ["0x471b4e", 3, 8, [280, 282, 287, 289, 291, 293, 296, 299]],
+            ["0x471bd0", 4, 0, []],
+            ["0x471c52", 5, 29, [280, 281, 283, 284, 285, 286, 288, 290, 292, 293, 294, 295, 296, 297, 298, 299, 301, 322, 325, 327, 328, 331, 332, 333, 334, 335, 337, 338, 341]],
+            ["0x471cd4", 6, 33, [322, 323, 324, 326, 328, 329, 331, 333, 334, 336, 337, 338, 339, 340, 341, 280, 281, 283, 288, 290, 292, 294, 295, 296, 298, 299, 282, 285, 286, 289, 291, 293, 301]],
+            ["0x471d56", 7, 21, [302, 303, 304, 307, 309, 312, 313, 315, 318, 319, 321, 261, 262, 263, 266, 269, 270, 272, 274, 275, 277]],
+            ["0x471dd8", 8, 33, [260, 262, 263, 264, 265, 266, 267, 268, 269, 271, 272, 273, 276, 277, 278, 279, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 316, 318, 319, 320]],
+            ["0x471e5a", 9, 0, []],
+            ["0x471edc", 10, 0, []],
+            ["0x471f5e", 11, 36, [322, 324, 328, 329, 331, 332, 333, 334, 335, 337, 338, 341, 281, 285, 286, 287, 290, 294, 295, 297, 300, 301, 261, 262, 263, 264, 266, 270, 274, 275, 280, 288, 289, 293, 296, 298]],
+            ["0x471fe0", 12, 13, [302, 303, 305, 306, 307, 308, 309, 312, 314, 315, 317, 319, 320]],
+            ["0x472062", 13, 35, [304, 305, 306, 307, 308, 310, 313, 314, 315, 318, 321, 260, 261, 262, 264, 265, 266, 267, 268, 269, 271, 272, 273, 276, 277, 278, 279, 282, 286, 290, 291, 294, 297, 298, 299]],
+            ["0x4720e4", 14, 37, [260, 263, 264, 268, 270, 272, 273, 274, 278, 280, 281, 282, 284, 287, 288, 289, 290, 291, 293, 295, 299, 301, 322, 323, 324, 325, 326, 327, 328, 331, 332, 333, 334, 335, 337, 338, 340]],
+            ["0x472166", 15, 23, [322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 333, 334, 335, 337, 336, 338, 339, 340, 341, 265, 271, 270, 275]],
+            ["0x4721e8", 16, 0, []],
+            ["0x47226a", 17, 0, []],
+            ["0x4722ec", 18, 9, [302, 305, 307, 309, 311, 315, 316, 317, 321]],
+            ["0x47236e", 19, 9, [302, 305, 307, 309, 311, 315, 316, 317, 321]],
+            ["0x4723f0", 20, 10, [303, 306, 308, 311, 312, 313, 314, 316, 319, 321]]
+          ]
+        },
+        {
+          "race": 2,
+          "race_name": "Human",
+          "address": "0x472472",
+          "lowest_clip": 435,
+          "highest_clip": 515,
+          "empty_kinds": [],
+          "entries": [
+            ["0x472472", 0, 11, [455, 456, 457, 463, 464, 465, 467, 468, 471, 473, 474]],
+            ["0x4724f4", 1, 17, [477, 478, 480, 481, 483, 486, 488, 490, 492, 438, 439, 442, 445, 448, 449, 450, 452]],
+            ["0x472576", 2, 21, [438, 439, 441, 442, 443, 445, 448, 449, 450, 452, 477, 478, 480, 481, 483, 484, 486, 488, 490, 492, 493]],
+            ["0x4725f8", 3, 11, [455, 456, 460, 462, 463, 465, 467, 468, 469, 471, 473]],
+            ["0x47267a", 4, 11, [455, 460, 461, 462, 463, 465, 467, 469, 471, 473, 474]],
+            ["0x4726fc", 5, 19, [455, 457, 458, 460, 462, 465, 466, 467, 468, 469, 495, 499, 502, 504, 507, 509, 512, 513, 515]],
+            ["0x47277e", 6, 19, [495, 498, 499, 500, 503, 504, 507, 508, 509, 510, 512, 514, 457, 458, 461, 467, 469, 471, 473]],
+            ["0x472800", 7, 24, [475, 477, 479, 480, 482, 484, 485, 486, 487, 489, 491, 492, 494, 439, 443, 444, 445, 447, 453, 458, 462, 464, 466, 474]],
+            ["0x472882", 8, 22, [472, 470, 478, 479, 480, 481, 483, 485, 487, 488, 492, 438, 440, 441, 443, 444, 446, 448, 449, 450, 452, 454]],
+            ["0x472904", 9, 14, [495, 496, 499, 500, 502, 503, 505, 506, 507, 508, 510, 511, 514, 515]],
+            ["0x472986", 10, 14, [495, 496, 499, 500, 502, 503, 505, 506, 507, 508, 510, 511, 514, 515]],
+            ["0x472a08", 11, 27, [495, 498, 502, 503, 505, 506, 509, 510, 513, 515, 455, 456, 457, 459, 462, 463, 464, 466, 467, 468, 471, 435, 441, 445, 451, 453, 454]],
+            ["0x472a8a", 12, 25, [475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 452, 437, 451, 470, 436]],
+            ["0x472b0c", 13, 19, [475, 477, 478, 481, 487, 488, 493, 435, 438, 440, 442, 443, 445, 446, 448, 449, 450, 452, 454]],
+            ["0x472b8e", 14, 32, [435, 437, 441, 442, 445, 446, 449, 450, 455, 457, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 471, 473, 495, 496, 497, 498, 501, 504, 509, 511, 512, 513]],
+            ["0x472c10", 15, 17, [496, 497, 498, 499, 500, 501, 502, 504, 505, 506, 509, 510, 511, 512, 513, 514, 515]],
+            ["0x472c92", 16, 9, [499, 500, 503, 505, 506, 507, 510, 515, 459]],
+            ["0x472d14", 17, 13, [496, 497, 498, 501, 502, 509, 512, 513, 514, 440, 447, 451, 453]],
+            ["0x472d96", 18, 14, [436, 438, 443, 444, 447, 448, 452, 454, 478, 482, 483, 484, 485, 493]],
+            ["0x472e18", 19, 12, [476, 479, 480, 482, 484, 485, 487, 489, 491, 492, 493, 494]],
+            ["0x472e9a", 20, 16, [476, 477, 486, 487, 488, 456, 457, 458, 462, 464, 465, 466, 470, 471, 473, 474]]
+          ]
+        },
+        {
+          "race": 3,
+          "race_name": "Maug",
+          "address": "0x472f1c",
+          "lowest_clip": 609,
+          "highest_clip": 689,
+          "empty_kinds": [5],
+          "entries": [
+            ["0x472f1c", 0, 17, [638, 641, 649, 651, 652, 653, 655, 656, 657, 658, 659, 660, 661, 662, 663, 666, 668]],
+            ["0x472f9e", 1, 22, [610, 611, 612, 615, 616, 617, 619, 621, 623, 625, 626, 649, 652, 655, 657, 659, 660, 663, 664, 666, 667, 647]],
+            ["0x473020", 2, 22, [649, 652, 653, 655, 656, 657, 659, 660, 663, 666, 667, 610, 611, 612, 615, 616, 617, 619, 621, 625, 626, 627]],
+            ["0x4730a2", 3, 32, [630, 631, 632, 634, 635, 637, 640, 642, 644, 648, 629, 636, 643, 645, 646, 669, 670, 673, 674, 675, 676, 677, 679, 680, 681, 682, 683, 684, 685, 686, 687, 688]],
+            ["0x473124", 4, 26, [669, 670, 674, 675, 676, 678, 681, 682, 683, 685, 689, 630, 634, 635, 636, 642, 644, 647, 671, 672, 673, 680, 684, 686, 687, 688]],
+            ["0x4731a6", 5, 0, []],
+            ["0x473228", 6, 22, [630, 632, 634, 635, 639, 640, 642, 644, 647, 669, 672, 674, 675, 678, 679, 680, 682, 683, 684, 686, 687, 689]],
+            ["0x4732aa", 7, 29, [649, 651, 653, 658, 660, 661, 662, 664, 665, 666, 668, 652, 654, 656, 657, 659, 667, 609, 611, 613, 614, 620, 622, 624, 628, 633, 641, 643, 645]],
+            ["0x47332c", 8, 28, [609, 611, 615, 616, 617, 618, 619, 621, 625, 626, 627, 649, 653, 655, 657, 659, 660, 661, 662, 663, 666, 668, 651, 652, 656, 664, 665, 667]],
+            ["0x4733ae", 9, 8, [670, 671, 676, 677, 678, 684, 685, 688]],
+            ["0x473430", 10, 8, [670, 671, 676, 677, 678, 684, 685, 688]],
+            ["0x4734b2", 11, 23, [671, 672, 674, 675, 677, 679, 680, 683, 689, 670, 676, 678, 684, 685, 688, 609, 610, 612, 614, 616, 618, 623, 628]],
+            [
+              "0x473534",
+              12,
+              51,
+              [649, 650, 651, 653, 654, 656, 657, 658, 660, 661, 662, 664, 665, 666, 667, 668, 620, 624, 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 651, 652, 653, 655, 657, 658, 659, 660, 661, 663, 667, 668]
+            ],
+            ["0x4735b6", 13, 20, [649, 652, 653, 655, 656, 657, 659, 661, 663, 667, 609, 610, 611, 615, 616, 617, 619, 625, 626, 627]],
+            ["0x473638", 14, 43, [610, 612, 613, 615, 616, 621, 623, 627, 629, 630, 632, 633, 634, 635, 636, 637, 638, 640, 641, 642, 644, 645, 646, 647, 648, 669, 670, 671, 672, 673, 674, 675, 677, 679, 680, 681, 682, 683, 684, 686, 687, 688, 689]],
+            ["0x4736ba", 15, 19, [669, 670, 671, 672, 673, 674, 675, 676, 677, 680, 681, 682, 683, 684, 685, 686, 687, 688, 689]],
+            ["0x47373c", 16, 9, [670, 671, 676, 678, 680, 681, 684, 685, 688]],
+            ["0x4737be", 17, 20, [672, 673, 674, 677, 678, 680, 681, 686, 688, 612, 613, 614, 616, 618, 620, 621, 622, 623, 624, 628]],
+            ["0x473840", 18, 18, [649, 653, 663, 666, 667, 650, 651, 652, 654, 656, 657, 658, 660, 661, 662, 664, 665, 668]],
+            ["0x4738c2", 19, 16, [650, 651, 653, 654, 656, 657, 658, 660, 661, 662, 664, 665, 668, 649, 659, 667]],
+            ["0x473944", 20, 21, [629, 631, 632, 638, 640, 641, 643, 644, 645, 646, 649, 652, 653, 655, 657, 658, 659, 661, 662, 664, 668]]
+          ]
+        },
+        {
+          "race": 4,
+          "race_name": "Re'Lu",
+          "address": "0x4739c6",
+          "lowest_clip": 783,
+          "highest_clip": 865,
+          "empty_kinds": [2, 3, 9, 10],
+          "entries": [
+            ["0x4739c6", 0, 9, [805, 806, 808, 812, 813, 814, 816, 817, 820]],
+            ["0x473a48", 1, 26, [783, 784, 787, 788, 791, 792, 793, 795, 802, 824, 828, 830, 831, 834, 835, 838, 842, 803, 806, 807, 809, 810, 813, 816, 817, 818]],
+            ["0x473aca", 2, 0, []],
+            ["0x473b4c", 3, 0, []],
+            ["0x473bce", 4, 19, [803, 804, 805, 806, 807, 809, 810, 811, 813, 816, 817, 785, 787, 788, 791, 792, 795, 798, 802]],
+            ["0x473c50", 5, 36, [803, 804, 805, 806, 808, 809, 810, 811, 812, 813, 816, 817, 818, 844, 845, 847, 848, 849, 850, 852, 853, 858, 859, 861, 863, 864, 865, 785, 786, 787, 788, 791, 792, 795, 797, 802]],
+            ["0x473cd2", 6, 39, [844, 845, 846, 847, 848, 852, 853, 858, 859, 861, 863, 864, 803, 804, 805, 806, 807, 808, 809, 810, 815, 816, 817, 821, 822, 799, 783, 785, 786, 787, 788, 791, 792, 795, 796, 797, 798, 800, 802]],
+            ["0x473d54", 7, 38, [823, 824, 825, 826, 827, 828, 829, 830, 831, 832, 833, 836, 837, 838, 839, 840, 841, 842, 843, 783, 787, 789, 790, 791, 794, 795, 797, 798, 800, 807, 809, 812, 814, 815, 818, 819, 820, 821]],
+            ["0x473dd6", 8, 31, [823, 824, 825, 828, 829, 830, 831, 832, 833, 835, 836, 837, 839, 841, 843, 783, 784, 785, 786, 789, 790, 792, 793, 794, 795, 797, 798, 799, 800, 801, 802]],
+            ["0x473e58", 9, 0, []],
+            ["0x473eda", 10, 0, []],
+            [
+              "0x473f5c",
+              11,
+              44,
+              [849, 850, 851, 852, 853, 855, 856, 857, 860, 862, 863, 865, 803, 804, 805, 806, 807, 808, 809, 810, 814, 815, 816, 818, 819, 820, 821, 822, 785, 788, 790, 791, 794, 795, 796, 797, 798, 800, 801, 802, 788, 789, 792, 799]
+            ],
+            ["0x473fde", 12, 29, [823, 824, 825, 826, 827, 828, 829, 830, 831, 832, 833, 834, 836, 837, 838, 839, 840, 841, 842, 843, 799, 801, 805, 806, 814, 815, 817, 819, 822]],
+            ["0x474060", 13, 24, [825, 828, 829, 830, 831, 832, 834, 835, 836, 838, 841, 783, 784, 785, 794, 797, 798, 802, 787, 788, 791, 792, 793, 795]],
+            [
+              "0x4740e2",
+              14,
+              54,
+              [785, 786, 788, 791, 795, 796, 797, 798, 800, 802, 803, 805, 806, 807, 808, 809, 810, 811, 812, 813, 815, 816, 817, 818, 819, 821, 822, 844, 845, 846, 847, 848, 849, 850, 851, 852, 853, 854, 855, 856, 857, 858, 859, 860, 861, 862, 864, 865, 783, 787, 789, 790, 792, 801]
+            ],
+            ["0x474164", 15, 22, [844, 845, 846, 847, 848, 849, 850, 851, 852, 853, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863, 864, 865]],
+            ["0x4741e6", 16, 9, [844, 845, 851, 853, 857, 858, 860, 862, 865]],
+            ["0x474268", 17, 26, [844, 849, 850, 852, 853, 854, 855, 856, 857, 858, 860, 861, 862, 865, 787, 788, 789, 790, 794, 796, 799, 801, 802, 795, 797, 798]],
+            ["0x4742ea", 18, 15, [823, 826, 827, 829, 830, 831, 832, 833, 834, 836, 838, 839, 840, 841, 793]],
+            ["0x47436c", 19, 14, [823, 825, 826, 827, 832, 833, 834, 837, 838, 839, 840, 842, 843, 799]],
+            ["0x4743ee", 20, 19, [824, 828, 830, 832, 835, 837, 841, 805, 806, 807, 808, 812, 813, 814, 815, 817, 820, 821, 822]]
+          ]
+        },
+        {
+          "race": 5,
+          "race_name": "Tarth",
+          "address": "0x474470",
+          "lowest_clip": 959,
+          "highest_clip": 1040,
+          "empty_kinds": [],
+          "entries": [
+            ["0x474470", 0, 20, [979, 980, 983, 985, 987, 988, 989, 990, 992, 993, 994, 999, 1000, 1002, 1003, 1005, 1006, 1010, 1014, 1015]],
+            ["0x4744f2", 1, 30, [1002, 1003, 1004, 1006, 1010, 1013, 1014, 1015, 1018, 959, 961, 962, 963, 964, 965, 967, 969, 970, 971, 973, 976, 980, 982, 984, 986, 989, 991, 993, 998, 999]],
+            ["0x474574", 2, 29, [959, 961, 962, 963, 964, 967, 970, 971, 973, 975, 976, 1002, 1003, 1004, 1007, 1010, 1013, 1015, 980, 982, 984, 986, 989, 991, 993, 998, 999, 1006, 1014]],
+            ["0x4745f6", 3, 13, [979, 980, 982, 984, 988, 989, 990, 991, 993, 994, 996, 998, 999]],
+            ["0x474678", 4, 15, [979, 980, 982, 983, 984, 985, 988, 989, 990, 991, 995, 994, 996, 997, 998]],
+            ["0x4746fa", 5, 30, [979, 980, 982, 984, 985, 988, 989, 991, 992, 993, 996, 998, 999, 1020, 1023, 1025, 1026, 1028, 1029, 1030, 1031, 1033, 1034, 1035, 1037, 1038, 1039, 1040, 990, 994]],
+            ["0x47477c", 6, 16, [1020, 1021, 1022, 1024, 1025, 1027, 1028, 1029, 1030, 1031, 1032, 1034, 1035, 1037, 1038, 1040]],
+            ["0x4747fe", 7, 34, [1000, 1002, 1003, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1016, 1017, 1019, 960, 961, 962, 964, 968, 969, 971, 972, 977, 981, 983, 984, 986, 987, 990, 995, 997, 998]],
+            ["0x474880", 8, 39, [980, 981, 982, 985, 989, 991, 992, 994, 995, 997, 998, 999, 959, 960, 961, 962, 963, 964, 965, 966, 967, 970, 971, 973, 974, 975, 976, 978, 1000, 1001, 1002, 1003, 1005, 1006, 1008, 1013, 1014, 1015, 1017]],
+            ["0x474902", 9, 15, [1021, 1022, 1024, 1026, 1027, 1029, 1030, 1031, 1032, 1033, 1034, 1035, 1036, 1039, 1040]],
+            ["0x474984", 10, 15, [1021, 1022, 1024, 1026, 1027, 1029, 1030, 1031, 1032, 1033, 1034, 1035, 1036, 1039, 1040]],
+            [
+              "0x474a06",
+              11,
+              46,
+              [1022, 1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034, 1035, 1036, 1038, 1039, 1040, 979, 981, 983, 984, 985, 987, 988, 989, 990, 991, 994, 995, 996, 960, 962, 964, 965, 968, 969, 970, 971, 974, 976, 977, 980, 982, 993, 998, 999]
+            ],
+            ["0x474a88", 12, 24, [1000, 1001, 1002, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1016, 1017, 1018, 1019, 968, 967, 959, 969, 972, 977]],
+            [
+              "0x474b0a",
+              13,
+              44,
+              [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1010, 1011, 1012, 1013, 1014, 1015, 959, 960, 961, 962, 963, 965, 966, 967, 969, 970, 971, 973, 974, 975, 976, 978, 981, 982, 983, 984, 986, 987, 989, 990, 991, 992, 993, 996, 997, 999]
+            ],
+            [
+              "0x474b8c",
+              14,
+              47,
+              [959, 961, 962, 964, 965, 966, 969, 972, 973, 974, 975, 976, 978, 980, 981, 982, 984, 985, 988, 990, 991, 992, 993, 994, 995, 996, 997, 999, 1020, 1021, 1022, 1023, 1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1034, 1035, 1036, 1037, 1038, 1039, 1040]
+            ],
+            ["0x474c0e", 15, 20, [1020, 1021, 1022, 1023, 1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1034, 1035, 1036, 1037, 1038, 1039, 1040]],
+            ["0x474c90", 16, 14, [1022, 1024, 1026, 1027, 1030, 1031, 1032, 1033, 1034, 1035, 1036, 1037, 1039, 1040]],
+            ["0x474d12", 17, 26, [1020, 1024, 1025, 1026, 1027, 1028, 1029, 1031, 1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039, 1040, 964, 965, 966, 968, 969, 972, 974, 975, 977]],
+            ["0x474d94", 18, 19, [1000, 1001, 1003, 1004, 1005, 1006, 1007, 1009, 1010, 1012, 1013, 1014, 1016, 1017, 1019, 968, 986, 1002, 1011]],
+            ["0x474e16", 19, 18, [1002, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1016, 1017, 1018, 1019, 968, 972, 977]],
+            ["0x474e98", 20, 30, [1000, 1002, 1003, 1005, 1006, 1008, 1010, 1015, 979, 980, 981, 982, 983, 985, 986, 987, 988, 989, 990, 992, 993, 994, 995, 997, 998, 978, 1001, 1004, 1007, 1014]]
+          ]
+        },
+        {
+          "race": 6,
+          "race_name": "Uva Mosk",
+          "address": "0x474f1a",
+          "lowest_clip": 1134,
+          "highest_clip": 1215,
+          "empty_kinds": [],
+          "entries": [
+            ["0x474f1a", 0, 21, [1155, 1156, 1158, 1159, 1160, 1162, 1163, 1165, 1167, 1170, 1172, 1174, 1175, 1176, 1182, 1184, 1185, 1187, 1188, 1189, 1190]],
+            ["0x474f9c", 1, 25, [1179, 1182, 1184, 1185, 1187, 1188, 1189, 1190, 1192, 1135, 1136, 1137, 1138, 1139, 1141, 1142, 1144, 1145, 1148, 1149, 1151, 1152, 1178, 1183, 1153]],
+            ["0x47501e", 2, 25, [1135, 1136, 1137, 1138, 1140, 1141, 1142, 1144, 1145, 1148, 1149, 1151, 1152, 1176, 1178, 1182, 1184, 1187, 1188, 1189, 1190, 1191, 1192, 1193, 1139]],
+            ["0x4750a0", 3, 18, [1155, 1156, 1157, 1158, 1159, 1160, 1161, 1162, 1163, 1164, 1165, 1167, 1169, 1171, 1172, 1174, 1175, 1187]],
+            ["0x475122", 4, 26, [1155, 1156, 1157, 1158, 1159, 1160, 1161, 1162, 1163, 1165, 1167, 1169, 1170, 1171, 1172, 1173, 1175, 1135, 1136, 1137, 1138, 1145, 1148, 1149, 1151, 1152]],
+            ["0x4751a4", 5, 35, [1155, 1156, 1157, 1158, 1159, 1160, 1161, 1162, 1164, 1165, 1166, 1167, 1169, 1171, 1172, 1173, 1175, 1195, 1196, 1197, 1198, 1199, 1201, 1203, 1205, 1209, 1211, 1215, 1202, 1135, 1136, 1137, 1138, 1139, 1141]],
+            [
+              "0x475226",
+              6,
+              44,
+              [1195, 1196, 1197, 1198, 1199, 1200, 1201, 1203, 1205, 1206, 1209, 1210, 1211, 1212, 1214, 1215, 1202, 1155, 1156, 1157, 1158, 1159, 1160, 1164, 1166, 1167, 1168, 1169, 1170, 1171, 1172, 1175, 1135, 1136, 1137, 1138, 1141, 1154, 1144, 1145, 1148, 1149, 1151, 1153]
+            ],
+            [
+              "0x4752a8",
+              7,
+              43,
+              [1176, 1177, 1179, 1180, 1181, 1182, 1183, 1184, 1185, 1186, 1187, 1188, 1189, 1191, 1193, 1194, 1135, 1136, 1137, 1138, 1140, 1141, 1154, 1143, 1145, 1146, 1147, 1150, 1153, 1157, 1158, 1160, 1162, 1164, 1166, 1167, 1168, 1170, 1173, 1174, 1178, 1190, 1192]
+            ],
+            ["0x47532a", 8, 25, [1176, 1178, 1182, 1183, 1184, 1185, 1187, 1188, 1189, 1190, 1192, 1194, 1177, 1136, 1137, 1139, 1141, 1143, 1144, 1146, 1148, 1149, 1151, 1152, 1153]],
+            ["0x4753ac", 9, 11, [1195, 1196, 1197, 1200, 1204, 1206, 1207, 1208, 1210, 1212, 1215]],
+            ["0x47542e", 10, 11, [1195, 1196, 1197, 1200, 1204, 1206, 1207, 1208, 1210, 1212, 1215]],
+            ["0x4754b0", 11, 32, [1195, 1196, 1198, 1199, 1201, 1202, 1204, 1205, 1208, 1209, 1211, 1212, 1214, 1134, 1136, 1137, 1138, 1140, 1141, 1154, 1142, 1147, 1148, 1150, 1151, 1153, 1197, 1200, 1206, 1207, 1210, 1215]],
+            ["0x475532", 12, 33, [1176, 1177, 1179, 1180, 1181, 1183, 1184, 1185, 1186, 1187, 1188, 1189, 1190, 1191, 1192, 1193, 1194, 1134, 1155, 1156, 1157, 1158, 1160, 1161, 1163, 1164, 1165, 1166, 1168, 1169, 1170, 1171, 1175]],
+            ["0x4755b4", 13, 24, [1178, 1179, 1182, 1183, 1184, 1187, 1188, 1189, 1190, 1192, 1135, 1136, 1137, 1138, 1139, 1141, 1142, 1144, 1146, 1148, 1149, 1150, 1151, 1153]],
+            [
+              "0x475636",
+              14,
+              41,
+              [1134, 1136, 1138, 1139, 1141, 1154, 1142, 1147, 1148, 1151, 1152, 1155, 1157, 1159, 1162, 1164, 1165, 1166, 1167, 1169, 1170, 1171, 1172, 1175, 1195, 1196, 1197, 1198, 1199, 1201, 1203, 1204, 1205, 1206, 1207, 1209, 1211, 1212, 1214, 1215, 1202]
+            ],
+            ["0x4756b8", 15, 19, [1195, 1196, 1197, 1198, 1199, 1200, 1201, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1211, 1212, 1214, 1215, 1202]],
+            ["0x47573a", 16, 9, [1197, 1200, 1203, 1204, 1206, 1207, 1208, 1210, 1212]],
+            ["0x4757bc", 17, 16, [1136, 1137, 1138, 1140, 1141, 1145, 1148, 1152, 1176, 1178, 1184, 1185, 1189, 1190, 1191, 1194]],
+            ["0x47583e", 18, 15, [1176, 1177, 1179, 1180, 1181, 1182, 1184, 1186, 1187, 1188, 1190, 1191, 1192, 1193, 1194]],
+            ["0x4758c0", 19, 19, [1177, 1178, 1179, 1180, 1181, 1183, 1186, 1187, 1188, 1189, 1190, 1191, 1193, 1194, 1134, 1140, 1143, 1150, 1147]],
+            ["0x475942", 20, 25, [1176, 1178, 1182, 1183, 1184, 1189, 1190, 1191, 1155, 1156, 1158, 1160, 1161, 1162, 1163, 1164, 1165, 1167, 1168, 1169, 1170, 1171, 1172, 1174, 1175]]
+          ]
+        }
+      ]
+    },
+    "not_tables": {
+      "title": "Not tables: initialised data the computer players' code refers to that holds no table",
+      "address": "ten places, 0x4705e0 to 0x477928",
+      "element": "int32",
+      "readers": "held_by: every instruction operand the relocation table lists for the place",
+      "spec": "none (no rule); UI U6.6 for 0x470c14 and 0x470ce4",
+      "note": ["Listed so that a rewrite does not look for tables here: the zero initialisers are local arrays' starting values, the variables are globals whose starting value is file_values."],
+      "rows": [
+        {
+          "address": "0x4705e0",
+          "dwords": 1,
+          "kind": "variable",
+          "file_values": [0],
+          "what": "set and tested by the Mplayer hook code 0x411000-0x4113d0, which is not computer-player code",
+          "held_by": ["0x4113a2", "0x4113f4", "0x4113fd"]
+        },
+        {
+          "address": "0x4705e4",
+          "dwords": 1,
+          "kind": "variable",
+          "file_values": [0],
+          "what": "as 0x4705e0",
+          "held_by": ["0x411395", "0x4113b6", "0x4113d5", "0x4113e5", "0x411409", "0x411411", "0x41141a"]
+        },
+        {
+          "address": "0x470c0c",
+          "dwords": 1,
+          "kind": "variable",
+          "file_values": [-1],
+          "what": "follows the research list override",
+          "held_by": ["0x412213"]
+        },
+        {
+          "address": "0x470c10",
+          "dwords": 1,
+          "kind": "variable",
+          "file_values": [-1],
+          "what": "follows 0x470c0c",
+          "held_by": ["0x41221f"]
+        },
+        {
+          "address": "0x470c14",
+          "dwords": 7,
+          "kind": "debug data",
+          "file_values": [20, 20, 20, 20, 20, 20, 20],
+          "what": "a value per player, shown and edited only by the Minister Stats debug dialog 5000 (control 56; UI U6.6)",
+          "held_by": ["0x414d82", "0x414eb4"]
+        },
+        {
+          "address": "0x470ce4",
+          "dwords": 1,
+          "kind": "variable",
+          "file_values": [1],
+          "what": "the page of the Minister Stats debug dialog (initial 1)",
+          "held_by": ["0x414b06", "0x414d9d", "0x414da3", "0x414da9", "0x414db9", "0x414dbf", "0x414de0", "0x414e85", "0x414ead", "0x41d343", "0x41d475", "0x41d505", "0x41d51e", "0x41d56a", "0x41d58d", "0x41d593", "0x41d5a3", "0x41d5a9", "0x41d5ca"]
+        },
+        {
+          "address": "0x4768e4",
+          "dwords": 4,
+          "kind": "zero initialiser",
+          "file_values": [0, 0, 0, 0],
+          "what": "copied by the opening-script runner for operation 2 (opening_script_operations)",
+          "held_by": ["0x4179e4"]
+        },
+        {
+          "address": "0x476914",
+          "dwords": 3,
+          "kind": "zero initialiser",
+          "file_values": [0, 0, 0],
+          "what": "three dwords copied one by one at 0x417cc5-0x417cd7",
+          "held_by": ["0x417cc7", "0x417cd0", "0x417cd9"]
+        },
+        {
+          "address": "0x476af8",
+          "dwords": 4,
+          "kind": "zero initialiser",
+          "file_values": [0, 0, 0, 0],
+          "what": "copied at 0x41aff6 (mov esi,a) in the War minister's bars routine 0x41afa1",
+          "held_by": ["0x41aff7"]
+        },
+        {
+          "address": "0x477928",
+          "dwords": 1,
+          "kind": "variable",
+          "file_values": [0],
+          "what": "initialised variable of the unit-move code",
+          "held_by": ["0x4122bb", "0x41241e", "0x41e1e1", "0x41e1e7", "0x41e221", "0x4223b5"]
+        }
+      ]
+    },
+    "cross_references": {
+      "title": "Cross-references: every initialised-data address the computer players' code holds, and where it is recorded",
+      "address": "code 0x411000-0x41e200 (the range of the session 79 inventory)",
+      "element": "rows: data address, class, where, number of instructions holding it, the first of them",
+      "readers": "taken from the exe's base relocation table: each listed dword in the code range whose value lies in the file-backed part of the data section (0x470000-0x4b4400)",
+      "spec": "F33 (computer players); the tables of other systems are cited in their own data files",
+      "note": [
+        "this file = a table of computer_players.json (where = the object); another data file = found by its address in that file, or inside a table that file holds; not a table = not_tables.",
+        "in no data file yet: two picture records of the message box, for data file 13 (sprite_groups.json). Session 81 placed the other six addresses of this class: the Skirineen prices and the unit limits are in formula_tables.json, the two one-character texts in strings.json (one_character_texts), and 0x498bc4 is the Colonizer's wood cost in the unit cost table (units.csv).",
+        "An address in none of these classes stops the script.",
+        "0x411000-0x4113d0 is the Mplayer hook, not computer-player code; its addresses are the first rows.",
+        "tables_in_other_files: the two tables the computer players' code is the main reader of that an earlier data file already holds."
+      ],
+      "counts": {
+        "another data file": 73,
+        "in no data file yet": 2,
+        "not a table": 16,
+        "this file": 49
+      },
+      "addresses": 140,
+      "tables_in_other_files": [
+        {
+          "address": "0x476958",
+          "end": "0x4769a0",
+          "file": "formula_tables.json",
+          "object": "bar_resource",
+          "what": "resource a production bar's output counts as",
+          "held_by": ["0x41810d", "0x4185af", "0x4185be", "0x4185ce"]
+        },
+        {
+          "address": "0x470da4",
+          "end": "0x470f1e",
+          "file": "strings.json",
+          "object": null,
+          "what": "string numbers of the computer players' diplomatic notices, [7 races][9 kinds][3 variants]",
+          "held_by": ["0x42b038"]
+        }
+      ],
+      "rows": [
+        ["0x470104", "not a table", "Mplayer hook variable", 1, "0x411038"],
+        ["0x47010c", "not a table", "Mplayer hook variable", 4, "0x411060"],
+        ["0x470110", "not a table", "Mplayer hook variable (a countdown, 31 in the file)", 4, "0x41106d"],
+        ["0x470242", "another data file", "strings.json", 1, "0x411134"],
+        ["0x47037c", "another data file", "strings.json", 1, "0x4110cd"],
+        ["0x470384", "another data file", "strings.json", 1, "0x4110d4"],
+        ["0x47038b", "another data file", "strings.json", 3, "0x411014"],
+        ["0x4704be", "another data file", "strings.json", 1, "0x4110e6"],
+        ["0x4704d5", "another data file", "strings.json", 1, "0x41112f"],
+        ["0x4705e0", "not a table", "not_tables", 3, "0x4113a2"],
+        ["0x4705e4", "not a table", "not_tables", 7, "0x411395"],
+        ["0x4705e8", "another data file", "strings.json", 2, "0x41124b"],
+        ["0x470614", "another data file", "strings.json", 2, "0x411261"],
+        ["0x470706", "another data file", "strings.json", 1, "0x4113c4"],
+        ["0x47071c", "this file", "research_lists", 1, "0x4115d3"],
+        ["0x470770", "this file", "build_up_lists", 1, "0x411747"],
+        ["0x47079c", "this file", "build_up_lists", 1, "0x411740"],
+        ["0x4707b4", "this file", "minister_weight_lists", 2, "0x41144b"],
+        ["0x4707e4", "this file", "minister_weight_lists", 1, "0x41143c"],
+        ["0x470814", "this file", "bob_opening_script", 1, "0x41163e"],
+        ["0x4708b0", "this file", "minister_weight_lists", 2, "0x4117e2"],
+        ["0x4708e0", "this file", "minister_weight_lists", 1, "0x41182c"],
+        ["0x470910", "this file", "minister_weight_lists", 1, "0x411813"],
+        ["0x470940", "this file", "minister_weight_lists", 1, "0x411cd1"],
+        ["0x470970", "this file", "build_up_lists", 1, "0x411bd3"],
+        ["0x470994", "this file", "build_up_lists", 1, "0x411bcc"],
+        ["0x4709b0", "this file", "research_lists", 1, "0x411d01"],
+        ["0x4709d4", "this file", "build_up_lists", 1, "0x411e16"],
+        ["0x470a04", "this file", "minister_weight_lists", 2, "0x411d1e"],
+        ["0x470a34", "this file", "research_lists", 1, "0x411eca"],
+        ["0x470a78", "this file", "research_lists", 1, "0x411ed7"],
+        ["0x470aa0", "this file", "build_up_lists", 1, "0x411f80"],
+        ["0x470ac8", "this file", "build_up_lists", 1, "0x4120d1"],
+        ["0x470acc", "this file", "build_up_lists", 1, "0x411fbf"],
+        ["0x470ae0", "this file", "minister_weight_lists", 2, "0x411eff"],
+        ["0x470b88", "this file", "ministers", 1, "0x412e12"],
+        ["0x470be8", "this file", "minister_order", 1, "0x412f09"],
+        ["0x470c00", "this file", "research_list_override", 1, "0x415127"],
+        ["0x470c0c", "not a table", "not_tables", 1, "0x412213"],
+        ["0x470c10", "not a table", "not_tables", 1, "0x41221f"],
+        ["0x470c14", "not a table", "not_tables", 2, "0x414d82"],
+        ["0x470c30", "this file", "personality_setup", 6, "0x4115c4"],
+        ["0x470c4c", "this file", "site_distances", 8, "0x413261"],
+        ["0x470cdc", "this file", "build_up_one_step_list", 3, "0x4148d8"],
+        ["0x470cdd", "this file", "build_up_one_step_list", 3, "0x4148de"],
+        ["0x470cde", "this file", "build_up_one_step_list", 3, "0x4148e5"],
+        ["0x470ce4", "not a table", "not_tables", 19, "0x414b06"],
+        ["0x470d32", "another data file", "strings.json", 1, "0x414b3f"],
+        ["0x470d3e", "another data file", "strings.json", 1, "0x414bb9"],
+        ["0x470d6f", "another data file", "strings.json", 1, "0x414c05"],
+        ["0x470d76", "another data file", "strings.json", 1, "0x414c2a"],
+        ["0x470d7b", "another data file", "strings.json", 1, "0x414c80"],
+        ["0x470d7d", "another data file", "strings.json", 1, "0x414c9c"],
+        ["0x470d82", "another data file", "strings.json", 1, "0x414d0a"],
+        ["0x470d8b", "another data file", "strings.json", 1, "0x414d59"],
+        ["0x470f1e", "this file", "message_reactions", 1, "0x415399"],
+        ["0x4759c4", "this file", "reply_tables", 1, "0x415869"],
+        ["0x4759f4", "this file", "reply_tables", 1, "0x415915"],
+        ["0x475a24", "this file", "reply_tables", 1, "0x4159c1"],
+        ["0x475a54", "this file", "reply_tables", 1, "0x415807"],
+        ["0x475a84", "another data file", "strings.json", 1, "0x41688d"],
+        ["0x476704", "this file", "race_script_addresses", 1, "0x4177e5"],
+        ["0x476734", "this file", "race_script_choice", 1, "0x4177cd"],
+        ["0x4768e4", "not a table", "not_tables", 1, "0x4179e4"],
+        ["0x4768f4", "this file", "minister_wish_lists", 1, "0x418018"],
+        ["0x476914", "not a table", "not_tables", 1, "0x417cc7"],
+        ["0x476918", "not a table", "not_tables", 1, "0x417cd0"],
+        ["0x47691c", "not a table", "not_tables", 1, "0x417cd9"],
+        ["0x476920", "this file", "minister_wish_lists", 1, "0x418785"],
+        ["0x476958", "another data file", "formula_tables.json (bar_resource)", 4, "0x41810d"],
+        ["0x4769a0", "this file", "commerce_building_by_resource", 1, "0x418361"],
+        ["0x4769d0", "this file", "commerce_purpose_by_family", 1, "0x4183f9"],
+        ["0x476a0c", "this file", "minister_wish_lists", 1, "0x4196e9"],
+        ["0x476a44", "this file", "minister_wish_lists", 1, "0x419eea"],
+        ["0x476a58", "this file", "minister_start_wishes", 1, "0x419a8d"],
+        ["0x476a70", "another data file", "strings.json", 1, "0x419c91"],
+        ["0x476aac", "this file", "minister_wish_lists", 1, "0x41ba95"],
+        ["0x476af8", "not a table", "not_tables", 1, "0x41aff7"],
+        ["0x476b08", "this file", "wanted_unit_types", 3, "0x41d257"],
+        ["0x476b30", "this file", "task_force_templates", 5, "0x41c06b"],
+        ["0x476ef0", "this file", "class_substitutes", 2, "0x41c139"],
+        ["0x476fa0", "another data file", "strings.json", 1, "0x41d35e"],
+        ["0x476fe0", "another data file", "strings.json", 1, "0x41d452"],
+        ["0x47700c", "another data file", "strings.json", 1, "0x41c053"],
+        ["0x47704c", "another data file", "strings.json", 1, "0x41c47d"],
+        ["0x47714e", "another data file", "strings.json", 2, "0x41d38c"],
+        ["0x477153", "another data file", "strings.json", 1, "0x41d3ba"],
+        ["0x477162", "another data file", "strings.json", 1, "0x41d413"],
+        ["0x47716b", "another data file", "strings.json", 1, "0x41d427"],
+        ["0x47716d", "another data file", "strings.json", 1, "0x41d457"],
+        ["0x477173", "another data file", "strings.json", 1, "0x41d49d"],
+        ["0x477177", "another data file", "strings.json", 1, "0x41d4b3"],
+        ["0x477183", "another data file", "strings.json", 1, "0x41d523"],
+        ["0x4771a8", "this file", "expand_purposes", 1, "0x41defa"],
+        ["0x4771b4", "this file", "expand_purposes", 1, "0x41df02"],
+        ["0x477928", "not a table", "not_tables", 4, "0x4122bb"],
+        ["0x4781e8", "another data file", "formula_tables.json (skirineen_purchase_price)", 2, "0x415b79"],
+        ["0x478418", "another data file", "formula_tables.json", 1, "0x412fbe"],
+        ["0x47f960", "another data file", "formula_tables.json", 2, "0x418c47"],
+        ["0x47fb48", "another data file", "setup.json", 7, "0x4141cd"],
+        ["0x47fb4c", "another data file", "setup.json", 1, "0x414fa8"],
+        ["0x47fb58", "another data file", "setup.json, strings.json", 2, "0x411f44"],
+        ["0x47fb5c", "another data file", "setup.json", 8, "0x4114cd"],
+        ["0x47fb68", "not a table", "variable of the world code: the number of territories (a word)", 13, "0x412278"],
+        ["0x481b0c", "in no data file yet", "frame record 3 of sprite group 014 (list 0x481adc, 16 bytes a frame): the 64 x 64 picture of a message box 0x45a5fc, its last argument (UI U8.1, U10.6); for sprite_groups.json", 1, "0x411126"],
+        ["0x481bac", "in no data file yet", "frame record 13 of sprite group 014, as 0x481b0c", 1, "0x4123a5"],
+        ["0x4977ac", "another data file", "formula_tables.json", 1, "0x41759a"],
+        ["0x4979a4", "another data file", "buildings.csv (building table)", 3, "0x412e8c"],
+        ["0x4979ab", "another data file", "buildings.csv (building table)", 6, "0x412f99"],
+        ["0x4979ad", "another data file", "buildings.csv (building table)", 1, "0x412faa"],
+        ["0x4979b0", "another data file", "buildings.csv (building table)", 9, "0x412606"],
+        ["0x4979bc", "another data file", "buildings.csv (building table)", 1, "0x418102"],
+        ["0x4979c9", "another data file", "buildings.csv (building table)", 1, "0x417f18"],
+        ["0x4979d8", "another data file", "buildings.csv (building table)", 3, "0x4126c1"],
+        ["0x497c99", "another data file", "buildings.csv (building table)", 1, "0x419a57"],
+        ["0x497cc1", "another data file", "buildings.csv (building table)", 1, "0x419a31"],
+        ["0x498520", "another data file", "formula_tables.json (unit_limit_land)", 3, "0x41c775"],
+        ["0x498530", "another data file", "formula_tables.json (unit_limit_ocean)", 2, "0x41c94a"],
+        ["0x498540", "another data file", "units.csv (unit table)", 2, "0x41a083"],
+        ["0x49854b", "another data file", "units.csv (unit table)", 10, "0x415f17"],
+        ["0x498550", "another data file", "units.csv (unit table)", 3, "0x41230f"],
+        ["0x498551", "another data file", "units.csv (unit table)", 6, "0x4122b5"],
+        ["0x4986cf", "another data file", "units.csv (unit table)", 1, "0x411d55"],
+        ["0x498bc4", "another data file", "units.csv (unit cost table)", 1, "0x413816"],
+        ["0x498be4", "another data file", "technologies.csv (technology table)", 8, "0x411d60"],
+        ["0x498be6", "another data file", "technologies.csv (technology table)", 2, "0x41989a"],
+        ["0x498c00", "another data file", "technologies.csv (technology table)", 1, "0x4197e5"],
+        ["0x498c5c", "another data file", "technologies.csv (technology table)", 1, "0x419813"],
+        ["0x498cd4", "another data file", "technologies.csv (technology table)", 1, "0x41511e"],
+        ["0x498d4c", "another data file", "technologies.csv (technology table)", 1, "0x411e2d"],
+        ["0x498d74", "another data file", "technologies.csv (technology table)", 1, "0x4197f8"],
+        ["0x498e3c", "another data file", "technologies.csv (technology table)", 1, "0x418410"],
+        ["0x498e8c", "another data file", "technologies.csv (technology table)", 1, "0x41bcf5"],
+        ["0x498fcc", "another data file", "technologies.csv (technology table)", 1, "0x411f90"],
+        ["0x49906c", "another data file", "technologies.csv (technology table)", 1, "0x411fa4"],
+        ["0x499c20", "another data file", "events.json", 1, "0x41d008"],
+        ["0x4a1068", "another data file", "strings.json", 4, "0x414c00"],
+        ["0x4a1334", "another data file", "strings.json", 2, "0x411093"],
+        ["0x4a1550", "another data file", "strings.json", 1, "0x4123b5"],
+        ["0x4a1554", "another data file", "strings.json", 1, "0x4123af"]
+      ]
+    }
+  }
+}

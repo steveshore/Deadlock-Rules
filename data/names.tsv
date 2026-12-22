@@ -1,0 +1,139 @@
+# names.tsv - DEADLOCK.exe v1.31 (GOG): the name of each code the data files give as a number, one per line: kind, code, name (tab-separated). Kinds: bldg building type 0-34, tech technology 0-35, unit unit type 0-24 (the names the exe's tables point to), res resource code 0-11, race race 0-7, minister minister slot 0-5, bar bar code (what the bar makes: the buildings whose bar 1-4 has the code). Made by dl.py names; copied unchanged by rewrite/tools/buildings.py.
+bldg	0	No Building
+bldg	1	Housing
+bldg	2	Apartment Complex
+bldg	3	Luxury Housing
+bldg	4	Farm
+bldg	5	Hydroponic Farm
+bldg	6	Food Replicator
+bldg	7	Surface Mine
+bldg	8	Mantle Drill
+bldg	9	Sub Space Magnet
+bldg	10	Nuclear Plant
+bldg	11	Fusion Plant
+bldg	12	Anti Matter Plant
+bldg	13	Factory
+bldg	14	Automated Factory
+bldg	15	Robotic Factory
+bldg	16	Replication Station
+bldg	17	University
+bldg	18	Tech Lab
+bldg	19	Collective Tech Lab
+bldg	20	Cultural Center
+bldg	21	Museum
+bldg	22	Art Complex
+bldg	23	Shipyard
+bldg	24	Hydroport
+bldg	25	Airport
+bldg	26	Military Airbase
+bldg	27	Fuel Depot
+bldg	28	Laser Defense
+bldg	29	Energy Defense
+bldg	30	Anti Matter Defense
+bldg	31	Missile Base
+bldg	32	AntiColony Assault Silo
+bldg	33	City Center
+bldg	34	Native Shrine
+tech	0	Nothing
+tech	1	Nuclear Fusion
+tech	2	Synthetic Fertilizer
+tech	3	Electronics
+tech	4	Metallurgy
+tech	5	Fusion Cannon
+tech	6	Shockwave Projector
+tech	7	Molecular Bonding
+tech	8	Surface to Air Missiles
+tech	9	Rocketry
+tech	10	Chaos Computers
+tech	11	Automation
+tech	12	Hoverway
+tech	13	Anti-Matter Containment
+tech	14	Energy Deflectors
+tech	15	Endurium Mining
+tech	16	Starflare Bombs
+tech	17	Neutrionic Fuel
+tech	18	Artificial Intelligence
+tech	19	Anti-Matter Rifles
+tech	20	Ion Weapons
+tech	21	Triidium Processing
+tech	22	Orbital Surveillance
+tech	23	Metal Replication
+tech	24	Cortex Scanner
+tech	25	Disruptor Beams
+tech	26	Food Replication
+tech	27	Anti-Matter Deflectors
+tech	28	Sub-Space Scanner
+tech	29	Assault Armor
+tech	30	Cloaking
+tech	31	Anti-Matter Beams
+tech	32	Advanced Cloaking
+tech	33	Uncloaking
+tech	34	Transporters
+tech	35	Time Dilation
+unit	0	No Unit
+unit	1	Laser Squad
+unit	2	SAM Trooper
+unit	3	Battle Trooper
+unit	4	Assault Trooper
+unit	5	Laser Cannon
+unit	6	Fusion Cannon
+unit	7	Disruptor Cannon
+unit	8	Holocaust Cannon
+unit	9	Turbo Wing Fighter
+unit	10	Starflare Bomber
+unit	11	Supernova Spyjet
+unit	12	Sea Transport
+unit	13	Shockwave Dreadnought
+unit	14	Shockwave Carrier
+unit	15	Command Corps
+unit	16	Scatterpack Warhead
+unit	17	Groundbreaker Warhead
+unit	18	Supernova Warhead
+unit	19	Laser Defense
+unit	20	Energy Defense
+unit	21	Anti Matter Defense
+unit	22	Militia
+unit	23	Scout
+unit	24	Colonizer
+res	0	Money
+res	1	Food
+res	2	Energy
+res	3	Wood
+res	4	Iron
+res	5	Steel
+res	6	Endurium
+res	7	Triidium
+res	8	Electronics
+res	9	Anti-matter
+res	10	Art
+res	11	energy upkeep (word 11 of minister requests)
+race	0	ChCh-t
+race	1	Cyth
+race	2	Human
+race	3	Maug
+race	4	Re'Lu
+race	5	Tarth
+race	6	Uva Mosk
+race	7	neutral
+minister	0	Defense
+minister	1	War
+minister	2	Gov.
+minister	3	Commerce
+minister	4	Tech
+minister	5	Labor
+bar	2	construction: bar 0
+bar	3	iron: Surface Mine bar 1, Mantle Drill bar 1, Sub Space Magnet bar 1
+bar	4	endurium: Surface Mine bar 2, Mantle Drill bar 2, Sub Space Magnet bar 2
+bar	5	research: University bar 1, Tech Lab bar 1, Collective Tech Lab bar 1, Native Shrine bar 2
+bar	6	electronic parts: University bar 2, Tech Lab bar 2, Collective Tech Lab bar 2
+bar	7	culture: Cultural Center bar 1, Museum bar 1, City Center bar 2, Native Shrine bar 1
+bar	8	art: Art Complex bar 1
+bar	9	steel: Factory bar 2, Automated Factory bar 2, Robotic Factory bar 2, Replication Station bar 2
+bar	10	triidium: Factory bar 3, Automated Factory bar 3, Robotic Factory bar 3, Replication Station bar 3
+bar	11	units: Factory bar 4, Automated Factory bar 4, Robotic Factory bar 4, Replication Station bar 4, Shipyard bar 4, Hydroport bar 4, Airport bar 4, Military Airbase bar 4, Missile Base bar 4, AntiColony Assault Silo bar 4, City Center bar 4
+bar	12	food: Farm bar 1, Hydroponic Farm bar 1, Food Replicator bar 1
+bar	13	wood: Farm bar 2, Hydroponic Farm bar 2, Food Replicator bar 2
+bar	14	trade: Factory bar 1, Automated Factory bar 1, Robotic Factory bar 1, Replication Station bar 1, Shipyard bar 1, Hydroport bar 1, Airport bar 1, Military Airbase bar 1, City Center bar 1
+bar	15	energy: Nuclear Plant bar 1, Fusion Plant bar 1, Anti Matter Plant bar 1
+bar	16	anti-matter pods: Nuclear Plant bar 2, Fusion Plant bar 2, Anti Matter Plant bar 2
+bar	17	upgrade: bar 0

@@ -1,0 +1,2326 @@
+{
+  "file": "events.json",
+  "source": "DEADLOCK.exe v1.31 (GOG), SHA-256 c60867df...",
+  "made_by": "rewrite/tools/events.py",
+  "notes": ["Values as stored in the exe; addresses are virtual addresses (image base 0x400000).", "readers: [address of the instruction that reads the table, routine, how it indexes].", "Random draws: every draw named here ('CreateRnd', 'Plague', ...) is a 'random below n' of the first generator (0x440678, Formulas 30).", "Elsewhere: message switches 0x47fafc in setup.json; advisor clip tables in audio_video.json; computer players' message reactions (0x470b24) in computer_players.json; Event Log frames 0x483fcc in sprite_groups.json; race row 45 in races.csv."],
+  "tables": {
+    "event_messages": {
+      "title": "Event messages: priority, handler, number, category, picture, advisor situation, text",
+      "address": "0x47a8a0",
+      "element": "18-byte record x 98 (records 0-97; record i holds message i)",
+      "fields": [
+        ["0-1", "priority", "int16"],
+        ["2-5", "handler", "code pointer, called with the log index"],
+        ["6-7", "number", "int16, the message number (the key every lookup uses)"],
+        ["8-9", "category", "int16, Message Viewing Options switch 0-13, or -1 (stored 0xffff) = always logged"],
+        ["10-11", "picture", "int16, frame of sprite group 014 (64x64; the Event Log uses the 32x32 frame of 0x483fcc)"],
+        ["12-13", "advisor_situation", "int16, race advisor clip situation (Assets: Race advisor situations)"],
+        [
+          "14-17",
+          "text_ptr",
+          "pointer to the message text, a printf-style format filled by 0x461e8c (message 30's is \"%s\")"
+        ]
+      ],
+      "index": ["record = message number; 0x436440 searches 98 records by bytes 6-7 and returns 0 when none matches"],
+      "readers": [
+        ["0x43644b", "0x436440 find by number", "number w[+6], stride 18 (lea [n+n*8], x2)"],
+        ["0x437049", "0x437021 post", "category w[+8]; -1 skips the switch test"],
+        ["0x437070", "0x437021", "priority w[+0] when the log is full (0x436e83 make room)"],
+        ["0x437099", "0x437021", "text pointer d[+14] as the format for 0x461e8c (arguments 3-6)"],
+        ["0x436ea8", "0x436e83 make room", "priority of each logged message"],
+        ["0x436f88", "0x436f73 log", "priority"],
+        ["0x436481", "0x436463 sort compare", "priority, highest first"],
+        ["0x4364e4", "0x4364c0 show one", "category w[+8], advisor situation w[+12], handler d[+2]"],
+        ["0x43668f", "0x4364c0 show one", "picture w[+10]"],
+        ["0x4367f4", "0x4366e5 Events dialog", "handler d[+2], called unless 0x436aa8 (and on Cancel only 0x436d06 ones)"],
+        ["0x437232", "0x43722d any shown?", "category and handler of each logged message"],
+        ["0x458f20", "0x458efa Event Log", "picture w[+10] -> 32x32 frame of 0x483fcc"]
+      ],
+      "spec": "Appendix: Event messages .118267 (tables .118380, .118890); Assets: Event messages .107777 (table .108114)",
+      "note": "Record 0 (\"No event.\", picture 1) is what an unknown number finds. Messages 11, 12, 35, 36, 37, 68 and 91 have no post site. Text arguments (%s, %d) come from the post call's arguments 3-6; 0x437118 also stores two extra dwords in the log entry (+8, +0xc). Message switches: setup.json table message_switches (0x47fafc); category -1 is shown only while 0x47faf8 = 1. Computer players get the message through their handler table 0x470b24 (computer_players.json). Message texts are also in strings.json.",
+      "records": [
+        {
+          "index": 0,
+          "number": 0,
+          "priority": 0,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 1,
+          "advisor_situation": 0,
+          "advisor_situation_name": "Advisor idle loop (also used for minor messages with no clip of their own)",
+          "advisor_code": "MISC <letter>IDLEA–E",
+          "handler": "0x0",
+          "handler_does": "none (record 0 only)",
+          "text_ptr": "0x47afa0",
+          "text": "No event.",
+          "posted_at": []
+        },
+        {
+          "index": 1,
+          "number": 1,
+          "priority": 20,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 17,
+          "advisor_situation": 4,
+          "advisor_situation_name": "Warning (problem building up)",
+          "advisor_code": "WARN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47afaa",
+          "text": "Our units are complaining about the low pay!  They will fight at half strength unless you raise more money!",
+          "posted_at": [
+            ["0x43fa83", "0x437021"]
+          ]
+        },
+        {
+          "index": 2,
+          "number": 2,
+          "priority": 29,
+          "category": 5,
+          "category_name": "Unit Mission Updates",
+          "picture": 13,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b016",
+          "text": "%s has become a veteran unit!",
+          "posted_at": [
+            ["0x4510bd", "0x437021"]
+          ]
+        },
+        {
+          "index": 3,
+          "number": 3,
+          "priority": 28,
+          "category": 5,
+          "category_name": "Unit Mission Updates",
+          "picture": 13,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b034",
+          "text": "%s is now an elite unit!",
+          "posted_at": [
+            ["0x4510d5", "0x437021"]
+          ]
+        },
+        {
+          "index": 4,
+          "number": 4,
+          "priority": 30,
+          "category": 5,
+          "category_name": "Unit Mission Updates",
+          "picture": 10,
+          "advisor_situation": 0,
+          "advisor_situation_name": "Advisor idle loop (also used for minor messages with no clip of their own)",
+          "advisor_code": "MISC <letter>IDLEA–E",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b04d",
+          "text": "We are suppressing the colonists in %s.  Most of the malcontents have gone back to work.",
+          "posted_at": []
+        },
+        {
+          "index": 5,
+          "number": 5,
+          "priority": 30,
+          "category": 5,
+          "category_name": "Unit Mission Updates",
+          "picture": 13,
+          "advisor_situation": 0,
+          "advisor_situation_name": "Advisor idle loop (also used for minor messages with no clip of their own)",
+          "advisor_code": "MISC <letter>IDLEA–E",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b0a6",
+          "text": "Our covert mission is a success!  %s is spying in %s.",
+          "posted_at": [
+            ["0x451889", "0x437021"]
+          ]
+        },
+        {
+          "index": 6,
+          "number": 6,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 13,
+          "advisor_situation": 8,
+          "advisor_situation_name": "Bad news (our action failed)",
+          "advisor_code": "BCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b0dc",
+          "text": "A %s patrol has caught %s spying in %s.  It tried to flee and was quickly eliminated.",
+          "posted_at": [
+            ["0x45124f", "0x437021"]
+          ]
+        },
+        {
+          "index": 7,
+          "number": 7,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 13,
+          "advisor_situation": 8,
+          "advisor_situation_name": "Bad news (our action failed)",
+          "advisor_code": "BCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b132",
+          "text": "A %s patrol discovered %s spying in %s.  Our unit was destroyed trying to escape.",
+          "posted_at": [
+            ["0x45127d", "0x437021"]
+          ]
+        },
+        {
+          "index": 8,
+          "number": 8,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 13,
+          "advisor_situation": 7,
+          "advisor_situation_name": "Good news (our action succeeded)",
+          "advisor_code": "GCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b184",
+          "text": "A %s spy was caught snooping around our settlement in %s.  This unit is no longer a threat to us.",
+          "posted_at": [
+            ["0x4512a7", "0x437021"]
+          ]
+        },
+        {
+          "index": 9,
+          "number": 9,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 13,
+          "advisor_situation": 7,
+          "advisor_situation_name": "Good news (our action succeeded)",
+          "advisor_code": "GCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b1e6",
+          "text": "%s has stolen the plans for %s technology!  These plans were pilfered from the %s in %s.",
+          "posted_at": [
+            ["0x45194f", "0x437021"]
+          ]
+        },
+        {
+          "index": 10,
+          "number": 10,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 13,
+          "advisor_situation": 7,
+          "advisor_situation_name": "Good news (our action succeeded)",
+          "advisor_code": "GCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b23f",
+          "text": "%s has infiltrated the research facilities in %s.  Unfortunately, the %s colony does not have any technologies that we can use.",
+          "posted_at": [
+            ["0x45197d", "0x437021"]
+          ]
+        },
+        {
+          "index": 11,
+          "number": 11,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 10,
+          "advisor_situation": 8,
+          "advisor_situation_name": "Bad news (our action failed)",
+          "advisor_code": "BCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b2bf",
+          "text": "Some of our forces are no longer among us.  They caught %s subverting morale in %s.",
+          "posted_at": []
+        },
+        {
+          "index": 12,
+          "number": 12,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 10,
+          "advisor_situation": 7,
+          "advisor_situation_name": "Good news (our action succeeded)",
+          "advisor_code": "GCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b313",
+          "text": "The mental manipulation of our colonists is over.  A %s spy has been caught lowering morale in %s.",
+          "posted_at": []
+        },
+        {
+          "index": 13,
+          "number": 13,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 13,
+          "advisor_situation": 7,
+          "advisor_situation_name": "Good news (our action succeeded)",
+          "advisor_code": "GCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b376",
+          "text": "%s is undermining the morale of the %s colonists in %s.  Perhaps we will start a riot in this territory.",
+          "posted_at": [
+            ["0x4519e7", "0x437021"]
+          ]
+        },
+        {
+          "index": 14,
+          "number": 14,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 10,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b3df",
+          "text": "A %s spy could be subverting our morale in %s.  Maybe we should send a unit there to patrol the area.",
+          "posted_at": [
+            ["0x451a1b", "0x437118"]
+          ]
+        },
+        {
+          "index": 15,
+          "number": 15,
+          "priority": 30,
+          "category": 5,
+          "category_name": "Unit Mission Updates",
+          "picture": 15,
+          "advisor_situation": 7,
+          "advisor_situation_name": "Good news (our action succeeded)",
+          "advisor_code": "GCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b445",
+          "text": "The planet enjoyed the shaman dance of our %s.  There can now be more %s produced in %s!",
+          "posted_at": [
+            ["0x451847", "0x437021"]
+          ]
+        },
+        {
+          "index": 16,
+          "number": 16,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 15,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b49e",
+          "text": "A %s spy might be poisoning our land in %s.  A patrolling unit could find out for sure.",
+          "posted_at": [
+            ["0x451ac6", "0x437118"]
+          ]
+        },
+        {
+          "index": 17,
+          "number": 17,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 13,
+          "advisor_situation": 7,
+          "advisor_situation_name": "Good news (our action succeeded)",
+          "advisor_code": "GCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b4f6",
+          "text": "%s is poisoning the farm land in %s.  Enjoy the sounds of their starvation, my leader.",
+          "posted_at": [
+            ["0x451a92", "0x437021"]
+          ]
+        },
+        {
+          "index": 18,
+          "number": 18,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 15,
+          "advisor_situation": 7,
+          "advisor_situation_name": "Good news (our action succeeded)",
+          "advisor_code": "GCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b54d",
+          "text": "We stole some resources!  %s has run off with %d %s from %s.",
+          "posted_at": [
+            ["0x451b9b", "0x437021"]
+          ]
+        },
+        {
+          "index": 19,
+          "number": 19,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 13,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b58a",
+          "text": "Some enemy spies have raided our stockpile!  %d %s were stolen from %s.",
+          "posted_at": [
+            ["0x451bc1", "0x437118"]
+          ]
+        },
+        {
+          "index": 20,
+          "number": 20,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 13,
+          "advisor_situation": 7,
+          "advisor_situation_name": "Good news (our action succeeded)",
+          "advisor_code": "GCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b5d2",
+          "text": "%s has sabotaged %s in %s!  Our enemies will now fear our next covert operation!",
+          "posted_at": [
+            ["0x45166e", "0x437021"],
+            ["0x4516ff", "0x437021"]
+          ]
+        },
+        {
+          "index": 21,
+          "number": 21,
+          "priority": 30,
+          "category": 10,
+          "category_name": "Spy Mission Results",
+          "picture": 13,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b623",
+          "text": "A spy may be in %s!  Our %s just blew apart into a billion pieces.",
+          "posted_at": [
+            ["0x451690", "0x437118"],
+            ["0x45172b", "0x437118"]
+          ]
+        },
+        {
+          "index": 22,
+          "number": 22,
+          "priority": 31,
+          "category": 11,
+          "category_name": "New Settlement Built",
+          "picture": 12,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b666",
+          "text": "Our Colonizer has started a new settlement in %s.",
+          "posted_at": [
+            ["0x451c26", "0x437021"]
+          ]
+        },
+        {
+          "index": 23,
+          "number": 23,
+          "priority": 31,
+          "category": 11,
+          "category_name": "New Settlement Built",
+          "picture": 12,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b698",
+          "text": "Our Colonizer has disbanded in %s.  100 new colonists have joined the settlement.",
+          "posted_at": [
+            ["0x451c43", "0x437021"]
+          ]
+        },
+        {
+          "index": 24,
+          "number": 24,
+          "priority": 30,
+          "category": 5,
+          "category_name": "Unit Mission Updates",
+          "picture": 13,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b6ea",
+          "text": "%s just finished repairing its damage.  The unit is ready for action!",
+          "posted_at": [
+            ["0x451413", "0x437021"]
+          ]
+        },
+        {
+          "index": 25,
+          "number": 25,
+          "priority": 30,
+          "category": 5,
+          "category_name": "Unit Mission Updates",
+          "picture": 13,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b730",
+          "text": "%s has been given to the %s colony.",
+          "posted_at": [
+            ["0x4514f1", "0x437021"],
+            ["0x45153b", "0x437021"],
+            ["0x4515c7", "0x437021"]
+          ]
+        },
+        {
+          "index": 26,
+          "number": 26,
+          "priority": 30,
+          "category": 5,
+          "category_name": "Unit Mission Updates",
+          "picture": 13,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b754",
+          "text": "%s could not be transferred to the %s colony. We must either move it into a %s territory or a neutral territory.",
+          "posted_at": [
+            ["0x451618", "0x437021"]
+          ]
+        },
+        {
+          "index": 27,
+          "number": 27,
+          "priority": 30,
+          "category": 5,
+          "category_name": "Unit Mission Updates",
+          "picture": 7,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b7c5",
+          "text": "We got a gift!  The %s colony has just given us this %s!",
+          "posted_at": [
+            ["0x451514", "0x437021"],
+            ["0x451557", "0x437021"],
+            ["0x4515e7", "0x437021"]
+          ]
+        },
+        {
+          "index": 28,
+          "number": 28,
+          "priority": 30,
+          "category": 5,
+          "category_name": "Unit Mission Updates",
+          "picture": 13,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b7fe",
+          "text": "%s has run out of fuel.  It has crashed somewhere in %s.  There were no survivors.",
+          "posted_at": [
+            ["0x423399", "0x437021"],
+            ["0x423430", "0x437021"]
+          ]
+        },
+        {
+          "index": 29,
+          "number": 29,
+          "priority": 30,
+          "category": 5,
+          "category_name": "Unit Mission Updates",
+          "picture": 13,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b851",
+          "text": "%s had to be disbanded.  There were too many units in %s.",
+          "posted_at": [
+            ["0x423693", "0x437021"],
+            ["0x423832", "0x437021"],
+            ["0x423970", "0x437021"]
+          ]
+        },
+        {
+          "index": 30,
+          "number": 30,
+          "priority": 111,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 6,
+          "advisor_situation": 4,
+          "advisor_situation_name": "Warning (problem building up)",
+          "advisor_code": "WARN",
+          "handler": "0x436aaf",
+          "handler_does": "battle report: closes the video and the Events box, opens the Combat Report (UI U7.2)",
+          "text_ptr": "0x47b88b",
+          "text": "%s",
+          "posted_at": [
+            ["0x44272b", "0x437021"]
+          ]
+        },
+        {
+          "index": 31,
+          "number": 31,
+          "priority": 110,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 6,
+          "advisor_situation": 7,
+          "advisor_situation_name": "Good news (our action succeeded)",
+          "advisor_code": "GCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b88e",
+          "text": "All defending %s forces have been either killed or driven off.  We now control %s.",
+          "posted_at": [
+            ["0x42ca42", "0x437118"]
+          ]
+        },
+        {
+          "index": 32,
+          "number": 32,
+          "priority": 110,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 6,
+          "advisor_situation": 7,
+          "advisor_situation_name": "Good news (our action succeeded)",
+          "advisor_code": "GCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b8e1",
+          "text": "Our defenses hold!  %s was invaded by %s assault forces.  They were destroyed without mercy.",
+          "posted_at": [
+            ["0x42c983", "0x437118"]
+          ]
+        },
+        {
+          "index": 33,
+          "number": 33,
+          "priority": 110,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 6,
+          "advisor_situation": 20,
+          "advisor_situation_name": "Damage report (light/heavy damage)",
+          "advisor_code": "DAMA",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b93e",
+          "text": "The %s colony has beaten back our forces. They have taken over %s.",
+          "posted_at": [
+            ["0x42ca03", "0x437118"]
+          ]
+        },
+        {
+          "index": 34,
+          "number": 34,
+          "priority": 110,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 6,
+          "advisor_situation": 20,
+          "advisor_situation_name": "Damage report (light/heavy damage)",
+          "advisor_code": "DAMA",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b981",
+          "text": "The tough defenses of the %s colony held off our attack on %s.  We have lost the battle.",
+          "posted_at": [
+            ["0x42c9c2", "0x437118"]
+          ]
+        },
+        {
+          "index": 35,
+          "number": 35,
+          "priority": 110,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 12,
+          "advisor_situation": 0,
+          "advisor_situation_name": "Advisor idle loop (also used for minor messages with no clip of their own)",
+          "advisor_code": "MISC <letter>IDLEA–E",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b9da",
+          "text": "We have abandoned %s.",
+          "posted_at": []
+        },
+        {
+          "index": 36,
+          "number": 36,
+          "priority": 110,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 6,
+          "advisor_situation": 7,
+          "advisor_situation_name": "Good news (our action succeeded)",
+          "advisor_code": "GCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b9f0",
+          "text": "We have achieved a great victory.  The %s colony has lost.  Their home territory is ours!",
+          "posted_at": []
+        },
+        {
+          "index": 37,
+          "number": 37,
+          "priority": 110,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 6,
+          "advisor_situation": 8,
+          "advisor_situation_name": "Bad news (our action failed)",
+          "advisor_code": "BCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47ba4a",
+          "text": "Our military was horribly routed!  %s forces have captured our home territory!",
+          "posted_at": []
+        },
+        {
+          "index": 38,
+          "number": 38,
+          "priority": 110,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 6,
+          "advisor_situation": 8,
+          "advisor_situation_name": "Bad news (our action failed)",
+          "advisor_code": "BCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47ba99",
+          "text": "The %s just pounded %s with a missile attack!  They should be made to pay for this assault!",
+          "posted_at": [
+            ["0x42c91d", "0x437118"]
+          ]
+        },
+        {
+          "index": 39,
+          "number": 39,
+          "priority": 110,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 6,
+          "advisor_situation": 20,
+          "advisor_situation_name": "Damage report (light/heavy damage)",
+          "advisor_code": "DAMA",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47baf5",
+          "text": "As you commanded, colony leader, our missiles targeted %s.",
+          "posted_at": [
+            ["0x42c932", "0x437021"],
+            ["0x42ca7c", "0x437021"]
+          ]
+        },
+        {
+          "index": 40,
+          "number": 40,
+          "priority": 30,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 13,
+          "advisor_situation": 7,
+          "advisor_situation_name": "Good news (our action succeeded)",
+          "advisor_code": "GCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47bb30",
+          "text": "Our forces have mind controlled %d %s.  They shall be obedient to your every whim, colony leader.",
+          "posted_at": [
+            ["0x42cd7f", "0x437021"],
+            ["0x42cdee", "0x437021"]
+          ]
+        },
+        {
+          "index": 41,
+          "number": 41,
+          "priority": 30,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 13,
+          "advisor_situation": 6,
+          "advisor_situation_name": "Bad news (disaster or loss)",
+          "advisor_code": "BRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47bb92",
+          "text": "Some of our forces were mind controlled by the %s and now fight for them!  %d %s now in their power.",
+          "posted_at": [
+            ["0x42cdc0", "0x437021"],
+            ["0x42ce2f", "0x437021"]
+          ]
+        },
+        {
+          "index": 42,
+          "number": 42,
+          "priority": 35,
+          "category": 0,
+          "category_name": "Combat Results",
+          "picture": 13,
+          "advisor_situation": 0,
+          "advisor_situation_name": "Advisor idle loop (also used for minor messages with no clip of their own)",
+          "advisor_code": "MISC <letter>IDLEA–E",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47bbf7",
+          "text": "Our forces are in control of %s.  This territory can now be part of your plans.",
+          "posted_at": [
+            ["0x42f47d", "0x437021"],
+            ["0x42f5ca", "0x437021"]
+          ]
+        },
+        {
+          "index": 43,
+          "number": 43,
+          "priority": 20,
+          "category": 12,
+          "category_name": "Population Warnings",
+          "picture": 15,
+          "advisor_situation": 4,
+          "advisor_situation_name": "Warning (problem building up)",
+          "advisor_code": "WARN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47bc47",
+          "text": "The colonists in %s are starving.  They need food!",
+          "posted_at": [
+            ["0x43fbdd", "0x437118"]
+          ]
+        },
+        {
+          "index": 44,
+          "number": 44,
+          "priority": 20,
+          "category": 13,
+          "category_name": "Energy Shortage Warnings",
+          "picture": 15,
+          "advisor_situation": 4,
+          "advisor_situation_name": "Warning (problem building up)",
+          "advisor_code": "WARN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47bc7a",
+          "text": "%s is desperately short on energy.  Some buildings may be forced to slow down their production!",
+          "posted_at": [
+            ["0x43fca3", "0x437118"]
+          ]
+        },
+        {
+          "index": 45,
+          "number": 45,
+          "priority": 20,
+          "category": 12,
+          "category_name": "Population Warnings",
+          "picture": 12,
+          "advisor_situation": 4,
+          "advisor_situation_name": "Warning (problem building up)",
+          "advisor_code": "WARN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47bcda",
+          "text": "%s cannot support any more colonists.  Either this territory needs more housing or it has reached the population limit.",
+          "posted_at": [
+            ["0x43f995", "0x437118"]
+          ]
+        },
+        {
+          "index": 46,
+          "number": 46,
+          "priority": 20,
+          "category": 1,
+          "category_name": "Technology Results",
+          "picture": 21,
+          "advisor_situation": 16,
+          "advisor_situation_name": "Research finished",
+          "advisor_code": "TECH",
+          "handler": "0x436b07",
+          "handler_does": "research dialog for the technology named (advisor situation 17 when it is the current research)",
+          "text_ptr": "0x47bd52",
+          "text": "%s technology has just been developed!",
+          "posted_at": [
+            ["0x44df86", "0x437118"]
+          ]
+        },
+        {
+          "index": 47,
+          "number": 47,
+          "priority": 20,
+          "category": 1,
+          "category_name": "Technology Results",
+          "picture": 12,
+          "advisor_situation": 16,
+          "advisor_situation_name": "Research finished",
+          "advisor_code": "TECH",
+          "handler": "0x436b07",
+          "handler_does": "research dialog for the technology named (advisor situation 17 when it is the current research)",
+          "text_ptr": "0x47bd79",
+          "text": "Our research center has come on-line.  We may now begin to research new technologies.",
+          "posted_at": [
+            ["0x44dfae", "0x437118"]
+          ]
+        },
+        {
+          "index": 48,
+          "number": 48,
+          "priority": 10,
+          "category": 6,
+          "category_name": "Transportation Records",
+          "picture": 14,
+          "advisor_situation": 0,
+          "advisor_situation_name": "Advisor idle loop (also used for minor messages with no clip of their own)",
+          "advisor_code": "MISC <letter>IDLEA–E",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47bdcf",
+          "text": "%s has been shipped from %s to %s.  This costs %d credits.",
+          "posted_at": [
+            ["0x4435b0", "0x437118"]
+          ]
+        },
+        {
+          "index": 49,
+          "number": 49,
+          "priority": 20,
+          "category": 3,
+          "category_name": "Building Completions",
+          "picture": 8,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47be0a",
+          "text": "A masterpiece was created in %s, raising morale.",
+          "posted_at": [
+            ["0x42a4bc", "0x437021"]
+          ]
+        },
+        {
+          "index": 50,
+          "number": 50,
+          "priority": 10,
+          "category": 3,
+          "category_name": "Building Completions",
+          "picture": 12,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47be3b",
+          "text": "A new %s has been built in %s.",
+          "posted_at": [
+            ["0x42a721", "0x437021"]
+          ]
+        },
+        {
+          "index": 51,
+          "number": 51,
+          "priority": 10,
+          "category": 3,
+          "category_name": "Building Completions",
+          "picture": 12,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47be5a",
+          "text": "The %s in %s has been fully repaired.",
+          "posted_at": [
+            ["0x42a74f", "0x437021"]
+          ]
+        },
+        {
+          "index": 52,
+          "number": 52,
+          "priority": 20,
+          "category": 3,
+          "category_name": "Building Completions",
+          "picture": 12,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47be80",
+          "text": "Our colonists have started making the %s in %s.",
+          "posted_at": [
+            ["0x4293e7", "0x437021"],
+            ["0x429a6c", "0x437021"]
+          ]
+        },
+        {
+          "index": 53,
+          "number": 53,
+          "priority": 100,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 21,
+          "advisor_situation": 10,
+          "advisor_situation_name": "City Center news",
+          "advisor_code": "XENO",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47beb0",
+          "text": "The %s colony has a new City Center!  You may want to stop them from getting more....",
+          "posted_at": [
+            ["0x42a6f2", "0x437021"]
+          ]
+        },
+        {
+          "index": 54,
+          "number": 54,
+          "priority": 100,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 21,
+          "advisor_situation": 10,
+          "advisor_situation_name": "City Center news",
+          "advisor_code": "XENO",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47bf06",
+          "text": "We just finished a City Center in %s.  The planet will be ours!",
+          "posted_at": [
+            ["0x42a6be", "0x437021"]
+          ]
+        },
+        {
+          "index": 55,
+          "number": 55,
+          "priority": 20,
+          "category": 4,
+          "category_name": "Unit Completions",
+          "picture": 13,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47bf46",
+          "text": "A new %s has been manufactured in %s.  The unit awaits your orders.",
+          "posted_at": [
+            ["0x4299ef", "0x437021"]
+          ]
+        },
+        {
+          "index": 56,
+          "number": 56,
+          "priority": 15,
+          "category": 9,
+          "category_name": "Empty Queue Warnings",
+          "picture": 12,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47bf8a",
+          "text": "The %s in %s is not manufacturing anything.  It doesn't have any more units left in its queue.",
+          "posted_at": [
+            ["0x429ac8", "0x437021"]
+          ]
+        },
+        {
+          "index": 57,
+          "number": 57,
+          "priority": 17,
+          "category": 9,
+          "category_name": "Empty Queue Warnings",
+          "picture": 15,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47bfe9",
+          "text": "We do not have enough resources to make another %s.  It has been dropped from the unit queue.",
+          "posted_at": [
+            ["0x429a91", "0x437021"]
+          ]
+        },
+        {
+          "index": 58,
+          "number": 58,
+          "priority": 10,
+          "category": 3,
+          "category_name": "Building Completions",
+          "picture": 12,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c047",
+          "text": "The %s in %s has been upgraded to a much more productive %s!",
+          "posted_at": [
+            ["0x42a5c5", "0x437021"]
+          ]
+        },
+        {
+          "index": 59,
+          "number": 59,
+          "priority": 70,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 21,
+          "advisor_situation": 5,
+          "advisor_situation_name": "Great news (windfall)",
+          "advisor_code": "GRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c084",
+          "text": "Our colonists in %s have unearthed a native shrine!",
+          "posted_at": [
+            ["0x423091", "0x437021"]
+          ]
+        },
+        {
+          "index": 60,
+          "number": 60,
+          "priority": 60,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 21,
+          "advisor_situation": 5,
+          "advisor_situation_name": "Great news (windfall)",
+          "advisor_code": "GRAN",
+          "handler": "0x436c04",
+          "handler_does": "research dialog for the artifact's technology (situation 17)",
+          "text_ptr": "0x47c0b8",
+          "text": "An ancient artifact was dug up in %s.  It has given us %s technology!",
+          "posted_at": [
+            ["0x441bb8", "0x437118"]
+          ]
+        },
+        {
+          "index": 61,
+          "number": 61,
+          "priority": 40,
+          "category": 3,
+          "category_name": "Building Completions",
+          "picture": 18,
+          "advisor_situation": 8,
+          "advisor_situation_name": "Bad news (our action failed)",
+          "advisor_code": "BCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c0fe",
+          "text": "Riots have broken out in %s.  The mobs have damaged our %s!",
+          "posted_at": [
+            ["0x4400fc", "0x437021"]
+          ]
+        },
+        {
+          "index": 62,
+          "number": 62,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 18,
+          "advisor_situation": 8,
+          "advisor_situation_name": "Bad news (our action failed)",
+          "advisor_code": "BCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c13a",
+          "text": "There are fierce riots happening in %s.  The madness has killed %d colonists!",
+          "posted_at": [
+            ["0x4403a2", "0x437021"],
+            ["0x4486eb", "0x437021"]
+          ]
+        },
+        {
+          "index": 63,
+          "number": 63,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 10,
+          "advisor_situation": 8,
+          "advisor_situation_name": "Bad news (our action failed)",
+          "advisor_code": "BCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c188",
+          "text": "%d suppressed colonists from %s have defected.  They have joined the %s colony!",
+          "posted_at": [
+            ["0x4402be", "0x437021"]
+          ]
+        },
+        {
+          "index": 64,
+          "number": 64,
+          "priority": 50,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 8,
+          "advisor_situation": 5,
+          "advisor_situation_name": "Great news (windfall)",
+          "advisor_code": "GRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c1d8",
+          "text": "%d colonists have defected from the %s colony.  They joined our colonists at %s.",
+          "posted_at": [
+            ["0x440305", "0x437118"]
+          ]
+        },
+        {
+          "index": 65,
+          "number": 65,
+          "priority": 50,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 8,
+          "advisor_situation": 5,
+          "advisor_situation_name": "Great news (windfall)",
+          "advisor_code": "GRAN",
+          "handler": "0x436c85",
+          "handler_does": "research dialog for the defectors' technology (situation 17)",
+          "text_ptr": "0x47c229",
+          "text": "The %s defectors brought us a gift -- %s technology!",
+          "posted_at": [
+            ["0x4402da", "0x437021"]
+          ]
+        },
+        {
+          "index": 66,
+          "number": 66,
+          "priority": 40,
+          "category": 8,
+          "category_name": "Morale Warnings",
+          "picture": 10,
+          "advisor_situation": 8,
+          "advisor_situation_name": "Bad news (our action failed)",
+          "advisor_code": "BCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c25e",
+          "text": "The colonists in %s are getting very unhappy with you.",
+          "posted_at": [
+            ["0x4403f7", "0x437021"]
+          ]
+        },
+        {
+          "index": 67,
+          "number": 67,
+          "priority": 40,
+          "category": 8,
+          "category_name": "Morale Warnings",
+          "picture": 10,
+          "advisor_situation": 8,
+          "advisor_situation_name": "Bad news (our action failed)",
+          "advisor_code": "BCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c295",
+          "text": "Riots may soon start in %s.  Do something quickly!",
+          "posted_at": [
+            ["0x4403be", "0x437021"]
+          ]
+        },
+        {
+          "index": 68,
+          "number": 68,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 17,
+          "advisor_situation": 6,
+          "advisor_situation_name": "Bad news (disaster or loss)",
+          "advisor_code": "BRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c2c8",
+          "text": "We need more money.  The %s in %s has deserted our military because of the low pay.",
+          "posted_at": []
+        },
+        {
+          "index": 69,
+          "number": 69,
+          "priority": 10,
+          "category": 7,
+          "category_name": "New Turn Announcement",
+          "picture": 8,
+          "advisor_situation": 11,
+          "advisor_situation_name": "Advisor sign-off / asks for orders",
+          "advisor_code": "EXIT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c31c",
+          "text": "Please give us your new orders.  We are all anxious to see what you will do.",
+          "posted_at": [
+            ["0x442752", "0x437021"]
+          ]
+        },
+        {
+          "index": 70,
+          "number": 70,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 18,
+          "advisor_situation": 8,
+          "advisor_situation_name": "Bad news (our action failed)",
+          "advisor_code": "BCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c369",
+          "text": "The colonists in %s are grumbling about a scandal.  They claim that you have been dealing with the Skirineen.",
+          "posted_at": [
+            ["0x4486b1", "0x437021"]
+          ]
+        },
+        {
+          "index": 71,
+          "number": 71,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 1,
+          "advisor_situation": 6,
+          "advisor_situation_name": "Bad news (disaster or loss)",
+          "advisor_code": "BRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c3d7",
+          "text": "A killer plague has afflicted %s.  %d colonists are dead.\nOur field medics estimate that they may find a cure in %d turns.",
+          "posted_at": [
+            ["0x448003", "0x437118"]
+          ]
+        },
+        {
+          "index": 72,
+          "number": 72,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 8,
+          "advisor_situation": 5,
+          "advisor_situation_name": "Great news (windfall)",
+          "advisor_code": "GRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c452",
+          "text": "The plague in %s has finally been cured.  The field medics are all enjoying warm glasses of oooooomi.",
+          "posted_at": [
+            ["0x447fb9", "0x437021"]
+          ]
+        },
+        {
+          "index": 73,
+          "number": 73,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 1,
+          "advisor_situation": 8,
+          "advisor_situation_name": "Bad news (our action failed)",
+          "advisor_code": "BCON",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c4b8",
+          "text": "Colonists from %s have spread the plague.  Many in %s are also now dead!",
+          "posted_at": [
+            ["0x43f73f", "0x437021"]
+          ]
+        },
+        {
+          "index": 74,
+          "number": 74,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 14,
+          "advisor_situation": 6,
+          "advisor_situation_name": "Bad news (disaster or loss)",
+          "advisor_code": "BRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c501",
+          "text": "The crops in %s are infected with a fatal disease.  We have been forced to burn %d tons of food.",
+          "posted_at": [
+            ["0x44846f", "0x437021"]
+          ]
+        },
+        {
+          "index": 75,
+          "number": 75,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 20,
+          "advisor_situation": 6,
+          "advisor_situation_name": "Bad news (disaster or loss)",
+          "advisor_code": "BRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c562",
+          "text": "An earthquake has shaken up %s.  This settlement has suffered %s damage.",
+          "posted_at": [
+            ["0x448395", "0x437021"]
+          ]
+        },
+        {
+          "index": 76,
+          "number": 76,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 20,
+          "advisor_situation": 9,
+          "advisor_situation_name": "Routine report",
+          "advisor_code": "EVNT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c5ab",
+          "text": "Ion storms are raging in the upper atmosphere.  Orbital Surveillance Satellites cannot see the planet's surface this turn.",
+          "posted_at": [
+            ["0x4483f3", "0x437021"]
+          ]
+        },
+        {
+          "index": 77,
+          "number": 77,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 20,
+          "advisor_situation": 6,
+          "advisor_situation_name": "Bad news (disaster or loss)",
+          "advisor_code": "BRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c626",
+          "text": "A massive storm is creating tidal waves in several oceans.  All ships will have to stay docked this turn.",
+          "posted_at": []
+        },
+        {
+          "index": 78,
+          "number": 78,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 20,
+          "advisor_situation": 6,
+          "advisor_situation_name": "Bad news (disaster or loss)",
+          "advisor_code": "BRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c690",
+          "text": "Solar flares from Gallius IV's sun are messing up airplane navigation systems.  No aircraft may fly this turn.",
+          "posted_at": []
+        },
+        {
+          "index": 79,
+          "number": 79,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 15,
+          "advisor_situation": 6,
+          "advisor_situation_name": "Bad news (disaster or loss)",
+          "advisor_code": "BRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c6ff",
+          "text": "Our scans were faulty.  The %s bonus in %s is not as large as our first survey had claimed.",
+          "posted_at": [
+            ["0x4481a9", "0x437021"]
+          ]
+        },
+        {
+          "index": 80,
+          "number": 80,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 20,
+          "advisor_situation": 4,
+          "advisor_situation_name": "Warning (problem building up)",
+          "advisor_code": "WARN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c75b",
+          "text": "There is a hurricane brewing near %s.  The colonists have all been alerted, as it may move inland.",
+          "posted_at": []
+        },
+        {
+          "index": 81,
+          "number": 81,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 20,
+          "advisor_situation": 6,
+          "advisor_situation_name": "Bad news (disaster or loss)",
+          "advisor_code": "BRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c7be",
+          "text": "A hurricane has struck the coast in %s and has caused %s damage.  %d colonists are dead.",
+          "posted_at": []
+        },
+        {
+          "index": 82,
+          "number": 82,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 19,
+          "advisor_situation": 4,
+          "advisor_situation_name": "Warning (problem building up)",
+          "advisor_code": "WARN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c817",
+          "text": "One of our sailors has spotted a horrific sea beast near %s.  Any ships traveling through this area may be in extreme danger.",
+          "posted_at": []
+        },
+        {
+          "index": 83,
+          "number": 83,
+          "priority": 40,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 19,
+          "advisor_situation": 6,
+          "advisor_situation_name": "Bad news (disaster or loss)",
+          "advisor_code": "BRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c895",
+          "text": "A massive sea beast smashed a big hole in the hull of %s.  The ship is severely damaged.  This attack happened in the %s.",
+          "posted_at": []
+        },
+        {
+          "index": 84,
+          "number": 84,
+          "priority": 50,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 7,
+          "advisor_situation": 5,
+          "advisor_situation_name": "Great news (windfall)",
+          "advisor_code": "GRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c90f",
+          "text": "The colonists in %s just held a surprise celebration in your honor and the event raised %d extra credits for our treasury!",
+          "posted_at": [
+            ["0x4480ab", "0x437021"]
+          ]
+        },
+        {
+          "index": 85,
+          "number": 85,
+          "priority": 50,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 15,
+          "advisor_situation": 5,
+          "advisor_situation_name": "Great news (windfall)",
+          "advisor_code": "GRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c98a",
+          "text": "A recent scan has discovered a new %s in %s.  This bonus should really boost resource production.",
+          "posted_at": [
+            ["0x44812b", "0x437021"]
+          ]
+        },
+        {
+          "index": 86,
+          "number": 86,
+          "priority": 50,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 7,
+          "advisor_situation": 5,
+          "advisor_situation_name": "Great news (windfall)",
+          "advisor_code": "GRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47c9ec",
+          "text": "The planet's natives admire our colony so much that %d of them have decided to join us in %s!",
+          "posted_at": [
+            ["0x44825d", "0x437021"]
+          ]
+        },
+        {
+          "index": 87,
+          "number": 87,
+          "priority": 50,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 7,
+          "advisor_situation": 5,
+          "advisor_situation_name": "Great news (windfall)",
+          "advisor_code": "GRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47ca4a",
+          "text": "A wave of romance has caused our population to explode!",
+          "posted_at": []
+        },
+        {
+          "index": 88,
+          "number": 88,
+          "priority": 50,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 11,
+          "advisor_situation": 5,
+          "advisor_situation_name": "Great news (windfall)",
+          "advisor_code": "GRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47ca82",
+          "text": "Our infantry have become fervently loyal to you.  They will fight with intense fury!",
+          "posted_at": []
+        },
+        {
+          "index": 89,
+          "number": 89,
+          "priority": 50,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 15,
+          "advisor_situation": 5,
+          "advisor_situation_name": "Great news (windfall)",
+          "advisor_code": "GRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47cad7",
+          "text": "The recent gentle rainstorms have increased our food and wood harvest.",
+          "posted_at": []
+        },
+        {
+          "index": 90,
+          "number": 90,
+          "priority": 90,
+          "category": -1,
+          "category_name": "always logged (shown while 0x47faf8 = 1)",
+          "picture": 6,
+          "advisor_situation": 29,
+          "advisor_situation_name": "A colony has been eliminated",
+          "advisor_code": "ELIM",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47cb1e",
+          "text": "The %s colony has been totally destroyed.  Their remaining forces are fleeing the planet.",
+          "posted_at": [
+            ["0x453328", "0x437118"],
+            ["0x453680", "0x437118"]
+          ]
+        },
+        {
+          "index": 91,
+          "number": 91,
+          "priority": 90,
+          "category": -1,
+          "category_name": "always logged (shown while 0x47faf8 = 1)",
+          "picture": 5,
+          "advisor_situation": 27,
+          "advisor_situation_name": "Battle result: enemy driven away",
+          "advisor_code": "RSLT",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47cb78",
+          "text": "The %s colony has given up all claims to the planet.  Their colonists have left.",
+          "posted_at": []
+        },
+        {
+          "index": 92,
+          "number": 92,
+          "priority": 80,
+          "category": -1,
+          "category_name": "always logged (shown while 0x47faf8 = 1)",
+          "picture": 18,
+          "advisor_situation": 30,
+          "advisor_situation_name": "Defeat: lost the war",
+          "advisor_code": "DFTW",
+          "handler": "0x436d06",
+          "handler_does": "game end: defeat or victory movie, still screen if it can't play; quit flag (Cancel still shows these)",
+          "text_ptr": "0x47cbc9",
+          "text": "We lost the battle and enemy forces are burning down our colony!  WE MUST LEAVE THE PLANET RIGHT NOW!",
+          "posted_at": [
+            ["0x4532fb", "0x437021"]
+          ]
+        },
+        {
+          "index": 93,
+          "number": 93,
+          "priority": 80,
+          "category": -1,
+          "category_name": "always logged (shown while 0x47faf8 = 1)",
+          "picture": 5,
+          "advisor_situation": 31,
+          "advisor_situation_name": "Defeat: another colony won by City Centers",
+          "advisor_code": "DFTC",
+          "handler": "0x436d06",
+          "handler_does": "game end: defeat or victory movie, still screen if it can't play; quit flag (Cancel still shows these)",
+          "text_ptr": "0x47cc2f",
+          "text": "The %s colony owns %d City Centers and has held them for one turn.  Our claim to this planet is lost.",
+          "posted_at": [
+            ["0x453602", "0x437021"],
+            ["0x453653", "0x437021"]
+          ]
+        },
+        {
+          "index": 94,
+          "number": 94,
+          "priority": 80,
+          "category": -1,
+          "category_name": "always logged (shown while 0x47faf8 = 1)",
+          "picture": 7,
+          "advisor_situation": 5,
+          "advisor_situation_name": "Great news (windfall)",
+          "advisor_code": "GRAN",
+          "handler": "0x436d06",
+          "handler_does": "game end: defeat or victory movie, still screen if it can't play; quit flag (Cancel still shows these)",
+          "text_ptr": "0x47cc95",
+          "text": "GALLIUS IV IS OURS FOREVER!",
+          "posted_at": [
+            ["0x4535c7", "0x437021"]
+          ]
+        },
+        {
+          "index": 95,
+          "number": 95,
+          "priority": 80,
+          "category": -1,
+          "category_name": "always logged (shown while 0x47faf8 = 1)",
+          "picture": 21,
+          "advisor_situation": 5,
+          "advisor_situation_name": "Great news (windfall)",
+          "advisor_code": "GRAN",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47ccb1",
+          "text": "The %s colonies have all built the agreed upon number of City Centers and have held them for one turn.  The victory conditions have been increased to %d City Centers!  Press on, colony leader.",
+          "posted_at": [
+            ["0x4536c9", "0x437021"]
+          ]
+        },
+        {
+          "index": 96,
+          "number": 96,
+          "priority": 91,
+          "category": -1,
+          "category_name": "always logged (shown while 0x47faf8 = 1)",
+          "picture": 21,
+          "advisor_situation": 31,
+          "advisor_situation_name": "Defeat: another colony won by City Centers",
+          "advisor_code": "DFTC",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47cd72",
+          "text": "Thank you for playing this demo version of Deadlock.\n\nYour epic battle can continue if you buy the full version, which does not have this time limit.\n\nTry playing this demo as a multiplayer game! You will have no time limit, but the technology limit still applies.\n\nFor now, though, you must leave Gallius IV, its fate to be decided without you.",
+          "posted_at": [
+            ["0x453504", "0x437021"]
+          ]
+        },
+        {
+          "index": 97,
+          "number": 97,
+          "priority": 0,
+          "category": 2,
+          "category_name": "Special Events",
+          "picture": 1,
+          "advisor_situation": 0,
+          "advisor_situation_name": "Advisor idle loop (also used for minor messages with no clip of their own)",
+          "advisor_code": "MISC <letter>IDLEA–E",
+          "handler": "0x436aa8",
+          "handler_does": "empty: nothing beyond the text (Current Events OK skips it)",
+          "text_ptr": "0x47b88b",
+          "text": "%s",
+          "posted_at": [
+            ["0x44350b", "0x437021"]
+          ]
+        }
+      ]
+    },
+    "post_sites": {
+      "title": "Every call that posts an event message",
+      "routines": {
+        "0x437021": "post(player, message, a3, a4, a5, a6)",
+        "0x437118": "post with two extra log fields (player, message, a3..a6, x, y)"
+      },
+      "method": "E8 rel32 scan of the exe code section; message = the second push before the call (code.asm)",
+      "count": 98,
+      "never_posted": [4, 11, 12, 35, 36, 37, 68, 77, 78, 80, 81, 82, 83, 87, 88, 89, 91],
+      "passthrough": [
+        ["0x437138", "0x437021", "DWORD PTR [ebp+0xc]"]
+      ],
+      "spec": "Appendix: Event messages .441024; dumps/message_posts.txt",
+      "note": "by message: see posted_at in event_messages.records ([call address, routine])."
+    },
+    "random_event_handlers": {
+      "title": "Random event routine by event type (record +0 of the 50 x 28-byte slots at 0x5749a0)",
+      "address": "0x4808e4",
+      "element": "code pointer x 9",
+      "index": ["event type 0-8 (type = random below 8 + 1)"],
+      "readers": [
+        ["0x4487cf", "0x448774 event step", "slot dword +0 x 4; each routine gets the slot"]
+      ],
+      "spec": "F15.1 .190189 - F15.8",
+      "values": [
+        [
+          0,
+          "0x447f13",
+          "none (frees the record)"
+        ],
+        [
+          1,
+          "0x447f22",
+          "plague"
+        ],
+        [
+          2,
+          "0x448271",
+          "earthquake"
+        ],
+        [
+          3,
+          "0x448417",
+          "crop plague"
+        ],
+        [
+          4,
+          "0x4483ab",
+          "ion storm"
+        ],
+        [
+          5,
+          "0x44813d",
+          "faulty scan"
+        ],
+        [
+          6,
+          "0x44800e",
+          "celebration"
+        ],
+        [
+          7,
+          "0x4480bf",
+          "new resources"
+        ],
+        [
+          8,
+          "0x4481bb",
+          "natives join"
+        ]
+      ],
+      "slot_fields": [
+        ["+0", "type (0 = free)"],
+        ["+4", "territory pointer (0 = pick one: random below TERR_COUNT, + 1)"],
+        ["+8", "plague turns left; ion storm count"]
+      ]
+    },
+    "bonus_kinds": {
+      "title": "Bonus kinds of the new-resources and faulty-scan events, their message names and square types",
+      "addresses": {
+        "kinds": "0x4808a0",
+        "names": "0x4a1300",
+        "square_type": "0x47f2ec"
+      },
+      "element": "kinds int32 x 5 (resource codes); names char* x 5; square_type int32 x 7 by resource code",
+      "index": ["kinds and names: draw below 5 ('Bonus2' / 'NoBonus2')", "square_type: resource code 0-6"],
+      "readers": [
+        ["0x448107", "0x4480bf new resources", "kinds[draw] -> 0x43c4a4"],
+        ["0x448185", "0x44813d faulty scan", "kinds[draw] -> 0x43c515"],
+        ["0x451813", "0x4517e2 Shaman mission (F27.6)", "kinds[draw]"],
+        ["0x44811d", "0x4480bf", "names[draw], message 85"],
+        ["0x44819b", "0x44813d", "names[draw], message 79"],
+        ["0x43c4c0", "0x43c4a4 add bonus", "square type (+0x142 & 0xfff) must equal square_type[kind]; bonus byte +0x144 = kind"]
+      ],
+      "spec": "F15.7 .192842; F27.6 .435527",
+      "note": "0x43c515 (faulty scan) removes the first square whose bonus byte is the kind, with no square-type test.",
+      "values": [
+        {
+          "draw": 0,
+          "kind": 4,
+          "resource": "Iron",
+          "message_name": "iron deposit",
+          "square_type": 4,
+          "square_type_name": "Rocky"
+        },
+        {
+          "draw": 1,
+          "kind": 6,
+          "resource": "Endurium",
+          "message_name": "endurium deposit",
+          "square_type": 2,
+          "square_type_name": "Lightly wooded"
+        },
+        {
+          "draw": 2,
+          "kind": 2,
+          "resource": "Energy",
+          "message_name": "energy deposit",
+          "square_type": 1,
+          "square_type_name": "Rough"
+        },
+        {
+          "draw": 3,
+          "kind": 1,
+          "resource": "Food",
+          "message_name": "fertile plot",
+          "square_type": 0,
+          "square_type_name": "Clear"
+        },
+        {
+          "draw": 4,
+          "kind": 3,
+          "resource": "Wood",
+          "message_name": "hardwood grove",
+          "square_type": 3,
+          "square_type_name": "Densely wooded"
+        }
+      ],
+      "square_type": [0, 0, 1, 3, 4, 0, 2]
+    },
+    "earthquake_words": {
+      "title": "Damage words of message 75",
+      "address": "0x4a1314",
+      "element": "char* x 7",
+      "index": ["0 when no damage, else damage x 100 / labor built / 20 + 1 (1-6)"],
+      "readers": [
+        ["0x448386", "0x448271 earthquake", "d[index x 4]"]
+      ],
+      "spec": "F15.4 .191838",
+      "note": "0x4a1330 after it is the 'Waiting for Game' title, not part of this table.",
+      "values": ["no", "almost no", "noticeable amounts of", "sizable amounts of", "tremendous amounts of", "horrible amounts of", "catastrophic amounts of"]
+    },
+    "scandal_deals": {
+      "title": "Black-market scandal chance and severity by kind of deal",
+      "address": "0x4808b4",
+      "element": "2 x int16 per kind (base chance %, severity) x 4",
+      "index": ["deal kind (deal log word +4): 0 information, 1 resources, 2 technology, 3 units"],
+      "readers": [
+        ["0x4485a8", "0x448560 scandal roll", "base w[kind x 4]"],
+        ["0x448624", "0x448560", "severity w[kind x 4 + 2]"]
+      ],
+      "loggers": [
+        ["0x45dbf1", "Skirineen Spy Report purchase", 0],
+        ["0x426677", "resource trade (command 41)", 1],
+        ["0x427633", "technology purchase", 2],
+        ["0x4280a0", "unit purchase", 3]
+      ],
+      "spec": "Formulas 14 .59302, .59443",
+      "note": "Race factor: races.csv row 45 (working table 0x4b8600 + 14 x 45 = 0x4b8876, read at 0x4485b7).",
+      "values": [
+        {
+          "kind": 0,
+          "name": "information",
+          "base_chance": 15,
+          "severity": 1
+        },
+        {
+          "kind": 1,
+          "name": "resources",
+          "base_chance": 30,
+          "severity": 1
+        },
+        {
+          "kind": 2,
+          "name": "technology",
+          "base_chance": 40,
+          "severity": 2
+        },
+        {
+          "kind": 3,
+          "name": "units",
+          "base_chance": 50,
+          "severity": 2
+        }
+      ]
+    },
+    "scandal_severity": {
+      "title": "What a scandal of each severity does",
+      "address": "0x4808c4",
+      "element": "3 x int16 per row x 5 (severity 0-4)",
+      "index": ["severity = player +0xa (never written, 0) + the deal's severity, at most 4"],
+      "readers": [
+        ["0x44864d", "0x448560", "w[sev x 6]: morale lost here = draw below it ('Scandal2') + it"],
+        ["0x448658", "0x448560", "w[sev x 6 + 2]: same in each other territory of the colony ('Scandal5'), 0 = none"],
+        ["0x448666", "0x448560", "w[sev x 6 + 4]: riot chance % ('Scandal3')"]
+      ],
+      "spec": "Formulas 14 table .59588",
+      "note": "Here: morale cut held at 0 or more, message 70; riot: (draw below colonists + 3) >> 2 colonists die, message 62, 0x440045 building damage. Elsewhere: the cut is not held at 0 (0x448730). Severity 0 is never used.",
+      "values": [
+        {
+          "severity": 0,
+          "morale_here": 0,
+          "morale_elsewhere": 0,
+          "riot_chance": 0
+        },
+        {
+          "severity": 1,
+          "morale_here": 20,
+          "morale_elsewhere": 0,
+          "riot_chance": 5
+        },
+        {
+          "severity": 2,
+          "morale_here": 30,
+          "morale_elsewhere": 10,
+          "riot_chance": 10
+        },
+        {
+          "severity": 3,
+          "morale_here": 50,
+          "morale_elsewhere": 25,
+          "riot_chance": 20
+        },
+        {
+          "severity": 4,
+          "morale_here": 80,
+          "morale_elsewhere": 50,
+          "riot_chance": 50
+        }
+      ]
+    },
+    "constants": {
+      "title": "Event, log and scandal values held as instruction constants (opcode bytes checked before each read)",
+      "values": {
+        "message_records": {
+          "value": 98,
+          "at": "0x436458",
+          "routine": "0x436440 find by number",
+          "spec": ".118282",
+          "meaning": "records searched (0-97); no match gives record 0"
+        },
+        "log_entries": {
+          "value": 50,
+          "at": "0x437064",
+          "routine": "0x437021 post",
+          "spec": ".246251",
+          "meaning": "log full at this count (0x5720d8); entries of 16 bytes at 0x571db8"
+        },
+        "log_text_end": {
+          "value": "0x4d2ad3",
+          "at": "0x436fb3",
+          "routine": "0x436f73 log",
+          "spec": ".246251",
+          "meaning": "text buffer 0x4d1ed4 is full when the next-free pointer 0x47a85c reaches this"
+        },
+        "advisor_video_mod": {
+          "value": 5,
+          "at": "0x43652f",
+          "routine": "0x4364c0 show",
+          "spec": ".247584",
+          "meaning": "first video of the dialog: plays when an even draw (test al,1) or draw mod this is 0; later only the mod test"
+        },
+        "events_after_turn": {
+          "value": 8,
+          "at": "0x44877d",
+          "routine": "0x448774 event step",
+          "spec": "F15.1 .190189",
+          "meaning": "events are created only when TURN (0x4ed500) is above this"
+        },
+        "create_roll": {
+          "value": 100,
+          "at": "0x44879d",
+          "routine": "0x448774",
+          "spec": "F15.1 .190189",
+          "meaning": "'CreateRnd': a draw below this, compared with the same value at 0x4487a6, so it always passes but uses one draw"
+        },
+        "create_roll_compare": {
+          "value": 100,
+          "at": "0x4487a4",
+          "routine": "0x448774",
+          "spec": "F15.1 .190189",
+          "meaning": "cmp eax,100 / jae: never taken"
+        },
+        "event_types": {
+          "value": 8,
+          "at": "0x4487ae",
+          "routine": "0x448774",
+          "spec": "F15.1 .190189",
+          "meaning": "'CreateRnd2': type = draw below this + 1"
+        },
+        "event_slots_run": {
+          "value": 25,
+          "at": "0x4487d9",
+          "routine": "0x448774",
+          "spec": "F15.1 .190189",
+          "meaning": "slots 0 to this - 1 of 0x5749a0 run each step"
+        },
+        "event_slots": {
+          "value": 50,
+          "at": "0x447ef1",
+          "routine": "0x447eb7 create",
+          "spec": "F15.1 .190189",
+          "meaning": "slots of 28 bytes at 0x5749a0; a new event takes the first with dword +0 = 0"
+        },
+        "plague_min_colonists": {
+          "value": 50,
+          "at": "0x447f68",
+          "routine": "0x447f22 plague",
+          "spec": "F15.2 .190828",
+          "meaning": "start: colonists (+0x30) above this"
+        },
+        "plague_length_random": {
+          "value": 2,
+          "at": "0x447f74",
+          "routine": "0x447f22",
+          "spec": "F15.2 .190828",
+          "meaning": "'Plague': length = draw below this + plague_length_add"
+        },
+        "plague_length_add": {
+          "value": 2,
+          "at": "0x447f7b",
+          "routine": "0x447f22",
+          "spec": "F15.2 .190828"
+        },
+        "plague_cure_below": {
+          "value": 50,
+          "at": "0x447f8e",
+          "routine": "0x447f22",
+          "spec": "F15.2 .190828",
+          "meaning": "each step: colonists below this -> cured, message 72"
+        },
+        "plague_death_shift": {
+          "value": 2,
+          "at": "0x447fcd",
+          "routine": "0x447f22",
+          "spec": "F15.2 .190828",
+          "meaning": "deaths = colonists >> this (a quarter, rounded down)"
+        },
+        "quake_roll": {
+          "value": 100,
+          "at": "0x448341",
+          "routine": "0x448271 earthquake",
+          "spec": "F15.4 .191838",
+          "meaning": "'Earthquake2': another 50 labor of damage while a draw below this is under quake_chance"
+        },
+        "quake_chance": {
+          "value": 25,
+          "at": "0x448348",
+          "routine": "0x448271",
+          "spec": "F15.4 .191838"
+        },
+        "quake_damage": {
+          "value": 50,
+          "at": "0x44830c",
+          "routine": "0x448271",
+          "spec": "F15.4 .191838",
+          "meaning": "labor of damage per hit, up to the building's full labor cost (0x4295cd)"
+        },
+        "quake_percent": {
+          "value": 100,
+          "at": "0x44835d",
+          "routine": "0x448271",
+          "spec": "F15.4 .191838",
+          "meaning": "damage x this / labor built"
+        },
+        "quake_word_step": {
+          "value": 20,
+          "at": "0x448365",
+          "routine": "0x448271",
+          "spec": "F15.4 .191838",
+          "meaning": "word index = percent / this, + 1 when there is any damage"
+        },
+        "celebration_min_morale": {
+          "value": 90,
+          "at": "0x448056",
+          "routine": "0x44800e celebration",
+          "spec": "F15.6 .192623",
+          "meaning": "morale (+0x27) at least this"
+        },
+        "celebration_divisor": {
+          "value": 10,
+          "at": "0x44805f",
+          "routine": "0x44800e",
+          "spec": "F15.6 .192623",
+          "meaning": "credits = larger of celebration_credits and colonists / this"
+        },
+        "celebration_credits": {
+          "value": 50,
+          "at": "0x44806a",
+          "routine": "0x44800e",
+          "spec": "F15.6 .192623"
+        },
+        "celebration_morale": {
+          "value": 100,
+          "at": "0x448094",
+          "routine": "0x44800e",
+          "spec": "F15.6 .192623",
+          "meaning": "morale set to this"
+        },
+        "bonus_kind_count": {
+          "value": 5,
+          "at": "0x4480fe",
+          "routine": "0x4480bf new resources",
+          "spec": "F15.7 .192842",
+          "meaning": "'Bonus2': kind index = draw below this (0x44813d faulty scan the same, 0x44817d)"
+        },
+        "bonus_squares": {
+          "value": 36,
+          "at": "0x43c4b5",
+          "routine": "0x43c4a4 add bonus",
+          "spec": "F15.7 .192842",
+          "meaning": "'AddB': start square = draw below this, then forward, wrapping"
+        },
+        "natives_min_morale": {
+          "value": 80,
+          "at": "0x44820a",
+          "routine": "0x4481bb natives join",
+          "spec": "F15.8 .193495",
+          "meaning": "morale above this"
+        },
+        "natives_random": {
+          "value": 10,
+          "at": "0x448214",
+          "routine": "0x4481bb",
+          "spec": "F15.8 .193495",
+          "meaning": "'Natives2': joiners = (draw below this + 1) x morale, cut to free housing"
+        },
+        "scandal_percent": {
+          "value": 100,
+          "at": "0x4485c1",
+          "routine": "0x448560 scandal roll",
+          "spec": "Formulas 14 .59302",
+          "meaning": "chance = base x race row 45 / this + deal word +6 / scandal_credit_divisor"
+        },
+        "scandal_credit_divisor": {
+          "value": 20,
+          "at": "0x4485cf",
+          "routine": "0x448560",
+          "spec": "Formulas 14 .59302",
+          "meaning": "deal word +6 is never written"
+        },
+        "scandal_roll": {
+          "value": 100,
+          "at": "0x44860a",
+          "routine": "0x448560",
+          "spec": "Formulas 14 .59302",
+          "meaning": "'Scandal': scandal when a draw below this is under the chance"
+        },
+        "scandal_max_severity": {
+          "value": 4,
+          "at": "0x448631",
+          "routine": "0x448560",
+          "spec": "Formulas 14 .59443",
+          "meaning": "severity = player +0xa + deal severity, at most this"
+        },
+        "scandal_riot_roll": {
+          "value": 100,
+          "at": "0x4486bb",
+          "routine": "0x448560",
+          "spec": "Formulas 14 .59589",
+          "meaning": "'Scandal3': riot when a draw below this is under the row's riot chance"
+        },
+        "scandal_riot_add": {
+          "value": 3,
+          "at": "0x4486d0",
+          "routine": "0x448560",
+          "spec": "Formulas 14",
+          "meaning": "'Scandal4': riot size = draw below (colonists + this) >> scandal_riot_shift; message 62; 0x440045"
+        },
+        "scandal_riot_shift": {
+          "value": 2,
+          "at": "0x4486db",
+          "routine": "0x448560",
+          "spec": "Formulas 14"
+        },
+        "deal_log_entries": {
+          "value": 25,
+          "at": "0x448751",
+          "routine": "0x448560",
+          "spec": "Formulas 14 .59302",
+          "meaning": "entries per colony in the deal log 0x574c5c (8 bytes each)"
+        },
+        "deal_log_players": {
+          "value": 7,
+          "at": "0x44875e",
+          "routine": "0x448560",
+          "spec": "Formulas 14 .59302",
+          "meaning": "colonies"
+        },
+        "crop_food_shift": {
+          "value": 1,
+          "at": "0x448460",
+          "routine": "0x448417 crop plague",
+          "meaning": "food burned = stored food (+0x3e) >> this (sar edi,1)",
+          "spec": "F15.3 .191532"
+        },
+        "advisor_first_even_test": {
+          "value": 1,
+          "at": "0x436526",
+          "routine": "0x4364c0 show",
+          "meaning": "test al,1: an even draw plays the first video (1/2 + 1/2 x 1/5 = 3 in 5)",
+          "spec": ".247584"
+        },
+        "log_entry_bytes": {
+          "value": 16,
+          "at": "0x4364cd",
+          "routine": "0x4364c0",
+          "meaning": "shl eax,4: log entry size",
+          "spec": ".246251"
+        },
+        "log_text_start": {
+          "value": "0x4d1ed4",
+          "at": "0x47a85c",
+          "routine": "0x436f73",
+          "meaning": "next-free text pointer as the exe starts it (reset when the log is cleared)",
+          "spec": ".246251"
+        },
+        "no_events_in_tutorial": {
+          "value": "0x499c20",
+          "at": "0x44878f",
+          "routine": "0x448774",
+          "meaning": "cmp d[0x499c20],0 / jne: no event is created while the tutorial runs",
+          "spec": "F15.1"
+        }
+      }
+    }
+  }
+}

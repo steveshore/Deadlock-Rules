@@ -1,0 +1,1131 @@
+{
+  "file": "battle_tables.json",
+  "source": "DEADLOCK.exe v1.31 (GOG), SHA-256 c60867df...",
+  "made_by": "rewrite/tools/battle_tables.py",
+  "notes": [
+    "Values as stored in the exe; addresses are virtual addresses (image base 0x400000).",
+    "readers: [address of the instruction that reads the table, routine, how it indexes].",
+    "Field cell byte (0x4d10cc, 27 x 18): high nibble cell type (0-5 square kinds, 6 water), bit 0x4 road, bit 0x2 building, bit 0x1 occupied.",
+    "Unit battle values (unit table bytes 19-23) are in units.csv, race rows 23-40 in races.csv (F11.1)."
+  ],
+  "tables": {
+    "cell_cost": {
+      "title": "Ground move cost per field cell by cell type",
+      "address": "0x478f0c",
+      "element": "int32 x 7",
+      "index": [
+        "cell type = field byte >> 4 (0x42c2bd: square type & 0xf; a water square 0xfff gives 6)"
+      ],
+      "names": [
+        "Clear",
+        "Rough",
+        "Lightly wooded",
+        "Densely wooded",
+        "Rocky",
+        "Worthless",
+        "Water"
+      ],
+      "readers": [
+        [
+          "0x42de1c",
+          "0x42dd0c cell cost(x, y), movement type 1 (0x4d186c = unit table byte 17)",
+          "[cell byte >> 4]"
+        ]
+      ],
+      "rules": [
+        "off the field (row >= 18, column >= 27, or strip byte 0): 0x8000",
+        "movement type 1 on a building cell (bit 0x2): 0x8000",
+        "ground units and ships on an occupied cell (bit 0x1): 50 instead of any other cost (no fort cover)",
+        "movement type 1: road cell (bit 0x4) 1, else this table, plus layer 0x4d12b2 (fort cover) when 0x478f48 = 1 (attacker moving)",
+        "movement type 2: 1 on water (type 6), else 1 + 0x31 = 50; movement type 3: 1; any other type: 50"
+      ],
+      "spec": "Formulas 11 .56846, F20.2 .238600",
+      "values": [2, 4, 5, 8, 10, 10, 20]
+    },
+    "move_delay_change": {
+      "title": "Added to the move countdown after a ground move, by the type of the cell left",
+      "address": "0x478f28",
+      "element": "int32 x 7, read as the low byte (unsigned)",
+      "index": [
+        "cell type of the cell left"
+      ],
+      "names": [
+        "Clear",
+        "Rough",
+        "Lightly wooded",
+        "Densely wooded",
+        "Rocky",
+        "Worthless",
+        "Water"
+      ],
+      "readers": [
+        [
+          "0x42e90a",
+          "0x42e5ab move",
+          "b[type x 4] added to unit +0x20; a road cell left gives -1 instead (before the table)"
+        ]
+      ],
+      "spec": "F20.2 .238795",
+      "values": [0, 0, 0, 1, 2, 2, 4]
+    },
+    "field_shape": {
+      "title": "Which cells of the approach strip (columns 18-26) exist",
+      "address": "0x478f4c",
+      "element": "uint8, 18 rows x 9",
+      "index": [
+        "row 0-17",
+        "column - 18"
+      ],
+      "readers": [
+        [
+          "0x42dd36",
+          "0x42dd0c cell cost",
+          "b[9 x row + column - 18] for column 18-26; columns 0-17 always exist"
+        ],
+        [
+          "0x42df3d",
+          "0x42ded8 path flood",
+          "the same"
+        ],
+        [
+          "0x42dfc4",
+          "0x42ded8",
+          "the same"
+        ],
+        [
+          "0x42e2b0",
+          "0x42e239 step",
+          "the same"
+        ],
+        [
+          "0x42e332",
+          "0x42e239",
+          "the same"
+        ],
+        [
+          "0x42e66b",
+          "0x42e5ab move",
+          "the same"
+        ]
+      ],
+      "field": "27 columns x 18 rows; the field byte array 0x4d10cc and the second layer 0x4d12b2 are 27 x 18",
+      "spec": "F20.1 .232031",
+      "rows": [
+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [1, 1, 1, 0, 0, 0, 0, 0, 0],
+        [1, 1, 1, 0, 0, 0, 0, 0, 0],
+        [1, 1, 1, 0, 0, 0, 0, 0, 0],
+        [1, 1, 1, 1, 1, 1, 0, 0, 0],
+        [1, 1, 1, 1, 1, 1, 0, 0, 0],
+        [1, 1, 1, 1, 1, 1, 0, 0, 0],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 0, 0, 0],
+        [1, 1, 1, 1, 1, 1, 0, 0, 0],
+        [1, 1, 1, 1, 1, 1, 0, 0, 0]
+      ]
+    },
+    "start_cells": {
+      "title": "Start cells (column, row), used in order",
+      "addresses": {
+        "land_attackers": "0x47914c (columns) / 0x479182 (rows)",
+        "land_defenders": "0x4791b8 / 0x479200",
+        "sea_attackers": "0x479248 / 0x479200",
+        "sea_defenders": "0x479290 / 0x479200"
+      },
+      "element": "uint8 columns and rows, separate tables",
+      "readers": [
+        [
+          "0x42b9df-0x42ba40",
+          "0x42b985 start cell",
+          "battle record +0xb (land flag) and unit +0x18 == record +8 (attacker side) pick the pair; the sea tables share the land defenders' rows"
+        ]
+      ],
+      "placing": [
+        "place = count of that side's units already placed (0x4bfdcc attackers, 0x4bfdd0 defenders) + (unit number word & 3)",
+        "while place < length and cell cost(column, row) >= 19 (0x13, ground cost: aircraft counted as movement type 1): place += 1",
+        "if place reaches the length: place = count placed mod length, no check",
+        "class 9 (warheads): (127, 9) instead; class 3 attackers in a land battle: column + 5"
+      ],
+      "spec": "F20.1 .232483-.233781",
+      "land_attackers": [
+        [21, 11],
+        [21, 10],
+        [21, 12],
+        [21, 9],
+        [21, 13],
+        [21, 8],
+        [21, 14],
+        [21, 7],
+        [21, 15],
+        [21, 6],
+        [22, 11],
+        [22, 10],
+        [22, 12],
+        [22, 9],
+        [22, 13],
+        [22, 8],
+        [22, 14],
+        [22, 7],
+        [22, 15],
+        [22, 6],
+        [23, 11],
+        [23, 10],
+        [23, 12],
+        [23, 9],
+        [23, 13],
+        [23, 8],
+        [23, 14],
+        [23, 7],
+        [23, 15],
+        [23, 6],
+        [24, 11],
+        [24, 10],
+        [24, 12],
+        [24, 9],
+        [24, 13],
+        [24, 14],
+        [21, 16],
+        [21, 17],
+        [22, 16],
+        [22, 17],
+        [25, 11],
+        [25, 10],
+        [25, 12],
+        [25, 9],
+        [25, 13],
+        [25, 14],
+        [23, 16],
+        [23, 17],
+        [26, 11],
+        [26, 10],
+        [26, 12],
+        [26, 9],
+        [26, 13],
+        [26, 14]
+      ],
+      "land_defenders": [
+        [15, 9],
+        [15, 8],
+        [15, 10],
+        [15, 7],
+        [15, 11],
+        [15, 6],
+        [15, 12],
+        [14, 9],
+        [14, 8],
+        [14, 10],
+        [14, 7],
+        [14, 11],
+        [14, 6],
+        [14, 12],
+        [15, 5],
+        [15, 13],
+        [15, 4],
+        [15, 14],
+        [15, 3],
+        [15, 15],
+        [15, 2],
+        [15, 16],
+        [15, 1],
+        [15, 17],
+        [15, 0],
+        [13, 9],
+        [13, 8],
+        [13, 10],
+        [13, 7],
+        [13, 11],
+        [13, 6],
+        [13, 12],
+        [14, 5],
+        [14, 13],
+        [14, 4],
+        [14, 14],
+        [14, 3],
+        [14, 15],
+        [14, 2],
+        [14, 16],
+        [14, 1],
+        [14, 17],
+        [14, 0],
+        [12, 9],
+        [12, 8],
+        [12, 10],
+        [12, 7],
+        [12, 11],
+        [12, 6],
+        [12, 12],
+        [13, 5],
+        [13, 13],
+        [13, 4],
+        [13, 14],
+        [13, 3],
+        [13, 15],
+        [13, 2],
+        [13, 16],
+        [13, 1],
+        [13, 17],
+        [13, 0],
+        [12, 5],
+        [12, 13],
+        [12, 4],
+        [12, 14],
+        [12, 3],
+        [12, 15],
+        [12, 2],
+        [12, 16],
+        [12, 1],
+        [12, 17],
+        [12, 0]
+      ],
+      "sea_attackers": [
+        [14, 9],
+        [14, 8],
+        [14, 10],
+        [14, 7],
+        [14, 11],
+        [14, 6],
+        [14, 12],
+        [15, 9],
+        [15, 8],
+        [15, 10],
+        [15, 7],
+        [15, 11],
+        [15, 6],
+        [15, 12],
+        [14, 5],
+        [14, 13],
+        [14, 4],
+        [14, 14],
+        [14, 3],
+        [14, 15],
+        [14, 2],
+        [14, 16],
+        [14, 1],
+        [14, 17],
+        [14, 0],
+        [16, 9],
+        [16, 8],
+        [16, 10],
+        [16, 7],
+        [16, 11],
+        [16, 6],
+        [16, 12],
+        [15, 5],
+        [15, 13],
+        [15, 4],
+        [15, 14],
+        [15, 3],
+        [15, 15],
+        [15, 2],
+        [15, 16],
+        [15, 1],
+        [15, 17],
+        [15, 0],
+        [17, 9],
+        [17, 8],
+        [17, 10],
+        [17, 7],
+        [17, 11],
+        [17, 6],
+        [17, 12],
+        [16, 5],
+        [16, 13],
+        [16, 4],
+        [16, 14],
+        [16, 3],
+        [16, 15],
+        [16, 2],
+        [16, 16],
+        [16, 1],
+        [16, 17],
+        [16, 0],
+        [17, 5],
+        [17, 13],
+        [17, 4],
+        [17, 14],
+        [17, 3],
+        [17, 15],
+        [17, 2],
+        [17, 16],
+        [17, 1],
+        [17, 17],
+        [17, 0]
+      ],
+      "sea_defenders": [
+        [3, 9],
+        [3, 8],
+        [3, 10],
+        [3, 7],
+        [3, 11],
+        [3, 6],
+        [3, 12],
+        [2, 9],
+        [2, 8],
+        [2, 10],
+        [2, 7],
+        [2, 11],
+        [2, 6],
+        [2, 12],
+        [3, 5],
+        [3, 13],
+        [3, 4],
+        [3, 14],
+        [3, 3],
+        [3, 15],
+        [3, 2],
+        [3, 16],
+        [3, 1],
+        [3, 17],
+        [3, 0],
+        [1, 9],
+        [1, 8],
+        [1, 10],
+        [1, 7],
+        [1, 11],
+        [1, 6],
+        [1, 12],
+        [2, 5],
+        [2, 13],
+        [2, 4],
+        [2, 14],
+        [2, 3],
+        [2, 15],
+        [2, 2],
+        [2, 16],
+        [2, 1],
+        [2, 17],
+        [2, 0],
+        [0, 9],
+        [0, 8],
+        [0, 10],
+        [0, 7],
+        [0, 11],
+        [0, 6],
+        [0, 12],
+        [1, 5],
+        [1, 13],
+        [1, 4],
+        [1, 14],
+        [1, 3],
+        [1, 15],
+        [1, 2],
+        [1, 16],
+        [1, 1],
+        [1, 17],
+        [1, 0],
+        [0, 5],
+        [0, 13],
+        [0, 4],
+        [0, 14],
+        [0, 3],
+        [0, 15],
+        [0, 2],
+        [0, 16],
+        [0, 1],
+        [0, 17],
+        [0, 0]
+      ]
+    },
+    "path_flood_steps": {
+      "title": "Neighbour steps of the path-cost flood (4 directions)",
+      "addresses": {
+        "dx": "0x478ff0",
+        "dy": "0x479000"
+      },
+      "element": "int32 x 4 each",
+      "readers": [
+        [
+          "0x42df92",
+          "0x42ded8 path flood",
+          "cost of a neighbour = its cell cost + this cell's cost; kept when lower"
+        ]
+      ],
+      "note": "The flood keeps the lowest cost found for each cell, but once it reaches the moving unit's own cell it stops lowering costs at or above that cell's cost (0x42dfdb-0x42dff2, spec .263904), and its queue is a ring of 512 entries with no overflow test (0x42de4b), so the order of the steps can change the costs (into 0x4d1498, 27 words a row).",
+      "spec": "F20.2 .238600",
+      "dx": [0, 1, 0, -1],
+      "dy": [-1, 0, 1, 0]
+    },
+    "aircraft_turn": {
+      "title": "Aircraft heading after one turn step: [heading][direction of the target]",
+      "address": "0x47901d",
+      "element": "uint8, 13 x 13",
+      "index": [
+        "heading (unit +0x1d: 1 N, 2 E, 4 S, 8 W, 3 NE, 6 SE, 9 NW, 12 SW)",
+        "target direction mask: 2 if dx > 0, 8 if dx < 0, | 1 if dy < 0, | 4 if dy > 0"
+      ],
+      "readers": [
+        [
+          "0x42e0ef",
+          "0x42e049 aircraft flight",
+          "b[13 x heading + mask], only when |dx| + |dy| >= 2; target column > 21 or row > 18 counts as 9"
+        ]
+      ],
+      "heading_names": {
+        "1": "N",
+        "2": "E",
+        "3": "NE",
+        "4": "S",
+        "6": "SE",
+        "8": "W",
+        "9": "NW",
+        "12": "SW"
+      },
+      "spec": "F20.2 .264187",
+      "rows": [
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 1, 3, 3, 3, 0, 3, 0, 9, 9, 0, 0, 9],
+        [0, 3, 2, 3, 6, 0, 6, 0, 6, 3, 0, 0, 6],
+        [0, 1, 2, 3, 2, 0, 2, 0, 1, 1, 0, 0, 2],
+        [0, 12, 6, 6, 4, 0, 6, 0, 12, 12, 0, 0, 12],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 2, 2, 2, 4, 0, 6, 0, 4, 4, 0, 0, 4],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 9, 9, 9, 12, 0, 12, 0, 8, 9, 0, 0, 12],
+        [0, 1, 1, 1, 8, 0, 1, 0, 8, 9, 0, 0, 8],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 8, 4, 8, 4, 0, 4, 0, 8, 8, 0, 0, 12]
+      ]
+    },
+    "aircraft_veer": {
+      "title": "Aircraft heading after a veer (another living unit of the same type just left this cell with the same heading)",
+      "address": "0x479010",
+      "element": "uint8 x 13",
+      "index": [
+        "heading"
+      ],
+      "readers": [
+        [
+          "0x42e141",
+          "0x42e049",
+          "b[heading], movement type 3 only, after the turn step"
+        ]
+      ],
+      "spec": "F20.2 .264187",
+      "values": [0, 3, 6, 2, 6, 0, 2, 0, 9, 1, 0, 0, 4]
+    },
+    "ship_step": {
+      "title": "Ship moves: 3 (dx, dy) per heading - 45 degrees left, straight on, 45 degrees right",
+      "address": "0x4790c6",
+      "element": "int8, 13 headings x 3 x (dx, dy)",
+      "index": [
+        "heading",
+        "choice 0-2"
+      ],
+      "readers": [
+        [
+          "0x42e261",
+          "0x42e239 step (movement type 2)",
+          "b[6 x heading + 2k] dx, b[6 x heading + 2k + 1] dy; lowest path cost wins, strict <"
+        ]
+      ],
+      "spec": "F20.2 .263904",
+      "rows": [
+        [
+          [0, 0],
+          [0, 0],
+          [0, 0]
+        ],
+        [
+          [-1, -1],
+          [0, -1],
+          [1, -1]
+        ],
+        [
+          [1, -1],
+          [1, 0],
+          [1, 1]
+        ],
+        [
+          [0, -1],
+          [1, -1],
+          [1, 0]
+        ],
+        [
+          [1, 1],
+          [0, 1],
+          [-1, 1]
+        ],
+        [
+          [0, 0],
+          [0, 0],
+          [0, 0]
+        ],
+        [
+          [1, 0],
+          [1, 1],
+          [0, 1]
+        ],
+        [
+          [0, 0],
+          [0, 0],
+          [0, 0]
+        ],
+        [
+          [-1, 1],
+          [-1, 0],
+          [-1, -1]
+        ],
+        [
+          [-1, 0],
+          [-1, -1],
+          [0, -1]
+        ],
+        [
+          [0, 0],
+          [0, 0],
+          [0, 0]
+        ],
+        [
+          [0, 0],
+          [0, 0],
+          [0, 0]
+        ],
+        [
+          [0, 1],
+          [-1, 1],
+          [-1, 0]
+        ]
+      ]
+    },
+    "special_unit_names": {
+      "title": "Unit names the battle code tests (lstrcmpA, import 0x580124, with unit +0xb)",
+      "readers": [
+        [
+          "0x42bf3d",
+          "0x42bcbc add unit",
+          "class 9 (warhead), single player only (0x47fab0 = -1): experience 22222"
+        ],
+        [
+          "0x42bf93",
+          "0x42bcbc",
+          "type 15 (Command Corps), single player only: experience 22222"
+        ],
+        [
+          "0x42ccbc",
+          "0x42c88a after battle",
+          "destroyed type 1 or 5 whose +0x40 territory is its side's: moved there as type + 3"
+        ]
+      ],
+      "note": "No pointer to these strings exists besides the three pushes, so nothing rewrites them; a typed name would have to be that single control character.",
+      "spec": "F20.2 .239172, F20.4 .260836",
+      "names": {
+        "warhead": {
+          "address": "0x4792f7",
+          "bytes": "05 00",
+          "text_after": "hermonuclear Detonation",
+          "compared_as": "the one-character string 0x05 (lstrcmpA stops at the 00 byte)"
+        },
+        "command_corps": {
+          "address": "0x4792d8",
+          "bytes": "06 00",
+          "text_after": "venger Elite",
+          "compared_as": "the one-character string 0x06 (lstrcmpA stops at the 00 byte)"
+        },
+        "respawn": {
+          "address": "0x4792e7",
+          "bytes": "04 00",
+          "text_after": "trawn Respawn",
+          "compared_as": "the one-character string 0x04 (lstrcmpA stops at the 00 byte)"
+        }
+      },
+      "respawn_types": {
+        "1": [
+          4,
+          "Laser Squad",
+          "Assault Trooper"
+        ],
+        "5": [
+          8,
+          "Laser Cannon",
+          "Holocaust Cannon"
+        ]
+      }
+    },
+    "replay_steps": {
+      "title": "Screen offset of one cell step by facing, in 1/256 pixel (sprite +6/+0xa hold x << 8, y << 8)",
+      "addresses": {
+        "dx": "0x4a74a4",
+        "dy": "0x4a74c4",
+        "frames_per_tick": "0x4a74e4"
+      },
+      "element": "int32 x 8 each; frames_per_tick int32",
+      "index": [
+        "facing 0-7 = N, NE, E, SE, S, SW, W, NW (0x451cfc maps heading masks 1, 3, 2, 6, 4, 12, 8, 9)"
+      ],
+      "readers": [
+        [
+          "0x45229b",
+          "0x4521dc battle sprite",
+          "velocity +0x22 = dx / (ticks x frames_per_tick), +0x24 = dy / (...), idiv"
+        ],
+        [
+          "0x451f7a",
+          "0x451f44 traffic sprite",
+          "the same steps over ticks x 0x4a7320"
+        ],
+        [
+          "0x452fbd",
+          "0x452f95 replay frame",
+          "one simulated tick every frames_per_tick frames (never written)"
+        ]
+      ],
+      "spec": "Formulas 21 .65958; UI U9.3",
+      "dx": [4096, 8192, 4096, 0, -4096, -8192, -4096, 0],
+      "dy": [-2048, 0, 2048, 4096, 2048, 0, -2048, -4096],
+      "frames_per_tick": 2
+    },
+    "constants": {
+      "title": "Battle values held as instruction constants (opcode bytes checked before each read)",
+      "note": "Militia and the removal of colonists: added as -100 at 0x42caf0, not below 0.",
+      "values": {
+        "base_hit_chance": {
+          "value": 50,
+          "at": "0x424022",
+          "routine": "0x423fdc base hit chance",
+          "meaning": "50 + 15 x rank + race row 39",
+          "spec": "F11.1 .254287"
+        },
+        "juggernaut_hit_chance": {
+          "value": 100,
+          "at": "0x423fed",
+          "routine": "0x423fdc",
+          "meaning": "base hit chance under Juggernaut",
+          "spec": "F11.1 .254287"
+        },
+        "veteran_from": {
+          "value": 100,
+          "at": "0x4239df",
+          "routine": "0x4239d9 rank",
+          "meaning": "experience below this is rank 0 (green)",
+          "spec": ".57878"
+        },
+        "elite_above": {
+          "value": 400,
+          "at": "0x4239e8",
+          "routine": "0x4239d9 rank",
+          "meaning": "experience above this is rank 2 (elite)",
+          "spec": ".57878"
+        },
+        "same_cell_bonus": {
+          "value": 25,
+          "at": "0x42e9a5",
+          "routine": "0x42e982 hit roll",
+          "meaning": "distance squared 0",
+          "spec": "F11.2 .255196"
+        },
+        "near_distance_sq": {
+          "value": 5,
+          "at": "0x42e9aa",
+          "routine": "0x42e982",
+          "meaning": "near: distance squared at most this",
+          "spec": "F11.2 .255196"
+        },
+        "near_min_range": {
+          "value": 5,
+          "at": "0x42e9b3",
+          "routine": "0x42e982",
+          "meaning": "near bonus needs range above this",
+          "spec": "F11.2 .255196"
+        },
+        "near_bonus": {
+          "value": 10,
+          "at": "0x42e9b8",
+          "routine": "0x42e982",
+          "meaning": "near bonus",
+          "spec": "F11.2 .255196"
+        },
+        "command_corps_bonus": {
+          "value": 20,
+          "at": "0x42e9f4",
+          "routine": "0x42e982",
+          "meaning": "own side has a Command Corps (attackers +0xd)",
+          "spec": "F11.2 .255389"
+        },
+        "command_corps_bonus_defenders": {
+          "value": 20,
+          "at": "0x42ea04",
+          "routine": "0x42e982",
+          "meaning": "defenders +0xc",
+          "spec": "F11.2 .255389"
+        },
+        "mind_blast_penalty": {
+          "value": -20,
+          "at": "0x42ea11",
+          "routine": "0x42e982",
+          "meaning": "subtracted while Mind Blast applies",
+          "spec": "F11.2 .255492"
+        },
+        "road_bonus": {
+          "value": 25,
+          "at": "0x42ea30",
+          "routine": "0x42e982",
+          "meaning": "target cell has road bit 0x4",
+          "spec": "F11.2 .255523"
+        },
+        "cover_penalty": {
+          "value": -25,
+          "at": "0x42ea4e",
+          "routine": "0x42e982",
+          "meaning": "target cell type not 0 (clear)",
+          "spec": "F11.2 .255523"
+        },
+        "anti_air_unit_type": {
+          "value": 2,
+          "at": "0x42ea6d",
+          "routine": "0x42e982",
+          "meaning": "unit type exempt from the aircraft penalty (SAM Trooper)",
+          "spec": "F11.2 .255613",
+          "name": "SAM Trooper"
+        },
+        "air_penalty": {
+          "value": -20,
+          "at": "0x42ea86",
+          "routine": "0x42e982",
+          "meaning": "target movement type 3, shooter neither SAM Trooper nor class 3",
+          "spec": "F11.2 .255613"
+        },
+        "air_penalty_extra": {
+          "value": -15,
+          "at": "0x42eaa1",
+          "routine": "0x42e982",
+          "meaning": "shooter type 1, 22, 23 or 24",
+          "spec": "F11.2 .255613",
+          "types": [
+            [
+              1,
+              "Laser Squad"
+            ],
+            [
+              22,
+              "Militia"
+            ],
+            [
+              23,
+              "Scout"
+            ],
+            [
+              24,
+              "Colonizer"
+            ]
+          ]
+        },
+        "sure_hit_from": {
+          "value": 100,
+          "at": "0x42eaac",
+          "routine": "0x42e982",
+          "meaning": "chance at or above this always hits",
+          "spec": "F11.2 .255800"
+        },
+        "lcg_multiplier": {
+          "value": "0x41c64e6d",
+          "at": "0x42eab8",
+          "routine": "0x42e982",
+          "meaning": "battle generator 0x4d1864: s = s x a + c",
+          "spec": "Formulas 30"
+        },
+        "lcg_increment": {
+          "value": 12345,
+          "at": "0x42eac2",
+          "routine": "0x42e982",
+          "meaning": "battle generator increment",
+          "spec": "Formulas 30"
+        },
+        "hit_roll_modulus": {
+          "value": 100,
+          "at": "0x42ead4",
+          "routine": "0x42e982",
+          "meaning": "hit when (s >> 16) mod this < chance",
+          "spec": "F11.2 .255800"
+        },
+        "fire_jitter_modulus": {
+          "value": 3,
+          "at": "0x42eb56",
+          "routine": "0x42eaec fire",
+          "meaning": "fire countdown = fire delay + (s >> 16) mod this",
+          "spec": ".57057"
+        },
+        "battle_tick_limit": {
+          "value": 750,
+          "at": "0x42f9ef",
+          "routine": "0x42f9eb end check",
+          "meaning": "at this tick count the attackers leave",
+          "spec": ".65365"
+        },
+        "ticks_after_one_side_gone": {
+          "value": 20,
+          "at": "0x42fa7d",
+          "routine": "0x42f9eb",
+          "meaning": "the battle runs this many more ticks",
+          "spec": ".65365"
+        },
+        "failed_moves_limit": {
+          "value": 100,
+          "at": "0x42e969",
+          "routine": "0x42e5ab move",
+          "meaning": "a unit leaves when its failed-move count passes this",
+          "spec": ".238982"
+        },
+        "order_score_experience": {
+          "value": 32,
+          "at": "0x42ed9b",
+          "routine": "0x42ed4e acting order",
+          "meaning": "experience higher than any so far",
+          "spec": ".235037"
+        },
+        "order_score_damage": {
+          "value": 16,
+          "at": "0x42edab",
+          "routine": "0x42ed4e",
+          "meaning": "damage lower than any so far",
+          "spec": ".235091"
+        },
+        "order_score_defender": {
+          "value": 8,
+          "at": "0x42edd0",
+          "routine": "0x42ed4e",
+          "meaning": "a defender",
+          "spec": ".235140"
+        },
+        "order_score_fire_delay": {
+          "value": 4,
+          "at": "0x42edde",
+          "routine": "0x42ed4e",
+          "meaning": "fire delay longer than any so far",
+          "spec": ".235164"
+        },
+        "order_score_attack": {
+          "value": 2,
+          "at": "0x42edf5",
+          "routine": "0x42ed4e",
+          "meaning": "attack higher than any so far (cannot apply)",
+          "spec": ".235217"
+        },
+        "target_score_adjacent": {
+          "value": 256,
+          "at": "0x42dbe3",
+          "routine": "0x42da92 target",
+          "meaning": "adjacent",
+          "spec": ".236866"
+        },
+        "target_score_targets_me": {
+          "value": 128,
+          "at": "0x42dbee",
+          "routine": "0x42da92",
+          "meaning": "is targeting this unit",
+          "spec": ".236866"
+        },
+        "target_score_nearest": {
+          "value": 64,
+          "at": "0x42dbfc",
+          "routine": "0x42da92",
+          "meaning": "no farther than the nearest so far",
+          "spec": ".236866"
+        },
+        "target_score_killable": {
+          "value": 32,
+          "at": "0x42dc29",
+          "routine": "0x42da92",
+          "meaning": "defense - damage <= attack",
+          "spec": ".236866"
+        },
+        "target_score_has_building": {
+          "value": 16,
+          "at": "0x42dc32",
+          "routine": "0x42da92",
+          "meaning": "has picked a building",
+          "spec": ".236866"
+        },
+        "target_score_damaged": {
+          "value": 8,
+          "at": "0x42dc3c",
+          "routine": "0x42da92",
+          "meaning": "is damaged",
+          "spec": ".236866"
+        },
+        "target_score_fusion_cannon": {
+          "value": 4,
+          "at": "0x42dc45",
+          "routine": "0x42da92",
+          "meaning": "is a Fusion Cannon",
+          "spec": ".236866"
+        },
+        "target_score_experience": {
+          "value": 2,
+          "at": "0x42dc51",
+          "routine": "0x42da92",
+          "meaning": "experience at least the highest so far",
+          "spec": ".236866"
+        },
+        "cost_blocked": {
+          "value": 32768,
+          "at": "0x42dd68",
+          "routine": "0x42dd0c cell cost",
+          "meaning": "off the field, or a building cell (bit 0x2) for ground units",
+          "spec": ".238600"
+        },
+        "cost_occupied": {
+          "value": 50,
+          "at": "0x42dd95",
+          "routine": "0x42dd0c",
+          "meaning": "cell bit 0x1 (another unit), ground units and ships: replaces the terrain cost",
+          "spec": ".238600"
+        },
+        "cost_aircraft": {
+          "value": 1,
+          "at": "0x42ddb2",
+          "routine": "0x42dd0c",
+          "meaning": "movement type 3, every cell",
+          "spec": ".56846"
+        },
+        "cost_ship_water": {
+          "value": 1,
+          "at": "0x42ddbc",
+          "routine": "0x42dd0c",
+          "meaning": "movement type 2 on a water cell (type 6)",
+          "spec": ".56846"
+        },
+        "cost_ship_land_add": {
+          "value": 49,
+          "at": "0x42dde1",
+          "routine": "0x42dd0c",
+          "meaning": "added to cost_ship_water off water",
+          "spec": ".56846"
+        },
+        "cost_road": {
+          "value": 1,
+          "at": "0x42de02",
+          "routine": "0x42dd0c",
+          "meaning": "movement type 1 on a road cell (bit 0x4)",
+          "spec": ".56846"
+        },
+        "fort_cover_add": {
+          "value": 10,
+          "at": "0x42b95c",
+          "routine": "0x42b876 fort cover",
+          "meaning": "per enemy fortification covering the cell (layer 0x4d12b2; attackers only, 0x478f48)",
+          "spec": ".238600"
+        },
+        "start_cell_cost_limit": {
+          "value": 19,
+          "at": "0x42bace",
+          "routine": "0x42b985 start cell",
+          "meaning": "a start cell with this cost or more is skipped",
+          "spec": "F20.1 .232483"
+        },
+        "warhead_start_column": {
+          "value": 127,
+          "at": "0x42b9ac",
+          "routine": "0x42b985",
+          "meaning": "class 9 units start here",
+          "spec": "F20.1 .233781"
+        },
+        "warhead_start_row": {
+          "value": 9,
+          "at": "0x42b9b0",
+          "routine": "0x42b985",
+          "meaning": "",
+          "spec": "F20.1 .233781"
+        },
+        "attacking_aircraft_column_add": {
+          "value": 5,
+          "at": "0x42bb5a",
+          "routine": "0x42b985",
+          "meaning": "class 3 attackers, land battles only",
+          "spec": "F20.1 .232868"
+        },
+        "warhead_entry_column": {
+          "value": 32,
+          "at": "0x42d828",
+          "routine": "0x42d7ae warheads",
+          "meaning": "a warhead at column 127 enters here",
+          "spec": ".237837"
+        },
+        "special_experience": {
+          "value": 22222,
+          "at": "0x42bf4f",
+          "routine": "0x42bcbc add unit",
+          "meaning": "experience of a special-name unit (warhead name)",
+          "spec": ".239172"
+        },
+        "special_experience_cc": {
+          "value": 22222,
+          "at": "0x42bfa5",
+          "routine": "0x42bcbc",
+          "meaning": "the same for the Command Corps name",
+          "spec": ".239172"
+        },
+        "special_damage": {
+          "value": 42,
+          "at": "0x42cfa6",
+          "routine": "0x42cf85 damage",
+          "meaning": "the only damage a special unit takes",
+          "spec": ".239172"
+        },
+        "mind_control_damage": {
+          "value": 2,
+          "at": "0x42ed04",
+          "routine": "0x42eaec fire",
+          "meaning": "damage of a Mind Control hit",
+          "spec": "F11.2 .256059"
+        },
+        "mind_control_delay_sub": {
+          "value": -2,
+          "at": "0x42ecd2",
+          "routine": "0x42eaec",
+          "meaning": "fire countdown += fire delay + this",
+          "spec": "F11.2 .256059"
+        },
+        "juggernaut_self_damage": {
+          "value": 2,
+          "at": "0x42d6a1",
+          "routine": "0x42d619 Juggernaut",
+          "meaning": "damage to itself per shot at an adjacent building",
+          "spec": ".235546"
+        },
+        "experience_gain_cap": {
+          "value": 500,
+          "at": "0x45106e",
+          "routine": "0x451067 experience",
+          "meaning": "gain only while experience is below this",
+          "spec": ".259385"
+        },
+        "experience_gain_random": {
+          "value": 70,
+          "at": "0x45107b",
+          "routine": "0x451067",
+          "meaning": "random(n) 0x440678, second generator",
+          "spec": ".259385"
+        },
+        "experience_gain_add": {
+          "value": 30,
+          "at": "0x451082",
+          "routine": "0x451067",
+          "meaning": "added to the random part",
+          "spec": ".259385"
+        },
+        "militia_colonists": {
+          "value": 100,
+          "at": "0x42caf0",
+          "routine": "0x42c88a after battle",
+          "meaning": "colonists removed per Militia killed (added as a negative)",
+          "spec": ".259385"
+        },
+        "rank_multiplier": {
+          "value": 15,
+          "at": "0x424000",
+          "routine": "0x423fdc",
+          "meaning": "shl eax,4; sub eax,edx",
+          "spec": "F11.1 .254287"
+        }
+      }
+    }
+  }
+}

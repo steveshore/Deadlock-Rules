@@ -1,0 +1,578 @@
+{
+  "file": "formula_tables.json",
+  "source": "DEADLOCK.exe v1.31 (GOG), SHA-256 c60867df...",
+  "made_by": "rewrite/tools/formula_tables.py",
+  "notes": [
+    "Values are as stored in the exe, in index order; addresses are virtual addresses (image base 0x400000).",
+    "readers: [address of the instruction that reads the table, routine, how it indexes]. The readers of each table are all the instructions that the exe's base relocation table marks as holding an address inside it; a table no instruction names (the world picture peak tables) gives instead its pointer, the only relocated address into it, and the instruction that reads it through that pointer.",
+    "The wood stock of 10 below which a computer player builds a farm for wood at once (F33.8 .301008) is not a table of its own: 0x413814 compares with 0x498bc4, the wood cost of the Colonizer in the unit cost table (units.csv, index 24, cost_wood = 0x498798 + 24 x 44 + 12)."
+  ],
+  "tables": {
+    "building_efficiency": {
+      "address": "0x4977ac",
+      "element": "int32",
+      "shape": [11, 11],
+      "title": "Worker efficiency % of a building bar",
+      "index": ["row: the building's worker limit W (0x4280c8)", "column: its workers w"],
+      "readers": [
+        ["0x429e78", "0x429d62 bar output (Formulas 2)", "row min(W, 10), column min(w, 10)"],
+        ["0x429fe1", "0x429f55 bar output for a given worker count (F33.13)", "row W and column w not capped"],
+        ["0x417597", "0x417493 (unused: no call or pointer)", "row W not capped, column min(W, worker count 0x42868d)"]
+      ],
+      "spec": "Formulas 2 .48406",
+      "note": "Row 0 is 10 then 0s; a column above the row reads 0. Rows 11 on would run into the 20 bytes before the building table 0x4979a4 and then that table; only Housing types have limits above 10 (Luxury Housing 15, doubled for ChCh-t), and 0x429f55 is only asked for food bars (bar code 12: 0x418fd0, 0x4148cb, 0x4164d0), whose buildings have limits of 8 at most.",
+      "values": [
+        [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [10, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [10, 50, 100, 0, 0, 0, 0, 0, 0, 0, 0],
+        [10, 33, 66, 100, 0, 0, 0, 0, 0, 0, 0],
+        [10, 25, 50, 75, 100, 0, 0, 0, 0, 0, 0],
+        [10, 20, 40, 60, 80, 100, 0, 0, 0, 0, 0],
+        [10, 18, 36, 54, 72, 90, 100, 0, 0, 0, 0],
+        [10, 15, 30, 45, 60, 75, 90, 100, 0, 0, 0],
+        [10, 12, 25, 37, 50, 62, 75, 87, 100, 0, 0],
+        [10, 11, 22, 33, 44, 55, 66, 77, 88, 100, 0],
+        [10, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+      ]
+    },
+    "tax_morale": {
+      "address": "0x47f934",
+      "element": "int32",
+      "shape": [6],
+      "title": "Morale change per turn by tax level (T)",
+      "index": ["tax level 0-5 (0x43f579: colony level player +0xb + territory adjustment terr +0x26, held within 0-5)"],
+      "readers": [
+        ["0x43fd9a", "0x43fd2c morale of one territory (Formulas 6)", "tax level of the territory"],
+        ["0x45e270", "0x45e209 Set Tax Rates readout 'Morale Effect' (F37.9)", "level being set"],
+        ["0x45e2e1", "0x45e209 Set Tax Rates readout (F37.9)", "level being set"]
+      ],
+      "spec": "Formulas 6 .52102",
+      "names": ["none", "minimal", "light", "moderate", "heavy", "oppressive"],
+      "values": [10, 5, 0, -2, -5, -10]
+    },
+    "growth_by_terrain": {
+      "address": "0x47f94c",
+      "element": "int32",
+      "shape": [5],
+      "title": "Population growth % G by terrain",
+      "index": ["terrain terr +0x21"],
+      "readers": [
+        ["0x43f896", "0x43f847 population growth, economy call L-12 (Formulas 4)", "terrain"]
+      ],
+      "spec": "Formulas 4 .51219",
+      "names": ["ocean", "plains", "forest", "swamp", "mountains"],
+      "values": [0, 12, 10, 7, 7]
+    },
+    "overpopulation_limit": {
+      "address": "0x47f960",
+      "element": "int32",
+      "shape": [5],
+      "title": "Overpopulation limit (colonists) by terrain, before the race housing factor",
+      "index": ["terrain terr +0x21"],
+      "readers": [
+        ["0x43fda8", "0x43fd2c morale of one territory (Formulas 6)", "terrain"],
+        ["0x418c44", "0x418b83 Labor minister territory step (F33.13)", "terrain"],
+        ["0x418d6b", "0x418d21 Labor minister (F33.13)", "terrain; compared with 1,500"]
+      ],
+      "spec": "Formulas 6 .52181",
+      "names": ["ocean", "plains", "forest", "swamp", "mountains"],
+      "values": [0, 2000, 1500, 1000, 1000]
+    },
+    "tax_rate": {
+      "address": "0x47f974",
+      "element": "int32",
+      "shape": [6],
+      "title": "Tax rate % by tax level",
+      "index": ["tax level 0-5 (0x43f579, as for tax_morale)"],
+      "readers": [
+        ["0x43f60c", "0x43f5dc tax of one territory (F7.1)", "tax level of the territory"]
+      ],
+      "spec": "Formulas 7 .53032, F7.1 .216044",
+      "names": ["none", "minimal", "light", "moderate", "heavy", "oppressive"],
+      "values": [0, 40, 75, 100, 125, 150]
+    },
+    "starvation_morale": {
+      "address": "0x47f98c",
+      "element": "int32",
+      "shape": [8],
+      "title": "Morale change per turn by starvation counter (F)",
+      "index": ["starvation counter terr +0x29 (0-7)"],
+      "readers": [
+        ["0x43fe07", "0x43fd2c morale of one territory (Formulas 6)", "counter"]
+      ],
+      "spec": "Formulas 5 .51624",
+      "values": [0, -1, -1, -3, -5, -10, -15, -20]
+    },
+    "metal_order": {
+      "address": "0x47ff78",
+      "element": "int32",
+      "shape": [4],
+      "title": "Metal resources in the order they are shipped in and paid (resource codes)",
+      "index": ["k = 0-3"],
+      "readers": [
+        ["0x4438cb", "0x4438bd ship in metal for a metal cost (R1)", "k = 0-3"],
+        ["0x443a66", "0x443935 pay a cost, metal branch 0x443a31 (R1)", "k = 0-3"]
+      ],
+      "spec": "R1 .156939",
+      "values": [7, 6, 5, 4],
+      "value_names": ["Triidium", "Endurium", "Steel", "Iron"]
+    },
+    "metal_value": {
+      "address": "0x47ff88",
+      "element": "int32",
+      "shape": [4],
+      "title": "Metal value of one unit of metal_order[k]",
+      "index": ["k = 0-3, as metal_order"],
+      "readers": [
+        ["0x4438d2", "0x4438bd ship in metal (R1)", "n = ceil(r / value)"],
+        ["0x4438dd", "0x4438bd (R1)", "divisor of the same"],
+        ["0x443917", "0x4438bd (R1)", "r -= value x min(n, stock)"],
+        ["0x443a70", "0x443935 metal branch (R1)", "value of the unit paid"]
+      ],
+      "spec": "R1 .156939",
+      "note": "The territory's metal value 0x443896 and the value already paid 0x443684 do not read this table: they use the same values as constants (0x443896: stock +0x4a x 1 + +0x4e x 5 + +0x52 x 5 + +0x56 x 10).",
+      "values": [10, 5, 5, 1]
+    },
+    "bar_resource": {
+      "address": "0x476958",
+      "element": "int32",
+      "shape": [18],
+      "title": "Resource a production bar's output counts as (resource code, -1 none)",
+      "index": ["bar code 0-17 (building table +0x18.., building +0x1e..)"],
+      "readers": [
+        ["0x41810a", "0x418055 Commerce minister forecast (F33.12)", "bar code of each bar of a Commerce-owned building (0x4979bc)"],
+        ["0x4185ac", "0x41844c Commerce minister bars on or off (F33.12)", "bar code (building +0x1e)"],
+        ["0x4185bb", "0x41844c (F33.12)", "the same"],
+        ["0x4185cb", "0x41844c (F33.12)", "the same; resource 2 (energy) always on"]
+      ],
+      "spec": "F33.12 .306077",
+      "note": "Only the computer players' Commerce minister reads it. Steel, endurium and triidium bars count as iron; trade counts as money. Bar codes 0 and 1 are not used by any building.",
+      "names": [null, null, "construction", "iron", "endurium", "research", "electronic parts", "culture", "art", "steel", "triidium", "units", "food", "wood", "trade", "energy", "anti-matter pods", "upgrade"],
+      "values": [-1, -1, -1, 4, 4, -1, 8, -1, 10, 4, 4, -1, 1, 3, 0, 2, 9, -1],
+      "value_names": [null, null, null, "Iron", "Iron", null, "Electronics", null, "Art", "Iron", "Iron", null, "Food", "Wood", "Money", "Energy", "Anti-matter", null]
+    },
+    "placement_order": {
+      "address": "0x478418",
+      "element": "int32",
+      "shape": [36],
+      "title": "Settlement squares in the order they are tried (rank -> square 6y + x)",
+      "index": ["rank 0-35 (0 is tried first)"],
+      "readers": [
+        ["0x428f13", "0x428eba automatic placement (Formulas 35)", "rank 0-35; first free square (0x428f5b) whose footprint covers no bonus (0x428e44), else the last free one"],
+        ["0x428f25", "0x428eba (Formulas 35)", "the same"],
+        ["0x428f37", "0x428eba (Formulas 35)", "the same"],
+        ["0x428f40", "0x428eba (Formulas 35)", "the same"],
+        ["0x412fbb", "0x412f75 computer square score (F33.8)", "rank 0-35; highest score wins, the first on a tie"]
+      ],
+      "spec": "Formulas 35 .91799, F33.8 .312915",
+      "note": "Squares are numbered row by row from the top left, square = 6 x row + column (rows and columns 0-5).",
+      "values": [14, 15, 20, 21, 8, 9, 13, 16, 19, 22, 26, 27, 28, 25, 7, 10, 2, 3, 12, 18, 17, 23, 32, 33, 1, 4, 6, 11, 24, 29, 31, 34, 0, 5, 30, 35]
+    },
+    "settlement_road_cost": {
+      "address": "0x480a44",
+      "element": "int32",
+      "shape": [6],
+      "title": "Settlement road search: cost of a step into a square, by the square's kind",
+      "index": ["square kind (square +2, low 12 bits; Formulas 1 order, counts 0x43c39e)"],
+      "readers": [
+        ["0x448d8b", "0x448cc1 settlement road path search (W4)", "kind of the square entered; +1 instead when it has road links (+0x10), +25 when its kind is 0xFFF, never into a 0x2000 square"]
+      ],
+      "spec": "W4 .153048, square kinds .528486",
+      "note": "Kind 5 (Worthless) is never rolled (roll table 0x47f338 gives 0-4 or 0xFFF).",
+      "names": ["Clear", "Rough", "Lightly wooded", "Densely wooded", "Rocky", "Worthless"],
+      "values": [2, 4, 5, 8, 10, 2]
+    },
+    "world_road_cost": {
+      "address": "0x480a5c",
+      "element": "int16",
+      "shape": [6],
+      "title": "World-map road search: cost of a cell, by world cell byte +5",
+      "index": ["world cell byte +5 (cells 0x4ee59e, 10 bytes, 400 a row)"],
+      "readers": [
+        ["0x448a0f", "0x4489f7 cell cost for 0x448a1b world road search (W4)", "byte +5 of the cell (0x4ee5a3 + 400y + 10x)"]
+      ],
+      "spec": "W4 .153048",
+      "note": "Display only: the world-map roads are not read by any rule. Byte +5 values per W4: 3 also marks a land territory's centre cell and 4 a rolled variant of forest or plains or a mountain cell next to the centre.",
+      "names": ["ocean", "swamp", "forest", "plains", "variant", "mountains"],
+      "values": [10, 4, 3, 2, 3, 5]
+    },
+    "skirineen_sale_price": {
+      "address": "0x4781bc",
+      "element": "int32",
+      "shape": [11],
+      "title": "Skirineen black market: credits paid to the colony per unit of a resource sold",
+      "index": ["resource code 0-10"],
+      "readers": [
+        ["0x426643", "0x426620 command 41, resource trade (Skirineen prices)", "resource of the command, when the amount is negative: cost = amount x price"],
+        ["0x4266d4", "0x4266b9 Black Market Resources row text (UI U6.3)", "resource of the row"],
+        ["0x426847", "0x4267b6 amount cut of the trade dialog (Skirineen prices)", "purchase: units sold earlier in the dialog are bought back at this price"],
+        ["0x426870", "0x4267b6", "the same: cost of the units bought back"],
+        ["0x42695f", "0x4267b6", "sale: units beyond those bought earlier in the dialog"],
+        ["0x426c84", "0x426c33 Trading Materials text (UI U6.3)", "resource 0x4bf754 when selling"]
+      ],
+      "spec": "Skirineen prices .79735, table .79900",
+      "note": "Entry 0 (money) is 0 and is never traded: the dialogs offer resources 1-10 and Senator Bob sells 1-7 and buys 1-3 (0x415af6, 0x415b23).",
+      "names": ["Money", "Food", "Energy", "Wood", "Iron", "Steel", "Endurium", "Triidium", "Electronics", "Anti-matter", "Art"],
+      "values": [0, 1, 1, 1, 1, 2, 4, 6, 2, 5, 75]
+    },
+    "skirineen_purchase_price": {
+      "address": "0x4781e8",
+      "element": "int32",
+      "shape": [11],
+      "title": "Skirineen black market: credits the colony pays per unit of a resource bought",
+      "index": ["resource code 0-10"],
+      "readers": [
+        ["0x415b76", "0x415b4d Senator Bob's purchase (F33.16)", "resource 1-3: amount capped at credits / price"],
+        ["0x417b8e", "0x417800 opening script operation 8 (F33.16)", "resource byte 2 of the step: amount (byte 3) x price against the credits"],
+        ["0x42664f", "0x426620 command 41, resource trade (Skirineen prices)", "resource of the command, when the amount is not negative"],
+        ["0x4266cd", "0x4266b9 Black Market Resources row text (UI U6.3)", "resource of the row"],
+        ["0x426880", "0x4267b6 amount cut of the trade dialog (Skirineen prices)", "purchase: units beyond those sold earlier in the dialog, as far as the credits go"],
+        ["0x4268aa", "0x4267b6", "the same: cost of those units"],
+        ["0x426950", "0x4267b6", "sale: units bought earlier in the dialog are sold back at this price"],
+        ["0x426a9e", "0x42697a Black Market Resources commands (Skirineen prices)", "buy button 0x35 + r - 1: refused when the price is above the credits left"],
+        ["0x426c57", "0x426c33 Trading Materials text (UI U6.3)", "resource 0x4bf754 when buying"]
+      ],
+      "spec": "Skirineen prices .79735, table .79900, F33.16 .347449",
+      "note": "Entry 0 (money) is 0; 0x415b4d divides by the price, but is only called for resources 1-3. The table ends at the text 0x478214.",
+      "names": ["Money", "Food", "Energy", "Wood", "Iron", "Steel", "Endurium", "Triidium", "Electronics", "Anti-matter", "Art"],
+      "values": [0, 2, 3, 3, 3, 15, 30, 75, 10, 20, 125]
+    },
+    "unit_limit_land": {
+      "address": "0x498520",
+      "element": "int32",
+      "shape": [4],
+      "title": "Units of one category a colony may have in a land territory of its own",
+      "index": ["land category 0-3 of the unit's class (0x430dea)"],
+      "readers": [
+        ["0x42263d", "0x422521 room for a unit in a territory (F12.2)", "category of the unit; room while the count is below the limit"],
+        ["0x42386f", "0x42351d unit placement checks (F23.4)", "each category 0-3: the owner's units over the limit are disbanded"],
+        ["0x4239ad", "0x42351d (F23.4)", "each category 0-3, for each colony's invaders, in ocean territories too"],
+        ["0x41c772", "0x41c6c3 computer stack-limit production check (F33.15)", "category of the queued unit's class; count at or above the limit"],
+        ["0x41c962", "0x41c894 computer stack-limit destination (F33.15)", "category of the unit; a land neighbour with a count below the limit"],
+        ["0x41cb54", "0x41c995 computer units over the stack limit (F33.15)", "each category 0-3: excess = count - limit"]
+      ],
+      "spec": "F12.2 .224424, F23.4 .201624, F33.15 .322256",
+      "names": ["infantry, Command Corps, Scout, fortification (and classes 0, 4, 5)", "artillery, Colonizer", "aircraft", "warhead"],
+      "values": [4, 2, 3, 4],
+      "class_names": ["none", "infantry", "artillery", "aircraft", "Sea Transport", "warship", "Command Corps", "Scout", "Colonizer", "warhead", "fortification"],
+      "category_by_class": [0, 0, 1, 2, 0, 0, 0, 0, 1, 3, 0]
+    },
+    "unit_limit_ocean": {
+      "address": "0x498530",
+      "element": "int32",
+      "shape": [4],
+      "title": "Units of one category a colony may have in an ocean territory of its own",
+      "index": ["ocean category 0-3 of the unit's class (0x430b7a)"],
+      "readers": [
+        ["0x4225df", "0x422521 room for a unit in a territory (F12.2)", "category of the unit; room while the count is below the limit"],
+        ["0x4236cd", "0x42351d unit placement checks (F23.4)", "each category 0-3: the owner's units over the limit are disbanded"],
+        ["0x41c947", "0x41c894 computer stack-limit destination (F33.15)", "category of the unit; an ocean neighbour with a count below the limit"],
+        ["0x41ca22", "0x41c995 computer units over the stack limit (F33.15)", "categories 0, 2 and 3 (never 1): excess = count - limit"]
+      ],
+      "spec": "F12.2 .224424, F23.4 .201624, F33.15 .322256",
+      "note": "The table ends at the unit table 0x498540. Category 1 (9) is never reached in play: a ground unit boarding a ship is checked only for a free cargo slot (F12.2).",
+      "names": ["Sea Transport, warship", "other non-air units", "aircraft", "warhead"],
+      "values": [3, 9, 3, 4],
+      "class_names": ["none", "infantry", "artillery", "aircraft", "Sea Transport", "warship", "Command Corps", "Scout", "Colonizer", "warhead", "fortification"],
+      "category_by_class": [1, 1, 1, 2, 0, 0, 1, 1, 1, 3, 1]
+    },
+    "square_kind_roll": {
+      "address": "0x47f338",
+      "element": "int16",
+      "shape": [5, 10],
+      "title": "Settlement square kind rolled for each square, by the territory's terrain (10 slots a terrain)",
+      "index": ["terrain terr +0x21", "slot 0-9: a random number below 10 (roll 'SBld', 0x43c5ed)"],
+      "readers": [
+        ["0x43c5f9", "0x43c563 TerritorySquareKindsAndBonusesRoll (square types .50092)", "row the territory's terrain, slot the draw; the value goes to square +2"]
+      ],
+      "spec": "Square types .50092, square kinds .528486",
+      "note": "Values are square kinds in the order of settlement_road_cost's names (0 Clear to 4 Rocky) or 0xFFF (4095), an unusable square: the ocean row is all 0xFFF. Kind 5 (Worthless) is never rolled. The table is followed by the roll names' texts (0x47f39c).",
+      "names": ["ocean", "plains", "forest", "swamp", "mountains"],
+      "values": [
+        [4095, 4095, 4095, 4095, 4095, 4095, 4095, 4095, 4095, 4095],
+        [0, 0, 0, 0, 0, 0, 1, 2, 2, 4],
+        [0, 0, 2, 2, 3, 3, 3, 3, 1, 4],
+        [0, 1, 1, 1, 1, 1, 1, 2, 2, 2],
+        [0, 0, 1, 1, 2, 4, 4, 4, 4, 4]
+      ]
+    },
+    "square_bonus": {
+      "address": "0x47f2d8",
+      "element": "int32",
+      "shape": [5],
+      "title": "Bonus resource of a settlement square, by its kind (resource code)",
+      "index": ["square kind 0-4 (square +2)"],
+      "readers": [
+        ["0x43c627", "0x43c563 TerritorySquareKindsAndBonusesRoll (square bonuses .50390)", "kind of the square, when a random number below 16 (roll 'SBld2', 0x43c61a) is 0; the low byte goes to square +4"]
+      ],
+      "spec": "Square bonuses .50390",
+      "note": "The code reads only the low byte of each dword. A square of kind 0xFFF is not rolled and gets no bonus (square +4 = 0, 0x43c633). The dwords from 0x47f2ec on are another table.",
+      "names": ["Clear", "Rough", "Lightly wooded", "Densely wooded", "Rocky"],
+      "values": [1, 2, 6, 3, 4],
+      "value_names": ["Food", "Energy", "Endurium", "Wood", "Iron"]
+    },
+    "mountain_spread_chance": {
+      "address": "0x47f4bc",
+      "element": "int32",
+      "shape": [3, 3],
+      "title": "World map: chance % that a mountain cell (byte +5 = 5) around a land territory's marker cell becomes kind 4",
+      "index": ["column offset dx + 1 (dx -1 to 1)", "row offset dy + 1 (dy -1 to 1)"],
+      "readers": [
+        [
+          "0x43ed2d",
+          "0x43eba3 WorldCellGroundKindsSet (W4 .153048)",
+          "d[(3 dx + dy) x 4 + 0x47f4cc], the centre entry; a cell whose byte +5 is 5 becomes 4 when the draw (0x4636fc mod 100) is below the value"
+        ]
+      ],
+      "spec": "W4 .153048",
+      "note": "The 3 x 3 is centred on the territory's marker cell (+0x74, block list +0x80), for every territory with a terrain (0x43eca4-0x43ecc0). Index 3 x dx + dy + 4 (0x43ed27). A draw is made for every cell of the 3 x 3 that lies on the map (0x43ed1a), the centre and cells of other kinds included, before the kind test (0x43ed47); the centre itself is then set to 3 (0x43ed6f). The table is followed by the world picture peak table 0x47f4e0 of ocean and swamp (its first 32 words are -1).",
+      "values": [
+        [10, 30, 20],
+        [30, 100, 100],
+        [20, 100, 100]
+      ]
+    },
+    "world_picture_heights": {
+      "address": "0x47f6e0",
+      "element": "int32",
+      "shape": [6, 8],
+      "title": "World picture height map: base height and bumps of a cell, by its ground kind (32 bytes a kind)",
+      "index": ["ground kind: world cell byte +5 (cells 0x4ee59e, 10 bytes, 400 a row)", "field 0-7 (dword +0 to +0x1c), as field_names"],
+      "readers": [
+        ["0x43e2d0", "0x43e296 WorldPictureHeightMapMake, base fill (UI U4.6 .145445)", "+0 of the cell's kind: the height given to every pixel of its 32 x 32 block"],
+        ["0x43e3b0", "0x43e296 bumps (UI U4.6 .145445)", "+4 of the cell's kind: its number of bumps"],
+        ["0x43e3be", "0x43e296 bumps", "+0x10: slope = a draw mod 16 + this minimum"],
+        ["0x43e3cc", "0x43e296 bumps", "+0x14: the slope held to at most this maximum"],
+        ["0x43e3da", "0x43e296 bumps", "+0x1c: the peak table of the kind"],
+        ["0x43e3e6", "0x43e296 bumps", "+0x18: a pixel is raised by |peak| - the larger of its distance and this flat top"]
+      ],
+      "spec": "UI U4.6 .145445, table .149331",
+      "note": "Dwords +8 and +0xc are never read: the only references into the table are the six readers. Each bump of a cell (four draws of 0x4636fc each, in the order x offset, y offset, peak entry, slope) has a peak of 8 x an entry of the kind's peak table (entry = a draw mod 64). Ocean and swamp share world_picture_peaks_ocean_and_swamp (0x47f4e0), forest and plains world_picture_peaks_forest_and_plains (0x47f560); kind 4 uses world_picture_peaks_kind_4 (0x47f5e0) and mountains world_picture_peaks_mountains (0x47f660). The four peak tables (64 words each) lie right before this table, which is followed by the ground patch colors world_picture_patch_colors (0x47f7a0).",
+      "names": ["ocean", "swamp", "forest", "plains", "variant", "mountains"],
+      "values": [
+        [-5, 40, 40, 64, 3, 4, 1, 4715744],
+        [2, 10, 0, 8, 8, 16, 16, 4715744],
+        [1, 2, 0, 8, 1, 2, 16, 4715872],
+        [1, 1, 0, 8, 1, 2, 16, 4715872],
+        [1, 25, 16, 56, 6, 8, 4, 4716000],
+        [1, 150, 32, 48, 8, 16, 0, 4716128]
+      ],
+      "field_names": ["base height (+0)", "number of bumps (+4)", "never read (+8)", "never read (+0xc)", "slope minimum (+0x10)", "slope maximum (+0x14)", "flat top (+0x18)", "address of the 64-entry peak table (+0x1c)"],
+      "peak_table_by_kind": ["0x47f4e0", "0x47f4e0", "0x47f560", "0x47f560", "0x47f5e0", "0x47f660"],
+      "peak_table_key_by_kind": ["world_picture_peaks_ocean_and_swamp", "world_picture_peaks_ocean_and_swamp", "world_picture_peaks_forest_and_plains", "world_picture_peaks_forest_and_plains", "world_picture_peaks_kind_4", "world_picture_peaks_mountains"]
+    },
+    "world_picture_peaks_ocean_and_swamp": {
+      "address": "0x47f4e0",
+      "element": "int16",
+      "shape": [64],
+      "title": "World picture height map: peak table of ground kinds 0 and 1, ocean and swamp (a bump's peak is 8 x an entry)",
+      "index": ["entry 0-63: a draw (0x4636fc) mod 64"],
+      "readers": [
+        [
+          "0x43e444",
+          "0x43e296 WorldPictureHeightMapMake, bumps (UI U4.6 .145445)",
+          "entry = draw mod 64 (0x43e430-0x43e440), through the pointer world_picture_heights +0x1c of kind 0 (0x47f6fc) or kind 1 (0x47f71c), loaded at 0x43e3da; peak = entry x 8"
+        ]
+      ],
+      "spec": "UI U4.6 .145445, table .149331 (rows 0 ocean and 1 swamp)",
+      "note": "Reached only through the pointers 0x47f6fc and 0x47f71c (no instruction holds its address). Every entry is negative, so every bump of ocean and swamp makes a pit: the pixels are lowered instead of raised. The table follows mountain_spread_chance (0x47f4bc).",
+      "values": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -4, -4, -5, -6],
+      "pointer": "0x47f6fc (world_picture_heights +0x1c of kind 0) and 0x47f71c (world_picture_heights +0x1c of kind 1)"
+    },
+    "world_picture_peaks_forest_and_plains": {
+      "address": "0x47f560",
+      "element": "int16",
+      "shape": [64],
+      "title": "World picture height map: peak table of ground kinds 2 and 3, forest and plains (a bump's peak is 8 x an entry)",
+      "index": ["entry 0-63: a draw (0x4636fc) mod 64"],
+      "readers": [
+        [
+          "0x43e444",
+          "0x43e296 WorldPictureHeightMapMake, bumps (UI U4.6 .145445)",
+          "entry = draw mod 64 (0x43e430-0x43e440), through the pointer world_picture_heights +0x1c of kind 2 (0x47f73c) or kind 3 (0x47f75c), loaded at 0x43e3da; peak = entry x 8"
+        ]
+      ],
+      "spec": "UI U4.6 .145445, table .149331 (rows 2 forest and 3 plains)",
+      "note": "Reached only through the pointers 0x47f73c and 0x47f75c (no instruction holds its address).",
+      "values": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+      "pointer": "0x47f73c (world_picture_heights +0x1c of kind 2) and 0x47f75c (world_picture_heights +0x1c of kind 3)"
+    },
+    "world_picture_peaks_kind_4": {
+      "address": "0x47f5e0",
+      "element": "int16",
+      "shape": [64],
+      "title": "World picture height map: peak table of ground kind 4 (a bump's peak is 8 x an entry)",
+      "index": ["entry 0-63: a draw (0x4636fc) mod 64"],
+      "readers": [
+        ["0x43e444", "0x43e296 WorldPictureHeightMapMake, bumps (UI U4.6 .145445)", "entry = draw mod 64 (0x43e430-0x43e440), through the pointer world_picture_heights +0x1c of kind 4 (0x47f77c), loaded at 0x43e3da; peak = entry x 8"]
+      ],
+      "spec": "UI U4.6 .145445, table .149331 (row 4)",
+      "note": "Reached only through the pointer 0x47f77c (no instruction holds its address). A negative entry makes a pit: the pixels are lowered instead of raised.",
+      "values": [1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 8, 8, 9, 9, 10, -2, -2, -2, -2, -3, -3, -3, -3, -4, -4, -4, -5, -5, -5, -6, -6],
+      "pointer": "0x47f77c (world_picture_heights +0x1c of kind 4)"
+    },
+    "world_picture_peaks_mountains": {
+      "address": "0x47f660",
+      "element": "int16",
+      "shape": [64],
+      "title": "World picture height map: peak table of ground kind 5, mountains (a bump's peak is 8 x an entry)",
+      "index": ["entry 0-63: a draw (0x4636fc) mod 64"],
+      "readers": [
+        ["0x43e444", "0x43e296 WorldPictureHeightMapMake, bumps (UI U4.6 .145445)", "entry = draw mod 64 (0x43e430-0x43e440), through the pointer world_picture_heights +0x1c of kind 5 (0x47f79c), loaded at 0x43e3da; peak = entry x 8"]
+      ],
+      "spec": "UI U4.6 .145445, table .149331 (row 5 mountains)",
+      "note": "Reached only through the pointer 0x47f79c (no instruction holds its address). A negative entry makes a pit: the pixels are lowered instead of raised. The table ends at world_picture_heights (0x47f6e0).",
+      "values": [1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 11, 11, 11, 12, 12, 12, -3, -4, -4, -5, -5, -6, -6, -7, -7, -7, -8, -8, -8, -9, -9, -9],
+      "pointer": "0x47f79c (world_picture_heights +0x1c of kind 5)"
+    },
+    "world_picture_patch_colors": {
+      "address": "0x47f7a0",
+      "element": "int32",
+      "shape": [5],
+      "title": "World picture ground patches: the color (palette index) painted by each of the five passes",
+      "index": ["pass 0-4 (0x43e0b1 runs the passes in this order)"],
+      "readers": [
+        ["0x43e23e", "0x43e0b1 WorldPictureGroundPatchesMake (UI U4.6 .146559)", "the pass: the color given to the patch routine 0x43dfe8"]
+      ],
+      "spec": "UI U4.6 .146559, table .149767 (column headers)",
+      "note": "The table follows world_picture_heights (0x47f6e0) and is followed by world_picture_patch_counts. Pass 0 (color 0x20) has count, size and percent 0 for every kind, so it paints nothing.",
+      "values": [32, 24, 40, 56, 72]
+    },
+    "world_picture_patch_counts": {
+      "address": "0x47f7b4",
+      "element": "int32",
+      "shape": [6, 5],
+      "title": "World picture ground patches: number of patches a cell gets, by its ground kind and the pass",
+      "index": ["ground kind: world cell byte +5 (cells 0x4ee59e, 10 bytes, 400 a row)", "pass 0-4, as world_picture_patch_colors"],
+      "readers": [
+        ["0x43e140", "0x43e0b1 WorldPictureGroundPatchesMake (UI U4.6 .146559)", "entry 5 x kind + pass of the cell's kind: the count, halved (at least 1) up to twice on an even draw, the size doubled each time"]
+      ],
+      "spec": "UI U4.6 .146559, table .149767",
+      "note": "A count of 0 becomes 1 when the first halving draw is even, so about half of the cells whose entry is 0 get one patch of size 0, which visits no pixel (UI .146559).",
+      "names": ["ocean", "swamp", "forest", "plains", "variant", "mountains"],
+      "values": [
+        [0, 0, 0, 0, 0],
+        [0, 8, 12, 0, 32],
+        [0, 8, 8, 32, 0],
+        [0, 8, 24, 4, 0],
+        [0, 0, 4, 0, 0],
+        [0, 8, 8, 4, 0]
+      ]
+    },
+    "world_picture_patch_sizes": {
+      "address": "0x47f82c",
+      "element": "int32",
+      "shape": [6, 5],
+      "title": "World picture ground patches: size of a patch in pixels, by ground kind and pass",
+      "index": ["ground kind: world cell byte +5", "pass 0-4, as world_picture_patch_colors"],
+      "readers": [
+        ["0x43e150", "0x43e0b1 WorldPictureGroundPatchesMake (UI U4.6 .146559)", "entry 5 x kind + pass: s; each patch has size s / 2 + a draw below s / 2"]
+      ],
+      "spec": "UI U4.6 .146559, table .149767",
+      "names": ["ocean", "swamp", "forest", "plains", "variant", "mountains"],
+      "values": [
+        [0, 0, 0, 0, 0],
+        [0, 16, 16, 0, 16],
+        [0, 16, 16, 16, 0],
+        [0, 12, 16, 8, 0],
+        [0, 0, 8, 0, 0],
+        [0, 8, 8, 8, 0]
+      ]
+    },
+    "world_picture_patch_percents": {
+      "address": "0x47f8a4",
+      "element": "int32",
+      "shape": [6, 5],
+      "title": "World picture ground patches: chance in percent that a pixel of a patch takes its color, by ground kind and pass",
+      "index": ["ground kind: world cell byte +5", "pass 0-4, as world_picture_patch_colors"],
+      "readers": [
+        ["0x43e160", "0x43e0b1 WorldPictureGroundPatchesMake (UI U4.6 .146559)", "entry 5 x kind + pass: p; each patch has percent p / 2 + a draw below p / 2"]
+      ],
+      "spec": "UI U4.6 .146559, table .149767",
+      "note": "The table is followed by the text 'Height Map' (0x47f91c).",
+      "names": ["ocean", "swamp", "forest", "plains", "variant", "mountains"],
+      "values": [
+        [0, 0, 0, 0, 0],
+        [0, 25, 45, 0, 45],
+        [0, 10, 65, 90, 0],
+        [0, 80, 65, 65, 0],
+        [0, 0, 30, 0, 0],
+        [0, 25, 45, 15, 0]
+      ]
+    },
+    "settlement_drawing_order": {
+      "address": "0x480b54",
+      "element": "int32",
+      "shape": [36],
+      "title": "Settlement view: the square drawn at each place of the drawing order (square = 6 x row + column)",
+      "index": ["place 0-35 (0 is drawn first)"],
+      "readers": [
+        ["0x44a727", "0x44a66f SettlementViewDraw, ground pass (UI U5.2 .65542)", "place 0-35"],
+        ["0x44a84e", "0x44a66f SettlementViewDraw, square pass (UI U5.2 .207135)", "place 0-35"],
+        ["0x44acc4", "0x44ac60 SettlementViewSpritesCreate (UI U5.4)", "place 0-35"],
+        ["0x44aef8", "0x44aed7 SettlementPictureMake", "place 0-35: the square's outline 0x449e73(x, y, 11) unless its kind is 0xFFF"]
+      ],
+      "spec": "UI U5.2 .65542",
+      "note": "Back to front by diagonal: the diagonals row + column = 0 to 10 in turn, the higher row first within a diagonal. settlement_drawing_place is its inverse.",
+      "values": [0, 6, 1, 12, 7, 2, 18, 13, 8, 3, 24, 19, 14, 9, 4, 30, 25, 20, 15, 10, 5, 31, 26, 21, 16, 11, 32, 27, 22, 17, 33, 28, 23, 34, 29, 35]
+    },
+    "settlement_drawing_place": {
+      "address": "0x480a80",
+      "element": "int32",
+      "shape": [36],
+      "title": "Settlement view: the place of each square in the drawing order (inverse of settlement_drawing_order)",
+      "index": ["square 6 x row + column (0-35)"],
+      "readers": [
+        ["0x44a862", "0x44a66f SettlementViewDraw, square pass (UI U5.2 .207135)", "the square: sprite depth D = 100 x place"],
+        ["0x44acd9", "0x44ac60 SettlementViewSpritesCreate (UI U5.4)", "the square: 100 x place"],
+        ["0x451e8d", "0x451e85 SettlementRoadTrafficDepthSet (UI .331380)", "the walker's square: depth 100 x place + 1"],
+        ["0x4520ea", "0x45208e BattleViewWarriorDrawDepth (UI .212089)", "entry 35 only (0x480b0c): depth (row third / 3 + 35) x 100 + 160 for column third 18 or more"],
+        ["0x452189", "0x45208e BattleViewWarriorDrawDepth (UI .212089)", "square (row third / 3) x 6 + column third / 3, held to 0-35: depth 100 x place + 60"]
+      ],
+      "spec": "UI U5.2 .65542, .212089",
+      "note": "0x4520ea reads entry 35 by its own address 0x480b0c. The table is followed by the Show Flat Buildings flag 0x480b10.",
+      "values": [0, 2, 5, 9, 14, 20, 1, 4, 8, 13, 19, 25, 3, 7, 12, 18, 24, 29, 6, 11, 17, 23, 28, 32, 10, 16, 22, 27, 31, 34, 15, 21, 26, 30, 33, 35]
+    },
+    "settlement_road_frame": {
+      "address": "0x480b14",
+      "element": "int32",
+      "shape": [16],
+      "title": "Settlement view: frame of sprite group 012 drawn for a square's road links",
+      "index": ["road links 0-15 (square +0x10, or its seen copy +0x1c)"],
+      "readers": [
+        ["0x449e21", "0x449e13 SettlementViewSquareRoadDraw (UI U5.2 .65791)", "the road links: the frame record 0x49231c + 16 x frame"]
+      ],
+      "spec": "UI U5.2 .65791",
+      "note": "Frame = (links & 7) x 2 + (links >> 3). Links 0 draw nothing (0x44a66f does not call the routine).",
+      "values": [0, 2, 4, 6, 8, 10, 12, 14, 1, 3, 5, 7, 9, 11, 13, 15]
+    },
+    "settlement_bonus_icon_frame": {
+      "address": "0x480be4",
+      "element": "int32",
+      "shape": [11],
+      "title": "Settlement view: frame of sprite group 008 shown for a bonus square, by the bonus resource",
+      "index": ["resource code 0-10 (square byte +4)"],
+      "readers": [
+        ["0x44a345", "0x44a33f SettlementViewSquareBonusIconDraw (UI U5.2 .65996)", "the bonus byte: the frame record 0x48276c + 16 x frame"]
+      ],
+      "spec": "UI U5.2 .65996",
+      "note": "Codes 1 to 10 give the same frames as the stockpile icons. Only codes 1, 2, 3, 4 and 6 are rolled as bonuses (square_bonus).",
+      "names": ["Money", "Food", "Energy", "Wood", "Iron", "Steel", "Endurium", "Triidium", "Electronics", "Anti-matter", "Art"],
+      "values": [0, 2, 1, 0, 9, 7, 4, 3, 5, 8, 6]
+    },
+    "terrain_color": {
+      "address": "0x480c50",
+      "element": "int32",
+      "shape": [5],
+      "title": "Color (palette ramp) of a terrain: the No Detail settlement view and the satellite map borders",
+      "index": ["terrain terr +0x21"],
+      "readers": [
+        ["0x449c0b", "0x449bd3 BattleViewGroundPictureMake, No Detail (UI .83271)", "the shown territory's terrain (0x577f7c +0x21): the whole picture in this color with its low two bits set (shade 3)"],
+        ["0x44b49c", "0x44b434 WorldMapViewSatelliteTerritoryBordersDraw (UI .113424)", "the territory's terrain 1-4 (ocean takes 0x40 without the table), when the Borders setting 0x47faf8 is 1 and no color is given"]
+      ],
+      "spec": "UI .83271, .113424",
+      "names": ["ocean", "plains", "forest", "swamp", "mountains"],
+      "values": [64, 24, 56, 72, 32]
+    }
+  }
+}
