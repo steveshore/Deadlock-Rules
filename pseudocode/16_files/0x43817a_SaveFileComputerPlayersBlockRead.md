@@ -56,7 +56,7 @@ if argument 2 != 0     # 1 from Load Game 0x4387fc, 0 from the network rejoin lo
     i32 slot = 0                                             ; 0x438204
     while slot < 7 (signed)     # tested at the end of each pass; the first pass always runs ; 0x43828d-0x438291
     {
-        # record = player_records + slot * 0x12f * 2 (0x25e bytes per slot), worked out again before each use; imul keeps the lower 32 bits
+        ptr record = player_records + slot * 0x25e     # the exe works it out again before each use, as slot * 0x12f * 2; imul keeps the lower 32 bits ; 0x43820e, 0x43823c, 0x43824a, 0x438274
         if slot == u32[0x4dd920]     # 0x4dd920 local player (from the game header) ; 0x438206-0x43820c
         {
             u8[record + 0x1] = 1     # player type 1: the local human ; 0x43820e-0x438214
@@ -89,7 +89,7 @@ while player < 7 (signed)     # tested at the end of each pass; the first pass a
         {
             # the record address 0x4b6904 + player * 0x420 + force * 0x84 is worked out again in full before each read and write: (force << 5) + force = 33 32-bit steps of 4 bytes, and player * 0x84 * 8; imul keeps the lower 32 bits
             ptr member_word = 0x4b6928 + player * 0x420 + force * 0x84 + member * 2     # 0x4b6928 = task forces + 0x24, member 16-bit values ; 0x43829d-0x4382b1
-            # member_pointer = 0x4b6948 + player * 0x420 + force * 0x84 + member * 4 (0x4b6948 = task forces + 0x44, member unit pointers)
+            ptr member_pointer = 0x4b6948 + player * 0x420 + force * 0x84 + member * 4     # 0x4b6948 = task forces + 0x44, member unit pointers; the exe works it out only before each write ; 0x4382dc-0x4382f0, 0x4382f8-0x43830c
             if i16[member_word] > 0 (signed)     # a unit's number; 0 empty, below 0 a class still wanted ; 0x4382b4-0x4382b9
             {
                 ptr member_unit = UnitFindByNumber 0x4454cd(sx16(i16[member_word]))     # 0 when no unit has that number; the address is worked out again before the read ; 0x4382bb-0x4382d7

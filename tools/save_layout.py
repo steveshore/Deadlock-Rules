@@ -8,7 +8,7 @@ What the script reads from the exe (each routine kept by a SHA-256 of its bytes)
 - file level: the save and load routines, their block calls in order, the CreateFileA arguments,
   the error boxes, every caller of both with its arguments, the file dialog 0x43834f and its
   OPENFILENAME fields;
-- per block: every ReadFile / WriteFile / memcpy / memset / memcmp call of the writer and the
+- per block: every ReadFile / WriteFile / memcpy / memset / strncmp call of the writer and the
   reader with its decoded arguments (buffer, size);
 - per record: the field map, from the copy instructions where the code copies field by field
   (id block, game header), else from the script's own table checked against the code that uses
@@ -331,10 +331,91 @@ def _mem(b, o):
     return (REG32[rm], d)
 
 
+def _is_arith(b):
+    """add, sub, imul with a constant, shl or movsx: an instruction whose result is worked out by _linear."""
+    if b[0] in (0x03, 0x2B, 0x05, 0x2D, 0x69, 0x6B) or b[:2] == b"\x0f\xbf":
+        return True
+    if b[0] in (0x01, 0x29, 0x81, 0x83, 0xC1) and b[1] >> 6 == 3:
+        return b[0] in (0x01, 0x29) or (b[1] >> 3) & 7 in {0xC1: (4,)}.get(b[0], (0, 5))
+    return False
+
+
+def _scaled(t, k):
+    return {x: c * k for x, c in t.items()}
+
+
+def _plus(t, u):
+    out = dict(t)
+    for x, c in u.items():
+        out[x] = out.get(x, 0) + c
+    return {x: c for x, c in out.items() if c}
+
+
+def _linear(ins, i, r):
+    """Register number r before instruction i as a sum: {text of a term, or "" for the constant: factor}.
+    ebx, esi, edi: their constant when the routine sets them once, else the register itself (a loop counter)."""
+    if r in (3, 4, 5, 6, 7):
+        w = [b for _, b in ins if b[0] != 0x58 + r and _writes(b, r)]
+        if len(w) == 1 and w[0][0] == 0xB8 + r:
+            return {"": struct.unpack_from("<I", w[0], 1)[0]}
+        return {REG32[r]: 1}
+    j = i - 1
+    while j >= 0 and _writes(ins[j][1], r) is False:
+        j -= 1
+    if j < 0:
+        raise SystemExit("0x%x: %s is not set before it is used" % (ins[i][0], REG32[r]))
+    a, b = ins[j]
+
+    def operand(o):
+        m = modrm(b, o)
+        return _linear(ins, j, m["rm"]) if m["mod"] == 3 else {"d" + mem_text(m): 1}
+    op = b[0]
+    if op == 0xB8 + r:
+        return {"": struct.unpack_from("<I", b, 1)[0]}
+    if op == 0x8B:
+        return operand(1)
+    if op == 0x03:
+        return _plus(_linear(ins, j, r), operand(1))
+    if op == 0x2B:
+        return _plus(_linear(ins, j, r), _scaled(operand(1), -1))
+    if op in (0x01, 0x29):
+        return _plus(_linear(ins, j, r), _scaled(_linear(ins, j, (b[1] >> 3) & 7), 1 if op == 0x01 else -1))
+    if op in (0x05, 0x2D):
+        return _plus(_linear(ins, j, r), {"": struct.unpack_from("<I", b, 1)[0] * (1 if op == 0x05 else -1)})
+    if op in (0x81, 0x83):
+        v = struct.unpack_from("<i" if op == 0x81 else "<b", b, 2)[0]
+        return _plus(_linear(ins, j, r), {"": v * (1 if (b[1] >> 3) & 7 == 0 else -1)})
+    if op in (0x69, 0x6B):
+        return _scaled(operand(1), struct.unpack_from("<i", b, len(b) - 4)[0] if op == 0x69 else struct.unpack_from("<b", b, len(b) - 1)[0])
+    if op == 0xC1:
+        return _scaled(_linear(ins, j, r), 1 << b[2])
+    if op == 0x0F and b[1] == 0xBF and b[2] >> 6 != 3:
+        return {"sx16(w%s)" % mem_text(modrm(b, 2)): 1}
+    if op == 0x8D:
+        m = modrm(b, 1)
+        t = {"": m["disp"]} if m["disp"] else {}
+        for x, k in ((m["base"], 1), (m["index"], m["scale"])):
+            if x is not None:
+                t = _plus(t, _scaled(_linear(ins, j, x), k))
+        return t
+    raise SystemExit("0x%x: a way to set %s that _linear does not know" % (a, REG32[r]))
+
+
+def _linear_text(t):
+    """The sum as text, the constant first: 0x521e3e+ebx*0x114."""
+    out = [h(t[""])] if t.get("") else []
+    for x, c in sorted(t.items()):
+        if x:
+            out.append(("-" if c < 0 else "+" if out else "") + x + ("*0x%x" % abs(c) if abs(c) != 1 else ""))
+    return "".join(out)
+
+
 def _reg_source(ins, i, r):
-    """Value of register r before instruction i: the nearest earlier lea / mov that sets it."""
+    """Value of register r before instruction i: the nearest earlier lea / mov that sets it, or the sum worked out in eax, ecx, edx."""
     for j in range(i - 1, -1, -1):
         a, b = ins[j]
+        if r in ("eax", "ecx", "edx") and _is_arith(b) and _writes(b, REG32.index(r)):
+            return ("text", _linear_text(_linear(ins, j + 1, REG32.index(r))))
         if b[0] == 0x8D and (b[1] >> 3) & 7 == REG32.index(r):
             m = _mem(b, 1)
             if m:
@@ -629,7 +710,7 @@ def id_block(exe):
             raise SystemExit("id block writer %s: bytes %s, expected %s" % (h(a), got, want))
     text = exe.cstr(0x47D414)
     fields = [{"offset": "0x00", "size": len(text) + 1, "name": "Copyright text", "value": text,
-               "source": "0x47d414 with its terminating 0", "check": "compared in full (memcmp 0x36 bytes, 0x437495)"}]
+               "source": "0x47d414 with its terminating 0", "check": "compared in full (strncmp 0x36 bytes, 0x437495)"}]
     for i, (a, b) in enumerate(ins):
         if b[:2] == b"\x89\x45":
             off = b[2] - 256 + 0x80

@@ -158,8 +158,8 @@
    "name": "Player records",
    "writer": "0x4376c6",
    "reader": "0x4376ed",
-   "writer_calls": [{"call": "0x4376e3", "api": "WriteFile", "buffer": "0x4ed50c", "size": "ebp-0x4"}],
-   "reader_calls": [{"call": "0x43770a", "api": "ReadFile", "buffer": "0x4ed50c", "size": "ebp-0x4"}]
+   "writer_calls": [{"call": "0x4376e3", "api": "WriteFile", "buffer": "0x4ed50c", "size": "d[0x47fb48]*0x1092"}],
+   "reader_calls": [{"call": "0x43770a", "api": "ReadFile", "buffer": "0x4ed50c", "size": "d[0x47fb48]*0x1092"}]
   },
   {
    "block": 5,
@@ -185,12 +185,12 @@
    "writer_calls": [
     {"call": "0x43785f", "api": "lstrlenA"},
     {"call": "0x4378aa", "api": "WriteFile", "buffer": "ebp-0x18", "size": "0xc"},
-    {"call": "0x4378c8", "api": "WriteFile", "buffer": "d[edi+eax+0x4]", "size": "ebp-0xc"}
+    {"call": "0x4378c8", "api": "WriteFile", "buffer": "d[edi+eax+0x4]", "size": "sx16(w[ebp-0x16])"}
    ],
    "reader_calls": [
     {"call": "0x437905", "routine": "0x4371aa"},
     {"call": "0x43791d", "api": "ReadFile", "buffer": "ebp-0x10", "size": "0xc"},
-    {"call": "0x437939", "api": "ReadFile", "buffer": "ebp-0x410", "size": "ebp-0x4"},
+    {"call": "0x437939", "api": "ReadFile", "buffer": "ebp-0x410", "size": "sx16(w[ebp-0xe])"},
     {"call": "0x437973", "routine": "0x436f73"}
    ]
   },
@@ -199,8 +199,8 @@
    "name": "World cells",
    "writer": "0x437992",
    "reader": "0x4379f5",
-   "writer_calls": [{"call": "0x4379c3", "api": "WriteFile", "buffer": "ebp-0x4", "size": "0xa"}],
-   "reader_calls": [{"call": "0x437a26", "api": "ReadFile", "buffer": "ebp-0x4", "size": "0xa"}]
+   "writer_calls": [{"call": "0x4379c3", "api": "WriteFile", "buffer": "0x4ee59e+ebx*0xa+esi*0x190", "size": "0xa"}],
+   "reader_calls": [{"call": "0x437a26", "api": "ReadFile", "buffer": "0x4ee59e+ebx*0xa+esi*0x190", "size": "0xa"}]
   },
   {
    "block": 9,
@@ -210,13 +210,13 @@
    "writer_calls": [
     {"call": "0x437a96", "api": "WriteFile", "buffer": "ebp-0x4", "size": "0x4"},
     {"call": "0x437ac1", "routine": "0x430287"},
-    {"call": "0x437adb", "api": "memcpy", "args": ["ebp-0x11c", "result of 0x430287", "0x114"]},
+    {"call": "0x437adb", "api": "memcpy", "args": ["ebp-0x11c", "0x521e3e+ebx*0x114", "0x114"]},
     {"call": "0x437b14", "api": "WriteFile", "buffer": "ebp-0x11c", "size": "0x114"}
    ],
    "reader_calls": [
     {"call": "0x437b54", "api": "memset", "args": ["0x521e3e", "0x0", "0x43620"]},
     {"call": "0x437b69", "api": "ReadFile", "buffer": "ebp-0x4", "size": "0x4"},
-    {"call": "0x437b82", "api": "ReadFile", "buffer": "0x521e3e", "size": "ebp-0x8"},
+    {"call": "0x437b82", "api": "ReadFile", "buffer": "0x521e3e", "size": "d[ebp-0x4]*0x114"},
     {"call": "0x437ba2", "routine": "0x445487"},
     {"call": "0x437bbc", "routine": "0x445487"}
    ]
@@ -229,13 +229,13 @@
    "writer_calls": [
     {"call": "0x437c24", "api": "WriteFile", "buffer": "ebp-0x4", "size": "0x4"},
     {"call": "0x437c53", "routine": "0x430287"},
-    {"call": "0x437c61", "api": "memcpy", "args": ["ebp-0x64", "result of 0x430287", "0x5c"]},
+    {"call": "0x437c61", "api": "memcpy", "args": ["ebp-0x64", "0x56545e+ebx*0x5c", "0x5c"]},
     {"call": "0x437cdd", "api": "WriteFile", "buffer": "ebp-0x64", "size": "0x5c"}
    ],
    "reader_calls": [
     {"call": "0x437d1e", "api": "memset", "args": ["0x56545e", "0x0", "0xc940"]},
     {"call": "0x437d33", "api": "ReadFile", "buffer": "ebp-0x4", "size": "0x4"},
-    {"call": "0x437d49", "api": "ReadFile", "buffer": "0x56545e", "size": "ebp-0x8"},
+    {"call": "0x437d49", "api": "ReadFile", "buffer": "0x56545e", "size": "d[ebp-0x4]*0x5c"},
     {"call": "0x437d63", "routine": "0x4454cd"},
     {"call": "0x437d74", "routine": "0x4454cd"},
     {"call": "0x437d89", "routine": "0x4454cd"}
@@ -246,10 +246,13 @@
    "name": "Territories",
    "writer": "0x437dbe",
    "reader": "0x437ea3",
-   "writer_calls": [{"call": "0x437dec", "api": "memcpy", "args": ["ebp-0x6d4", "eax", "0x6ce"]}, {"call": "0x437e79", "api": "WriteFile", "buffer": "ebp-0x6d4", "size": "0x6ce"}],
+   "writer_calls": [
+    {"call": "0x437dec", "api": "memcpy", "args": ["ebp-0x6d4", "0x4f241e+esi*0x6ce", "0x6ce"]},
+    {"call": "0x437e79", "api": "WriteFile", "buffer": "ebp-0x6d4", "size": "0x6ce-d[0x47d44c]"}
+   ],
    "reader_calls": [
     {"call": "0x437eb6", "api": "memset", "args": ["0x4f241e", "0x0", "0x2fa20"]},
-    {"call": "0x437ede", "api": "ReadFile", "buffer": "0x4f2aec", "size": "0x6ce"},
+    {"call": "0x437ede", "api": "ReadFile", "buffer": "0x4f2aec", "size": "0x6ce-d[0x47d44c]"},
     {"call": "0x437ef7", "routine": "0x4454cd"},
     {"call": "0x437f08", "routine": "0x4454cd"},
     {"call": "0x437f69", "routine": "0x445487"}
@@ -291,7 +294,7 @@
      "name": "Copyright text",
      "value": "Deadlock  (c)1996 Accolade Inc.  All Rights Reserved.",
      "source": "0x47d414 with its terminating 0",
-     "check": "compared in full (memcmp 0x36 bytes, 0x437495)"
+     "check": "compared in full (strncmp 0x36 bytes, 0x437495)"
     },
     {
      "offset": "0x36",
