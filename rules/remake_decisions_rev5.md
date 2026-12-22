@@ -1,0 +1,99 @@
+# Deadlock Remake — Decisions
+
+Nov 24, 2026 · @Steve
+
+This doc holds choices for the web remake. The original game's rules live in Doc, which records only what DEADLOCK.exe v1.31 does; nothing here changes it.
+
+## Remake notes
+
+These notes were moved out of the Rules Spec on 2026-11-24. Every row is decided since the design chat of 2026-12-19; its other decisions follow in the next section.
+
+| Topic | Note | Moved from | Status |
+| --- | --- | --- | --- |
+| Assets | The original images, videos and audio are private reference for redrawing the art in a new style. The remake must not ship them. | Assets intro | Decided |
+| Fuel Depots | Follow the code: no ground movement bonus; they only refuel aircraft. | Formulas 12 | Decided |
+| Grid generation | Exactly as the original: each territory's 6×6 grid is made at random with the original's draws, and the only fairness rule is the 8-land-square minimum. Fairer starts can be a later option. | G11 | Decided (Steve, 2026-12-19) |
+| Turns | One server holds the game and works everything out. All players play the same turn at the same time. As in the original (T1), each order takes effect when the server receives it; orders are not held back until the turn ends. The server resolves the turn once all players have ended it or the timer runs out. | Turn structure | Decided (Steve, 2026-12-19) |
+| Battles | The server resolves battles at the end of the turn and stores only the seed, the starting units and the result. The browser replays a battle by running the same C# rules, so the rules are written once. A replay always shows the battle that counted, also with a third colony in it, where the original’s replay could end at another tick (Formulas 21 .65958). | Formulas 21 | Decided (Steve, 2026-12-19) |
+| Random numbers | Use the original's generators with the same draws in the same order, so that a seed gives the original's world, the recorded turns serve as tests, and server and browser replay battles identically. | Formulas 30 | Decided (Steve, 2026-12-19) |
+| Commands | As in the original, every action of a person or a computer player is a command, applied in one place on the server. One code path serves single player, multiplayer and replays. | Appendix | Decided (Steve, 2026-12-19) |
+| Computer players | Exactly as the original: its ministers, personalities, order of thinking and weaknesses, checked against the recorded turns. The ministers run one after the other in the original’s order, not as independent services. Smarter opponents can come later. | Formulas 33 | Decided (Steve, 2026-12-19) |
+| Network play | Network play uses SignalR. Players only play other copies of the new version, never an original copy, so the original's byte-level network transport (Net\*, Mplayer, TEN, modem) is not traced or reproduced. | Steve, 2026-12-06 (question open since session 65) | Decided |
+| Random streams in network play | Settled by the row Turns: only the server holds the game’s random streams, so no tick count is shared between clients and no client works out the game from its own data. In the original every machine does so and all must stay equal (Formulas 30 .496108; a sale between colonies, 0x44604e and 0x445fd6). | Formulas 30 | Decided (Steve, 2026-12-19) |
+| Endless border-battle rescan and off-field path flood | Guard both: stop the endless rescan of border battles (an ocean territory whose invaders from it are all land units, with an aircraft out over it; or a covert unit that names the attacking side while no other unit of its colony crossed, found by the emulator in session 180, Rules Spec .620249), and treat a battle square off the field as impassable in the path flood. The original hangs in the first case and in the second reads the battle memory past the field as path costs (Rules Spec .286617, .263904, .614698). | Review queue, session 178 | Decided (Steve, 2026-12-17) |
+| Timer and interface random draws | Draws made by the timer and the interface (the copy check on every 66 ms tick from turn 20, the advisor idle clips, sounds, the message pick 0x42a970) use a random stream of their own, so a computer turn’s draws follow from the seed alone. The original makes them from the first generator, which the computer turns also use, so its turns depend on wall-clock time and interface state (Rules Spec Formulas 30 .496108, .276379, .490157). | Review queue, session 179 (cold read of system 12) | Decided (Steve, 2026-12-17) |
+| Stack bytes the code never wrote | Where the original reads stack bytes it never wrote, the remake uses 0: the housing site value of the computer players’ site search (Rules Spec .301634), the uncleared count arrays of 0x41684e (.332263) and the kind of pass 3 of the enemy choice 0x4140a9 (.338721). The exe cannot give the original’s values: they are whatever earlier calls, Windows included, left there. | Review queue, session 179 (cold read of system 12) | Decided (Steve, 2026-12-17) |
+| Early command 50 in network play | The remake holds command 50 until the world and the world picture are built. In the original, a machine other than the host that is still building them applies a command 50 that arrives early (when a player leaves before the host’s sync ends, or the host’s quit flag is set during its wait), and its random-number check then draws from the second generator in the middle of the passes, so its world and every later second-generator draw differ from the other machines’ (Rules Spec .428165, .150875). | Review queue, session 179 (open item O034) | Decided (Steve, 2026-12-17) |
+| Timing reference | Screen recordings of the original are wanted, later, with the play runs (rewrite\\review\\PLAY\_CHECKLIST.md), as the reference for animation, video and sound timing, which the exe does not give. | Review queue, session 178 (open item O088, L20) | Decided (Steve, 2026-12-17) |
+
+## Decisions of the design chat, 2026-12-19
+
+Steve decided every row. D numbers are rows of DESIGN\_QUESTIONS.md; other numbers are items of PACKAGE\_GAP\_REVIEW.md.
+
+| Topic | Decision | Question |
+| --- | --- | --- |
+| Art of the first version | The first version uses the original art, in Steve’s private copy only, so that screens can be compared with the exact captures pixel by pixel. Redrawn art later replaces it file by file, with the same size, anchor point and frame count. Nothing goes public until every file is replaced. | D001 |
+| Computer players and waiting time | The separate stream for timer and interface draws stays. Computer players’ orders then do not repeat a recorded game move for move; a test sets the recorded starting number first. Each game has its own streams, seeded when the game is created and saved with it. | D003 |
+| Saved games | Everything is saved: all state in the Rules Spec list .958866, random streams included. A loaded game goes on as if it had never been closed, and a new game always starts clean. Loading again and giving the same orders gives the same result. | D004, D007, 2.8, 2.11 |
+| Refused Select Building in the tutorial | The pointer stays empty and nothing can be placed. If an original save with a building of type 0 is read for a test, its square counts as empty. | D005 |
+| Messages 64 and 65 (defectors) | Both show the values their text asks for: the number of colonists, the colony they left and the technology they brought. The defection rules stay the same. | D006 |
+| Labels and group boxes | All option labels and all controls stay visible where the game puts them, also in dialogs 13100 and 8975. The places that differ from the Windows 11 captures are listed as known differences. | D009 |
+| Faults that crash, hang or damage memory | The remake does what was meant. Normal rules and numbers stay the same. The cases are listed under Faults the remake corrects. | 4.1 to 4.11, 4.14, 4.15 |
+| Faults with a clear but odd result | The first version copies them all. They are listed under Faults the remake copies, to choose from later. | 4.12, 4.13, 4.18 |
+| End of the game | A win or a defeat always shows its message and movie and ends the game, whatever the Change Borders setting. Messages 90 to 96 no longer depend on that setting. | 2.1, 4.20 |
+| War with nobody | Copied: when William the Cool or Spyder the Spoiler finds no enemy, the colony counts as at war from then on and does not choose an enemy on its own again. The declaration to nobody is not sent. | 4.3 |
+| Drawing faults | Drawn correctly: no stray border lines on maps 40 blocks wide or high, no missing roads, and every unit of a battle visible, also above 149. | 4.19 |
+| Diplomacy replies | The server works out every reply of a computer player at once, in the original’s order and with its odds. No reply depends on whether a message was shown. | 2.9 |
+| Landing screen | Only the first OK counts; each colony gets one home territory. | 2.13 |
+| Loading the autosave | It opens with the player’s orders as they were, and the player can change them and ends the turn. The computer players keep the orders they gave. | 2.5 |
+
+## Faults the remake corrects
+
+Steve decided the rule on 2026-12-19: do what was meant. The last column applies it to each case; Claude wrote it and Steve has not reviewed it case by case.
+
+| Item | Fault of the original | What the remake does |
+| --- | --- | --- |
+| 4.1 | A route with more than 50 entries overwrites the routine’s return address (.286314). | The list has no limit; the same territory is picked from the whole list. |
+| 4.2 | Arrow keys or F in a paused or finished battle overrun the list of drawn sprites (O032). | The list is emptied before every redraw. |
+| 4.3 | Messages read the race name of a colony that does not exist (O041). | No name is read; the message is worded without a colony. |
+| 4.4 | Militia and forts in an unowned territory read player record 255 (.239456). | They use the neutral values of the race table. |
+| 4.5 | New Game or Quick Start after a cancelled Load Game starts with settings of 255 (.422294). | A cancelled load leaves the settings as they were. |
+| 4.6 | Next Territory from the last territory reads one record too many (0x435b3f). | The search goes on at territory 1. |
+| 4.7 | Territory record 0, which is not on the map, can be chosen for a spy report, a mercenary ship or a Spy task force (.810107). | Record 0 is never offered, chosen or counted. |
+| 4.8 | A computer slot that the route search does not reach gets no personality, and the first orders crash (.639921). | Slots left over get the next personalities of the same row of the table, lowest slot first. |
+| 4.9 | The block list of a territory with more than 48 blocks overwrites its first squares (.447331). | The list has room for all blocks. The map stays the same. |
+| 4.10 | An aircraft target or an occupied mark off the battle field reads other memory (.255523, .614698). | A cell off the field has no road, no cover and no mark. To be checked against the recorded battles when it is built. |
+| 4.11 | The target search of the OwnSeas task force can repeat without end (O006). | A target that was refused once is not tried again in that search. |
+| 4.14 | Energy supply divides by zero with a negative stock and no need (.51784); a route search can start from an address that was never set (.323992). | With no need, the supply is 100%. Without a start, no player and no territory are named. |
+| 4.15 | From the 26th Poison Land mission with Random Events off, the event overwrites the Skirineen deal log (O008). | The event is dropped and the deal log stays intact. Messages and experience are given as before. |
+| 4.17 | No music starts while Windows has been up for about 25 to 50 days (.736495). | Does not arise: the remake uses its own clock. |
+
+## Faults the remake copies
+
+These are the candidates for later improvement. The first version behaves as the original does.
+
+| Item | Behavior of the original | Where |
+| --- | --- | --- |
+| 4.3 | William and Spyder can be at war with nobody. | .342651 |
+| 4.12 | Mind Control with a third colony in a border battle miscounts the units alive; a border battle that leaves units of both sides is fought again. | 0x42eaec, 0x42f5ee |
+| 4.13 | A unit disbanded while boarding leaves a link that the next new unit takes over; unit numbers repeat after 2,048 units and buildings of a colony. | .224930 |
+| 4.18 | Computer skill has no effect on who lands first. | .227714 |
+| 4.18 | Row 22 of the race table is never used. | .139729 |
+| 4.18 | The Gov. minister never sets the start of its upkeep amount. | .297342 |
+| 4.18 | Farm and Museum steps of the build-up scripts ignore their counts. | .355010 |
+| 4.18 | Uncloak and Mechanical Sabotage missions never end. | .184355, .184701 |
+| 4.18 | The length of Poison Land is never read. | .185301 |
+| 4.18 | A technology that is still chosen after it was learned is learned again every turn. | .209921 |
+| 4.18 | The +2 attack bonus of the battle unit pick never applies, and a tie-break in the target choice never runs. | .235217, .236866 |
+| 4.18 | William queues a Colonizer in an unfinished City Center. | O009 |
+| 4.18 | An upgrade from a 2 x 2 building can produce twice in one turn. | O013 |
+| 4.18 | A scandal can push morale below 0. | O065 |
+
+## Decision log
+
+| Date | Decision |
+| --- | --- |
+| 2026-11-24 | The Rules Spec records only what DEADLOCK.exe v1.31 does. The code beats the manuals and play; remake choices live in this doc. |
+| 2026-12-06 | Network play uses SignalR; the new version plays only against copies of itself, never an original copy. The original's byte-level network transport does not need tracing. |
+| 2026-12-17 | Five remake decisions from the review queue (Remake notes rows): guard the endless border-battle rescan and the off-field path flood; a separate random stream for timer and interface draws; 0 for stack bytes the code never wrote; hold an early command 50 until the world and world picture are built; screen recordings of the original as the timing reference, with the play runs. |
+| 2026-12-19 | Design chat: all open rows of DESIGN\_QUESTIONS.md, the Proposed and Open rows of the Remake notes, and Part 4 of the gap review decided (see Decisions of the design chat). |

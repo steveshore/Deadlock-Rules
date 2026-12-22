@@ -1,0 +1,22 @@
+# Rules documents (local copies)
+
+The working documents of the rules work, as local files. Each file name gives the document's revision; the copies were made by the work's own merges of every document change (session 185 read back its own edit: the flood ring limit of O038 in F20.2) and match it at that revision.
+
+| File | Document | Revision | Form |
+| --- | --- | --- | --- |
+| rules_spec_rev2398.txt | Deadlock Remake — Starter Rules Spec (the rules of the game as DEADLOCK.exe v1.31 implements them) | 2398 | Text. First line `rev 2398`; then one line per block: `[block id] text`; a heading line starts with `#`, `##` or `###` before its block id, a list item has `- ` after its block id, a table row is `[block id] \| cell \| cell \|`, one row per line. |
+| rules_spec_rev2398.xml | the same document in its full structure (paragraphs, lists, tables, inline marks), as the document service gives it | 2398 | XML, one element per block, `id` attributes `mrht1k1bnvz.N` |
+| rules_spec_rev2398_index.tsv | index of the rules spec: rule id, section, block id, the code addresses it cites, keywords, tag (Exe = confirmed from the code) | 2398 | tab-separated |
+| ui_doc_rev917.txt | Deadlock Remake — Original UI Spec (how the original looks and behaves on screen: dialogs, menus, keys, drawing) | 917 | Text, as the rules spec text, block ids `mghqw6rscwp.N` |
+| tracker_rev304_inventory.tsv | the tracker's Inventory sheet: one row per item of the exe (2,539 rows: data tables, functions, dialogs, strings...; status Documented 1,332, Not a rule 1,207), with its status, class, address, spec reference, notes and system (0-16) | 304 | tab-separated; columns row, id, layer, item, status, class, address, specref, notes, system |
+| remake_decisions_rev5.md | Deadlock Remake — Decisions (the choices for the web remake, kept out of the rules spec: the Remake notes table, the decisions of the design chat, the lists of corrected and copied faults, and the Decision log) | 5 | Markdown, exported from claude.ai on 2026-12-19 |
+
+## Ids
+
+- Rules spec: rule ids F<section>.<n>; a reference such as `.24650` or `(.24650)` is the block id `mrht1k1bnvz.24650` (the number in brackets at the start of a line of the text file). "Formulas N" names a numbered paragraph of the section Formulas from the game's code; "Appendix" is the save-file layout and the other appendices at the end.
+- UI doc: ids U<section>.<n>; the tracker's Spec ref writes them as `UI U<section>.<n>`.
+- Addresses `0x4.....` are virtual addresses in DEADLOCK.exe (image base 0x400000); the same address names the routine's pseudocode file (pseudocode\<system>\0xADDR_Name.md) and its row in pseudocode\routines.tsv.
+
+## On claude.ai
+
+- The live documents stay on claude.ai: rules spec https://claude.ai/artifact/6UJ8DpDLcpr44WRJFme2aa, UI doc https://claude.ai/artifact/JsPLFTehbuNo1EhEhAQ8jg, tracker https://claude.ai/artifact/WcqnRCPoRrkKwaU12L9BnX (its Summary sheet holds only counts of the Inventory statuses). A formatted export of each (Markdown or Word) can join these files in the same way.

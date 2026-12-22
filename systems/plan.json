@@ -1,0 +1,3402 @@
+{
+  "about": "Plan of the docs by game system (session 108 design, approved by Steve). docs.py builds rewrite/docs/NN_name.md from spec.txt and ui.txt (which stay master), the data files and inventory.tsv. Every heading of both documents is mapped to a system or left out; single blocks or whole tables can be moved by block_overrides. Hand-written text is only the overviews.",
+  "systems": [
+    {
+      "num": 0,
+      "file": "00_program.md",
+      "title": "Program structure"
+    },
+    {
+      "num": 1,
+      "file": "01_setup_world.md",
+      "title": "Setup and world creation"
+    },
+    {
+      "num": 2,
+      "file": "02_turn_flow.md",
+      "title": "Turn flow, timers, random numbers, network"
+    },
+    {
+      "num": 3,
+      "file": "03_territories.md",
+      "title": "Territories, settlement grid, squares, roads"
+    },
+    {
+      "num": 4,
+      "file": "04_economy.md",
+      "title": "Economy (output, shipping, taxes, trade, upkeep)"
+    },
+    {
+      "num": 5,
+      "file": "05_colonists.md",
+      "title": "Colonists (growth, morale, riots, workers)"
+    },
+    {
+      "num": 6,
+      "file": "06_buildings.md",
+      "title": "Buildings and construction"
+    },
+    {
+      "num": 7,
+      "file": "07_research.md",
+      "title": "Research"
+    },
+    {
+      "num": 8,
+      "file": "08_units_movement.md",
+      "title": "Units and movement"
+    },
+    {
+      "num": 9,
+      "file": "09_battles.md",
+      "title": "Battles"
+    },
+    {
+      "num": 10,
+      "file": "10_missions_events.md",
+      "title": "Missions, spying, black market, events, diplomacy"
+    },
+    {
+      "num": 11,
+      "file": "11_victory.md",
+      "title": "Victory and elimination"
+    },
+    {
+      "num": 12,
+      "file": "12_computer_players.md",
+      "title": "Computer players"
+    },
+    {
+      "num": 13,
+      "file": "13_interface.md",
+      "title": "Interface (screens, dialogs, menus, keys)"
+    },
+    {
+      "num": 14,
+      "file": "14_graphics.md",
+      "title": "Graphics (palette, sprites, fonts, drawing)"
+    },
+    {
+      "num": 15,
+      "file": "15_sound_video.md",
+      "title": "Sound and video"
+    },
+    {
+      "num": 16,
+      "file": "16_files.md",
+      "title": "Files (save/load, settings, original file formats)"
+    }
+  ],
+  "build_order": [
+    7,
+    11,
+    5,
+    3,
+    6,
+    4,
+    8,
+    9,
+    10,
+    1,
+    2,
+    12,
+    16,
+    15,
+    14,
+    13,
+    0
+  ],
+  "built": [
+    7,
+    11,
+    5,
+    3,
+    6,
+    4,
+    8,
+    9,
+    10,
+    1,
+    2,
+    12,
+    16,
+    15,
+    14,
+    13,
+    0
+  ],
+  "spec_sections": {
+    ".0": "out",
+    ".16355": "out",
+    ".16948": 1,
+    ".17903": 2,
+    ".18902": 3,
+    ".20062": 3,
+    ".21470": 4,
+    ".23169": 5,
+    ".24650": 6,
+    ".29507": 7,
+    ".32428": 8,
+    ".36198": 8,
+    ".39162": 1,
+    ".41082": 10,
+    ".42745": 11,
+    ".46995": 0,
+    ".47255": 3,
+    ".48270": 4,
+    ".49967": 1,
+    ".50836": 5,
+    ".51525": 4,
+    ".51930": 5,
+    ".52929": 4,
+    ".53349": 1,
+    ".54536": 8,
+    ".54971": 6,
+    ".56630": 9,
+    ".58386": 8,
+    ".58837": 10,
+    ".59275": 10,
+    ".59761": 10,
+    ".60194": 4,
+    ".60497": 6,
+    ".61178": 1,
+    ".63135": 3,
+    ".64260": 9,
+    ".65916": 9,
+    ".71796": 4,
+    ".72487": 2,
+    ".73342": 7,
+    ".73920": 11,
+    ".74703": 8,
+    ".75517": 10,
+    ".76751": 5,
+    ".77319": 1,
+    ".78466": 2,
+    ".84036": 4,
+    ".85821": 4,
+    ".87595": 12,
+    ".89938": 2,
+    ".91280": 1,
+    ".92314": 13,
+    ".390058": 13,
+    ".93067": 14,
+    ".93636": 14,
+    ".93967": 14,
+    ".96361": 14,
+    ".99722": 14,
+    ".100323": 14,
+    ".101509": 14,
+    ".102643": 14,
+    ".103601": 14,
+    ".104199": 14,
+    ".105874": 14,
+    ".107777": 15,
+    ".109119": 15,
+    ".109741": 15,
+    ".113442": 15,
+    ".113937": 15,
+    ".115326": 15,
+    ".122976": 15,
+    ".123621": 15,
+    ".124346": 15,
+    ".125696": 15,
+    ".126820": 15,
+    ".127357": 15,
+    ".127773": 15,
+    ".117230": 0,
+    ".117614": 2,
+    ".118267": 13,
+    ".119461": 0,
+    ".121231": 0,
+    ".202973": 0,
+    ".121832": 16,
+    ".498015": 16,
+    ".958866": 16,
+    ".506906": 16,
+    ".508973": 16,
+    ".512347": 16,
+    ".515039": 16,
+    ".519592": 16,
+    ".522713": 16,
+    ".525306": 16,
+    ".528200": 16,
+    ".194992": "out",
+    ".144723": "out",
+    ".43447": "out"
+  },
+  "ui_sections": {
+    "mghqw6rscwp.0": "out",
+    "mghqw6rscwp.55": "out",
+    "mghqw6rscwp.1215": 13,
+    "mghqw6rscwp.44529": 13,
+    "mghqw6rscwp.4135": 13,
+    "mghqw6rscwp.58208": 13,
+    "mghqw6rscwp.408807": 14,
+    "mghqw6rscwp.64415": 13,
+    "mghqw6rscwp.6811": 13,
+    "mghqw6rscwp.7303": 13,
+    "mghqw6rscwp.13042": 13,
+    "mghqw6rscwp.19074": 13,
+    "mghqw6rscwp.33644": 13,
+    "mghqw6rscwp.38156": 13,
+    "mghqw6rscwp.41575": 13,
+    "mghqw6rscwp.50452": 13,
+    "mghqw6rscwp.53664": 13,
+    "mghqw6rscwp.80874": 13,
+    "mghqw6rscwp.87250": 14,
+    "mghqw6rscwp.94278": 15,
+    "mghqw6rscwp.126796": 13,
+    "mghqw6rscwp.105959": "out"
+  },
+  "out_reasons": {
+    ".0": "document title and date line",
+    ".16355": "how to read the spec (conventions of the spec itself)",
+    ".194992": "analysis tools of the extraction work, not the game",
+    ".144723": "roadmap of the extraction work, not the game",
+    ".43447": "open questions and sources of the extraction work",
+    "mghqw6rscwp.0": "document title and date line",
+    "mghqw6rscwp.55": "how to read the UI doc (conventions of the doc itself)",
+    "mghqw6rscwp.105959": "coverage and open questions of the UI work, not the game"
+  },
+  "block_overrides": {
+    ".80858": 6,
+    ".81087": 10,
+    ".84229": 6,
+    ".84466": 6,
+    ".84889": 7,
+    ".85250": 8,
+    ".90461": 11,
+    ".90522": 11,
+    ".90644": 11,
+    ".90825": 11,
+    ".90832": 11,
+    ".90939": 11,
+    ".91222": 11,
+    ".55496": 7,
+    ".55604": 11,
+    ".55767": 10,
+    ".86181": 9,
+    ".86273": 9,
+    ".86410": 9,
+    ".86519": 9,
+    ".86601": 9,
+    ".86708": 9,
+    ".36228": 9,
+    ".36897": 9,
+    ".170310": 9,
+    ".37415": 9,
+    ".171133": 9,
+    ".38030": 9,
+    ".54557": 9,
+    ".54696": 9,
+    ".54920": 9,
+    ".38339": 10,
+    ".172441": 10,
+    ".173902": 10,
+    ".198867": 9,
+    ".571044": 16,
+    ".268103": 14,
+    ".270416": 14,
+    ".271315": 14,
+    "mghqw6rscwp.110018": 14,
+    "mghqw6rscwp.119302": 14,
+    "mghqw6rscwp.120624": 14,
+    "mghqw6rscwp.138268": 14,
+    "mghqw6rscwp.172284": 0,
+    "mghqw6rscwp.104197": 14,
+    "mghqw6rscwp.274626": 14,
+    "mghqw6rscwp.209191": 14,
+    "mghqw6rscwp.210768": 14,
+    "mghqw6rscwp.211136": 14,
+    "mghqw6rscwp.188038": 0,
+    "mghqw6rscwp.174849": 2,
+    "mghqw6rscwp.122425": 14,
+    "mghqw6rscwp.123787": 14,
+    "mghqw6rscwp.123977": 14,
+    "mghqw6rscwp.158626": 14,
+    "mghqw6rscwp.177977": 14
+  },
+  "row_overrides": {
+    "43": [
+      0,
+      "Names only for the unused debug display 0x420c81; the spec cites 0x477270 also in the map section"
+    ],
+    "171": [
+      1,
+      "ResetVariables, the new-game reset of all game records (first ref F24.1 covers only its technology part)"
+    ],
+    "1396": [
+      1,
+      "ResetVariables, the new-game reset of all game records (first ref F24.1 covers only its technology part)"
+    ],
+    "1906": [
+      10,
+      "who may take a mission (0x455c5c, mission table .172442); ref Formulas 24 is the cloaking bullet moved to system 10"
+    ],
+    "1907": [
+      10,
+      "who may take a mission, beside 0x455c5c; ref Formulas 24 is the cloaking bullet moved to system 10"
+    ],
+    "1167": [
+      11,
+      "game end handler (messages 92-94): victory or defeat movie or still, then the quit flag; first ref Assets: Videos is its movie"
+    ],
+    "125": [
+      4,
+      "colony tax level command 33 (taxes are system 4, Formulas 7); first ref P10 is a row of the colonists table"
+    ],
+    "126": [
+      4,
+      "territory tax adjustment command 34 (taxes are system 4, Formulas 7); first ref P10 is a row of the colonists table"
+    ],
+    "1090": [
+      4,
+      "territory tax adjustment, -1 to +1 into terr +0x26 (taxes are system 4, Formulas 7); first ref P10 is a row of the colonists table"
+    ],
+    "1144": [
+      4,
+      "colony tax level into player +0xb (taxes are system 4, Formulas 7); first ref P10 is a row of the colonists table"
+    ],
+    "1525": [
+      4,
+      "sends command 33, colony tax level (taxes are system 4, Formulas 7); first ref P10 is a row of the colonists table"
+    ],
+    "1527": [
+      4,
+      "sends command 34, territory tax adjustment (taxes are system 4, Formulas 7); first ref P10 is a row of the colonists table"
+    ],
+    "1528": [
+      4,
+      "sends command 34 and applies it locally (taxes are system 4, Formulas 7); first ref P10 is a row of the colonists table"
+    ],
+    "296": [
+      6,
+      "message 58, any building upgraded (Formulas 31 upgrade); first ref P4 is the Housing upgrade rule"
+    ],
+    "744": [
+      14,
+      "starts the animation script of any sprite (U10); first ref P5 is only its colonist-figure use"
+    ],
+    "798": [
+      9,
+      "unit battle attack (F11.1); first ref F6.1 only uses it for the suppression total"
+    ],
+    "905": [
+      6,
+      "resets a building's bar shares when it is started or damaged (G12, F28.4): a building routine"
+    ],
+    "1646": [
+      13,
+      "settlement view drawing of the colonist icons on a building (UI U5.4); first ref P5 is the rule it shows"
+    ],
+    "1647": [
+      13,
+      "settlement view drawing of buildings and colonists (UI U5.4); first ref P5 is the rule it shows"
+    ],
+    "72": [
+      13,
+      "square drawing order of the settlement view (UI U5.2); first ref W4 is the road rule"
+    ],
+    "1064": [
+      13,
+      "world-map road overlays drawn in the world view (UI U4); first ref W4 is the road rule it draws"
+    ],
+    "1076": [
+      13,
+      "isometric world-map diamond drawn with roads (UI U4.3); first ref W4 is the road rule it draws"
+    ],
+    "1078": [
+      13,
+      "isometric world-map diamond drawn with roads (UI U4.3); first ref W4 is the road rule it draws"
+    ],
+    "1633": [
+      13,
+      "draws a road piece on a settlement square (UI U5); first ref W4 is the road rule it draws"
+    ],
+    "1644": [
+      13,
+      "draws the settlement view (UI U5.2); first ref W4 is the road rule it draws"
+    ],
+    "82": [
+      13,
+      "settlement road traffic sprites, an animation of the settlement view (U5 animation tick, system 13); first ref W4 is the road rule"
+    ],
+    "1808": [
+      13,
+      "settlement road traffic sprites, an animation of the settlement view (U5 animation tick, system 13); first ref W4 is the road rule"
+    ],
+    "1809": [
+      13,
+      "settlement road traffic sprites, an animation of the settlement view (U5 animation tick, system 13); first ref W4 is the road rule"
+    ],
+    "1810": [
+      13,
+      "settlement road traffic sprites, an animation of the settlement view (U5 animation tick, system 13); first ref W4 is the road rule"
+    ],
+    "1811": [
+      13,
+      "settlement road traffic sprites, an animation of the settlement view (U5 animation tick, system 13); first ref W4 is the road rule"
+    ],
+    "1812": [
+      13,
+      "settlement road traffic sprites, an animation of the settlement view (U5 animation tick, system 13); first ref W4 is the road rule"
+    ],
+    "1813": [
+      13,
+      "settlement road traffic sprites, an animation of the settlement view (U5 animation tick, system 13); first ref W4 is the road rule"
+    ],
+    "61": [
+      1,
+      "mountain roll table of world creation (0x43eba3, F18.2); first ref W4 only names the world cell kinds"
+    ],
+    "1338": [
+      1,
+      "world creation: world cell byte +5 by terrain, rolled on world seed 2 (F18.2); first ref W4 only uses the kinds"
+    ],
+    "1287": [
+      1,
+      "world creation: territory marker cell +0x74 (F18.2); first ref W4 only uses the marker cell"
+    ],
+    "1289": [
+      1,
+      "world creation: territory records (0x43c170, F18.2 .448687); first ref W4 only uses them"
+    ],
+    "1204": [
+      16,
+      "after a load: rebuilds building and unit links (save_layout after_load); first ref G12 names the building part"
+    ],
+    "416": [
+      9,
+      "ocean battles and transported units (F20.5); first ref Formulas 19 is the water rule"
+    ],
+    "915": [
+      6,
+      "frees a building record (buildings, block 9); no spec ref, its address is named only here"
+    ],
+    "1589": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the building rule it serves is B8 (Build Unit dialog, UI U6.3)"
+    ],
+    "1894": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the building rule it serves is B15 (Select Ship Launch Site init); the picker rule 0x4556e8 stays in 6"
+    ],
+    "1897": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the building rule it serves is B15 (Select Ship Launch Site procedure)"
+    ],
+    "1926": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the building rule it serves is B3, B8 (Building Production 12500 commands); the share rules 0x45692e, 0x456fac stay in 6"
+    ],
+    "1927": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the building rule it serves is B5 (Building Production 12500 init)"
+    ],
+    "124": [
+      7,
+      "command 32, choose the technology to research; first ref Formulas 31 is the research bullet .84889 (system 7)"
+    ],
+    "1523": [
+      7,
+      "command 32 handler, choose the technology to research (Formulas 31 research bullet, system 7)"
+    ],
+    "235": [
+      7,
+      "economy step L-14, research per player (Formulas 31 research bullet .84889, system 7)"
+    ],
+    "288": [
+      6,
+      "message 50, a new building finished (Formulas 31 construction bullet .84229, system 6)"
+    ],
+    "289": [
+      6,
+      "message 51, a building fully repaired (Formulas 31 construction bullet, system 6)"
+    ],
+    "291": [
+      6,
+      "message 53, another colony finished a City Center (Formulas 31 construction bullet, system 6)"
+    ],
+    "292": [
+      6,
+      "message 54, we finished a City Center (Formulas 31 construction bullet, system 6)"
+    ],
+    "293": [
+      8,
+      "message 55, a unit manufactured (Formulas 31 units bullet .85250, system 8)"
+    ],
+    "294": [
+      8,
+      "message 56, a unit-building building has nothing queued (Formulas 31 units bullet .85250, system 8)"
+    ],
+    "906": [
+      6,
+      "can a building upgrade (Formulas 31 upgrade bullet .84466, system 6)"
+    ],
+    "907": [
+      6,
+      "labor needed for an upgrade (Formulas 31 upgrade bullet .84466, system 6)"
+    ],
+    "418": [
+      9,
+      "capture of a territory after a battle (step 7); first ref Formulas 32, whose capture blocks are in system 9"
+    ],
+    "1112": [
+      13,
+      "mouse drop of a resource on a territory in the view (UI routing to the amount dialog); the moves it sends, 0x445f7b and 0x4461a4, stay in 4 (R6, R7)"
+    ],
+    "1773": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the economy rule it serves is R6, R7 (14100 Transfer Materials commands)"
+    ],
+    "1774": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the economy rule it serves is R6, R7 (14100 Transfer Materials init)"
+    ],
+    "1890": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the economy rule it serves is R7 (seller's waiting box for a sale offer, 10400)"
+    ],
+    "1891": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the economy rule it serves is R7 (buyer's sale offer box, 10400)"
+    ],
+    "87": [
+      10,
+      "mission names 0x4aec58 (missions are system 10); first ref U10 is the unit orders rule"
+    ],
+    "635": [
+      12,
+      "computer player task forces (F33.15); first ref F12.2 names only the task-force field"
+    ],
+    "665": [
+      12,
+      "computer player task forces (F33.15); first ref F12.2 names only the task-force boarding rule"
+    ],
+    "1908": [
+      10,
+      "which missions a unit may take (mission permission, as rows 1906 and 1907; the Missions table is in system 10)"
+    ],
+    "1910": [
+      10,
+      "group orders: a mission only if every unit of the group may take it (mission permission, as rows 1906 and 1907)"
+    ],
+    "799": [
+      9,
+      "unit battle defense and retreat damage (F11.1, C7; battles are system 9)"
+    ],
+    "1911": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the unit rule it serves is U10 (Unit Orders init: missions, Transfer entries, battle orders)"
+    ],
+    "1912": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the unit rule it serves is U10 (Unit Orders init, Alt = group orders)"
+    ],
+    "1913": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the unit rule it serves is U10 (Unit Orders OK)"
+    ],
+    "475": [
+      8,
+      "the move order routine (M5); first ref F20.5 only uses the territory it stores in unit +0x40"
+    ],
+    "1500": [
+      8,
+      "the move order routine (M5); first ref F20.5 only uses the territory it stores in unit +0x40"
+    ],
+    "806": [
+      9,
+      "Berserk flag, a battle value (F11.1, Formulas 11); first ref Formulas 8 is the race table"
+    ],
+    "807": [
+      9,
+      "Juggernaut flag, a battle value (F11.1, Formulas 11); first ref Formulas 8 is the race table"
+    ],
+    "862": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is Formulas 14 (Skirineen resource trade dialog init)"
+    ],
+    "873": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is F14.1 (mercenary landing-site dialog init)"
+    ],
+    "875": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is F14.1 (mercenary landing-site dialog commands)"
+    ],
+    "880": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is Formulas 14 (fills the technology offer list box)"
+    ],
+    "883": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is Formulas 14 (technology offer description)"
+    ],
+    "885": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is Formulas 14 (Purchase Arms dialog init)"
+    ],
+    "886": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is Formulas 14 (Purchase Arms dialog commands)"
+    ],
+    "891": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is F14.1 (mercenary dialog fill)"
+    ],
+    "892": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is F14.1 (mercenary dialog fill)"
+    ],
+    "893": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is F14.1 (Skirineen Units for Sale dialog init)"
+    ],
+    "953": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is Diplomacy (custom message dialog)"
+    ],
+    "955": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is Diplomacy (shows a custom message, dialog 10200)"
+    ],
+    "2040": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is Black market (dialog commands)"
+    ],
+    "2041": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is Black market (dialog init)"
+    ],
+    "345": [
+      13,
+      "message log text of 0x436f73 (Appendix Event messages, system 13)"
+    ],
+    "890": [
+      10,
+      "removes a bought mercenary offer (F14.1)"
+    ],
+    "1544": [
+      10,
+      "Skirineen information purchase, command 44 sender (Skirineen prices .79735), as rows 1537-1543"
+    ],
+    "778": [
+      10,
+      "whether a unit is on a covert mission (missions 1-6; Formulas 24 .81087, C4); first ref F23.6 only uses it for visibility"
+    ],
+    "209": [
+      2,
+      "the turn-wide handling order of units and buildings (main routine call 59), used by missions (F27.1) and buildings (F23.5)"
+    ],
+    "1424": [
+      2,
+      "the turn-wide handling order of units and buildings (main routine call 59), used by missions (F27.1) and buildings (F23.5)"
+    ],
+    "1425": [
+      2,
+      "the turn-wide handling order of units and buildings (main routine call 59), used by missions (F27.1) and buildings (F23.5)"
+    ],
+    "1426": [
+      2,
+      "the turn-wide handling order of units and buildings (main routine call 59), used by missions (F27.1) and buildings (F23.5)"
+    ],
+    "1427": [
+      2,
+      "the turn-wide handling order of units and buildings (main routine call 59), used by missions (F27.1) and buildings (F23.5)"
+    ],
+    "1428": [
+      2,
+      "the turn-wide handling order of units and buildings (main routine call 59), used by missions (F27.1) and buildings (F23.5)"
+    ],
+    "2247": [
+      0,
+      "the C library sort routine, used by the order lists (0x442c6b) and the message log (0x4364a1)"
+    ],
+    "1319": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is F18.1 (Planet Type dialog 9700 procedure)"
+    ],
+    "2010": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is F29.1 (Select Your Landing Site 9875 procedure)"
+    ],
+    "2044": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is F29.3 (start menu 8900 procedure)"
+    ],
+    "1949": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is F18.1 (Current Difficulty Rating display of Game Options)"
+    ],
+    "1950": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is F18.1 (Game Options 9000 init)"
+    ],
+    "2057": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is F18.1 (World Creation 9750 init)"
+    ],
+    "1968": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is F29.3 (Waiting for More Players box 10400)"
+    ],
+    "2432": [
+      13,
+      "a dialog procedure or init (UI dialogs stay in system 13); the rule it serves is F18.2 (Approaching Gallius IV 9850 procedure)"
+    ],
+    "1210": [
+      13,
+      "window message pump called during the world build (the pump 0x4411b8 is system 13)"
+    ],
+    "362": [
+      13,
+      "Game Options help text (help texts are interface); the options are F18.1"
+    ],
+    "1303": [
+      16,
+      "DEADLOCK.PRF file routine or record (layout .571044, system 16); the setup rule is F29.2"
+    ],
+    "1305": [
+      16,
+      "DEADLOCK.PRF file routine or record (layout .571044, system 16); the setup rule is F29.2"
+    ],
+    "1306": [
+      16,
+      "DEADLOCK.PRF file routine or record (layout .571044, system 16); the setup rule is F29.2"
+    ],
+    "2496": [
+      16,
+      "DEADLOCK.PRF file routine or record (layout .571044, system 16); the setup rule is F29.2"
+    ],
+    "218": [
+      16,
+      "DEADLOCK.PRF file routine or record (layout .571044, system 16); the setup rule is F29.2 (main-routine call 68 writes the file when a game's turn loop ends; leaving from the setup screens skips it)"
+    ],
+    "340": [
+      1,
+      "world build error text, used in 0x41fac4 (F18.2 continents)"
+    ],
+    "358": [
+      1,
+      "race description text (Select Your Race); race values in Races and Formulas 8"
+    ],
+    "1284": [
+      1,
+      "is (x, y) inside the world (0x47fb6a x 0x47fb6b); nothing calls it"
+    ],
+    "2005": [
+      1,
+      "next landing picker (F29.1 order): counts the pick slot down, wraps to players - 1, done when back at the first picker"
+    ],
+    "2226": [
+      2,
+      "runtime library generator, 32-bit variant 0x4636e0 (Formulas 30 .428165)"
+    ],
+    "2227": [
+      2,
+      "runtime library generator 0x4636fc (Formulas 30 .428165)"
+    ],
+    "1554": [
+      2,
+      "network transport (system 2 network; T8), no game rule"
+    ],
+    "1562": [
+      2,
+      "network transport (system 2 network; T8), no game rule"
+    ],
+    "390": [
+      2,
+      "network synchronization notice text (T8)"
+    ],
+    "1412": [
+      2,
+      "unused test routine TestWaitSync: two draws and a DEBUG.TXT line (Formulas 30, network sync)"
+    ],
+    "1394": [
+      1,
+      "home settlement setup at game start (T5, Formulas 29, Formulas 35)"
+    ],
+    "2012": [
+      1,
+      "command 46, set a player's home territory (F29.1 names 0x45ccc4)"
+    ],
+    "1985": [
+      13,
+      "dialog or display routine (UI stays in system 13); the rule it serves is T4 (Select Your Race text)"
+    ],
+    "1987": [
+      13,
+      "dialog or display routine (UI stays in system 13); the rule it serves is T4 (Select Your Race description and video)"
+    ],
+    "1990": [
+      13,
+      "dialog or display routine (UI stays in system 13); the rule it serves is T4 (Select Your Race commands)"
+    ],
+    "1670": [
+      13,
+      "dialog or display routine (UI stays in system 13); the rule it serves is T2 (turn countdown display)"
+    ],
+    "1065": [
+      13,
+      "drawing code of the top-down world view (settlement marker); the rule it serves is F23.6"
+    ],
+    "1080": [
+      13,
+      "drawing code of the isometric world view (settlement marker); the rule it serves is F23.6"
+    ],
+    "1641": [
+      13,
+      "dialog or display routine (UI stays in system 13); the rule it serves is F23.6 (settlement caption)"
+    ],
+    "1936": [
+      13,
+      "dialog or display routine (UI stays in system 13); the rule it serves is F23.6 (Statistics tree)"
+    ],
+    "175": [
+      13,
+      "main-routine call 25: sets the menu and centers the map on the home territory (interface)"
+    ],
+    "194": [
+      13,
+      "main-routine call 44: shows dialog resource 10150 (interface)"
+    ],
+    "199": [
+      14,
+      "main-routine call 49: loads the map or settlement sprites for the current view (sprite loading)"
+    ],
+    "1023": [
+      0,
+      "DEBUG.TXT line writer (developer log, program structure)"
+    ],
+    "1025": [
+      0,
+      "DEBUG.TXT line writer 0x430287(msg), calls 0x430140 (developer log, program structure)"
+    ],
+    "517": [
+      13,
+      "dialog or display routine (UI stays in system 13); the rule it serves is Formulas 33 (Minister Stats debug dialog 5000)"
+    ],
+    "660": [
+      13,
+      "dialog or display routine (UI stays in system 13); the rule it serves is F33.8 (AI Task Forces debug dialog 9050)"
+    ],
+    "1043": [
+      13,
+      "interface test: is an image on the mouse pointer (map mouse, message queue and video waits)"
+    ],
+    "617": [
+      12,
+      "unused computer-player routine (task forces on a continent, F33.8)"
+    ],
+    "674": [
+      12,
+      "unused computer-player routine (starts a kind-4 task force, F33.8)"
+    ],
+    "1207": [
+      16,
+      "load routine of the saved game (Appendix Save file layout; the computer colonies set up again there are F33.16)"
+    ],
+    "1203": [
+      16,
+      "load routine, player records block (Appendix Save file layout; F37.1, F33.16)"
+    ],
+    "1208": [
+      16,
+      "Load Game command: picks the file and calls the load routine (Appendix Save file layout; F29.3)"
+    ],
+    "1209": [
+      16,
+      "unused test of a save file's player record (UI U1.2)"
+    ],
+    "1006": [
+      13,
+      "display fields of a territory's squares (drawing data, no rule)"
+    ],
+    "1118": [
+      3,
+      "territory flag helper: clears a search mark in every territory (terr +0x1c, .513146), used by the searches of F12.1 and others"
+    ],
+    "740": [
+      14,
+      "animation script routine (sprite machinery, U10); its sound opcodes are in Assets: audio"
+    ],
+    "751": [
+      14,
+      "animation script routine (sprite machinery, U10); its sound opcodes are in Assets: audio"
+    ],
+    "752": [
+      14,
+      "animation script interpreter (sprite machinery, U10.1); its sound opcodes are in Assets: audio"
+    ],
+    "2461": [
+      14,
+      "frame list of the advisor stills (sprite frames, U10.1)"
+    ],
+    "1126": [
+      13,
+      "opens the research dialog (dialog opener, F37.5); its advisor clip is in Assets: Videos"
+    ],
+    "1164": [
+      13,
+      "message handler opening the research dialog (U7); its advisor clip is in Assets: Videos"
+    ],
+    "1165": [
+      13,
+      "message handler opening the research dialog (U7); its advisor clip is in Assets: Videos"
+    ],
+    "1166": [
+      13,
+      "message handler opening the research dialog (U7); its advisor clip is in Assets: Videos"
+    ],
+    "1974": [
+      13,
+      "research dialog procedure (U6.2); its advisor clips are in Assets: Videos"
+    ],
+    "1161": [
+      13,
+      "advisor question dialog (U6.2, F37.12)"
+    ],
+    "1138": [
+      13,
+      "Advice menu command (F37.7); its Oolan clip is in Assets: Videos"
+    ],
+    "2059": [
+      13,
+      "World Creation dialog procedure (U6.1); the Planet Type paintings are in system 14"
+    ],
+    "963": [
+      10,
+      "sends a canned diplomacy message (commands 14-16); the least-played clip pick is in system 15"
+    ],
+    "187": [
+      15,
+      "main-routine call 37: sets the race music (UI U11.2)"
+    ],
+    "1865": [
+      15,
+      "video idle step (advisor box, then movie window; UI U11)"
+    ],
+    "1871": [
+      15,
+      "loads SMACKW32.DLL and fills the Smacker function pointers 0x4a75d0 (UI U11)"
+    ],
+    "877": [
+      13,
+      "draws a technology painting in a dialog (dialog drawing); the painting choice is in system 14"
+    ],
+    "1920": [
+      13,
+      "Building Production dialog draw item (dialog drawing); the portrait choice is in system 14"
+    ],
+    "1969": [
+      13,
+      "research dialog painting (dialog drawing); the painting choice is in system 14"
+    ],
+    "1977": [
+      13,
+      "construction-site dialog picture (dialog drawing); the portrait choice is in system 14"
+    ],
+    "1997": [
+      13,
+      "Select Building list item (dialog drawing); the portrait choice is in system 14"
+    ],
+    "2033": [
+      13,
+      "Global Production picture boxes (dialog drawing); the portrait choice is in system 14"
+    ],
+    "1674": [
+      13,
+      "toolbar readout texts for the local player (U2.3)"
+    ],
+    "93": [
+      15,
+      "race showcase video names (audio_video.json race_movies)"
+    ],
+    "1619": [
+      14,
+      "settlement and battle ground picture (UI U9.2, moved to system 14)"
+    ],
+    "1620": [
+      14,
+      "settlement and battle ground picture (UI U9.2, moved to system 14)"
+    ],
+    "1621": [
+      14,
+      "settlement and battle ground picture (UI U9.2, moved to system 14)"
+    ],
+    "1622": [
+      14,
+      "settlement and battle ground picture (UI U9.2, moved to system 14)"
+    ],
+    "1623": [
+      14,
+      "settlement and battle ground picture (UI U9.2, moved to system 14)"
+    ],
+    "1624": [
+      14,
+      "settlement and battle ground picture (UI U9.2, moved to system 14)"
+    ],
+    "1625": [
+      14,
+      "settlement and battle ground picture (UI U9.2, moved to system 14)"
+    ],
+    "1626": [
+      14,
+      "settlement and battle ground picture (UI U9.2, moved to system 14)"
+    ],
+    "1632": [
+      14,
+      "settlement and battle ground picture (UI U9.2, moved to system 14)"
+    ],
+    "1883": [
+      14,
+      "settlement and battle ground picture (UI U9.2, moved to system 14)"
+    ],
+    "734": [
+      14,
+      "moving-sprite list routine (sprite machinery, system 14)"
+    ],
+    "736": [
+      14,
+      "moving-sprite list routine (sprite machinery, system 14)"
+    ],
+    "737": [
+      14,
+      "moving-sprite list routine (sprite machinery, system 14)"
+    ],
+    "739": [
+      14,
+      "moving-sprite list routine (sprite machinery, system 14)"
+    ],
+    "743": [
+      14,
+      "moving-sprite list routine (sprite machinery, system 14)"
+    ],
+    "745": [
+      14,
+      "moving-sprite list routine (sprite machinery, system 14)"
+    ],
+    "746": [
+      14,
+      "moving-sprite list routine (sprite machinery, system 14)"
+    ],
+    "747": [
+      14,
+      "moving-sprite list routine (sprite machinery, system 14)"
+    ],
+    "748": [
+      14,
+      "moving-sprite list routine (sprite machinery, system 14)"
+    ],
+    "750": [
+      14,
+      "moving-sprite list routine (sprite machinery, system 14)"
+    ],
+    "1806": [
+      14,
+      "sprite position and facing helper (sprite machinery, system 14)"
+    ],
+    "1807": [
+      14,
+      "sprite position and facing helper (sprite machinery, system 14)"
+    ],
+    "1817": [
+      14,
+      "sprite position and facing helper (sprite machinery, system 14)"
+    ],
+    "1070": [
+      14,
+      "animation tick (sprite machinery, system 14)"
+    ],
+    "1083": [
+      14,
+      "animation tick (sprite machinery, system 14)"
+    ],
+    "1154": [
+      14,
+      "animation tick (sprite machinery, system 14)"
+    ],
+    "1636": [
+      14,
+      "building picture choice (UI U5.3 building pictures, moved to system 14)"
+    ],
+    "1637": [
+      14,
+      "building picture choice (UI U5.3 building pictures, moved to system 14)"
+    ],
+    "1638": [
+      14,
+      "building picture choice (UI U5.3 building pictures, moved to system 14)"
+    ],
+    "1642": [
+      14,
+      "building picture choice (UI U5.3 building pictures, moved to system 14)"
+    ],
+    "1643": [
+      14,
+      "building picture choice (UI U5.3 building pictures, moved to system 14)"
+    ],
+    "419": [
+      2,
+      "network save transfer packing (UI U6.5 packing, moved to system 2)"
+    ],
+    "420": [
+      2,
+      "network save transfer packing (UI U6.5 packing, moved to system 2)"
+    ],
+    "428": [
+      2,
+      "network save transfer packing (UI U6.5 packing, moved to system 2)"
+    ],
+    "429": [
+      2,
+      "network save transfer packing (UI U6.5 packing, moved to system 2)"
+    ],
+    "430": [
+      2,
+      "network save transfer packing (UI U6.5 packing, moved to system 2)"
+    ],
+    "1022": [
+      0,
+      "DEBUG.TXT writer (session 112 rule)"
+    ],
+    "1024": [
+      0,
+      "DEBUG.TXT writer (session 112 rule)"
+    ],
+    "1027": [
+      0,
+      "DEBUG.TXT writer (session 112 rule)"
+    ],
+    "2248": [
+      0,
+      "C runtime fatal-message box (UI U1.5, moved to system 0)"
+    ],
+    "2249": [
+      0,
+      "C runtime fatal-message box (UI U1.5, moved to system 0)"
+    ],
+    "44": [
+      13,
+      "race colors of the player status panel 0x424174 (display)"
+    ],
+    "45": [
+      13,
+      "research panel progress-bar stripe shades (stats bar display)"
+    ],
+    "808": [
+      13,
+      "status and research panel display 0x424174"
+    ],
+    "202": [
+      13,
+      "main routine copies buildings into squares for display (0x442da8)"
+    ],
+    "1431": [
+      13,
+      "copies buildings into squares for display (0x442da8)"
+    ],
+    "401": [
+      13,
+      "Multi-Player Setup TEN notice text (UI U6.5)"
+    ],
+    "1117": [
+      13,
+      "territory picker display flag (UI U4.5)"
+    ],
+    "1893": [
+      13,
+      "territory picker helper (UI U4.5 picker map)"
+    ],
+    "1930": [
+      13,
+      "territory picker helper (UI U4.5 picker map)"
+    ],
+    "2065": [
+      13,
+      "territory picker helper (UI U4.5 picker map)"
+    ],
+    "1583": [
+      13,
+      "Build Unit dialog list text and colors (UI U6.3 12700)"
+    ],
+    "1925": [
+      13,
+      "dialog text and colors showing documented values"
+    ],
+    "1688": [
+      13,
+      "resets the units/stockpiles toggle and its toolbar button"
+    ],
+    "1980": [
+      13,
+      "dialog placement 0x441339 wrapper"
+    ],
+    "2435": [
+      13,
+      "unused window routine (menus_keys.json)"
+    ],
+    "398": [
+      16,
+      "save failure box text; retry in the save 0x43846e"
+    ],
+    "59": [
+      0,
+      "unused code (no caller)"
+    ],
+    "86": [
+      15,
+      "advisor still-picture window speakers (runtime)"
+    ],
+    "96": [
+      0,
+      "C runtime library"
+    ],
+    "97": [
+      0,
+      "C runtime library"
+    ],
+    "98": [
+      0,
+      "C runtime library"
+    ],
+    "99": [
+      0,
+      "C runtime library"
+    ],
+    "100": [
+      0,
+      "C runtime library"
+    ],
+    "101": [
+      0,
+      "C runtime library"
+    ],
+    "102": [
+      0,
+      "C runtime library"
+    ],
+    "153": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "155": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "337": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "338": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "339": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "389": [
+      0,
+      "program or library code (Rule)"
+    ],
+    "391": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "393": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "399": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "400": [
+      13,
+      "Mplayer launch error text of Multi-Player Setup 0x45b0fc (U6.5)"
+    ],
+    "404": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "405": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "406": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "435": [
+      2,
+      "Mplayer launch registry read (network setup)"
+    ],
+    "454": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "490": [
+      12,
+      "computer player bar kind index (Labor 0x418a96)"
+    ],
+    "518": [
+      0,
+      "debug code"
+    ],
+    "541": [
+      0,
+      "unused code (no caller)"
+    ],
+    "561": [
+      0,
+      "unused code (no caller)"
+    ],
+    "562": [
+      0,
+      "unused code (no caller)"
+    ],
+    "563": [
+      0,
+      "unused code (no caller)"
+    ],
+    "564": [
+      0,
+      "unused code (no caller)"
+    ],
+    "691": [
+      0,
+      "unused code (no caller)"
+    ],
+    "696": [
+      0,
+      "memory helper (library)"
+    ],
+    "697": [
+      0,
+      "memory helper (library)"
+    ],
+    "700": [
+      0,
+      "unused code (no caller)"
+    ],
+    "704": [
+      0,
+      "unused code (no caller)"
+    ],
+    "705": [
+      0,
+      "unused code (no caller)"
+    ],
+    "724": [
+      0,
+      "debug code"
+    ],
+    "725": [
+      0,
+      "debug code"
+    ],
+    "726": [
+      0,
+      "debug code"
+    ],
+    "727": [
+      0,
+      "debug code"
+    ],
+    "728": [
+      0,
+      "unused code (no caller)"
+    ],
+    "753": [
+      0,
+      "program or library code (Unclassified)"
+    ],
+    "754": [
+      0,
+      "debug code"
+    ],
+    "755": [
+      0,
+      "debug code"
+    ],
+    "769": [
+      8,
+      "is a unit in a territory unit list (unit orders and computer players)"
+    ],
+    "929": [
+      0,
+      "unused code (no caller)"
+    ],
+    "1035": [
+      0,
+      "debug code"
+    ],
+    "1212": [
+      0,
+      "unused code (no caller)"
+    ],
+    "1220": [
+      0,
+      "unused code (no caller)"
+    ],
+    "1222": [
+      0,
+      "unused code (no caller)"
+    ],
+    "1285": [
+      0,
+      "unused code (no caller)"
+    ],
+    "1380": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "1429": [
+      0,
+      "unused code (no caller)"
+    ],
+    "1438": [
+      0,
+      "unused code (no caller)"
+    ],
+    "1565": [
+      0,
+      "program or library code (Unclassified)"
+    ],
+    "1728": [
+      15,
+      "sound driver open (WAIL, 0x44e1db; audio_video.json)"
+    ],
+    "1781": [
+      0,
+      "unused code (no caller)"
+    ],
+    "1998": [
+      13,
+      "Select Building list item size (dialog drawing)"
+    ],
+    "2007": [
+      13,
+      "dialog procedure (U6)"
+    ],
+    "2067": [
+      0,
+      "C runtime library"
+    ],
+    "2068": [
+      0,
+      "C runtime library"
+    ],
+    "2069": [
+      0,
+      "C runtime library"
+    ],
+    "2070": [
+      0,
+      "C runtime library"
+    ],
+    "2071": [
+      0,
+      "C runtime library"
+    ],
+    "2072": [
+      0,
+      "C runtime library"
+    ],
+    "2073": [
+      0,
+      "C runtime library"
+    ],
+    "2074": [
+      0,
+      "C runtime library"
+    ],
+    "2075": [
+      0,
+      "C runtime library"
+    ],
+    "2076": [
+      0,
+      "C runtime library"
+    ],
+    "2077": [
+      0,
+      "C runtime library"
+    ],
+    "2078": [
+      0,
+      "C runtime library"
+    ],
+    "2079": [
+      0,
+      "C runtime library"
+    ],
+    "2080": [
+      0,
+      "C runtime library"
+    ],
+    "2081": [
+      0,
+      "C runtime library"
+    ],
+    "2082": [
+      0,
+      "C runtime library"
+    ],
+    "2083": [
+      0,
+      "C runtime library"
+    ],
+    "2084": [
+      0,
+      "C runtime library"
+    ],
+    "2085": [
+      0,
+      "C runtime library"
+    ],
+    "2086": [
+      0,
+      "C runtime library"
+    ],
+    "2087": [
+      0,
+      "C runtime library"
+    ],
+    "2088": [
+      0,
+      "C runtime library"
+    ],
+    "2089": [
+      0,
+      "C runtime library"
+    ],
+    "2090": [
+      0,
+      "C runtime library"
+    ],
+    "2091": [
+      0,
+      "C runtime library"
+    ],
+    "2092": [
+      0,
+      "C runtime library"
+    ],
+    "2093": [
+      0,
+      "C runtime library"
+    ],
+    "2094": [
+      0,
+      "C runtime library"
+    ],
+    "2095": [
+      0,
+      "C runtime library"
+    ],
+    "2096": [
+      0,
+      "C runtime library"
+    ],
+    "2097": [
+      0,
+      "C runtime library"
+    ],
+    "2098": [
+      0,
+      "C runtime library"
+    ],
+    "2099": [
+      0,
+      "C runtime library"
+    ],
+    "2100": [
+      0,
+      "C runtime library"
+    ],
+    "2101": [
+      0,
+      "C runtime library"
+    ],
+    "2102": [
+      0,
+      "C runtime library"
+    ],
+    "2103": [
+      0,
+      "C runtime library"
+    ],
+    "2104": [
+      0,
+      "C runtime library"
+    ],
+    "2105": [
+      0,
+      "C runtime library"
+    ],
+    "2106": [
+      0,
+      "C runtime library"
+    ],
+    "2107": [
+      0,
+      "C runtime library"
+    ],
+    "2108": [
+      0,
+      "C runtime library"
+    ],
+    "2109": [
+      0,
+      "C runtime library"
+    ],
+    "2110": [
+      0,
+      "C runtime library"
+    ],
+    "2111": [
+      0,
+      "C runtime library"
+    ],
+    "2112": [
+      0,
+      "C runtime library"
+    ],
+    "2113": [
+      0,
+      "C runtime library"
+    ],
+    "2114": [
+      0,
+      "C runtime library"
+    ],
+    "2115": [
+      0,
+      "C runtime library"
+    ],
+    "2116": [
+      0,
+      "C runtime library"
+    ],
+    "2117": [
+      0,
+      "C runtime library"
+    ],
+    "2118": [
+      0,
+      "C runtime library"
+    ],
+    "2119": [
+      0,
+      "C runtime library"
+    ],
+    "2120": [
+      0,
+      "C runtime library"
+    ],
+    "2121": [
+      0,
+      "C runtime library"
+    ],
+    "2122": [
+      0,
+      "C runtime library"
+    ],
+    "2123": [
+      0,
+      "C runtime library"
+    ],
+    "2124": [
+      0,
+      "C runtime library"
+    ],
+    "2125": [
+      0,
+      "C runtime library"
+    ],
+    "2126": [
+      0,
+      "C runtime library"
+    ],
+    "2127": [
+      0,
+      "C runtime library"
+    ],
+    "2128": [
+      0,
+      "C runtime library"
+    ],
+    "2129": [
+      0,
+      "C runtime library"
+    ],
+    "2130": [
+      0,
+      "C runtime library"
+    ],
+    "2131": [
+      0,
+      "C runtime library"
+    ],
+    "2132": [
+      0,
+      "C runtime library"
+    ],
+    "2133": [
+      0,
+      "C runtime library"
+    ],
+    "2134": [
+      0,
+      "C runtime library"
+    ],
+    "2135": [
+      0,
+      "C runtime library"
+    ],
+    "2136": [
+      0,
+      "C runtime library"
+    ],
+    "2137": [
+      0,
+      "C runtime library"
+    ],
+    "2138": [
+      0,
+      "C runtime library"
+    ],
+    "2139": [
+      0,
+      "C runtime library"
+    ],
+    "2140": [
+      0,
+      "C runtime library"
+    ],
+    "2141": [
+      0,
+      "C runtime library"
+    ],
+    "2142": [
+      0,
+      "C runtime library"
+    ],
+    "2143": [
+      0,
+      "C runtime library"
+    ],
+    "2144": [
+      0,
+      "C runtime library"
+    ],
+    "2145": [
+      0,
+      "C runtime library"
+    ],
+    "2146": [
+      0,
+      "C runtime library"
+    ],
+    "2147": [
+      0,
+      "C runtime library"
+    ],
+    "2148": [
+      0,
+      "C runtime library"
+    ],
+    "2149": [
+      0,
+      "C runtime library"
+    ],
+    "2150": [
+      0,
+      "C runtime library"
+    ],
+    "2151": [
+      0,
+      "C runtime library"
+    ],
+    "2152": [
+      0,
+      "C runtime library"
+    ],
+    "2154": [
+      0,
+      "C runtime library"
+    ],
+    "2155": [
+      0,
+      "C runtime library"
+    ],
+    "2156": [
+      0,
+      "C runtime library"
+    ],
+    "2157": [
+      0,
+      "C runtime library"
+    ],
+    "2158": [
+      0,
+      "C runtime library"
+    ],
+    "2159": [
+      0,
+      "C runtime library"
+    ],
+    "2160": [
+      0,
+      "C runtime library"
+    ],
+    "2161": [
+      0,
+      "C runtime library"
+    ],
+    "2162": [
+      0,
+      "C runtime library"
+    ],
+    "2163": [
+      0,
+      "C runtime library"
+    ],
+    "2164": [
+      0,
+      "C runtime library"
+    ],
+    "2165": [
+      0,
+      "C runtime library"
+    ],
+    "2166": [
+      0,
+      "C runtime library"
+    ],
+    "2167": [
+      0,
+      "C runtime library"
+    ],
+    "2168": [
+      0,
+      "C runtime library"
+    ],
+    "2169": [
+      0,
+      "C runtime library"
+    ],
+    "2170": [
+      0,
+      "C runtime library"
+    ],
+    "2171": [
+      0,
+      "C runtime library"
+    ],
+    "2172": [
+      0,
+      "C runtime library"
+    ],
+    "2173": [
+      0,
+      "C runtime library"
+    ],
+    "2174": [
+      0,
+      "C runtime library"
+    ],
+    "2175": [
+      0,
+      "C runtime library"
+    ],
+    "2176": [
+      0,
+      "C runtime library"
+    ],
+    "2177": [
+      0,
+      "C runtime library"
+    ],
+    "2178": [
+      0,
+      "C runtime library"
+    ],
+    "2179": [
+      0,
+      "C runtime library"
+    ],
+    "2180": [
+      0,
+      "C runtime library"
+    ],
+    "2181": [
+      0,
+      "C runtime library"
+    ],
+    "2182": [
+      0,
+      "C runtime library"
+    ],
+    "2183": [
+      0,
+      "C runtime library"
+    ],
+    "2184": [
+      0,
+      "C runtime library"
+    ],
+    "2185": [
+      0,
+      "C runtime library"
+    ],
+    "2186": [
+      0,
+      "C runtime library"
+    ],
+    "2187": [
+      0,
+      "C runtime library"
+    ],
+    "2188": [
+      0,
+      "C runtime library"
+    ],
+    "2189": [
+      0,
+      "C runtime library"
+    ],
+    "2190": [
+      0,
+      "C runtime library"
+    ],
+    "2191": [
+      0,
+      "C runtime library"
+    ],
+    "2192": [
+      0,
+      "C runtime library"
+    ],
+    "2193": [
+      0,
+      "C runtime library"
+    ],
+    "2194": [
+      0,
+      "C runtime library"
+    ],
+    "2195": [
+      0,
+      "C runtime library"
+    ],
+    "2196": [
+      0,
+      "C runtime library"
+    ],
+    "2197": [
+      0,
+      "C runtime library"
+    ],
+    "2198": [
+      0,
+      "C runtime library"
+    ],
+    "2199": [
+      0,
+      "C runtime library"
+    ],
+    "2200": [
+      0,
+      "C runtime library"
+    ],
+    "2203": [
+      0,
+      "C runtime library"
+    ],
+    "2204": [
+      0,
+      "C runtime library"
+    ],
+    "2205": [
+      0,
+      "DLL import stub"
+    ],
+    "2206": [
+      0,
+      "C runtime library"
+    ],
+    "2207": [
+      0,
+      "C runtime library"
+    ],
+    "2208": [
+      0,
+      "C runtime library"
+    ],
+    "2209": [
+      0,
+      "C runtime library"
+    ],
+    "2210": [
+      0,
+      "C runtime library"
+    ],
+    "2211": [
+      0,
+      "C runtime library"
+    ],
+    "2212": [
+      0,
+      "C runtime library"
+    ],
+    "2213": [
+      0,
+      "C runtime library"
+    ],
+    "2214": [
+      0,
+      "C runtime library"
+    ],
+    "2215": [
+      0,
+      "C runtime library"
+    ],
+    "2216": [
+      0,
+      "C runtime library"
+    ],
+    "2217": [
+      0,
+      "C runtime library"
+    ],
+    "2218": [
+      0,
+      "C runtime library"
+    ],
+    "2219": [
+      0,
+      "C runtime library"
+    ],
+    "2220": [
+      0,
+      "C runtime library"
+    ],
+    "2221": [
+      0,
+      "C runtime library"
+    ],
+    "2222": [
+      0,
+      "C runtime library"
+    ],
+    "2223": [
+      0,
+      "C runtime library"
+    ],
+    "2224": [
+      0,
+      "C runtime library"
+    ],
+    "2225": [
+      0,
+      "C runtime library"
+    ],
+    "2228": [
+      0,
+      "C runtime library"
+    ],
+    "2229": [
+      0,
+      "C runtime library"
+    ],
+    "2230": [
+      0,
+      "C runtime library"
+    ],
+    "2231": [
+      0,
+      "C runtime library"
+    ],
+    "2232": [
+      0,
+      "C runtime library"
+    ],
+    "2233": [
+      0,
+      "C runtime library"
+    ],
+    "2234": [
+      0,
+      "C runtime library"
+    ],
+    "2235": [
+      0,
+      "C runtime library"
+    ],
+    "2236": [
+      0,
+      "C runtime library"
+    ],
+    "2237": [
+      0,
+      "C runtime library"
+    ],
+    "2238": [
+      0,
+      "C runtime library"
+    ],
+    "2239": [
+      0,
+      "C runtime library"
+    ],
+    "2240": [
+      0,
+      "C runtime library"
+    ],
+    "2241": [
+      0,
+      "C runtime library"
+    ],
+    "2242": [
+      0,
+      "C runtime library"
+    ],
+    "2243": [
+      0,
+      "C runtime library"
+    ],
+    "2244": [
+      0,
+      "C runtime library"
+    ],
+    "2245": [
+      0,
+      "C runtime library"
+    ],
+    "2246": [
+      0,
+      "C runtime library"
+    ],
+    "2250": [
+      0,
+      "C runtime library"
+    ],
+    "2251": [
+      0,
+      "C runtime library"
+    ],
+    "2252": [
+      0,
+      "C runtime library"
+    ],
+    "2253": [
+      0,
+      "C runtime library"
+    ],
+    "2254": [
+      0,
+      "C runtime library"
+    ],
+    "2255": [
+      0,
+      "C runtime library"
+    ],
+    "2256": [
+      0,
+      "C runtime library"
+    ],
+    "2257": [
+      0,
+      "C runtime library"
+    ],
+    "2258": [
+      0,
+      "C runtime library"
+    ],
+    "2259": [
+      0,
+      "C runtime library"
+    ],
+    "2260": [
+      0,
+      "C runtime library"
+    ],
+    "2261": [
+      0,
+      "C runtime library"
+    ],
+    "2262": [
+      0,
+      "C runtime library"
+    ],
+    "2263": [
+      0,
+      "C runtime library"
+    ],
+    "2264": [
+      0,
+      "C runtime library"
+    ],
+    "2265": [
+      0,
+      "C runtime library"
+    ],
+    "2266": [
+      0,
+      "C runtime library"
+    ],
+    "2267": [
+      0,
+      "C runtime library"
+    ],
+    "2268": [
+      0,
+      "C runtime library"
+    ],
+    "2269": [
+      0,
+      "C runtime library"
+    ],
+    "2270": [
+      0,
+      "C runtime library"
+    ],
+    "2271": [
+      0,
+      "C runtime library"
+    ],
+    "2272": [
+      0,
+      "C runtime library"
+    ],
+    "2273": [
+      0,
+      "C runtime library"
+    ],
+    "2274": [
+      0,
+      "DLL import stub"
+    ],
+    "2275": [
+      0,
+      "DLL import stub"
+    ],
+    "2276": [
+      0,
+      "DLL import stub"
+    ],
+    "2277": [
+      0,
+      "DLL import stub"
+    ],
+    "2278": [
+      0,
+      "DLL import stub"
+    ],
+    "2279": [
+      0,
+      "DLL import stub"
+    ],
+    "2280": [
+      0,
+      "DLL import stub"
+    ],
+    "2281": [
+      0,
+      "DLL import stub"
+    ],
+    "2282": [
+      0,
+      "DLL import stub"
+    ],
+    "2283": [
+      0,
+      "DLL import stub"
+    ],
+    "2284": [
+      0,
+      "DLL import stub"
+    ],
+    "2285": [
+      0,
+      "DLL import stub"
+    ],
+    "2286": [
+      0,
+      "DLL import stub"
+    ],
+    "2287": [
+      0,
+      "DLL import stub"
+    ],
+    "2288": [
+      0,
+      "DLL import stub"
+    ],
+    "2289": [
+      0,
+      "DLL import stub"
+    ],
+    "2290": [
+      0,
+      "DLL import stub"
+    ],
+    "2291": [
+      0,
+      "DLL import stub"
+    ],
+    "2292": [
+      0,
+      "DLL import stub"
+    ],
+    "2293": [
+      0,
+      "DLL import stub"
+    ],
+    "2294": [
+      0,
+      "DLL import stub"
+    ],
+    "2295": [
+      0,
+      "DLL import stub"
+    ],
+    "2296": [
+      0,
+      "DLL import stub"
+    ],
+    "2297": [
+      0,
+      "DLL import stub"
+    ],
+    "2298": [
+      0,
+      "DLL import stub"
+    ],
+    "2299": [
+      0,
+      "DLL import stub"
+    ],
+    "2300": [
+      0,
+      "DLL import stub"
+    ],
+    "2301": [
+      0,
+      "DLL import stub"
+    ],
+    "2302": [
+      0,
+      "DLL import stub"
+    ],
+    "2303": [
+      0,
+      "DLL import stub"
+    ],
+    "2304": [
+      0,
+      "DLL import stub"
+    ],
+    "2305": [
+      0,
+      "DLL import stub"
+    ],
+    "2306": [
+      0,
+      "DLL import stub"
+    ],
+    "2307": [
+      0,
+      "DLL import stub"
+    ],
+    "2308": [
+      0,
+      "DLL import stub"
+    ],
+    "2309": [
+      0,
+      "DLL import stub"
+    ],
+    "2310": [
+      0,
+      "DLL import stub"
+    ],
+    "2311": [
+      0,
+      "DLL import stub"
+    ],
+    "2312": [
+      0,
+      "DLL import stub"
+    ],
+    "2313": [
+      0,
+      "DLL import stub"
+    ],
+    "2314": [
+      0,
+      "DLL import stub"
+    ],
+    "2315": [
+      0,
+      "DLL import stub"
+    ],
+    "2316": [
+      0,
+      "DLL import stub"
+    ],
+    "2317": [
+      0,
+      "DLL import stub"
+    ],
+    "2318": [
+      0,
+      "DLL import stub"
+    ],
+    "2319": [
+      0,
+      "DLL import stub"
+    ],
+    "2320": [
+      0,
+      "DLL import stub"
+    ],
+    "2321": [
+      0,
+      "DLL import stub"
+    ],
+    "2322": [
+      0,
+      "DLL import stub"
+    ],
+    "2323": [
+      0,
+      "DLL import stub"
+    ],
+    "2324": [
+      0,
+      "DLL import stub"
+    ],
+    "2325": [
+      0,
+      "DLL import stub"
+    ],
+    "2326": [
+      0,
+      "DLL import stub"
+    ],
+    "2327": [
+      0,
+      "DLL import stub"
+    ],
+    "2328": [
+      0,
+      "DLL import stub"
+    ],
+    "2329": [
+      0,
+      "DLL import stub"
+    ],
+    "2330": [
+      0,
+      "DLL import stub"
+    ],
+    "2331": [
+      0,
+      "DLL import stub"
+    ],
+    "2332": [
+      0,
+      "DLL import stub"
+    ],
+    "2333": [
+      0,
+      "DLL import stub"
+    ],
+    "2334": [
+      0,
+      "DLL import stub"
+    ],
+    "2335": [
+      0,
+      "DLL import stub"
+    ],
+    "2336": [
+      0,
+      "DLL import stub"
+    ],
+    "2337": [
+      0,
+      "DLL import stub"
+    ],
+    "2338": [
+      0,
+      "DLL import stub"
+    ],
+    "2339": [
+      0,
+      "DLL import stub"
+    ],
+    "2340": [
+      0,
+      "DLL import stub"
+    ],
+    "2341": [
+      0,
+      "DLL import stub"
+    ],
+    "2342": [
+      0,
+      "DLL import stub"
+    ],
+    "2343": [
+      0,
+      "DLL import stub"
+    ],
+    "2344": [
+      0,
+      "DLL import stub"
+    ],
+    "2345": [
+      0,
+      "DLL import stub"
+    ],
+    "2346": [
+      0,
+      "DLL import stub"
+    ],
+    "2347": [
+      0,
+      "DLL import stub"
+    ],
+    "2348": [
+      0,
+      "DLL import stub"
+    ],
+    "2349": [
+      0,
+      "DLL import stub"
+    ],
+    "2350": [
+      0,
+      "DLL import stub"
+    ],
+    "2351": [
+      0,
+      "DLL import stub"
+    ],
+    "2352": [
+      0,
+      "DLL import stub"
+    ],
+    "2353": [
+      0,
+      "DLL import stub"
+    ],
+    "2354": [
+      0,
+      "DLL import stub"
+    ],
+    "2355": [
+      0,
+      "DLL import stub"
+    ],
+    "2356": [
+      0,
+      "DLL import stub"
+    ],
+    "2357": [
+      0,
+      "DLL import stub"
+    ],
+    "2358": [
+      0,
+      "DLL import stub"
+    ],
+    "2359": [
+      0,
+      "DLL import stub"
+    ],
+    "2360": [
+      0,
+      "DLL import stub"
+    ],
+    "2361": [
+      0,
+      "DLL import stub"
+    ],
+    "2362": [
+      0,
+      "DLL import stub"
+    ],
+    "2363": [
+      0,
+      "DLL import stub"
+    ],
+    "2364": [
+      0,
+      "DLL import stub"
+    ],
+    "2365": [
+      0,
+      "DLL import stub"
+    ],
+    "2366": [
+      0,
+      "DLL import stub"
+    ],
+    "2367": [
+      0,
+      "DLL import stub"
+    ],
+    "2368": [
+      0,
+      "DLL import stub"
+    ],
+    "2369": [
+      0,
+      "DLL import stub"
+    ],
+    "2370": [
+      0,
+      "DLL import stub"
+    ],
+    "2371": [
+      0,
+      "DLL import stub"
+    ],
+    "2372": [
+      0,
+      "DLL import stub"
+    ],
+    "2373": [
+      0,
+      "DLL import stub"
+    ],
+    "2374": [
+      0,
+      "DLL import stub"
+    ],
+    "2375": [
+      0,
+      "DLL import stub"
+    ],
+    "2376": [
+      0,
+      "DLL import stub"
+    ],
+    "2377": [
+      0,
+      "DLL import stub"
+    ],
+    "2378": [
+      0,
+      "DLL import stub"
+    ],
+    "2379": [
+      0,
+      "DLL import stub"
+    ],
+    "2380": [
+      0,
+      "DLL import stub"
+    ],
+    "2381": [
+      0,
+      "DLL import stub"
+    ],
+    "2382": [
+      0,
+      "DLL import stub"
+    ],
+    "2383": [
+      0,
+      "DLL import stub"
+    ],
+    "2384": [
+      0,
+      "DLL import stub"
+    ],
+    "2385": [
+      0,
+      "DLL import stub"
+    ],
+    "2386": [
+      0,
+      "DLL import stub"
+    ],
+    "2387": [
+      0,
+      "DLL import stub"
+    ],
+    "2388": [
+      0,
+      "DLL import stub"
+    ],
+    "2389": [
+      0,
+      "DLL import stub"
+    ],
+    "2390": [
+      0,
+      "DLL import stub"
+    ],
+    "2391": [
+      0,
+      "DLL import stub"
+    ],
+    "2392": [
+      0,
+      "DLL import stub"
+    ],
+    "2395": [
+      0,
+      "DLL import stub"
+    ],
+    "2396": [
+      0,
+      "DLL import stub"
+    ],
+    "2397": [
+      0,
+      "DLL import stub"
+    ],
+    "2398": [
+      0,
+      "DLL import stub"
+    ],
+    "2399": [
+      0,
+      "DLL import stub"
+    ],
+    "2400": [
+      0,
+      "DLL import stub"
+    ],
+    "2401": [
+      0,
+      "DLL import stub"
+    ],
+    "2402": [
+      0,
+      "DLL import stub"
+    ],
+    "2403": [
+      0,
+      "DLL import stub"
+    ],
+    "2404": [
+      0,
+      "DLL import stub"
+    ],
+    "2405": [
+      0,
+      "DLL import stub"
+    ],
+    "2406": [
+      0,
+      "DLL import stub"
+    ],
+    "2407": [
+      0,
+      "DLL import stub"
+    ],
+    "2408": [
+      0,
+      "DLL import stub"
+    ],
+    "2409": [
+      0,
+      "DLL import stub"
+    ],
+    "2410": [
+      0,
+      "DLL import stub"
+    ],
+    "2411": [
+      0,
+      "DLL import stub"
+    ],
+    "2412": [
+      0,
+      "DLL import stub"
+    ],
+    "2413": [
+      0,
+      "DLL import stub"
+    ],
+    "2414": [
+      0,
+      "DLL import stub"
+    ],
+    "2415": [
+      0,
+      "DLL import stub"
+    ],
+    "2416": [
+      0,
+      "DLL import stub"
+    ],
+    "2417": [
+      0,
+      "DLL import stub"
+    ],
+    "2418": [
+      0,
+      "DLL import stub"
+    ],
+    "2419": [
+      0,
+      "DLL import stub"
+    ],
+    "2420": [
+      0,
+      "DLL import stub"
+    ],
+    "2421": [
+      0,
+      "DLL import stub"
+    ],
+    "2422": [
+      0,
+      "DLL import stub"
+    ],
+    "2423": [
+      0,
+      "DLL import stub"
+    ],
+    "2424": [
+      0,
+      "DLL import stub"
+    ],
+    "2425": [
+      0,
+      "DLL import stub"
+    ],
+    "2426": [
+      0,
+      "DLL import stub"
+    ],
+    "2427": [
+      0,
+      "DLL import stub"
+    ],
+    "2428": [
+      0,
+      "DLL import stub"
+    ],
+    "2429": [
+      0,
+      "C runtime library"
+    ],
+    "1029": [
+      0,
+      "debug stopwatch, no callers (UI-GAP-03); ref UI U13 is the left-out UI-GAP table"
+    ],
+    "1030": [
+      0,
+      "debug stopwatch, no callers (UI-GAP-03); ref UI U13 is the left-out UI-GAP table"
+    ],
+    "1031": [
+      0,
+      "debug stopwatch, no callers (UI-GAP-03); ref UI U13 is the left-out UI-GAP table"
+    ],
+    "2497": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "2498": [
+      0,
+      "program or library code (Library/system)"
+    ],
+    "2499": [
+      13,
+      "CTL3D32.DLL stand-in, like its loader and unloader 0x4409db and 0x440b9d (system 13)"
+    ],
+    "2502": [
+      0,
+      "unused code (no caller)"
+    ],
+    "2503": [
+      0,
+      "unused code (no caller)"
+    ],
+    "2504": [
+      0,
+      "C runtime library"
+    ],
+    "2505": [
+      0,
+      "C runtime library"
+    ],
+    "2506": [
+      0,
+      "C runtime library"
+    ],
+    "2507": [
+      0,
+      "C runtime library"
+    ],
+    "2508": [
+      0,
+      "C runtime library"
+    ],
+    "2509": [
+      0,
+      "C runtime library"
+    ],
+    "2510": [
+      0,
+      "C runtime library"
+    ],
+    "2511": [
+      0,
+      "C runtime library"
+    ],
+    "2512": [
+      0,
+      "C runtime library"
+    ],
+    "2513": [
+      0,
+      "C runtime library"
+    ],
+    "2514": [
+      0,
+      "C runtime library"
+    ],
+    "2515": [
+      0,
+      "C runtime library"
+    ],
+    "2516": [
+      0,
+      "C runtime library"
+    ],
+    "2517": [
+      0,
+      "C runtime library"
+    ],
+    "2518": [
+      0,
+      "C runtime library"
+    ],
+    "2519": [
+      0,
+      "C runtime library"
+    ],
+    "2520": [
+      0,
+      "C runtime library"
+    ],
+    "2521": [
+      0,
+      "C runtime library"
+    ],
+    "2522": [
+      0,
+      "C runtime library"
+    ],
+    "2523": [
+      0,
+      "C runtime library"
+    ],
+    "2524": [
+      0,
+      "C runtime library"
+    ],
+    "2525": [
+      0,
+      "C runtime library"
+    ],
+    "2526": [
+      0,
+      "C runtime library"
+    ],
+    "2527": [
+      0,
+      "C runtime library"
+    ],
+    "2528": [
+      0,
+      "C runtime library"
+    ],
+    "2529": [
+      0,
+      "C runtime library"
+    ],
+    "2530": [
+      0,
+      "C runtime library"
+    ],
+    "2531": [
+      0,
+      "C runtime library"
+    ],
+    "2532": [
+      0,
+      "C runtime library"
+    ],
+    "2533": [
+      0,
+      "C runtime library"
+    ],
+    "2534": [
+      0,
+      "C runtime library"
+    ],
+    "2535": [
+      0,
+      "C runtime library"
+    ],
+    "2536": [
+      0,
+      "C runtime library"
+    ],
+    "2537": [
+      0,
+      "C runtime library"
+    ],
+    "2538": [
+      0,
+      "C runtime library"
+    ],
+    "2539": [
+      0,
+      "C runtime library"
+    ],
+    "2540": [
+      0,
+      "C runtime library"
+    ],
+    "925": [
+      12,
+      "BuildingFootprintMark 0x429057, written in 12_computer_players (column I); its spec ref G2 is in system 3"
+    ],
+    "931": [
+      12,
+      "PriceOfUnitType 0x429547, written in 12_computer_players (column I); its first spec ref B8 is in system 6"
+    ],
+    "1355": [
+      12,
+      "FoodNeedOfTerritory 0x43fb03, written in 12_computer_players (column I); its first spec ref Formulas 5 is in system 4"
+    ],
+    "1409": [
+      13,
+      "0x4423ce network transport, no spec ref, its address is named in several systems; column I"
+    ],
+    "89": [
+      0,
+      "minister name table 0x4aef90 (DEFENSE_MIN to LABOR_MIN), named by several systems; column I"
+    ],
+    "151": [
+      0,
+      "DebugLogCreate 0x4300e0, the DEBUG.TXT version line at the start of a game; column I as routines.tsv"
+    ],
+    "183": [
+      13,
+      "MapAreaLayOutAgainAndRedraw 0x4253ce, drawing calls only (turn step); column I as routines.tsv"
+    ],
+    "810": [
+      14,
+      "StatsBarResearchDraw 0x4242c8, the research panel drawing (UI U2.4); column I as routines.tsv"
+    ],
+    "830": [
+      13,
+      "MapAreaLayOutAgainAndRedraw 0x4253ce, drawing calls only; column I as routines.tsv"
+    ],
+    "1430": [
+      14,
+      "MemoryAvailableCheckAndSmallSpritesApply 0x442c84, the small-sprites choice (F37.10 .409912 names it as a menu effect); column I as routines.tsv"
+    ],
+    "1729": [
+      13,
+      "SoundDriverLibraryStopAndUnload 0x44e5d3, called from the interface shutdown; column I as routines.tsv"
+    ],
+    "1909": [
+      0,
+      "UnitDetailsTextFill 0x455e35, the unit details text of a dialog (UI U6.2); column I as routines.tsv"
+    ],
+    "2064": [
+      13,
+      "CombatReportPickerMapClick 0x45efa5, the picker click (UI U7; first ref Formulas 21 is the battle rule); column I as routines.tsv"
+    ],
+    "185": [
+      12,
+      "clears the computer players' message queue 0x4bf91c (ref GAP-19 is in the left-out section; the UI doc names 0x42b357 also in the load sequence)"
+    ],
+    "958": [
+      12,
+      "clears the computer players' message queue 0x4bf91c (ref GAP-19 is in the left-out section; the UI doc names 0x42b357 also in the load sequence)"
+    ],
+    "219": [
+      13,
+      "closes the game and frees its resources after the turn loop; the spec names 0x440fac also where the music stops before the start menu (.126848)"
+    ]
+  },
+  "see_also_keys": {
+    "7": [
+      "10250",
+      "Research Report",
+      "Assign Research Project"
+    ],
+    "11": [
+      "City Centers needed to win",
+      "Victory Condition"
+    ],
+    "5": [
+      "0x47f98c",
+      "riot threshold",
+      "Riot threshold",
+      "Territory Morale",
+      "Colonist figures"
+    ],
+    "3": [
+      "12800",
+      "Select Building",
+      "settlement grid"
+    ],
+    "6": [
+      "12500",
+      "Building Production",
+      "construction site",
+      "Native Shrine"
+    ],
+    "4": [
+      "14100",
+      "Transfer Materials",
+      "sale offer",
+      "treasury"
+    ],
+    "8": [
+      "Unit Orders",
+      "Sea Transport"
+    ],
+    "9": [
+      "Combat Report",
+      "battle record"
+    ],
+    "10": [
+      "Skirineen",
+      "diplomacy"
+    ],
+    "1": [
+      "Select Your Race",
+      "Racial abilities"
+    ],
+    "2": [
+      "End Turn",
+      "random number",
+      "game master"
+    ],
+    "12": [
+      "Minister Stats",
+      "AI Task Forces"
+    ],
+    "16": [
+      "DEADLOCK.PRF",
+      "AUTOSAVE.SAV",
+      "saved game"
+    ],
+    "15": [
+      "Smacker",
+      "advisor video",
+      "Video Playback",
+      "Background Music",
+      "Sound Effects On"
+    ],
+    "14": [
+      "SPRITELG.DAT",
+      "sprite group",
+      "animation script",
+      "frame record"
+    ],
+    "13": [
+      "toolbar",
+      "message box",
+      "Oolan",
+      "Current Events",
+      "settlement view"
+    ],
+    "0": [
+      "DEBUG.TXT",
+      "main routine"
+    ]
+  },
+  "data_files": {
+    "buildings.csv": 6,
+    "units.csv": 8,
+    "technologies.csv": 7,
+    "races.csv": 1,
+    "formula_tables.json": 4,
+    "setup.json": 1,
+    "battle_tables.json": 9,
+    "events.json": 10,
+    "strings.json": 13,
+    "computer_players.json": 12,
+    "dialogs.json": 13,
+    "menus_keys.json": 13,
+    "palette.csv": 14,
+    "fonts.json": 14,
+    "sprite_groups.json": 14,
+    "audio_video.json": 15,
+    "save_layout.json": 16,
+    "data_section.json": 0
+  },
+  "data_objects": {
+    "setup.json#tables.victory_cities": 11,
+    "setup.json#tables.difficulty_rating_victory": 11,
+    "formula_tables.json#tables.tax_morale": 5,
+    "formula_tables.json#tables.growth_by_terrain": 5,
+    "formula_tables.json#tables.overpopulation_limit": 5,
+    "formula_tables.json#tables.starvation_morale": 5,
+    "formula_tables.json#tables.settlement_road_cost": 3,
+    "formula_tables.json#tables.world_road_cost": 3,
+    "formula_tables.json#tables.placement_order": 1,
+    "formula_tables.json#tables.bar_resource": 12,
+    "formula_tables.json#tables.skirineen_sale_price": 10,
+    "formula_tables.json#tables.skirineen_purchase_price": 10,
+    "formula_tables.json#tables.unit_limit_land": 8,
+    "formula_tables.json#tables.unit_limit_ocean": 8,
+    "events.json#tables.event_messages": 13,
+    "events.json#tables.post_sites": 13,
+    "strings.json#tables.diplomacy_texts": 10,
+    "strings.json#tables.clip_transcripts": 15,
+    "strings.json#tables.territory_names": 1,
+    "strings.json#tables.code_literals": 0,
+    "strings.json#tables.runtime_strings": 0,
+    "strings.json#tables.dll_function_names": 0,
+    "strings.json#tables.path_buffers": 0
+  },
+  "overviews": {
+    "7": [
+      "Thirty-five technologies in eight levels live in the technology table 0x498be4 (40-byte records; `technologies.csv`). Bytes 0-19 of each record are game state (known and visible masks, the Research list position, one progress word per player); block 6 of the save file keeps the masks and the progress words but not the list position (0x437763); bytes 20-39 are fixed data (name, level, cost, up to four technologies it leads to).",
+      "A new game resets the table (F24.1, 0x44dfdc). A technology can be researched once it is visible; learning one (0x44de3b) marks it known and makes the technologies it leads to visible, two steps ahead for a colony whose working race table row 49 is set (the Maug with Standard racial abilities; 0x44dd0e). Time Dilation opens only when all 34 others are known.",
+      "Research output from every building of a colony is pooled each turn and added to the progress of the current project; the project is learned when progress reaches its cost (Formulas 31 .84889, Formulas 24 .73745). At the start of every turn the game may pick the local player's next project itself (F24.2, 0x442b65, pick 0x44ddb9).",
+      "The player chooses projects in dialog 10250 Assign Research Project, opened from the Research Report (system 13); the turn step that adds research is in system 2, the computer players' research lists in system 12.",
+      "Read in this order: Rules (the table of technologies), then Code behavior (Formulas 24 and the research part of Formulas 31), then See also."
+    ],
+    "11": [
+      "A colony wins in one of two ways: City Center victory, owning the number of City Centers chosen at setup (2, 3, 5, 7 or 10; Game Options, table 0x4af08c, `setup.json` victory_cities) and holding it for one full turn (V1, V5), or conquest victory, when every other colony is gone (V2). A colony is eliminated when it owns no counted territory; units do not keep it alive (V6).",
+      "Each turn, step 22 runs the victory check 0x453338 (F25.3). It first counts, for every colony, the settled territories it owns that are not barred from counting, and their finished City Centers (F25.2, 0x453109; counts at 0x4a7590); a colony with no counted territory is eliminated (0x45318c). Then the City Center tie rule runs over the players in slot order (moved here from Formulas 34): a player at or above the target is marked, a marked player qualifies the next turn, one qualifier wins, and with several, whatever their counts, only those on the highest count that carry the has-won mark stay in the game and the target is raised to that count plus one.",
+      "A human player whose home territory is taken is asked once whether to surrender, at the start of the next turn (F25.1, step 0.7 0x442929; step 0.8 0x4428d6 forgets home territories owned by someone else). Accepting removes the colony at once (T7, command 13).",
+      "Messages 90 and 92 to 96 announce eliminations, defeat, victory, a raised target and the limited version's turn limit (message 91 is never posted). When message 92, 93 or 94 is shown in Current Events, the game end handler 0x436d06 shows the victory or defeat movie or its still and ends the game (quit flag 0x4dd918; the movies are in system 15). All these messages have category \u22121, which Current Events shows only while the Change Borders map setting (key B, 0x47faf8; 0, 1 or 2, and 1 when the program starts) is 1 (0x4364c0 at 0x43650a); at 0 or 2 the handler never runs and play goes on after a win or a defeat (F25.5). The City Center target 0x57e870 is not saved: loading a game sets it from the setup option again (F25.4).",
+      "The cost of City Centers (V3, V4) is in the Victory catalog table; how it grows is Formulas 17 in system 6."
+    ],
+    "5": [
+      "Colonists live in territories and are counted in icons of 100 (P1). A territory's housing sets how many it holds: 500 per Housing, 1,000 per Apartment Complex, 1,500 per Luxury Housing, times the owner's housing factor, row 18 of the working race table 0x4b8600 (ChCh-t 200% with Standard racial abilities), a flat 400 for one unfinished or damaged, never above 5,000 (Formulas 4, 0x43f788). Colonists above the room are removed in the growth pass at the end of turn (0x43f847), not at once.",
+      "Growth runs each turn in economy pass L-12 (0x43f847): the terrain's growth % (`formula_tables.json` growth_by_terrain) falls as the territory fills, times the race growth modifier, doubled by Fast Production; message 45 says when a territory is full (Formulas 4).",
+      "Morale is a running percentage per territory, updated in pass L-13 (0x43fef6, one territory 0x43fd2c): taxes, overpopulation, starvation, units on Patrol, units on Suppress Population (F6.1), culture output and art objects add up, and morale rises by at most 10 a turn; the morale of a colony whose working race table row 21 (riot threshold) is 0 is fixed at 80 (the Cyth with Standard racial abilities, 0x43fd67; Formulas 6; the tables tax_morale, overpopulation_limit and starvation_morale).",
+      "Only happy colonists work. The split 0x440114 takes morale rounded up to the next 10 and adds a quarter of what is left to 100: the happy icons are the population times that share \u00f7 10,000, rounded down, at least 1, and the unhappy icons are the population \u00f7 100 less the happy ones, never below 0 (P2); unhappy ones stay home in the housing and show the unhappy colonist figures (P5). Which buildings get the workers is B11 to B14 in system 6.",
+      "Pass L-15 (0x4401ae) then handles riots and defections (F28.1): in every owned territory with colonists a defection roll first, a random number below 100 from the second generator ('Revolt', 0x4401e5), made also where no unit is on Suppress Population, though it succeeds only below their total S, so only there can colonists defect (F28.3); otherwise, only when morale is not rising, a (riot threshold \u2212 morale)% chance of a riot below the race's threshold, a warning when that roll fails or morale is below twice the threshold (F28.2). A riot kills colonists and damages buildings (0x440045); damage is labor still to do, repaired as construction (F28.4, system 6).",
+      "Tax levels are set colony-wide and per territory (P10); what taxes yield is system 4. The race values (growth modifier, housing factor, riot threshold) are Formulas 8 in system 1; scandals that cut morale are system 10; the settlement view's colonist icons (U5.4) and the Territory Morale dialog 18300 are system 13.",
+      "Read in this order: Rules (the colonists table), then Formulas 4, 6 and 28, then See also."
+    ],
+    "3": [
+      "The planet is split into irregular territories, each of one terrain: plains, forest, swamp, mountains or ocean. The terrain sets a territory's square values, growth and overpopulation limit (W1 to W6; growth and morale are system 5). Ocean territories are never settled; ships fight there (Formulas 19). A Colonizer on Build Settlement settles a land territory (W1); colonists move between one's own territories for 25 credits an icon (W5, command 30, 0x43f65c).",
+      "Each land territory opens to a 6 \u00d7 6 settlement grid of squares (G1). A square has a kind (clear, rough, lightly or densely wooded, rocky, worthless, water) and five values, food, wood, energy, iron and endurium: the terrain's base plus the counts of its 3 \u00d7 3 neighborhood, the square itself twice (Formulas 1, 0x43c64d). Water squares come from the coastline (Formulas 19); how the kinds are rolled at world creation is Formulas 3 in system 1.",
+      "Buildings are 1 or 2 \u00d7 2 squares (G2). Starting one (command 21, 0x429329) runs the placement checks in order (0x428f5b): no ocean territory, one City Center per territory, ports only beside an ocean, then each square on the grid, free and not water (G3, Formulas 19); the colony pays the credits at once (G12). Demolishing refunds half (G9, command 22, 0x428caa). What a building yields from its squares is G4, G5 and system 4.",
+      "Roads are never placed by the player (W4). Inside a settlement the territory's roads are laid again whenever a building is started, placed automatically or upgrades (0x448edc), but a demolition lays again the roads of territory record 0 instead, so the demolished building's road stays until that territory's next rebuild (0x428d43; W4). Each time, a cheapest-path search over the squares (0x448cc1, `formula_tables.json` settlement_road_cost) links the buildings, and each square keeps its road links (the square records are in system 16). On the world map, roads between the local player's settled territories are only drawn (0x448b32, world_road_cost; style road, Hoverway or Transporters, 0x432dbf); shipping needs no road (Formulas 22, system 4).",
+      "The views that draw territories, squares and roads and the Select Building dialog 12800 are in system 13; the road and square art in system 14; the territory and square records of the save file in system 16.",
+      "Read in this order: Rules (the world map and settlement grid tables), then Formulas 1 and 19, then See also."
+    ],
+    "6": [
+      "There are 33 buildings a colony can build, from Housing to the City Center, and a 34th, the Native Shrine, that only world creation places (Buildings table, Formulas 10). The building table 0x4979a4 holds 35 records of 40 bytes (`buildings.csv`): price, labor, materials, technology, size, worker limit, upkeep, production bars and hit points; the buildings of a game are records of the save file (system 16).",
+      "Starting a building creates a construction site (B1; placement and price are G12 in system 3). Its materials are shipped in when it is placed, and what is missing is tried again every end of turn (B2); once they are in, it takes up to 4 workers and its single construction bar does 25 labor a turn per worker, or 10 with no workers, times the race's construction %, doubled by Fast Production, until none is left (B10, Formulas 31). A City Center costs its base price times the number the colony already owns, half the base credits for the first (Formulas 17, 0x4295cd).",
+      "A working building has up to five production bars whose shares the player sets (B3, command 25, 0x4284eb); five bar kinds need a technology (B4, 0x429ad6). A building can be shut down (B5, command 26); short of energy, energy users slow down (B6). What the bars yield from the squares and workers is Formulas 2 in system 4.",
+      "Workers: each building takes up to its worker limit (B11, 0x4280c8); the player moves workers one at a time (B12, command 29) or puts idle colonists to work (B13, 0x42879b), and All workers home empties every building but housing (B14). Only happy colonists work (system 5).",
+      "A building can upgrade to the next of its family once the colony knows that one's technology (Formulas 31; Housing to Apartment Complex to Luxury Housing, P4 in system 5). Unit-building buildings hold a queue of up to 4 units (B8, commands 23 and 24); the units are system 8. Demolishing refunds half (G9, system 3); riot, sabotage and earthquake damage turns a building back into a site (F28.4, system 5); battle hit points are system 9.",
+      "Native Shrines and ancient artifacts (F10.1): placed once at new-game setup (0x43c420), found when a territory is settled, captured or landed on (0x42306f); an artifact gives a technology (0x441aea).",
+      "The Building Production dialog 12500, Select Building 12800 and Build Unit are in system 13; building sprites and portraits in system 14. Read in this order: Rules (the Buildings table and B1 to B15), then Formulas 10, 17 and the construction and upgrade parts of Formulas 31, then See also."
+    ],
+    "4": [
+      "Twelve resources (Resources and transport table): credits, a colony-wide treasury, and labor, food, wood, energy, iron, steel, endurium, triidium, electronic parts, anti-matter pods and art objects, which are stored per territory. Iron, steel, endurium and triidium are all metal: a metal cost is paid by metal value, iron 1, steel 5, endurium 5, triidium 10 (R1; tables 0x47ff78 and 0x47ff88, `formula_tables.json` metal_order and metal_value).",
+      "Output (Formulas 2): each production bar of a building yields E x S x R x B / 1,000,000, where E is the worker efficiency from the 11 x 11 table 0x4977ac (`formula_tables.json` building_efficiency), S the bar's share, R the race modifier (Formulas 8, system 1) and B the building's rate; food, wood, energy, iron and endurium are then scaled by the squares the building covers and their bonus squares (square values are Formulas 1 in system 3). Fast Production doubles every result. Code: one square 0x429c1e, all bars of a building 0x429d62, applied by bar kind in 0x42a312. What each output then does is Formulas 31: trade adds credits, steel and triidium convert iron and endurium one for one, an Art Complex makes an art object with a chance equal to its art output; construction, research and units are systems 6, 7 and 8.",
+      "Food and energy (Formulas 5): each territory eats 1 food per 100 colonists from its own stock; a starvation counter of 0 to 7 sets a morale penalty (table 0x47f98c; the morale side is system 5). Energy demand is the energy upkeep of the working buildings; short of energy they run at stock / demand, never below 50% (B6 in system 6).",
+      "Taxes (Formulas 7, F7.1): every owned territory pays its owner each turn, before production (L-3, 0x440405; one territory 0x43f5dc): the whole square root of its population times the rate of its tax level (0, 40, 75, 100, 125, 150%, table 0x47f974, `formula_tables.json` tax_rate), times the race tax %, doubled by a finished City Center and again by Fast Production. The level is the colony's (command 33) plus the territory's adjustment of -1 to +1 (command 34); how taxes move morale is P10 and Formulas 6 in system 5.",
+      "Shipping (R2, R3, R5, Formulas 22): a move is charged per unit by the route tier between the two territories (route search 0x443d36, tier 0x443e2a): 2 credits over own land (1 with Hoverway), 3 through neutral land, 4 across ocean, 5 with no route; a colony whose working race table row 47 is \u22121 pays 1 less (the Humans with Standard racial abilities; 0x443f0b) and Transporters make it free (price 0x443e91). Materials a building or unit needs are shipped in automatically from the owner's other territories by Collect Material 0x4440a0, which also moves food and energy at L-6; the economy step's shipments are reported as message 48 at the start of the next turn (0x443536), while those made in paying for orders are cleared unreported at the next economy step (0x443516). The player moves resources by hand with command 37 (R6).",
+      "Trade between colonies (R7, commands 38 to 40, sale 0x443c1e): the seller names a price per unit for a stock dropped on another colony's territory; if the buyer accepts, the buyer pays (price + shipping) x amount, cut to what it can afford, the seller gets price x amount and the shipping fee goes to no one. Computer players never offer and always decline. Selling to and buying from the Skirineen trader is system 10.",
+      "Upkeep (Formulas 32): at the unit upkeep step (0x43fa10) each unit's upkeep is taken from the treasury, which never goes below 0; if it cannot pay, the colony is flagged unpaid (message 1) and its units fight at half attack and defense in the next turn's battles (U5, system 8). Buildings' upkeep is energy (Formulas 5). Time Dilation (Formulas 16, 0x44dc78) gives every settled territory 100 of each stockpiled resource and the colony 500 credits each turn.",
+      "The order of these economy steps in the turn (L-3 to L-14) is F23 in system 2; the Transfer Materials dialog 14100 and the sale offer boxes are in system 13; the computer players' Commerce minister is in system 12. Read in this order: Rules (the Resources table and R1 to R7), then Formulas 2, 5, 7, 22, 31 and 32, then See also."
+    ],
+    "8": [
+      "There are 20 buildable units plus the Militia; the three defense fortifications are buildings. The unit table 0x498540 (24-byte records) and the unit cost table 0x498798 (44-byte records), 25 records each, are `units.csv`: cost, technology, class, moves, upkeep, attack, defense, battle move and fire delays and range (Military units table). Units are made by the queues of unit-building buildings (Formulas 31 .85250, B8 in system 6), bought from the Skirineen trader (system 10) or given at the start: a new unit is made only where the territory's unit limits allow it (F12.3, 0x422656). The unit records of a game are block 10 of the save file (system 16).",
+      "Unit limits per territory (U1, Formulas 9): 4 infantry, Scouts or Command Corps together, 4 warheads, 2 artillery or Colonizers, 3 aircraft, 3 ships; checked when a unit moves into a territory the colony owns and when a unit is made in any territory, counting the units in that territory's defender list (0x422521, tables 0x498520 and 0x498530, `formula_tables.json` unit_limit_land and unit_limit_ocean). A Sea Transport has 3 cargo slots for units that move on land; boarding, sailing and landing are F12.2 (U2).",
+      "Movement (M1 to M6, Formulas 12, F12.1): a move order (command 19, 0x422886) is checked against the cheapest route from the territory where the unit started the turn (route search 0x4229fb) and carried out at once. A step costs 1 for aircraft and between own territories (for a ground unit only between two land territories), 2 out of a territory the colony owns or out of the start territory, and out of any other territory 5 into a neutral territory or 25 into an owned one, the colony's own included (0x422ba7-0x422bd8), so a ground or sea unit goes at most one step beyond the colony's own territories or its start territory. A clicked destination is kept and moved toward at each turn start (M6, 0x434387, 0x4345df); a warhead moves only onto the destination itself, so one whose destination is beyond its move points never moves (0x41232d).",
+      "Aircraft fuel (U3, Formulas 26): after battles, a plane that ends the turn outside its safe distance from an own Airport, Military Airbase, Fuel Depot or Shockwave Carrier crashes; the reach is 4 territories, 5 with Neutrionic Fuel (coverage 0x423210).",
+      "Orders (U10, command 17, 0x446356): each unit has a battle order, a mission and a retreat setting, and can be renamed. Disbanding (U6, command 20, 0x4227a4) refunds nothing; a Colonizer disbanded in any land territory, whoever owns it, adds 100 colonists there, which are then cut to the territory's housing limit (0x4227af-0x4227d7). Experience makes a unit veteran from 100 points and elite above 400, gained per battle or mission (U7, U9, 0x451067).",
+      "Battles (C1 to C8, Formulas 9, 11 and 20) are system 9, missions system 10, unit upkeep system 4 (U5), the computer players' task forces system 12, the Unit Orders dialog system 13 and unit sprites system 14. Read in this order: Rules (the Military units table, U1 to U10, M1 to M6), then Formulas 12, 26 and 9, then See also."
+    ],
+    "9": [
+      "A battle is fought at the end of the turn in every territory that holds units of more than one side (C1, Formulas 20). Step 4 of the end of turn (F23.3, 0x42fbd6) clears the turn's battle records (at most 32) and the pools of battle units (839) and battle buildings (999), gives each record its own random seed and runs a battle (0x42f5ee) in every territory with invaders, in territory-number order. Battles between armies crossing the same border come first (F20.5, border battle 0x42ef7e); units on a covert mission (missions 1 to 6, 0x422ff1) never join (C4), and several invading colonies of one territory fight each other first, though the attacker of the territory's battle is then chosen from the invaders list, not by those fights (C2, F20.5).",
+      "The field is the settlement grid at 3 cells per square (18 \u00d7 18 cells) plus an approach area to the east, 27 columns in all (F20.1, `battle_tables.json` field_shape); a sea battle is all water. Each side takes its fixed start cells in order (start_cells): on land the attackers in the approach area, the defenders in the grid columns next to it; at sea the attackers in columns 14 to 17, the defenders in columns 0 to 3. Every building of the territory is a target in a land battle; a finished, switched-on fortification joins as a unit that fires back, and Militia defend (C3, F20.3).",
+      "Each unit's battle values (F11.1: attack 0x423c2d, defense 0x423d6c, move delay, fire delay, range, base hit chance) come from its `units.csv` row and its race's rows in `races.csv`: Berserk and Juggernaut double attack and defense, a Juggernaut also moves twice as often and hits at base 100; Mind Blast and Mind Control are the Command Corps of a race whose working race table row 25 or 26 is not 0 (the Cyth and the Re'Lu with Standard racial abilities; Formulas 11). Retreat damage is the unit's retreat setting as a share of its defense (C7).",
+      "A battle runs in ticks (0x42fa99): first every unit whose move countdown is 0 moves, then every unit whose fire countdown is 0 fires, in the acting order and with the targets of F20.2 (by battle order; a warhead picks the nearest enemy fortification, else the building with the most hit points left, else the enemy unit with the most defense left). Cell costs for moving and the hit chance (base, experience, distance, Command Corps, road and cover, aircraft) are Formulas 11 and F11.2 (hit roll 0x42e982); a hit adds the shooter's attack to the target's damage. A unit whose damage reaches its retreat damage leaves the field and moves at once to its retreat territory (0x42bb67). The battle ends 20 ticks after one side is gone (a warhead still alive keeps a battle with no defenders going in full, 0x42b7cd), or at 750 ticks, when the attackers retreat (0x42f9eb, Formulas 20).",
+      "After the battle (F20.4, 0x42c88a): warheads, and units on the Berserk order still on the field (whatever their race or class), are destroyed; each Militia killed costs 100 colonists when the defenders still have units; survivors keep their damage and, when the defender is a colony, gain experience (0x451067); damaged buildings repair (F20.3); messages 31 to 34 and 38 to 41 tell both sides. A land battle that leaves no defenders sets the territory's colonists to 0 and the owner changes in the end-of-turn clean-up (F23.4, capture blocks of Formulas 32): morale 100 (80 when the new owner's working race table row 21 is 0: a Cyth owner with Standard racial abilities; 0x441fad-0x441fcb), buildings pass to the new owner.",
+      "Battles draw from their own random-number generator (Formulas 20; the generators are Formulas 30 in system 2). The Combat Report replays a battle from its stored forces and seed, so the replay matches the result; one simulated tick lasts 132 ms (Formulas 21). The unit table is system 8, race rows system 1, the Combat Report dialog and battle view system 13 (UI U9), battle sprites system 14 and battle sounds system 15. Read in this order: C1 to C8, Formulas 20, F20.1 to F20.5, then Formulas 11 with F11.1 and F11.2, F23.3 and the capture blocks of Formulas 32, then Formulas 21 and See also."
+    ],
+    "10": [
+      "Missions (the Missions table, code mission list 0x4aec58; who may take one 0x455cde, 0x455c5c): each unit has one mission, set in its orders (U10, system 8). Warheads take none. There is no Cloak mission: cloaking is the Spy mission, and units on a covert mission (missions 1 to 6, 0x422ff1) never join a battle (Formulas 24, C4). Patrol, Suppress Population, Repair and Transfer are open to most units, Uncloak to Command Corps once Uncloaking is known; the covert missions and Shaman Dance depend on the unit and its race.",
+      "Missions are resolved in two passes each turn (F27.1, 0x451365): the first, before the economy step, handles Repair, Uncloak, Mechanical Sabotage and Transfer (F27.2 to F27.4, F27.7); the second, after unit upkeep, handles Spy, Subvert, Poison Land, Steal Technology, Steal Resources, Shaman Dance and Build Settlement (F27.5, F27.6; effects in Formulas 27). A covert mission is first checked for capture (Formulas 13, 0x4511dc): the chance adds the spy's and the defender's race values, 10 if defenders are present and 10 per patrol, times the mission's risk factor, halved for a veteran and quartered for an elite spy. A caught unit is destroyed; one that is not caught acts again every turn it is in a territory where its mission works, and gains 30 to 99 experience points each time it acts while its experience is below 500 (0x451067; Steal Resources only when it takes something, Shaman Dance never).",
+      "Diplomacy has no treaties (Diplomacy, black market and random events): a canned message (command 14) can change a computer colony's diplomacy value toward the sender and bring its answer, a declaration of war on the sender or the end of counting the sender as an enemy (on the host, when the message is taken from the message queue; F33.16, 0x415775), while custom texts and notices (commands 15 and 16) change nothing in the game, resources are sold to other colonies at a set price (R7, system 4; only human players make offers), and units are given away with the Transfer mission (F27.7).",
+      "The black market (Formulas 14, commands 41 to 44) is the Skirineen trader: information on a territory for 25 credits, resources at fixed prices (`formula_tables.json` skirineen_sale_price and skirineen_purchase_price), technologies from a list drawn once per turn (0x4273be), and 11 named mercenaries, each offered from a fixed turn and priced at 10 \u00d7 the square root of its strength (mercenaries .80120, 0x427a34). It opens with its command (0x4359ac) or by itself on a visit turn (0x42b445). Every deal is logged (0x448491) and can cause a scandal, checked at the event step (0x448560): its chance depends on the kind of deal and the race, its severity sets the morale lost and the riot chance (`events.json` scandal_deals, scandal_severity).",
+      "Random events (Formulas 15, F15.1 to F15.8; event step 0x448774): after turn 8 with Random Events on, and never in the tutorial, one event a turn is picked evenly from eight (plague, crop plague, earthquake, ion storm, celebration, new resources, natives join, faulty scan; handlers `events.json` random_event_handlers) in a random territory, and does nothing if that territory does not qualify. The other event messages in the exe are never posted (Formulas 10 .55767, Formulas 15).",
+      "The message system that reports missions, deals and events (posting, the log, priorities, Message Viewing Options) is system 13 (Appendix: Event messages); the Skirineen and diplomacy dialogs are system 13 too, advisor and Skirineen clips system 15, the random generator system 2. Read in this order: the Missions table, Formulas 27 with F27.1 to F27.7 and Formulas 13, then the Diplomacy, black market and random events catalog with Formulas 14 and 15, then See also."
+    ],
+    "1": [
+      "Setup (F29.3, the setup chain 0x43de1c, main-routine call 22) is a chain of screens, each returning the next: the start menu, Game Options, Planet Type and World Creation, with the network screens for a multi-player game. The options (Game setup; F18.1 presets and limits, F29.2 defaults) are kept between games in DEADLOCK.PRF, read at start-up (0x43cb4e), read again when the start menu's Load Game loads no game (0x43ddcd), and written each time a game's turn loop ends (0x43d049 at 0x44341c), not when the program is left from the setup screens; its layout is system 16. The tutorial (0x44d018) sets its own options.",
+      "Computer skill (Formulas 29) is a preset of computer flags (`setup.json` skill_flags, table 0x4af074): race values -20 or +20, no research, double credits and stock, double population, free Orbital Surveillance, four free technologies, all computers allied. The race values, the Orbital Surveillance and the four technologies are given at the new-game setup (0x4414c8) and undone before the first turn, when the main routine rebuilds the working race table (0x41f02c at 0x44310d) and resets the technology table (0x44dfdc at 0x44311b); the other flags keep their effect. The Racial abilities option builds the working race table 0x4b8600 from the race table 0x499184 (0x41f02c; `races.csv`; Races, Formulas 8): each race its own column, the neutral column, the best of all seven, or one race for all.",
+      "A new game (0x441680, main-routine call 23, after ResetVariables 0x44195c) first has each player pick a race (T4, system 2; Select Your Race 0x45bcef at 0x4417aa), whose random draws move the second generator before the build draws world seed 1 afresh (0x439769), and then builds the world map (F18.2, 0x439737 at 0x4417b9; Formulas 18): territory count, seeds, growth, leftovers, terrain, oceans, checks and clean-up, then names and records (0x43c170), all drawn from the runtime generator seeded with the world seeds (0x47fb60; the generators are system 2). It then rolls each territory's 36 settlement squares and bonus icons (Formulas 3, 0x43c64d; the squares themselves are system 3).",
+      "After the build each player picks a landing territory (F29.1, 0x45c66a, through 0x45cd1c at 0x4417d1): players pick in turn from a random first picker; a human may not land on an ocean, an owned territory or one next to an owned one unless no other is left; computer players pick the best-scoring legal territory (0x45cb34). The starting colony (Formulas 29, Formulas 35) gets 400 colonists, 500 credits, the starting stock, a Colonizer and a City Center and Housing placed by the fixed spiral order (`formula_tables.json` placement_order, 0x478418; 0x4294c2).",
+      "Read in this order: Game setup and F29.3, F18.1 and F29.2, Formulas 29 with Races and Formulas 8, Formulas 18 and F18.2, Formulas 3, F29.1, Formulas 35, then See also. The setup dialogs themselves are system 13, the planet paintings system 14, the intro and landing movies system 15."
+    ],
+    "2": [
+      "Turns (Turn structure T1 to T8; Formulas 34): all players give orders in the same turn, and each order takes effect as soon as the game receives it, first come, first served. A player ends the turn with End Turn (command 48) and can take it back (command 54) until the turn resolves, which happens once every colony has ended it. Two optional timers (T2, 0x43611a) end every colony's turn not yet done when they run out. At the end of the turn conflicts are settled by fixed loops: territories in map order, units in creation order, players in slot order.",
+      "The turn loop (F23.2, main routine 0x442dd1) runs the start-of-turn steps (random events first, 0x448774 at 0x4431aa: after the previous turn's resolve and the turn number's increase at 0x443411, and on turn 1 too), the orders (0x4362ca: the human colonies' units move toward their destinations and the local player gets the turn-1 greeting or a Skirineen visit that is due, then the computer players, then the wait for humans), and then the resolve steps in the order of Formulas 23: missions first pass, the economy step (0x4404a9, passes L-1 to L-16, F23.5), battles, unit upkeep, bar refresh (F23.1) and missions second pass, then the territory refresh (F23.4, 0x441fd2) with captures, visibility (F23.6, seen levels 0 to 4) and victory checks. The rules of each step are in its own system; this file holds the order and the step routines.",
+      "Random numbers (Formulas 30): two generators. The first (0x440696, seed 0x4dd924) is a linear congruential generator seeded from timeGetTime at start-up; it serves mainly the computer players, dialogs, clips, sounds and battle playback, and from turn 20 the copy check 0x42fe65 draws from it on every 66 ms timer tick, so its stream depends on running time. The second is the runtime library's (0x4636fc), with a random number below n (0x440678) serving riots, events, missions, experience and new-game placement, and a 32-bit variant (0x4636e0) for the game and world seeds.",
+      "Every action of a player or a computer player is a command (Appendix: All actions are commands): sent through 0x445300 or 0x446945 and applied by the one receiver 0x44717a, whose table lists each command type with its handler and rule. The network commands (T8) only run the session: joining, sending the setup, host changes, the random-number check and network saves; a colony that leaves is removed at once (T7, command 13).",
+      "Read in this order: Turn structure, Formulas 34, Formulas 23 with F23.1 to F23.6, Formulas 30, then the command table and See also. Setup before turn 1 is system 1, the message system and the dialogs system 13, saving system 16."
+    ],
+    "12": [
+      "Personalities (Formulas 33): each computer colony (player type 3 to 7) is one of five personalities, 3 Senator Bob, 4 William the Cool, 5 Psycho Psusie, 6 Techademus and 7 Spyder the Spoiler. At a new game its record in the personality table 0x470b10 is copied to player +0x42 (0x4120a4, F33.16 Setup .364794); the record holds the name and the personality's routines: setup, turn, the reply to diplomacy messages (0x415775) and the reaction to event messages (0x415138, 0x4153dd). Computer players do not cheat: every action is a command, as for a human (.89317); their only edges are the computer-advantage flags (Formulas 29) and their limit is the Hog Tied flag (F33.4).",
+      "When they act: on the host, the orders step 0x4362ca runs each computer colony in slot order before it waits for the humans: its territory list (0x412200), the territory counts (0x4206f5), the personality changes (0x414f00, two personalities can change), then its turn routine (Senator Bob 0x411652, William the Cool 0x411957, Psycho Psusie 0x411b81, Techademus 0x411f14, Spyder the Spoiler 0x411d33). The other four turns are Senator Bob's with the differences listed in F33.16.",
+      "A turn (F33.16): the personality's own steps (weights F33.5, extra defenses, the opening script, razing empty territories, the war decision, the research-list override, building ownership F33.3), then the six ministers in the order Defense, Labor, War, Gov., Commerce, Tech (minister numbers 0, 5, 1, 2, 3, 4; table 0x470be8): all score, then all give orders, then all do their follow-up (phase runner 0x412eef, F33.6). Money and resources go to the ministers by the allocator 0x412aa2, free workers by weighted counters (F33.7).",
+      "The ministers: Tech chooses research (F33.1, F33.2, F33.14); every minister places its buildings with the same site finder 0x413583 and square score 0x412f75 (F33.8); Defense F33.9; War builds (F33.10) and runs units, production bars and task forces (F33.15; the task-force kinds and record are in F33.8, their moves in F12.2, system 8); Gov. F33.11; Commerce F33.12; Labor F33.13. An opening script (runner 0x417800, 12 operations; a race script for races 0 to 6, Senator Bob's own at 0x470814) can run from the start; it is not saved (.89100). Messages: replies .379612, reactions .376168, the computer message queue 0x4bf91c (.490157).",
+      "Random numbers: the computer players draw mainly from the first generator (Formulas 30, 0x440696; seeded from timeGetTime; from turn 20 it also draws on every 66 ms timer tick). The AiTeam roll that picks their personalities at a new game is a second-generator draw (0x440678 at 0x4417ea; .639921). Every table of this system is in computer_players.json; the save keeps the task forces and the attack odds (block 12, system 16). Read in this order: the Formulas 33 lead blocks (personalities, ministers, settings), F33.16, F33.6 and F33.7, F33.8, then the ministers F33.1 to F33.5 and F33.9 to F33.15. The debug dialogs Minister Stats (5000) and AI Task Forces (9050) are in system 13."
+    ],
+    "16": [
+      "Saved games (Appendix Save file layout .498015, the master copy of the layout): the save 0x43846e writes twelve blocks in a fixed order (id block, game header, world seeds, player records, race table, technologies, message log, world cells, buildings, units, territories, computer players); the load 0x438579 reads them back in the same order. The file is opened with CreateFileA and never shortened, so a longer old file keeps its tail. The name comes from the Windows file dialog 0x43834f (COMDLG32, *.SAV); the autosave before each turn's resolve writes AUTOSAVE.SAV with no retry, also when the game is left during the orders (New Game, Exit, a failed load), since the quit test comes after it (0x4432f5).",
+      "Loading: the Load Game command 0x4387fc hands a network game to the network load (system 2, T8) and otherwise picks a file and calls 0x438579. The load sets every computer colony up again (F33.16) and, outside a network game, turns the other human slots into random personalities (0x43817a); it then refreshes the territories (0x441fd2, F23.4). What follows depends on where the load was chosen. From the start menu the main routine then runs its start-up path, which clears the message log just read (0x4371aa at 0x44316f), and the turn loop starts from the top, so the saved turn's start-of-turn steps run again, random events included (0x4431aa). A Load Game during play only starts the orders step again (0x47a718, 0x4363e6), with the message log and turn-done marks as loaded (Original UI Spec, Loading a saved game). A running opening script is not saved (.89100). The field maps of each block (header, player records, territories, buildings, units, computer players, small blocks, territory squares) are tables here; their rules are in the systems that use the fields.",
+      "Settings: DEADLOCK.PRF (.571044) keeps the options between games: filled from the options by 0x43ccf8, written by 0x43d049 after the game (main-routine call 68), read by 0x43cfc9 and applied by 0x43ce4f at start-up (0x43cb85) and again when the start menu's Load Game loads no game (0x43ddcd); its version word is 0x47fb44, as in the save's id block. The setup rules that use it (F29.2) are in system 1.",
+      "Original file formats (.121832): SPRITELG.DAT (raw pixels; frames placed only by the exe's sprite group table, system 14), the run-time palette (0x4afbf0), Smacker videos and their transcripts (string resources), no cursors of its own. The save layout is the data file save_layout.json. Read in this order: Save file layout with its block maps, then DEADLOCK.PRF, then Original file formats. Network saves are in system 2, the Save Game prompts and dialogs in system 13."
+    ],
+    "15": [
+      "Sound effects and music go through the Miles library (WAIL32.DLL, .123498); until it is loaded every AIL pointer (0x4a01e0) is a stub that returns 0 (mghqw6rscwp.159591). Sounds are numbered 0-87 through the sound file table 0x4a0280; up to 8 channels are opened (0x44eb29): channel 0 plays music, effects and ambience take channels 1-6, and a new sound is dropped when all six are busy (.123776). Every effect starts through 0x44eda3 (centered), 0x44edba (battle: panned by position, random pitch 85-114%), 0x44ede2 (ambience) or 0x44ee0b (Juggernaut loop); the interface itself is silent (U11 mghqw6rscwp.94303).",
+      "What plays when: battle sounds (fire, hit, death, battle cries, Juggernaut loops; table .124360, U11.3), settlement ambience (three slots drawing from one of four lists of 32 by the settlement's buildings, 0x44efd4 and 0x44f098, .125716) and music by mode (title, race theme with 60/30/10% odds and a 0-75 s pause, combat; 0x44f5a3, U11.2). Sound Effects On, Background Music On, the two volumes, a playing video, an inactive window and Mplayer voice chat hold sound back (U11.1).",
+      "Video: 1,413 Smacker clips (.109126) in the clip table 0x4a7724. An advisor clip is picked by speaker (race 0-6, 7 Skirineen, 8 Oolan) and situation from the clip ranges 0x47853c, at random or by a given variant (0x42a970, .276379); diplomacy clips take the least-played clip (0x42aa11, .277347). Each event message names an advisor situation (table .108114); the race advisor situations, the Skirineen and Oolan clips and the shared movies (intro, START, race showcases, victory and defeat) are the tables .110005, .113464, .113961 and .115347; U11.4 lists every clip by screen and action.",
+      "Movies play in a child window of class XenoVideo (proc 0x453c2e, mghqw6rscwp.160143) through 0x453d2e, which refuses them while Video Playback On is off or the main window is minimized and sets their size, place and scale (mghqw6rscwp.277285); the advisor box then shows the advisor's still (0x4546ad). The data file audio_video.json holds the sound, music, ambience and clip tables and the rules above. Read in this order: Videos, Assets: audio, then U11. The paintings of technologies and planets and the animation scripts that also start sounds are in system 14; the dialogs that hold an advisor box are in system 13."
+    ],
+    "14": [
+      "Sprites (.93650, U10.1 mghqw6rscwp.87525): SPRITELG.DAT holds raw 8-bit pixels with no header, index 0 transparent; 293 groups (5,171 frames) are found only through the group table 0x479470 (12-byte entries: frame list, animation script, frame delay, flags) and its 16-byte frame records (hot spot, size, loaded picture, file offset). 129 more frames sit in 21 lists with no group number (stills, paintings, race markers). The start-up list 0x47f140 is loaded once (0x43be88, 0x44ce6c) and each view loads its own list when it opens (mghqw6rscwp.271192); one bit per loaded group at 0x577fa0 (mghqw6rscwp.141343).",
+      "Animation: the sprite maker 0x421790 starts every sprite with its group's script; the interpreter 0x421ac3 runs the scripts (16-bit words at 0x4adc20, 26 scripts) once per animation tick for the 150 sprite records at 0x4bce8c (mghqw6rscwp.265465, mghqw6rscwp.267578). The tables of which pictures each building and unit uses are in the Assets chapters here; the dialogs that draw them are in system 13.",
+      "Palette and fonts: the 256-color palette 0x4afbf0 is rebuilt at run time from the planet color tables and the world-building table (.122059, mghqw6rscwp.115710); stills and movies overwrite parts of it. Two bitmap fonts are cut from group 6 and group 7 frame 0 at start-up (mghqw6rscwp.104819); text that Windows draws is in mghqw6rscwp.259681. The data files are palette.csv, fonts.json and sprite_groups.json.",
+      "Drawing: the game draws into 8-bit WinG surfaces (ten records at 0x4dcd84, mghqw6rscwp.136242); the primitives are the clipped blits 0x43a60f and 0x43a6fe (mghqw6rscwp.137589), the rectangle outline 0x43a1b8, framed panel 0x439fda, box fill 0x43a565 and line helpers 0x43a48b, 0x43a4f8 (moved here from U2), and still screens 0x43ca91 (mghqw6rscwp.143006). Read in this order: U10.1, the Assets chapters, then the drawing blocks. What each screen draws, and when, is in system 13 (U2 to U9). The world picture (mghqw6rscwp.144036, 0x43f115) and the settlement and battle ground picture (mghqw6rscwp.122425, 0x449bd3) are made here; the moving-sprite list (mghqw6rscwp.177977) and the building picture choice (mghqw6rscwp.209191, 0x449f6e) are here too."
+    ],
+    "13": [
+      "Screen flow (U1 mghqw6rscwp.1215): startup once (main routine 0x442dd1), then the start menu 8900 and the setup chain of F29.3 (0x43de1c), the new-game screens (Select Your Race 9800, Approaching Gallius IV 9850, Select Your Landing Site 9875), then turns on the world map and in the settlement view, and back to the start menu. Each turn opens Current Events 10150 (U7.2); the Combat Report replays the turn's battles in the battle view (U9).",
+      "Main window, menus and keys: the main window XenoMainWnd (proc 0x445199) holds the toolbar (proc 0x44c61f; records and layout U2.2, U2.3) and the map area (proc 0x425ebc) with the stats bar (U2.4). Every menu item and key sends a command number to one switch 0x444b09 (F37.1 .390109; menu 100 and accelerator table 400 in U3, menus_keys.json); menu graying is F37.2, the mouse on the world map F37.13 .466646, the picture on the pointer U3.3.",
+      "Views: the world view (view 0 of 0x47fa9c) is drawn isometric (0x432dfc, the default) or top-down (0x431c82), with the territory overlays of U4.4 and the overview map of U4.5; the settlement view (view 1, U5) draws one territory's 6 x 6 grid back to front (0x44a66f) and takes building placement, colonist moves and Demolish (.92704); the battle view (view 2, U9) replays a battle record. The pictures they draw (world and ground pictures, sprites, building frames) are made in system 14.",
+      "Dialogs (U6, 48 templates, F37.4 .396294; dialogs.json): every dialog is listed with its template table, opener, procedure and behavior, grouped as setup (U6.1), in-game (U6.2), colony management (U6.3), options (U6.4), network (U6.5) and debug or unused (U6.6). Every game message box goes through 0x45a5fc (U8.1); help is the tree of F37.3 .394762, reached by F1, right-click help (F37.7) and Advice buttons; balloon help is F37.10. The rules a dialog applies (limits, prices, refusals) are in their own systems; the dialog blocks point to them.",
+      "Also here: the tutorial step machine (F37.12 .414072, 0x44d4c6), command codes (F37.8 .406075), cursors (Formulas 36 .92314), the Event messages appendix (.118267, events.json) and the screenshots of U12 (mghqw6rscwp.126796). Read U1, then U2 and U3 with F37.1, then U4, U5 and U9, then the dialogs."
+    ],
+    "0": [
+      "This system holds how the original program is built rather than what the game does (Appendix .117230): the index of data tables in the exe (.119461, each table also in its own system and data file), key code locations (.121231) and the developers' own labels for code steps (.202973), which name the main routine's calls (0x442dd1) and the economy passes.",
+      "Program plumbing is also here: the debug log DEBUG.TXT (mghqw6rscwp.188038; writers 0x430140, 0x43018d), the C runtime's fatal-message box (mghqw6rscwp.172284, 0x464b3c) and the tracker rows of support code: the C runtime library from 0x45f2bc on, DLL import stubs, the DLL loaders (0x4409db), memory helpers, debug displays and routines nothing calls. Their Code map rows say which. Two parts of the C runtime library do take part in the rules: the second random-number generator (0x4636cc sets its seed, 0x4636fc and 0x4636e0 draw; spec Formulas 30) and the quick sort (0x464ab4), whose order of equal items a rewrite must copy.",
+      "What the program does at startup and exit, screen by screen, is in system 13 (U1); the random-number generators are in system 2; the original file formats in system 16."
+    ]
+  }
+}
