@@ -23,7 +23,7 @@
 
 ## What it does
 
-Removes a colony from the game (command 13, spec T7): when its player type is not 0 it removes each of its units with their cargo (0x4227fb), and for each territory record 0 to the territory count that it owns sets the population to 0 and the owner to -1, then demolishes every building on the 36 squares with the refund of G9 (0x428caa, to the leaving colony's player record and the territory's stockpile); a human or unclaimed colony of another machine in a network game is dropped from the network session (0x446dd6), and the player type becomes 0. Then, unless the game is won or the colony is the local player's, the local player gets the advisor box 'Opponent Surrenders' (dialog 10200, situation 27, spoken by the local player's own race) naming the race; when the colony was another machine's, the game is networked, exactly one human is left and the game is not won, the game plays on locally (0x446d6c); last, always, the map area is laid out again and redrawn (0x4253ce), which draws from the first generator when the settlement view is open.
+Removes a colony from the game (command 13, spec T7): when its player type is not 0 it removes each of its units with their cargo (0x4227fb), and for each territory record 0 to the territory count that it owns sets the population to 0 and the owner to -1, then demolishes every building on the 36 squares with the refund of G9 (0x428caa, to the leaving colony's player record and the territory's stockpile); a human or unclaimed colony of another machine in a network game is dropped from the network session (0x446dd6), and the player type becomes 0. Then, unless the game is won or the colony is the local player's, the local player gets the advisor box 'Opponent Surrenders' (dialog 10200, situation 27, spoken by the local player's own race) naming the race; when the colony was another machine's, the game is networked, exactly one human is left and the game is not won, the game plays on locally (0x446d6c); last, always, the map area is laid out again and redrawn (0x4253ce), which draws from the first generator when the settlement view is open and, in the isometric world view, when its sound tick draws for the music (0x432f5a, 0x44e7fa, 0x44f5a3: the next track, or the wait after one, 0x44f62f).
 
 ## How it is used
 
@@ -98,6 +98,6 @@ if u8[0x4ed50d + player * 0x25e] != 0     # player records + 1 player type; 0 = 
         }
     }
 }
-MapAreaLayOutAgainAndRedraw 0x4253ce()     # draw the world map; reached also when the colony was already out ; 0x441f80
+MapAreaLayOutAgainAndRedraw 0x4253ce()     # lay out the map area again and draw it; reached also when the colony was already out ; 0x441f80
 frame pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp; ret 4    ; 0x441f85-0x441f8b
 ```

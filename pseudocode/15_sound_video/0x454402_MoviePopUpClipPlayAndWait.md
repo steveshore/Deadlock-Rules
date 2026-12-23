@@ -14,7 +14,7 @@
 | Arguments | stdcall ret 0xc; name:ptr@[ebp+8] (clip file name without '.SMK', at most 59 characters for the 64-byte buffer); popup:u32@[ebp+0xc] (passed on to 0x454013, which drops it when it makes a new window; 1 from the clip callers, 0 from the introduction and the end movie); caption:ptr@[ebp+0x10] (transcript drawn over the frames, or 0) |
 | Returns | u32@eax 1 when the pop-up opened (returned after it closed, a key press or left click ended the wait, or the program is quitting); 0 when it did not open |
 | Reads | 0x4dd91c:u32 exit flag (set by a quit message); 0x47fa8c:u32 wait-for-key flag; 0x4a7638 text '%s.SMK' |
-| Writes | 0x47fa8c:u32 wait-for-key flag (1; left at 1 when the pop-up does not open) |
+| Writes | 0x47fa8c:u32 wait-for-key flag (1; left at 1 when the pop-up does not open or its clip plays to its own end) |
 | Random | none |
 | Calls | 0x461e8c; 0x454013 MoviePopUpWindowOpenAndPlay; 0x454266 VideoTick; 0x4411b8 WaitLoopMessagePump; 0x454219 MovieWindowIsOpen |
 | Called by | 0x42b445 SkirineenVisitCheckAndSchedule; 0x42b532 OrdersStartGreetingOrSkirineenVisit; 0x42b5d8 ShowVideoDialogProcedure; 0x43561d ResearchReportCommand; 0x4359ac SkirineenMarketOpenByPlayer; 0x435a8b HelpButtonCommand; 0x43cb4e StartupIntroductionAndSettingsFileLoad; 0x454473 MovieVictoryOrDefeatPlay |

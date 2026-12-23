@@ -1,6 +1,6 @@
 # 8 Units and movement
 
-<!-- made by rewrite/tools/docs.py from spec rev 2605, UI doc rev 976, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2664, UI doc rev 979, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/08_units_movement/README.md](../pseudocode/08_units_movement/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -231,7 +231,7 @@ Blocks of other systems that name this system's rules or code:
 - [.320042] system 12, 33. How the original computer players work: - Filling task forces (0x41c2f8 'FillTaskForce'; for all of them each turn, 0x41cfcb, and ... (names F12.3, Sea Transport)
 - [.322764] system 12, 33. How the original computer players work: - Movement (0x41c4b0; mode 0 all members, 1 only aircraft, transports and warships, 2 ... (names 0x412293, 0x41e1c4, 0x422521, 0x422f48)
 - [.323376] system 12, 33. How the original computer players work: - Aircraft beyond reach (0x41bccf): reach = plane type − 7, +1 with Neutrionic ... (names 0x422f48)
-- [.323992] system 12, 33. How the original computer players work: - Attack and Ghosts target (0x4506ff): the destination stays while it is the enemy's, ... (names 0x422f15, 0x422f48)
+- [.323992] system 12, 33. How the original computer players work: - Attack and Ghosts target (0x4506ff): the destination stays while it is the enemy's, ... (names 0x422f15, 0x422f48, Sea Transport)
 - [.324972] system 12, 33. How the original computer players work: - Attack and Ghosts act (0x450d1b, phase 1; Attack routes with flag 1, Ghosts ... (names Sea Transport)
 - [.326108] system 12, 33. How the original computer players work: - Strike (0x4505c0): with no destination (+0x10 = 0) it does nothing, not even ... (names Sea Transport)
 - [.332263] system 12, 33. How the original computer players work: - Spy (kind 6, phase 1, 0x41684e): only the first slot counts (0x41685a); if ... (names 0x422f48)
@@ -273,7 +273,7 @@ Blocks of other systems that name this system's rules or code:
 - [.959873] system 16, What a saved game does not hold: Continent links: continents next to each continent (+0x8) and two steps away (+0xc) / ... (names Sea Transport)
 - [.967447] system 16, What a saved game does not hold: Destination of every unit (+0x44) / Set to 0 (0x437d98): moves over several turns ... (names M6)
 - [.507689] system 16, Game header (block 2): 0x20 / 16 / 0x571da4 / Serial counters / 8 words, 0x2000 + 0x800 ... (names F12.3)
-- [.513146] system 16, Territories (block 11): 0x1C / 4 / Flags / 0x4 barred for landing or launching, 0x10 ancient ... (names 0x4229fb)
+- [.513146] system 16, Territories (block 11): 0x1C / 4 / Flags / 0x1 the selected territory of the world view ... (names 0x4229fb)
 - [.516440] system 16, Buildings (block 9): 0x00 / 2 / Number / Serial number from the owner's counter (Formulas 23, ... (names F12.3)
 - [.519609] system 16, Units (block 10): The writer 0x437be7 counts the records in use (type byte +0x6 not 0) of ... (names 0x422191, 0x422656, F12.3, M6)
 - [.520806] system 16, Units (block 10): 0x00 / 2 / Number / Serial number from the owner's counter (game header ... (names F12.3)

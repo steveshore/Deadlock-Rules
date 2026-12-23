@@ -23,7 +23,7 @@
 
 ## What it does
 
-Takes a colony out of the game (spec F25.3 .438872): when its player type is not 0 it removes each of its units with their cargo (0x4227fb), and for each territory it owns (records 1 to the territory count) sets the population to 0 and the owner to -1, then demolishes every building anchored on the 36 squares with the refund of G9 (0x428caa, refund to the eliminated colony's player record and the territory's stockpile); a human colony in a network game leaves it through 0x446dd6, the player type becomes 0, and when another colony was eliminated in a network game, exactly one human is left and the game is not won, the game drops the network inline (network flag 0, connection kind -1, host = local player) and ends every computer colony's turn (0x441d70). Last, in every case, it lays out the map area again and redraws it (0x4253ce), which draws from the first generator when the settlement view is open.
+Takes a colony out of the game (spec F25.3 .438872): when its player type is not 0 it removes each of its units with their cargo (0x4227fb), and for each territory it owns (records 1 to the territory count) sets the population to 0 and the owner to -1, then demolishes every building anchored on the 36 squares with the refund of G9 (0x428caa, refund to the eliminated colony's player record and the territory's stockpile); a human colony in a network game leaves it through 0x446dd6, the player type becomes 0, and when another colony was eliminated in a network game, exactly one human is left and the game is not won, the game drops the network inline (network flag 0, connection kind -1, host = local player) and ends every computer colony's turn (0x441d70). Last, in every case, it lays out the map area again and redraws it (0x4253ce), which draws from the first generator when the settlement view is open and, in the isometric world view, when its sound tick draws for the music (0x432f5a, 0x44e7fa, 0x44f5a3: the next track, or the wait after one, 0x44f62f).
 
 ## How it is used
 
@@ -78,6 +78,6 @@ if u8[0x4ed50c + player * 0x25e + 1] != 0     # player type: 0 is an empty slot,
         }
     }
 }
-MapAreaLayOutAgainAndRedraw 0x4253ce()     # draw the world map again ; 0x4532a6
+MapAreaLayOutAgainAndRedraw 0x4253ce()     # lay out the map area again and draw it ; 0x4532a6
 frame pop edi; pop esi; pop ebx; pop ebp; ret 4                   ; 0x4532ab-0x4532af
 ```

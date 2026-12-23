@@ -2284,6 +2284,8 @@ CHECK_ELSEWHERE = {
     0x4DD908: "modeless box handle (dialogs.json)",
     0x4DD918: "quit flag (menus_keys.json)",
     0x423096: "test of territory flag 0x10, ancient artifact (F10.1; territory flags row .513146)",
+    0x431493: "test of territory flag 0x1, the selected territory of the world view (territory flags row .513146)",
+    0x431B8E: "test of territory flag 0x40, the crop plague sign (territory flags row .513146)",
     0x4AEC58: "mission name pointers, the names of the values of unit +0x25 (strings.json pointer_tables)",
 }
 # Field names that the JSON words differently from the spec tables: (table, offset) -> JSON name.

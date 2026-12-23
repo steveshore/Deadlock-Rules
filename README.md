@@ -4,13 +4,13 @@ Everything gathered about Deadlock: Planetary Conquest (Accolade, 1996) for writ
 
 This folder is self-contained. It is written for an AI that has never seen the project. To start a new session, give it the text of `STARTING_PROMPT.md`.
 
-Document revisions: rules spec 2605, Original UI Spec 976, tracker 307, Remake decisions 37. Put together on 2026-12-18; corrected against the code on 2026-12-19, 2026-12-22 and 2026-12-23.
+Document revisions: rules spec 2664, Original UI Spec 979, tracker 307, Remake decisions 48. Put together on 2026-12-18; corrected against the code on 2026-12-19, 2026-12-22 and 2026-12-23.
 
 ## The goal, and three rules
 
 1. **The first version of the remake reproduces the original exactly**: rules, results, random numbers, screens, controls and timing. Improvements come in later versions.
 2. **Do not invent.** When something is not written here, say so and name what is missing. Do not fill the gap from memory of this or any other game.
-3. **The original pictures, videos and sounds are private reference.** The finished remake must not ship them (`rules/remake_decisions_rev37.md`, decided 2026-11-24). Use them to compare with and to redraw from.
+3. **The original pictures, videos and sounds are private reference.** The finished remake must not ship them (`rules/remake_decisions_rev48.md`, decided 2026-11-24). Use them to compare with and to redraw from.
 
 ## What is where
 
@@ -86,7 +86,7 @@ Report a disagreement between 1, 2 and 3; none is known.
 
 ## Reading order for a whole rebuild
 
-1. `rules/remake_decisions_rev37.md`: what has been decided about the remake, and where it departs from the original on purpose.
+1. `rules/remake_decisions_rev48.md`: what has been decided about the remake, and where it departs from the original on purpose.
 2. `systems/index.md`, then the systems in this order: 1 setup, 2 turn flow, 3 territories, 4 economy, 5 colonists, 6 buildings, 7 research, 8 units and movement, 9 battles, 10 missions and events, 11 victory, 12 computer players, 16 files. Then 13 interface, 14 graphics, 15 sound and video, 0 program structure.
 3. `pseudocode/README.md`: how a routine file is written. For each system, `pseudocode/<system>/README.md` (its entry routines) and `BUILD_ORDER.md` (write the routines in this order, so that every routine called is already there). `pseudocode/layouts/README.md` for the records.
 4. `data/README.md`, `tests/README.md`, `tests/turns/README.md`.
@@ -109,7 +109,7 @@ A remake does not port these scripts. It ports the pseudocode and then checks it
 
 - **Four items need the original running** (`review/PLAY_CHECKLIST.md`): three need a network game with a second computer (O023, O061, O085), and one a very long game (O057: whether an unchanged game ever reaches a known overflow; what it does is known).
 - **Eight items cannot be known** from the program (`review/open_items.tsv`, result "unknowable").
-- **Faults of the original are documented as faults.** What the remake does with them was decided on 2026-12-19 (`rules/remake_decisions_rev37.md`): faults that crash, hang or damage memory are corrected, and faults with a clear result are copied; both lists are there. All state that a saved game of the original does not hold (the list is `.958866`) is saved.
+- **Faults of the original are documented as faults.** What the remake does with them was decided on 2026-12-19 (`rules/remake_decisions_rev48.md`): faults that crash, hang or damage memory are corrected, and faults with a clear result are copied; both lists are there. All state that a saved game of the original does not hold (the list is `.958866`) is saved.
 - **Battle speed**: the code gives 132 ms for a battle step; the recordings show about 156 ms. Windows rounding the game's 66 ms timer up would explain it; this was not tested on another computer.
 - **Labels that disappear**: in the setup dialogs, an option button can lose its label after a click (see `screens/exact/9700_planet_type_custom.png`). Seen on Windows 11. The probable cause is how Windows 11 asks the program for a button's background (Original UI Spec, block mghqw6rscwp.132637), so it is not part of the design.
 - All library files of the game folder are explained (`game_files.md`); what the network and voice libraries do inside is not described.
