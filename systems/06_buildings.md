@@ -1,6 +1,6 @@
 # 6 Buildings and construction
 
-<!-- made by rewrite/tools/docs.py from spec rev 2556, UI doc rev 973, tracker rev 305; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2578, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/06_buildings/README.md](../pseudocode/06_buildings/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -154,7 +154,7 @@ Blocks of other systems that name this system's rules or code:
 - [.85250] system 8, 31. Construction, upgrades, research and unit building: - Units: each unit-building building has a queue. Unit output pays off the labor ... (names 0x4298d5, B8)
 - [.86519] system 9, 32. Upkeep and capturing territories: - If the territory holds a Native Shrine, the new owner is told it ... (names 0x42306f, Native Shrine)
 - [.295569] system 12, 33. How the original computer players work: F33.3 Which minister owns a building (Exe, 0x413b08, 0x4138ba). A building a minister orders ... (names Native Shrine)
-- [.301634] system 12, 33. How the original computer players work: - Expand task forces (0x41bc04, 0x41df7a): at most one per purpose among those formed ... (names Native Shrine)
+- [.301634] system 12, 33. How the original computer players work: - Expand task forces (0x41bc04, 0x41df7a): at most one per purpose: 0x41bc04 forms none ... (names Native Shrine)
 - [.312915] system 12, 33. How the original computer players work: - Square score (0x412f75): every free square, in a fixed order (0x478418), gets the ... (names Native Shrine)
 - [.304622] system 12, 33. How the original computer players work: - then, for the whole colony, warheads needed → Missile Base at the launch ... (names 0x428d62)
 - [.308724] system 12, 33. How the original computer players work: - Score: every turn it sets the colony-wide tax level to light (command 33, ... (names 0x4280c8)

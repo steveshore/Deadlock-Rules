@@ -1,6 +1,6 @@
 # 9 Battles
 
-<!-- made by rewrite/tools/docs.py from spec rev 2556, UI doc rev 973, tracker rev 305; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2578, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/09_battles/README.md](../pseudocode/09_battles/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -52,7 +52,7 @@ Battles draw from their own random-number generator (Formulas 20; the generators
 
 [.54557] - Attack and defense: base value, doubled under Berserk or Juggernaut, plus the race modifier above, halved if upkeep is unpaid, minimum 1. Which race row each class uses, and the other battle values: F11.1.
 
-[.54696] - Combat range is on a sub-grid of 3 steps per square (1.3 squares = 4 steps, 2.3 = 7) (0x42c2f5, 0x42c30e, 0x42eb1b, 0x498540).
+[.54696] - Combat range is on a sub-grid of 3 steps per square (1.3 squares = 4 steps, 1.67 = 5, 2.3 = 7, 2.67 = 8; 1.3 and 2.3 stand for 4/3 and 7/3) (0x42c2f5, 0x42c30e, 0x42eb1b, 0x498540).
 
 [.54920] - Hit chance, experience and the battle field: see 11 below.
 

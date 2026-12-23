@@ -1,6 +1,6 @@
 # 16 Files (save/load, settings, original file formats)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2556, UI doc rev 973, tracker rev 305; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2578, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/16_files/README.md](../pseudocode/16_files/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -90,7 +90,7 @@ Original file formats (.121832): SPRITELG.DAT (raw pixels; frames placed only by
 <!-- table .964593 rows .964594 .964622 .965018 .965147 .965332 .965524 .965611 .965780 .965856 .966060 .966200 .966300 .966587 .966736 -->
 | What | Where | After a load |
 | --- | --- | --- |
-| Second random-number generator | 0x4b3e44, 8 bytes | The reset draws once (the game seed, then replaced by the saved one). When the loaded world settings (block 3) differ from those in memory, it is seeded with world seed 2 and the world picture is drawn again (0x438753-0x43875f); otherwise it goes on from where it is. So the same saved game can go on differently each time it is loaded (F30). |
+| Second random-number generator | 0x4b3e44, 8 bytes | The reset draws once (the game seed, then replaced by the saved one). When the loaded world settings (block 3) differ from those in memory, it is seeded with world seed 2 and the world picture is drawn again (0x438753-0x43875f), without the sea turned to land at the new game (.50561); otherwise it goes on from where it is. So the same saved game can go on differently each time it is loaded (F30). |
 | Next visit of the black market | 0x478eb4 | The turn plus the larger of 20 and (turn − 2 + random 0–4) (0x4386fd; Black market). |
 | Skirineen deal log | 0x574c5c, 0x578 bytes | Emptied, the first word of each entry −1 (0x448525): deals made in the orders before the save can no longer become a scandal (Formulas 14). |
 | Opening scripts: running, number, position | 0x4b56fc, 0x4b56e0, 0x4b56c4 | Every computer colony of race 0 to 6 starts an opening script again from its first step (0x4120a4; Opening script). |
@@ -415,6 +415,7 @@ Blocks of other systems that name this system's rules or code:
 - [.422294] system 1, 29. Setup options from the code: - Start menu (dialog 8900, 0x43d264; buttons in F37.4). Opening it ends any tutorial ... (names 0x4387fc, 0x43ccf8, 0x4dd7f4, DEADLOCK.PRF)
 - [.428165] system 2, 30. Random-number generator: The second is the runtime library's (seed 0x4b3e44, 64 bits; 0x4636fc): seed = seed ... (names 0x438579, saved game)
 - [.87638] system 12, 33. How the original computer players work: Personalities. Each computer player is one of five built-in personalities, set by its player ... (names DEADLOCK.PRF)
+- [.639921] system 12, 33. How the original computer players work: Which personality each computer gets at a new game (0x441680, 0x4417e3-0x4418c7): the computer slots ... (names saved game)
 - [.294691] system 12, 33. How the original computer players work: - Starting a technology (0x4197d4): if it is level 3 or higher, no colony ... (names saved game)
 - [.308995] system 12, 33. How the original computer players work: - Territory step (0x418b83), for each territory: D = the morale change from overpopulation, ... (names saved game)
 - [.323992] system 12, 33. How the original computer players work: - Attack and Ghosts target (0x4506ff): the destination stays while it is the enemy's, ... (names 0x4b5330)
