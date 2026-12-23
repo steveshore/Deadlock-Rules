@@ -23,7 +23,7 @@
 
 ## What it does
 
-Finds where a computer player launches warheads at a target territory (spec F33.15 .341202): with the range of the best warhead type it knows (18, 17, then 16), it returns the listed colony territory within range whose finished Missile Base (family 10) has the fewest units queued; else the listed territory within range with a finished family 13 building and room for building type 10 (route cost 2 at once, else cost 1, else the lowest cost); else, for each listed City Center (family 9, up to 20), the cheapest unowned marked territory within range when the route from the target toward that City Center crosses no other player's territory in its first entries; else 0.
+Finds where a computer player launches warheads at a target territory (spec F33.15 .341202): with the range of the best warhead type it knows (18, 17, then 16), it returns the listed colony territory within range whose finished Missile Base (family 10) has the fewest units queued; else the listed territory within range with a finished family 13 building and room for building type 10 (route cost 2 at once, else cost 1, else the lowest cost); else, for each listed City Center (family 9, up to 20), the cheapest unowned marked territory within range when the route from the target toward that City Center crosses no other player's territory in its first entries; else 0. A route of one entry is judged with entries that earlier routes left in the list; when these reach to entry range + 1 or later, the closing 0 in entry 1 is read as a territory address and the program stops (.341202).
 
 ## How it is used
 
@@ -167,7 +167,7 @@ while index < city_center_count (signed)                     ; 0x41a251-0x41a254
             i32 entry = 0                                    ; 0x41a34f-0x41a351
             while entry < last - (range - 1) (signed)        ; 0x41a37a-0x41a384
             {
-                i32 owner = sx8(i8[u32[0x4b6820 + entry * 4] + 0x20])     # the entry's territory owner, read twice ; 0x41a353-0x41a35a, 0x41a362-0x41a369
+                i32 owner = sx8(i8[u32[0x4b6820 + entry * 4] + 0x20])     # the entry's territory owner, read twice; a closing 0 in entry 1 is read as an address: access violation ; 0x41a353-0x41a35a, 0x41a362-0x41a369
                 if player != owner and owner != -1           ; 0x41a35e-0x41a360, 0x41a36d-0x41a36e
                 {
                     foreign_found = 1                        ; 0x41a370

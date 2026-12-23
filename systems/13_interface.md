@@ -1,6 +1,6 @@
 # 13 Interface (screens, dialogs, menus, keys)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2578, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2587, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/13_interface/README.md](../pseudocode/13_interface/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -1831,6 +1831,7 @@ Blocks of other systems that name this system's rules or code:
 - [.344005] system 12, 33. How the original computer players work: - Territory counts (0x4206f5, before each computer player p's turn, p as viewer; run ... (names 0x4253ce, 0x44c27b, 0x44dd4f, toolbar)
 - [.364794] system 12, 33. How the original computer players work: - Setup (Exe; personality table 0x470b10; setups Senator Bob 0x4115ba, William the Cool 0x4117b0, ... (names F37.1)
 - [.376168] system 12, 33. How the original computer players work: - Message reactions (Exe; personality-table slot 6: Psycho Psusie 0x415138, the other four 0x4153dd). ... (names 0x437021)
+- [.90040] system 2, 34. Turn order and ties between players: - During planning, each order takes effect at once on the machine where it ... (names 0x444445)
 - [.93977] system 14, Buildings: Frame 0 of every building group is the whole building (Airport, group 22: 158 ... (names 0x436018, 0x47d9a0)
 - [.99814] system 14, World map: 012 / Road pieces / 16 / Road pieces on a settlement's squares, chosen ... (names 0x449e13, settlement view)
 - [.99897] system 14, World map: 013 / Road and Hoverway overlays (large) / 6 / World-map roads between the ... (names 0x43159b)

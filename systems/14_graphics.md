@@ -1,6 +1,6 @@
 # 14 Graphics (palette, sprites, fonts, drawing)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2578, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2587, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/14_graphics/README.md](../pseudocode/14_graphics/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 

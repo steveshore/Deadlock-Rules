@@ -41,7 +41,7 @@ if u8[building + 2] & 4 == 0 and argument 5 == 0     # switched off, and actual 
     clear: i32[argument 4 + clear_bar * 4] = 0     # outputs                    ; 0x429f3e-0x429f43
     clear_bar = clear_bar + 1                                    ; 0x429f46
     if clear_bar < 5 (signed), go to clear                       ; 0x429f47-0x429f4a
-    # then falls into the frame exit
+    return     # falls into the frame exit                       ; 0x429f4a
 end
 i32 race = sx8(i8[argument 1 + 2])     # player record + 2: race ; 0x429d9a-0x429da1
 i32 type = sx8(i8[building + 4])     # building type             ; 0x429da4-0x429da8

@@ -1,6 +1,6 @@
 # 10 Missions, spying, black market, events, diplomacy
 
-<!-- made by rewrite/tools/docs.py from spec rev 2578, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2587, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/10_missions_events/README.md](../pseudocode/10_missions_events/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 

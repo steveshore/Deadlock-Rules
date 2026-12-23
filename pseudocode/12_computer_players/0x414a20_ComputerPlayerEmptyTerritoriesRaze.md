@@ -13,7 +13,7 @@
 | Rules | F33.16 |
 | Arguments | stdcall ret 8; player:i32@[ebp+8] (player number p, 0 to 6); list:ptr@[ebp+0xc] (first entry of the colony's territory list ring; every caller passes 0x4b4d60) |
 | Returns | none (eax is left as the last call left it) |
-| Reads | 0x57e854-0x57e870:i32 finished City Center count per colony slot (7, indexed by p; read only in the dead City Center check); 0x57e870:i32 City Center victory target; 0x4ed50c:player records of 0x25e bytes (the address is used as a number: p's record passed to SendSkirineenResourceTrade 0x446234); entry + 0 (ptr territory), + 4 (ptr next entry); territory + 0x30 (u16 colonists), + 0x650 (i32 enemy strength that can reach it), + 0x60e (i32 own defense strength), + 0x154 + 32 x square (ptr building anchored on each of the 36 squares, 0 for none), + 0x3a + 4 x resource (i32 stock of resources 1 to 10), + 0x1a (i16 territory number) |
+| Reads | 0x57e854-0x57e870:i32 finished City Center count per colony slot (7, indexed by p; read only in the dead City Center check); 0x57e870:i32 City Center victory target; 0x4ed50c:player records of 0x25e bytes (the address is used as a number: p's record passed to SendSkirineenResourceTrade 0x446234); entry + 0 (ptr territory), + 4 (ptr next entry); territory + 0x30 (u16 colonists), + 0x650 (i32 enemy strength that can reach it), + 0x60e (i32 own defense and colonist strength), + 0x154 + 32 x square (ptr building anchored on each of the 36 squares, 0 for none), + 0x3a + 4 x resource (i32 stock of resources 1 to 10), + 0x1a (i16 territory number) |
 | Writes | none (SendBuildingDemolish 0x44587e and SendSkirineenResourceTrade 0x446234 write) |
 | Random | first generator xN @0x414a89 loop |
 | Calls | 0x4149dd ComputerPlayerTerritoryHasHousingOfRace; 0x428d62 BuildingOfFamilyFind; 0x440696 FirstGeneratorNext; 0x44587e SendBuildingDemolish; 0x446234 SendSkirineenResourceTrade |
@@ -23,11 +23,11 @@
 
 ## What it does
 
-Razes the colony's empty territories (F33.16 .351162): each territory of the list that has no housing building whose race byte equals p (0x4149dd) and no colonists (+0x30 = 0) is razed when the enemy strength that can reach it is above its defense strength (+0x650 > +0x60e), else when a raw draw of the first generator is even; razing sends a demolish order (command 22) for every square with a building, then sells each non-zero stock 1 to 10 to the Skirineen in full (command 41 with minus the stock). A City Center check that would keep the territory when p is one City Center short of winning asks for family 33 (0x428d62), which no building has, so it never applies.
+Razes the colony's empty territories (F33.16 .351162): each territory of the list that has no housing building whose race byte equals p (0x4149dd) and no colonists (+0x30 = 0) is razed when the enemy strength that can reach it is above its defense and colonist strength (+0x650 > +0x60e), else when a raw draw of the first generator is even; razing sends a demolish order (command 22) for every square with a building, then sells each non-zero stock 1 to 10 to the Skirineen in full (command 41 with minus the stock). A City Center check that would keep the territory when p is one City Center short of winning asks for family 33 (0x428d62), which no building has, so it never applies.
 
 ## How it is used
 
-Called each turn by the turn routines of Senator Bob 0x411652, William the Cool 0x411957 and Psycho Psusie 0x411b81, and by Techademus 0x411f14 only when the difficulty setting 0x47fb58 is 2 or more; Spyder the Spoiler 0x411d33 does not call it; every caller passes the colony's territory list 0x4b4d60. Draw order: one first-generator draw at 0x414a89 per territory, in list order, that is not passed over (housing of race p, colonists) and whose enemy strength is not above its defense strength; this covers the routine's own draws only, not any draws of its callees.
+Called each turn by the turn routines of Senator Bob 0x411652, William the Cool 0x411957 and Psycho Psusie 0x411b81, and by Techademus 0x411f14 only when the difficulty setting 0x47fb58 is 2 or more; Spyder the Spoiler 0x411d33 does not call it; every caller passes the colony's territory list 0x4b4d60. Draw order: one first-generator draw at 0x414a89 per territory, in list order, that is not passed over (housing of race p, colonists) and whose enemy strength is not above its defense and colonist strength; this covers the routine's own draws only, not any draws of its callees.
 
 ## Pseudocode
 
@@ -46,7 +46,7 @@ while entry != first_entry     # tested at the end of each pass; the first pass 
         end
     end
     if u16[territory + 0x30] != 0, go to next_territory     # colonists: only an empty territory is razed ; 0x414a74-0x414a79
-    if i32[territory + 0x650] <= i32[territory + 0x60e] (signed)     # enemy strength that can reach it not above its own defense strength ; 0x414a7b-0x414a87
+    if i32[territory + 0x650] <= i32[territory + 0x60e] (signed)     # enemy strength that can reach it not above its own defense and colonist strength ; 0x414a7b-0x414a87
         u32 draw = FirstGeneratorNext 0x440696()                 ; 0x414a89
         if (draw & 1) != 0, go to next_territory     # odd: kept this turn (a 50% roll) ; 0x414a8e-0x414a90
     end
