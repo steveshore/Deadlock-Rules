@@ -33,8 +33,8 @@ HEADER_NOTE = """\
 # units.csv - DEADLOCK.exe v1.31 (GOG, SHA-256 c60867df...), made by rewrite/tools/units.py
 # One row per record of the unit table 0x498540 (24 bytes) joined with the unit cost table 0x498798 (44 bytes); index = record number (0 = no unit).
 # Unit table bytes (spec Appendix .119788): 0-3 name_ptr (name = the string it points to); 4-5 battle_group (+ race added unless class 9 or 10);
-#   6-7 shot_group; 8-9 icon_group (world icon; + race for groups 118 and 125); 10 icon_frame; 11 class; 12-13 labor; 14 upkeep (credits);
-#   15 tech; 16 moves (move points); 17 move_type; 18 stack_limit (per territory); 19 attack; 20 defense (hit points);
+#   6-7 shot_group; 8-9 icon_group (world icon; 0x430b2b-0x430b5b adds the race for every class but 9, warheads); 10 icon_frame; 11 class; 12-13 labor; 14 upkeep (credits);
+#   15 tech; 16 moves (move points); 17 move_type; 18 stack_limit (a limit per unit type that no code reads; the limits in force are per group of units, 0x498520 and 0x498530, spec U1); 19 attack; 20 defense (hit points);
 #   21 move_delay; 22 fire_delay (battle ticks, lower is faster); 23 range_sq (range squared, in battle sub-grid steps, 3 per square).
 #   Words are signed 16-bit little-endian, bytes signed 8-bit.
 # Cost table (spec Appendix .138632, layout .138408): 11 signed 32-bit dwords at +0, +4, ... +40 = cost_credits ... cost_art.

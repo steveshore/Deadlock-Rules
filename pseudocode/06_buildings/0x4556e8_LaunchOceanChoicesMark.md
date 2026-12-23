@@ -27,7 +27,7 @@ Marks which territories the Select Ship Launch Site dialog offers (spec B15): it
 
 ## How it is used
 
-Called by the dialog set-up 0x4557b6, which then takes the first territory without flag 0x4 (0x45577f) as the choice, or closes the dialog when there is none.
+Called by the dialog set-up 0x4557b6, which then takes the first territory without flag 0x4 (0x45577f) as the choice. The set-up closes the dialog when that answer is 0; with no free ocean the answer is -1 (0x4557b2), so the dialog stays open with nothing to choose (.166551).
 
 ## Pseudocode
 

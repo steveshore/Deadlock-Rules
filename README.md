@@ -4,13 +4,13 @@ Everything gathered about Deadlock: Planetary Conquest (Accolade, 1996) for writ
 
 This folder is self-contained. It is written for an AI that has never seen the project. To start a new session, give it the text of `STARTING_PROMPT.md`.
 
-Document revisions: rules spec 2664, Original UI Spec 979, tracker 307, Remake decisions 48. Put together on 2026-12-18; corrected against the code on 2026-12-19, 2026-12-22 and 2026-12-23.
+Document revisions: rules spec 2736, Original UI Spec 984, tracker 307, Remake decisions 56. Put together on 2026-12-18; corrected against the code on 2026-12-19, 2026-12-22 and 2026-12-23.
 
 ## The goal, and three rules
 
 1. **The first version of the remake reproduces the original exactly**: rules, results, random numbers, screens, controls and timing. Improvements come in later versions.
 2. **Do not invent.** When something is not written here, say so and name what is missing. Do not fill the gap from memory of this or any other game.
-3. **The original pictures, videos and sounds are private reference.** The finished remake must not ship them (`rules/remake_decisions_rev48.md`, decided 2026-11-24). Use them to compare with and to redraw from.
+3. **The original pictures, videos and sounds are private reference.** The finished remake must not ship them (`rules/remake_decisions_rev56.md`, decided 2026-11-24). Use them to compare with and to redraw from.
 
 ## What is where
 
@@ -62,7 +62,7 @@ Files in `rules/` and `systems/` are long, with one block or table row on each l
 | `.197021` or `[.197021]` | A block of the rules spec. The number stands at the start of the block's line; for a row of a table in `systems/` it is in the comment above the table |
 | `mghqw6rscwp.1215` | A block of the Original UI Spec |
 | `0x442dd1` | An address in DEADLOCK.exe: a routine, an instruction inside one, or a piece of memory |
-| `T3-0xADDR-NN` | A test vector: vector NN of the routine at that address |
+| `T3-0xADDR-NN` | A vector file: the NN-th file of test vectors of the routine at that address (so far each has one, 01) |
 | `GAP-11`, `UI-GAP-..` | A question that was open once; the text beside it gives the answer |
 | `O057` | An item of `review/open_items.tsv` |
 | Dialog `9800` | The number of a dialog in the program; the key in `data/dialogs.json` and the start of the names in `screens/` |
@@ -70,7 +70,7 @@ Files in `rules/` and `systems/` are long, with one block or table row on each l
 
 Words such as "session 144", "Steve", `s181` and `exe_facts.md` belong to the history of the research. They are not needed and point to nothing in this folder.
 
-Some routine files say that a routine's random draws are "not traced here" or "not followed": they are in that routine's own file. `pseudocode/README.md` is also the guide for the people who wrote the pseudocode; to read it you need only "Names and wording" and "Conventions of the pseudocode". Addresses without a name in `routines.tsv` are the language's runtime library: 0x45f34c fills memory, 0x45f2dc copies it, 0x45f480 compares it.
+Some routine files say that a routine's random draws are "not traced here" or "not followed": they are in that routine's own file. `pseudocode/README.md` is also the guide for the people who wrote the pseudocode; to read it you need only "Names and wording" and "Conventions of the pseudocode". Addresses without a name in `routines.tsv` are the language's runtime library, a Windows or game library, or code the remake does not need (the Status cell says which). Of the runtime library, 0x45f34c fills memory, 0x45f2dc copies it, 0x45f480 compares it.
 
 Some texts name the folders of the project they were made in: `rewrite\docs` is `systems/` here, and `rewrite\data`, `rewrite\pseudocode`, `rewrite\tests`, `rewrite\tools` and `rewrite\review` are `data/`, `pseudocode/`, `tests/`, `tools/` and `review/`. The folders `Deadlock Media` and `Deadlock Audio` named in the Assets chapters are `media/` here.
 
@@ -86,9 +86,9 @@ Report a disagreement between 1, 2 and 3; none is known.
 
 ## Reading order for a whole rebuild
 
-1. `rules/remake_decisions_rev48.md`: what has been decided about the remake, and where it departs from the original on purpose.
+1. `rules/remake_decisions_rev56.md`: what has been decided about the remake, and where it departs from the original on purpose.
 2. `systems/index.md`, then the systems in this order: 1 setup, 2 turn flow, 3 territories, 4 economy, 5 colonists, 6 buildings, 7 research, 8 units and movement, 9 battles, 10 missions and events, 11 victory, 12 computer players, 16 files. Then 13 interface, 14 graphics, 15 sound and video, 0 program structure.
-3. `pseudocode/README.md`: how a routine file is written. For each system, `pseudocode/<system>/README.md` (its entry routines) and `BUILD_ORDER.md` (write the routines in this order, so that every routine called is already there). `pseudocode/layouts/README.md` for the records.
+3. `pseudocode/README.md`: how a routine file is written. For each system, `pseudocode/<system>/README.md` (its entry routines) and `BUILD_ORDER.md` (write the routines in this order. The numbers run through all systems together: 424 of the 1,606 routines call one of a system that comes later in the list above, so write such a routine first or put a stub in its place; routines called through a pointer or a table do not count in the number). `pseudocode/layouts/README.md` for the records.
 4. `data/README.md`, `tests/README.md`, `tests/turns/README.md`.
 
 ## Scripts
@@ -109,7 +109,7 @@ A remake does not port these scripts. It ports the pseudocode and then checks it
 
 - **Four items need the original running** (`review/PLAY_CHECKLIST.md`): three need a network game with a second computer (O023, O061, O085), and one a very long game (O057: whether an unchanged game ever reaches a known overflow; what it does is known).
 - **Eight items cannot be known** from the program (`review/open_items.tsv`, result "unknowable").
-- **Faults of the original are documented as faults.** What the remake does with them was decided on 2026-12-19 (`rules/remake_decisions_rev48.md`): faults that crash, hang or damage memory are corrected, and faults with a clear result are copied; both lists are there. All state that a saved game of the original does not hold (the list is `.958866`) is saved.
+- **Faults of the original are documented as faults.** What the remake does with them was decided on 2026-12-19, and for faults found later on 2026-12-22 and 2026-12-23 (`rules/remake_decisions_rev56.md`): faults that crash, hang or damage memory are corrected, and faults with a clear result are copied; both lists are there. All state that a saved game of the original does not hold (the list is `.958866`) is saved.
 - **Battle speed**: the code gives 132 ms for a battle step; the recordings show about 156 ms. Windows rounding the game's 66 ms timer up would explain it; this was not tested on another computer.
 - **Labels that disappear**: in the setup dialogs, an option button can lose its label after a click (see `screens/exact/9700_planet_type_custom.png`). Seen on Windows 11. The probable cause is how Windows 11 asks the program for a button's background (Original UI Spec, block mghqw6rscwp.132637), so it is not part of the design.
 - All library files of the game folder are explained (`game_files.md`); what the network and voice libraries do inside is not described.

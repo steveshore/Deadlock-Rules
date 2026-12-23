@@ -27,7 +27,7 @@ Sets the music mode 0x4a04b4 to 1 (title music, TITLE1 to TITLE4) and clears the
 
 ## How it is used
 
-Called once at start-up after the introduction videos (0x4430a3, developer label StartIntroMusic, UI mghqw6rscwp.96723).
+Called before every start menu: after the introduction videos at start-up and again each time the program returns to the start menu (0x4430a3, reached from 0x44344e; developer label StartIntroMusic, UI mghqw6rscwp.96723).
 
 ## Pseudocode
 

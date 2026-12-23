@@ -1,6 +1,6 @@
 # 3 Territories, settlement grid, squares, roads
 
-<!-- made by rewrite/tools/docs.py from spec rev 2664, UI doc rev 979, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2736, UI doc rev 984, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/03_territories/README.md](../pseudocode/03_territories/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -98,7 +98,7 @@ Read in this order: Rules (the world map and settlement grid tables), then Formu
 
 [.63299] - Water squares in a settlement: the 6×6 grid is cut from the coastline pixels of the territory's settlement block. A square is water when more than 10 of its 25 pixels are sea. Coastal territories therefore lose squares to water (0x43c5c5-0x43c5e4, 0x43c29e).
 
-[.63529] - A territory with fewer than 8 land squares has all the sea under its grid turned to land and its grid rolled again (Formulas 3), so it ends with 36 land squares and no water.
+[.63529] - A land territory with fewer than 8 land squares has all the sea under its grid turned to land and its grid rolled again (Formulas 3), so it ends with 36 land squares and no water.
 
 [.63682] - Building on water is not allowed, for any part of a building (0x428fe2-0x42904b).
 
@@ -106,7 +106,7 @@ Read in this order: Rules (the world map and settlement grid tables), then Formu
 
 [.63913] - Shipyards and Hydroports can only be built in a territory that borders an ocean territory (0x428fc8-0x428fe0, 0x428ddf).
 
-[.64005] - Placement errors the game checks, in order (0x428f5b): an ocean territory (reported as water); a second City Center in the territory; a Shipyard or Hydroport in a territory with no ocean border; then square by square over the footprint, which for a 2 × 2 building is its anchor square, the next square of that row and the two squares of the row before (rows anchor and anchor − 1, so a 2 × 2 anchored in row 0 is off the grid): off the grid; square taken (a building there, or the square's flag bits 0xf0 at +0x3); water (kind 0xFFF). The City Center test counts one still under construction (0x428d62). Building type 0 (No Building), which only the tutorial’s refused Select Building puts on the pointer (F37.12 Quirks), has size 0, so no square is checked (0x429043-0x42904d) and it goes on any land square, a taken one included.
+[.64005] - Placement errors the game checks, in order (0x428f5b): an ocean territory (reported as water); a second City Center in the territory; a Shipyard or Hydroport in a territory with no ocean border; then square by square over the footprint, which for a 2 × 2 building is its anchor square, the next square of that row and the two squares of the row before (rows anchor and anchor − 1, so a 2 × 2 anchored in row 0 is off the grid): off the grid; square taken (a building there, or the square's flag bits 0xf0 at +0x3); water (kind 0xFFF). The City Center test counts one still under construction (0x428d62). Building type 0 (No Building), which only the tutorial’s refused Select Building puts on the pointer (F37.12 Quirks), has size 0, so no square is checked (0x429043-0x42904d) and it goes on any square of a land territory, a taken one or water included.
 
 [.64178] - A 2×2 building covers its anchor square, the one to the right of it, and the two above those (0x42903c-0x42904b, 0x429069-0x4290a8). The anchor is the square under the point half a square (50 pixels) left of the click (0x435e1e-0x435e33), so a click in the left half of a square puts the anchor one square further left.
 
@@ -139,7 +139,7 @@ Blocks of other systems that name this system's rules or code:
 - [.220904] system 8, 12. Moving on the world map (answers M2): F12.1 When a move is allowed (Exe; move order 0x422886, route search 0x422f9c and ... (names 0x4350f5)
 - [.61205] system 1, 18. Building the world map: The world is a grid of blocks, at most 40×40 (0x4af45c), and each block ... (names 0x43c64d)
 - [.62495] system 1, 18. Building the world map: - Checks: every territory with blocks, oceans included, needs two blocks side by side ... (names settlement grid)
-- [.447331] system 1, 18. Building the world map: - Leftovers: if the 20th sweep still met a free block (even one it ... (names 0x43c64d, 0x448c4e)
+- [.447331] system 1, 18. Building the world map: - Leftovers: if the 20th sweep still met a free block (even one it ... (names 0x43c64d, 0x448c4e, 0x448edc)
 - [.448687] system 1, 18. Building the world map: - Records (0x43c170): every territory record from 0 to the count, both included (0x43c27d; ... (names 0x43c64d, Formulas 1)
 - [.232031] system 9, 20. How a battle runs: F20.1 Where units start (Exe; battle setup 0x42ee56, add unit 0x42bcbc, start cell 0x42b985, ... (names settlement grid)
 - [.613590] system 9, 20. How a battle runs: - Repeated hits. Nothing marks a building as destroyed (0x42d137 compares only damage with ... (names 0x428bea, 0x428c4a)
@@ -187,7 +187,8 @@ Blocks of other systems that name this system's rules or code:
 - [.545481] system 0, Data tables in the exe: 0x4a1054–0x4a1a97 / String pointer block (rewrite data strings.json, string_pointers; session 76): 657 dword slots ... (names 0x4436ef)
 - [.121761] system 0, Key code locations: 0x4360c6 / Build button handler (settlement view only); opens the Select Building dialog 0x3200 (names Select Building)
 - [.250765] system 0, Key code locations: 0x433abe / Demolish button handler; the click goes to 0x4339cd, which sends command 22 ... (names 0x4339cd)
-- [.968122] system 16, What a saved game does not hold: Settings and display state are not part of a saved game either, and a ... (names Select Building)
+- [.967007] system 16, What a saved game does not hold: Held by the file, but not what the game goes on with. Besides the ... (names 0x448c8b)
+- [.968122] system 16, What a saved game does not hold: Interface settings and display state are not part of a saved game, and a ... (names Select Building)
 - [.513146] system 16, Territories (block 11): 0x1C / 4 / Flags / 0x1 the selected territory of the world view ... (names 0x4350f5)
 - [.514363] system 16, Territories (block 11): 0x140 / 36 × 32 / Squares / The 6 × 6 settlement grid; ... (names settlement grid)
 - [.570477] system 16, Territories (block 11): 0x5CF / 1 / Usable squares / Count of usable squares, set by the ... (names Formulas 1)

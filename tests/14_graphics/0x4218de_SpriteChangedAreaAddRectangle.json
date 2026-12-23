@@ -5,7 +5,7 @@
  "name": "SpriteChangedAreaAddRectangle",
  "system": 14,
  "routine_sha256": "f9e90a881d5d1045090f4638befdc68d3aefd2c204d74b030784fe31ce637e69",
- "arguments_cell": "stdcall ret 0x10; left:i32@[ebp+8]; top:i32@[ebp+0xc]; width:i32@[ebp+0x10]; height:i32@[ebp+0x14] (callers pass a sprite's rectangle words +0xe, +0x10, +0x12, +0x14 sign-extended, or a frame's place and size)",
+ "arguments_cell": "stdcall ret 0x10; left:i32@[ebp+8]; top:i32@[ebp+0xc]; width:i32@[ebp+0x10]; height:i32@[ebp+0x14] (callers pass a sprite's rectangle values +0xe, +0x10, +0x12, +0x14 sign-extended, or a frame's place and size)",
  "returns_cell": "none",
  "formula_file": "0x4218de_SpriteChangedAreaAddRectangle.py",
  "stubbed_routines": [],

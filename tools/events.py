@@ -61,9 +61,9 @@ SITUATIONS = [
 HANDLERS = {0: "none (record 0 only)",
             0x436AA8: "empty: nothing beyond the text (Current Events OK skips it)",
             0x436AAF: "battle report: closes the video and the Events box, opens the Combat Report (UI U7.2)",
-            0x436B07: "research dialog for the technology named (advisor situation 17 when it is the current research)",
-            0x436C04: "research dialog for the artifact's technology (situation 17)",
-            0x436C85: "research dialog for the defectors' technology (situation 17)",
+            0x436B07: "research dialog, only when the player's present research (+0x3a) is still the one stored with the message (log entry +8) and 0x44ddb9 finds a next technology (0x436b19-0x436b34); advisor situation 17",
+            0x436C04: "research dialog, only when the player's present research (+0x3a) is still the one stored with the message (log entry +8) and 0x44ddb9 finds a next technology (0x436c1f-0x436c36); advisor situation 17",
+            0x436C85: "research dialog, only when the player's present research (+0x3a) equals log entry +8 and 0x44ddb9 finds a next technology (0x436ca0-0x436cb7); message 65 is posted by 0x437021, which leaves +8 at 0, so only when nothing is being researched; advisor situation 17",
             0x436D06: "game end: defeat or victory movie, still screen if it can't play; quit flag (Cancel still shows these)"}
 EVENT_TYPES = ["none (frees the record)", "plague", "earthquake", "crop plague", "ion storm",
                "faulty scan", "celebration", "new resources", "natives join"]
@@ -274,7 +274,7 @@ def build(exe, names, asm_path):
                  ["0x437049", "0x437021 post", "category w[+8]; -1 skips the switch test"],
                  ["0x437070", "0x437021", "priority w[+0] when the log is full (0x436e83 make room)"],
                  ["0x437099", "0x437021", "text pointer d[+14] as the format for 0x461e8c (arguments 3-6)"],
-                 ["0x436ea8", "0x436e83 make room", "priority of each logged message"],
+                 ["0x436ea8", "0x436e83 make room", "priority of entry 0 only, after the log is sorted highest first (0x436e95)"],
                  ["0x436f88", "0x436f73 log", "priority"],
                  ["0x436481", "0x436463 sort compare", "priority, highest first"],
                  ["0x4364e4", "0x4364c0 show one", "category w[+8], advisor situation w[+12], handler d[+2]"],
@@ -283,7 +283,7 @@ def build(exe, names, asm_path):
                  ["0x437232", "0x43722d any shown?", "category and handler of each logged message"],
                  ["0x458f20", "0x458efa Event Log", "picture w[+10] -> 32x32 frame of 0x483fcc"]],
         spec="Appendix: Event messages .118267 (tables .118380, .118890); Assets: Event messages .107777 (table .108114)",
-        note=("Record 0 (\"No event.\", picture 1) is what an unknown number finds. Messages 11, 12, 35, 36, 37, 68 and 91 have "
+        note=("Record 0 (\"No event.\", picture 1) is what an unknown number finds. Messages 4, 11, 12, 35, 36, 37, 68, 77, 78, 80 to 83, 87 to 89 and 91 have "
               "no post site. Text arguments (%s, %d) come from the post call's arguments 3-6; 0x437118 also stores two extra "
               "dwords in the log entry (+8, +0xc). Message switches: setup.json table message_switches (0x47fafc); category -1 "
               "is shown only while 0x47faf8 = 1. Computer players get the message through their handler table 0x470b24 "
@@ -327,7 +327,7 @@ def build(exe, names, asm_path):
                  ["0x44819b", "0x44813d", "names[draw], message 79"],
                  ["0x43c4c0", "0x43c4a4 add bonus", "square type (+0x142 & 0xfff) must equal square_type[kind]; bonus byte +0x144 = kind"]],
         spec="F15.7 .192842; F27.6 .435527",
-        note="0x43c515 (faulty scan) removes the first square whose bonus byte is the kind, with no square-type test.",
+        note="0x43c515 (faulty scan) starts at a random square (0x43c521) and, going on from there round the 36 squares, removes the first whose bonus byte is the kind, with no square-type test.",
         values=[dict(draw=i, kind=k, resource=res(k), message_name=bnames[i], square_type=sq[k],
                      square_type_name=SQUARE_TYPES[sq[k]]) for i, k in enumerate(kinds)],
         square_type=sq)
@@ -374,7 +374,7 @@ def build(exe, names, asm_path):
                 made_by="rewrite/tools/events.py",
                 notes=["Values as stored in the exe; addresses are virtual addresses (image base 0x400000).",
                        "readers: [address of the instruction that reads the table, routine, how it indexes].",
-                       "Random draws: every draw named here ('CreateRnd', 'Plague', ...) is a 'random below n' of the first generator (0x440678, Formulas 30).",
+                       "Random draws: every draw named here ('CreateRnd', 'Plague', ...) is a 'random below n' of the second generator, the game's own stream (0x440678, which draws from 0x4636fc; Formulas 30).",
                        "Elsewhere: message switches 0x47fafc in setup.json; advisor clip tables in audio_video.json; computer players' message reactions (0x470b24) in computer_players.json; Event Log frames 0x483fcc in sprite_groups.json; race row 45 in races.csv."],
                 tables=T)
 
@@ -492,7 +492,7 @@ def check(data, spec_path):
     cmp("tutorial flag (.190189)", C["no_events_in_tutorial"], "0x499c20" if "never in the tutorial (0x499c20" in p else None)
     cmp("handler table (.190189)", T["random_event_handlers"]["address"], re.search(r"handlers (0x[0-9a-f]+)", p).group(1))
     p = next(l for l in lines if l.startswith("[.541747]") or "Scandal effects (Exe, 0x448560" in l)
-    cmp("riot add (.541747)", C["scandal_riot_add"], num(p, r"random below colonists \+ (\d+)\)", "3"))
+    cmp("riot add (.541747)", C["scandal_riot_add"], num(p, r"random number below \(colonists \+ (\d+)\)\)", "3"))
     cmp("riot divisor (.541747)", 1 << C["scandal_riot_shift"], num(p, r"\) ÷ (\d+) colonists die", "4"))
     cmp("riot message (.541747)", 62, num(p, r"\(message (\d+) to the territory's owner[^\"]*\"The madness", "62"))
     cmp("scandal message (.541747)", 70, num(p, r"gets message (\d+)", "70"))

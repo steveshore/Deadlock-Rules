@@ -46,7 +46,7 @@ if control_id == 14, go to set_port     # control_id - 14 == 0 ; 0x45737d-0x4573
 if control_id - 53 < 5 (unsigned), go to minus_button     # ids 53 to 57: (control_id - 14 - 39) - 5 borrows ; 0x457386-0x45738c
 return     # jumps to the frame exit                         ; 0x457392
 above_62: if control_id - 63 < 5 (unsigned), go to plus_button     # ids 63 to 67 ; 0x457397-0x45739d
-if control_id - 73 < 5 (unsigned), go to lock_box     # ids 73 to 77: (control_id - 63 - 5) - 5 borrows ; 0x4573a3-0x4573a9
+if control_id - 73 < 5 (unsigned), go to lock_box     # ids 73 to 77: (control_id - 63 - 5 - 5) - 5 borrows ; 0x4573a3-0x4573a9
 if control_id == 78, go to shut_down     # control_id - 78 == 0, the same subtraction ; 0x4573af
 return     # jumps to the frame exit                         ; 0x4573b5
 

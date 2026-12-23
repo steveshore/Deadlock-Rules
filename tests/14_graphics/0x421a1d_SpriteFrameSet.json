@@ -5,7 +5,7 @@
  "name": "SpriteFrameSet",
  "system": 14,
  "routine_sha256": "c33a1da3022363f32380ef01dc81ff99a9bbf5a58dd475ee2f890b4d012158ab",
- "arguments_cell": "stdcall ret 8; sprite:ptr@[ebp+8] (moving-sprite record); frame:i32@[ebp+0xc] (frame number, the script word with bit 15 clear, or the stepped frame of opcodes 4 and 5, sign-extended)",
+ "arguments_cell": "stdcall ret 8; sprite:ptr@[ebp+8] (moving-sprite record); frame:i32@[ebp+0xc] (frame number, the script entry with bit 15 clear, or the stepped frame of opcodes 4 and 5, sign-extended)",
  "returns_cell": "none",
  "formula_file": "0x421a1d_SpriteFrameSet.py",
  "stubbed_routines": [],

@@ -1,6 +1,6 @@
 # 5 Colonists (growth, morale, riots, workers)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2664, UI doc rev 979, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2736, UI doc rev 984, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/05_colonists/README.md](../pseudocode/05_colonists/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -118,6 +118,7 @@ Blocks of other systems that name this system's rules or code:
 - [.173340] system 10, Movement, combat and missions: Patrol / Any unit except warheads / Better chance to catch spies; −1 morale ... (names Formulas 6)
 - [.173453] system 10, Movement, combat and missions: Suppress Population / Any unit except warheads that hasn't moved this turn (0x455d08, 0x455df6) ... (names P8)
 - [.39638] system 1, Races: Cyth / Morale is fixed at 80 and they never riot, so heavy taxes ... (names riot threshold)
+- [.41940] system 10, Diplomacy, black market and random events: - Each deal can cause a scandal; the chance depends only on the kind ... (names F28.4)
 - [.583686] system 4, 2. Building yield: Exe (0x429d62, the five bars of one building; potential mode when its last argument ... (names 0x43f788)
 - [.51624] system 4, 5. Food and energy: - A starvation counter goes up 1 (max 7) each turn food runs out ... (names 0x47f98c)
 - [.53032] system 4, 7. Taxes: - Rate: none 0%, minimal 40%, light 75%, moderate 100%, heavy 125%, oppressive 150%. ... (names P10)
@@ -166,7 +167,7 @@ Blocks of other systems that name this system's rules or code:
 - [.177527] system 2, All actions are commands: 34 / Set a territory's tax adjustment (−1, 0 or +1) / 0x445eba → ... (names P10)
 - [.441024] system 13, Event messages: - Never posted: messages 4, 11, 12, 35, 36, 37, 68, 77, 78, 80–83, ... (names F6.1)
 - [.531617] system 0, Data tables in the exe: 0x47f934–0x47f9ab / Five dword tables in a row: 0x47f934 morale by tax level (6, ... (names 0x47f934, 0x47f94c, 0x47f960, 0x47f98c)
-- [.513419] system 16, Territories (block 11): 0x26 / 1 / Tax adjustment / Added to the colony's tax level (P11) (names P11)
+- [.513419] system 16, Territories (block 11): 0x26 / 1 / Tax adjustment / Added to the colony's tax level (P10) (names P10)
 - [.513521] system 16, Territories (block 11): 0x29 / 1 / Starvation / Index into 0x47f98c (morale) (names 0x47f98c)
 - [.569931] system 16, Territories (block 11): 0x36 / 1 / Unhappy icons / Stored by step 7 from 0x440114 (0x442089, ... (names 0x440114)
 - [mghqw6rscwp.439834] system 13, U1 Screen flow: After the load, a load from the start menu and a Load Game during ... (names 0x43fef6)

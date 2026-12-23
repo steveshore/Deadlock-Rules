@@ -6,7 +6,7 @@
  "system": 12,
  "routine_sha256": "eaed34bb5b497dde561b412215b75dea8a250adc4ff65b20f3fbf5d0efee93c6",
  "arguments_cell": "stdcall ret 4; task_force:ptr@[ebp+8] (the Attack or Ghosts task-force record, kind 3 or 9)",
- "returns_cell": "i32@eax the number of filled slots (member word above 0), counted before empty Sea Transports leave and before the Platform takeover",
+ "returns_cell": "i32@eax the number of filled slots (member value above 0), counted before empty Sea Transports leave and before the Platform takeover",
  "formula_file": "0x450af4_ComputerTaskForceAttackMembersOrdersSetAndCount.py",
  "stubbed_routines": [
   "0x4463e1",

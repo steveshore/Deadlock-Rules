@@ -5,7 +5,7 @@
  "name": "SpriteScriptSwitchOnVariable",
  "system": 14,
  "routine_sha256": "ccc8cfc20fafe360ed80b7b25c7d4f6e01ef5073bc970a3353c261f88bc23987",
- "arguments_cell": "stdcall ret 8; script_pointer_address:ptr@[ebp+8] (address of the interpreter's script pointer, which points just past the variable word of the switch); value:i32@[ebp+0xc] (the value of the script variable, read signed from sprite word +0x2c + 2 x variable)",
+ "arguments_cell": "stdcall ret 8; script_pointer_address:ptr@[ebp+8] (address of the interpreter's script pointer, which points just past the variable 16-bit value of the switch); value:i32@[ebp+0xc] (the value of the script variable, read signed from sprite 16-bit value +0x2c + 2 x variable)",
  "returns_cell": "none",
  "formula_file": "0x4216e5_SpriteScriptSwitchOnVariable.py",
  "stubbed_routines": [],

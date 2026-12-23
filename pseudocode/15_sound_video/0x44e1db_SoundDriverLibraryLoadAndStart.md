@@ -23,7 +23,7 @@
 
 ## What it does
 
-Loads WAIL32.DLL (platform id 0 or 1; platform id 2 gets no sound), fills the 31 sound library pointers 0x4a01e0-0x4a0258 by name, calls _AIL_startup and opens the digital driver by trying 22,050 Hz 16-bit stereo, 11,025 Hz 8-bit stereo, 22,050 Hz 16-bit mono and 11,025 Hz 8-bit mono, then _AIL_set_preference(15, 1) and the same four again, stopping at the first that opens. With a driver open it allocates the sample buffers, hands the driver to Smacker (SmackSoundUseMSS) and, in MPLAYER mode, loads Mpsound.dll, gives it the driver and the last sample handle opened (MPSInitDigital_Miles) and starts its recorder, marking voice chat started when that returns 0.
+Loads WAIL32.DLL (platform id 0 or 1; platform id 2 would get no sound, but 0x4303e4 always stores 1), fills the 31 sound library pointers 0x4a01e0-0x4a0258 by name, calls _AIL_startup and opens the digital driver by trying 22,050 Hz 16-bit stereo, 11,025 Hz 8-bit stereo, 22,050 Hz 16-bit mono and 11,025 Hz 8-bit mono, then _AIL_set_preference(15, 1) and the same four again, stopping at the first that opens. With a driver open it allocates the sample buffers, hands the driver to Smacker (SmackSoundUseMSS) and, in MPLAYER mode, loads Mpsound.dll, gives it the driver and the last sample handle opened (MPSInitDigital_Miles) and starts its recorder, marking voice chat started when that returns 0.
 
 ## How it is used
 

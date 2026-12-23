@@ -55,8 +55,8 @@ if sx8(i8[unit + 0x7]) == 3     # unit class 3 aircraft         ; 0x41234d-0x412
             return 0     # 0x477928 is left set to the unit       ; 0x412391-0x412393
         end
         if sx8(i8[unit + 0x8]) == u32[0x4dd920]     # the owner is the local player ; 0x412398-0x4123a2
-            i32 answer = MessageBoxShow 0x45a5fc(u32[0x4a1550], u32[0x4a1554], 6, 0, 0x481bac)     # message box 'WARNING!  WARNING!  PLANE CRASH!', 'If you move your airplane unit to this territory, it will crash at the end of the turn.Do you still feel like moving it?', buttons 6 (Yes and No), picture frame 13 of sprite group 014 ; 0x4123a4-0x4123b9
-            if answer == 2     # No                                 ; 0x4123be-0x4123c1
+            i32 answer = MessageBoxShow 0x45a5fc(u32[0x4a1550], u32[0x4a1554], 6, 0, 0x481bac)     # message box 'WARNING!  WARNING!  PLANE CRASH!', 'If you move your airplane unit to this territory, it will crash at the end of the turn.Do you still feel like moving it?', buttons 6 (OK and Cancel), picture frame 13 of sprite group 014 ; 0x4123a4-0x4123b9
+            if answer == 2     # Cancel                             ; 0x4123be-0x4123c1
                 u32[unit + 0x44] = 0     # destination cleared       ; 0x4123c3-0x4123c5
                 return 0     # 0x477928 is left set to the unit   ; 0x4123c8-0x4123ca
             end

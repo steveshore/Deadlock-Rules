@@ -1,6 +1,6 @@
 # 6 Buildings and construction
 
-<!-- made by rewrite/tools/docs.py from spec rev 2664, UI doc rev 979, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2736, UI doc rev 984, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/06_buildings/README.md](../pseudocode/06_buildings/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -24,7 +24,7 @@ The Building Production dialog 12500, Select Building 12800 and Build Unit are i
 
 ### [.24650] Buildings
 
-[.24660] There are 33 buildable buildings, from Housing to the City Center, plus the Native Shrine found on some territories (see Formulas 10). All figures below are Exe, checked against the building table (0x4979a4) and the building cost table (0x497f1c). Size 4 = a 2×2 block. Upkeep is the energy a working building uses each turn (Formulas 5).
+[.24660] There are 33 buildable buildings, from Housing to the City Center, plus the Native Shrine found on some territories (see Formulas 10). All figures below are Exe, checked against the building table (0x4979a4) and the building cost table (0x497f1c). Size 4 = a 2×2 block. Upkeep is the energy a finished building that is switched on uses each turn, with or without workers (Formulas 5).
 
 <!-- table .24794 rows .24795 .24889 .24961 .25036 .25109 .25151 .25260 .25374 .25436 .25538 .25667 .25740 .25834 .25963 .26044 .26167 .26313 .26369 .26439 .26530 .26624 .26720 .26853 .26998 .27074 .27190 .27257 .27380 .27451 .27589 .27681 .27808 .27946 .28072 -->
 | Building | Credits | Labor | Other resources | Tech needed | Size | Max workers | Upkeep | Produces |
@@ -94,9 +94,9 @@ The Building Production dialog 12500, Select Building 12800 and Build Unit are i
 
 [.218638] F10.1 Native Shrines and ancient artifacts (Exe; placement 0x43c420, check 0x42306f, find 0x441aea). Placement runs once, at new-game setup after every colony has landed (0x441945), and only when the Random Events option is on (0x47fb50); with Random Events off a game has no artifacts and no shrines. For every territory record from 0 to the territory count (both included) a random number below 8 is drawn first (RandomBelowLimit 0x440678 at 0x43c43e, before any test, so unused, ocean and owned records use up a draw too); on 0, a territory that is in use (+0x7e), land (terrain +0x21 not ocean), not flagged 0x100 (+0x1c) and owned by no colony gets an artifact (flag +0x1c bit 0x10), and only while the color map (0x4dd87c) exists. An artifact territory also gets a Native Shrine (building 34, placed already finished in a free spot of its grid, 0x4294c2): the first artifact territory always, each later one 1 time in 10 (a second draw below 10 at 0x43c47c, made only while the shrine count 0x4dd7f0 is not 0). The count goes up after every placing call, even when 0x4294c2 placed nothing (no free spot, 0x428eba, or no free building record, 0x428ad8), so when the first placing fails that territory keeps its artifact without a shrine and no territory gets the sure shrine. So shrines exist only on artifact territories, and home territories never get either. The shrine count is reset at map generation (0x43c64d).
 
-[.219416] Check (0x42306f) runs when a colony lands on its home territory (0x441911), when a Colonizer settles a territory that has no building of the Housing family, finished or not (0x428d62 at 0x451c0a, called at 0x451c13) and when a territory changes hands after a battle (0x4233e6). If the territory holds a Native Shrine, finished or not (the search 0x428d62 for a building of family 11, which only the Native Shrine has, also counts construction sites), the owner gets message 59; this repeats on every later capture. If it holds an artifact, the find runs for the owner.
+[.219416] Check (0x42306f) runs when a colony lands on its home territory (0x441911), when a Colonizer settles a territory that has no building of the Housing family, finished or not (0x428d62 at 0x451c0a, called at 0x451c13) and when a territory changes hands in step 7 (0x4233e6), whether or not there was a battle, so also when a Scout that is on no covert mission walks into an empty unowned territory. If the territory holds a Native Shrine, finished or not (the search 0x428d62 for a building of family 11, which only the Native Shrine has, also counts construction sites), the owner gets message 59; this repeats on every later capture. If it holds an artifact, the find runs for the owner.
 
-[.219760] Find: n is random 1–6. The code walks the technology table in order (1 Nuclear Fusion … 35 Time Dilation), noting L, the level of the latest technology the owner knows (0 if none yet). At the n-th technology the owner doesn't know: if its level is at most L + 2 it is the gift; otherwise the gift is the nearest unknown technology before it in the table whose level is at most L + 2 (the search back stops before entry 0, Nothing, which is never given). The owner learns it at once (0x44de3b, the same as finished research, so its children open), gets message 60 naming it, and the artifact is removed. If the owner has fewer than n unknown technologies, or none qualifies, nothing is found and the artifact stays: the find runs again when the territory changes hands after a battle (0x4233e6), or when a Colonizer settles it while it has no Housing-family building (0x451c0a); a Colonizer settling where such a building stands runs no check. Whether the technology is open or being researched does not matter.
+[.219760] Find: n is random 1–6. The code walks the technology table in order (1 Nuclear Fusion … 35 Time Dilation), noting L, the level of the latest technology the owner knows (0 if none yet). At the n-th technology the owner doesn't know: if its level is at most L + 2 it is the gift; otherwise the gift is the nearest unknown technology before it in the table whose level is at most L + 2 (the search back stops before entry 0, Nothing, which is never given). The owner learns it at once (0x44de3b, the same as finished research, so its children open), gets message 60 naming it, and the artifact is removed. If the owner has fewer than n unknown technologies, or none qualifies, nothing is found and the artifact stays: the find runs again when the territory changes hands in step 7, with or without a battle (0x4233e6), or when a Colonizer settles it while it has no Housing-family building (0x451c0a); a Colonizer settling where such a building stands runs no check. Whether the technology is open or being researched does not matter.
 
 ### [.60497] 17. City Center cost
 
@@ -139,6 +139,7 @@ Blocks of other systems that name this system's rules or code:
 - [.49465] system 4, 2. Building yield: Other bar rates: Factory / Automated / Robotic / Replication: trade 20/40/60/80, steel 10/15/20/25, ... (names 0x4979a4, Native Shrine)
 - [.51342] system 5, 4. Population growth and housing: - New population = pop + pop × growth % / 100; +20 extra ... (names 0x4281d3, 0x42879b, B13)
 - [.541747] system 10, 14. Black-market scandals: - Scandal effects (Exe, 0x448560; table 0x4808c4, three words a row by severity): with ... (names 0x4281d3)
+- [.447331] system 1, 18. Building the world map: - Leftovers: if the 20th sweep still met a free block (even one it ... (names Native Shrine)
 - [.448687] system 1, 18. Building the world map: - Records (0x43c170): every territory record from 0 to the count, both included (0x43c27d; ... (names 0x43c420, F10.1)
 - [.64005] system 3, 19. Water: - Placement errors the game checks, in order (0x428f5b): an ocean territory (reported as ... (names 0x428d62)
 - [.470621] system 3, 19. Water: - Choosing a building (Start Construction, Select Building dialog 12800, 0x45c074, list 0x45bfc7): the ... (names 0x4295cd)
@@ -152,7 +153,7 @@ Blocks of other systems that name this system's rules or code:
 - [.435527] system 10, 27. Mission effects: F27.6 Second-pass missions in the code (Exe, 0x451365; caught check 0x4511dc with the risk ... (names F10.1)
 - [.189130] system 5, 28. Riots and defections: F28.4 Building damage (Exe, 0x440045, 0x451757, 0x448308, 0x43ff3c, 0x429ad6, 0x4280c8, 0x43f788; answers GAP-08). Damage ... (names 0x4280c8, 0x428559, 0x4285cf, 0x4295cd)
 - [.85250] system 8, 31. Construction, upgrades, research and unit building: - Units: each unit-building building has a queue. Unit output pays off the labor ... (names 0x4298d5, B8)
-- [.86519] system 9, 32. Upkeep and capturing territories: - If the territory holds a Native Shrine, the new owner is told it ... (names 0x42306f, Native Shrine)
+- [.86519] system 9, 32. Upkeep and capturing territories: - If the territory holds a Native Shrine, the new owner is told it ... (names 0x42306f, F10.1, Native Shrine)
 - [.295569] system 12, 33. How the original computer players work: F33.3 Which minister owns a building (Exe, 0x413b08, 0x4138ba). A building a minister orders ... (names Native Shrine)
 - [.301634] system 12, 33. How the original computer players work: - Expand task forces (0x41bc04, 0x41df7a): at most one per purpose: 0x41bc04 forms none ... (names Native Shrine)
 - [.312915] system 12, 33. How the original computer players work: - Square score (0x412f75): every free square, in a fixed order (0x478418), gets the ... (names Native Shrine)
@@ -247,7 +248,7 @@ Blocks of other systems that name this system's rules or code:
 | buildings.csv | (whole file) | 0x4979a4 0x497f1c 0x42c277 | Appendix .119505 |
 | races.csv | (whole file), also read here by 0x4280c8 (listed under system 1) | 0x499184 0x41f02c 0x4b8600 | Formulas 29 |
 | technologies.csv | (whole file), also read here by 0x4285cf, 0x441aea (listed under system 7) | 0x498be4 0x45ade8 0x4977a4 | Formulas 24, Appendix .526746 |
-| units.csv | (whole file), also read here by 0x429696, 0x4298d5 (listed under system 8) | 0x498540 0x498798 | Appendix .119788 |
+| units.csv | (whole file), also read here by 0x429696, 0x4298d5 (listed under system 8) | 0x498540 0x498798 0x430b2b | Appendix .119788 |
 
 ## Code map
 

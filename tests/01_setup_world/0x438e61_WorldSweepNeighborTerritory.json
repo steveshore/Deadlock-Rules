@@ -6,7 +6,7 @@
  "system": 1,
  "routine_sha256": "6668087cf100175982a5d47ba1be50fac57f7d1f22b3ec75feb9935ec35f1b9b",
  "arguments_cell": "stdcall ret 0xc; x:i32@[ebp+8] (block column); y:i32@[ebp+0xc] (block row); direction:i32@[ebp+0x10] (0 up, 1 down, 2 right, 3 left)",
- "returns_cell": "i16@ax territory number of the neighbour block in that direction, or -1 (0xffff) when the neighbour is off the map, free, or its territory has 48 blocks; eax is 0xffffffff for off the map or full, the zero-extended number otherwise (0x0000ffff when free); the caller tests only the lower 16 bits",
+ "returns_cell": "i16@ax territory number of the neighbor block in that direction, or -1 (0xffff) when the neighbor is off the map, free, or its territory has 48 blocks; eax is 0xffffffff for off the map or full, the zero-extended number otherwise (0x0000ffff when free); the caller tests only the lower 16 bits",
  "formula_file": "0x438e61_WorldSweepNeighborTerritory.py",
  "stubbed_routines": [],
  "runs_compared": 447,

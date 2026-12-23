@@ -19,7 +19,7 @@
 | Calls | none |
 | Called by | 0x442dd1 MainRoutineAndTurnLoop |
 | Data | none |
-| Tests |  |
+| Tests | T3-0x4428d6-01 |
 
 ## What it does
 

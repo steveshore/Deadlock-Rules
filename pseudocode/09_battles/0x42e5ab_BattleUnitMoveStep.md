@@ -23,7 +23,7 @@
 
 ## What it does
 
-One battle move of a unit (spec F20.2 .238443 to .238982, F20.4 .258307): a unit whose damage has reached its retreat damage, with a retreat territory and still on its first side, heads for column 0 (defender) or the easternmost existing cell of its row (attacker) and leaves the field (0x42e3da) once dx x dx + dy x dy is at most 2; any other unit first chooses its target (0x42da92 with in_range_only 0) and its destination cell (0x42e4ba), and a ground unit that is adjacent or in range stops (a Juggernaut does not); a defense unit, or an order-19 unit whose unit target's range does not reach it, only faces the cell. Otherwise a warhead flies (0x42e1b5), another air unit flies (0x42e049), and a ground unit or ship floods the path costs (0x42ded8) and steps (0x42e239); a unit that moved gets its move delay (a ground unit -1 when the cell left is road, else plus table 0x478f28 by that cell's type) and its failed-move count cleared, one that did not gets countdown 0 and one more failed move, leaving the field after 101.
+One battle move of a unit (spec F20.2 .238443 to .238982, F20.4 .258307): a unit whose damage has reached its retreat damage, with a retreat territory and still on its first side, heads for column 0 (defender) or the easternmost existing cell of its row (attacker) and leaves the field (0x42e3da) once dx x dx + dy x dy is at most 2; any other unit first chooses its target (0x42da92 with in_range_only 0) and its destination cell (0x42e4ba), and a ground unit stops when dx x dx + dy x dy is at most 2 or below its squared range (equal does not stop it; a Juggernaut never stops here); a defense unit, or an order-19 unit whose unit target's range does not reach it, only faces the cell. Otherwise a warhead flies (0x42e1b5), another air unit flies (0x42e049), and a ground unit or ship floods the path costs (0x42ded8) and steps (0x42e239); a unit that moved gets its move delay (a ground unit -1 when the cell left is road, else plus table 0x478f28 by that cell's type) and its failed-move count cleared, one that did not gets countdown 0 and one more failed move, leaving the field after 101.
 
 ## How it is used
 
@@ -71,7 +71,7 @@ if BattleUnitDestinationCell 0x42e4ba(unit, address of target_column, address of
     go to done                                               ; 0x42e70b
 end
 if u32[0x4d186c] != 3 and u32[0x4d186c] != 2     # ground units only; ships and aircraft keep moving ; 0x42e710-0x42e720
-    if u32[0x4d1868] <= 2 (unsigned) or RangeSquaredOfBattleUnit 0x423f6e(unit) > u32[0x4d1868] (unsigned)     # adjacent, or the target in range ; 0x42e722-0x42e737
+    if u32[0x4d1868] <= 2 (unsigned) or RangeSquaredOfBattleUnit 0x423f6e(unit) > u32[0x4d1868] (unsigned)     # adjacent, or the target nearer than the range (at exactly the range it goes on) ; 0x42e722-0x42e737
         if JuggernautRaceValueOfBattleUnit 0x424132(unit) == 0     # a Juggernaut keeps closing in ; 0x42e739-0x42e741
             # stop: no move, the move countdown stays 0, the failed-move count is not changed
             if u32[0x478f44] == 0, go to done     # the facing happens only on a watched replay ; 0x42e743-0x42e74a

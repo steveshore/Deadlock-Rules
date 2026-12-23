@@ -48,5 +48,5 @@ if stack_base - 8 < esp (unsigned)                           ; 0x410045-0x41004a
 end
 call 0x460feb(0)     # C runtime: exception-handling start-up; cdecl, pop ecx removes the argument ; 0x41004e-0x410055
 u32[0x47006a] module_handle = GetModuleHandleA 0x4658bd(0)     # the program's own module ; 0x41005b-0x410062
-return call 0x465198(0x47002c)     # tail jump into the C runtime's program start; the pushed 0 stands in the place of a return address, so argument 1 is the module table 0x47002c (its + 0x1c holds the main routine 0x442dd1); it never returns ; 0x410056, 0x410067-0x410069
+return call 0x465198(0x47002c)     # tail jump into the C runtime's program start; the pushed 0 stands in the place of a return address, so argument 1 is the module table 0x47002c (its + 0x18 holds the main routine 0x442dd1); it never returns ; 0x410056, 0x410067-0x410069
 ```

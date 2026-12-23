@@ -6,7 +6,7 @@
  "system": 12,
  "routine_sha256": "b59ec0d186a1b3454db5b055dfd4596732bc1e1fc9c5a2552905c01cb6cd84c4",
  "arguments_cell": "stdcall ret 8; player:i32@[ebp+8] (player number, 0 to 6); list:ptr@[ebp+0xc] (first entry of the colony's territory list ring, 0x4b4d60 at both call sites)",
- "returns_cell": "i32@eax the player number (0 to 6) of the neighbouring owner with the lowest diplomacy odds; 0 when no neighbour qualifies",
+ "returns_cell": "i32@eax the player number (0 to 6) of the neighboring owner with the lowest diplomacy odds; 0 when no neighbor qualifies",
  "formula_file": "0x411459_ComputerPlayerWarTargetChoose.py",
  "stubbed_routines": [],
  "runs_compared": 260,

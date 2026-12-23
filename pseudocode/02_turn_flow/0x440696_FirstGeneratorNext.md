@@ -27,7 +27,7 @@ Draws the next number from the first random-number generator and returns it, fro
 
 ## How it is used
 
-102 call sites draw from it: mainly the computer players, the Skirineen and mercenary dialogs, advisor clips, sounds and music, and battle playback. FirstGeneratorSetSeed (0x4406b8) sets its seed at startup from the Windows clock. The Juggernaut engine sound (0x45287b) also sets the seed for a moment and then puts a drawn number back, which changes the rest of the stream (see FirstGeneratorSetSeed). From turn 20 the copy check 0x42fe65 also draws from it each time it runs: on every 66-millisecond tick of the main window's timer (0x444445, call at 0x444496), during play on every tick of the map-area window's timer too (0x4257c9 calls 0x444445), and once in the orders step (0x4362da) (spec Formulas 30 .496108).
+102 call sites, two of them in code that never runs (0x42fc8f, and 0x436b7f, which is for the limited version only), draw from it: mainly the computer players, the Skirineen and mercenary dialogs, advisor clips, sounds and music, and battle playback. FirstGeneratorSetSeed (0x4406b8) sets its seed at startup from the Windows clock. The Juggernaut engine sound (0x45287b) also sets the seed for a moment and then puts a drawn number back, which changes the rest of the stream (see FirstGeneratorSetSeed). From turn 20 the copy check 0x42fe65 also draws from it each time it runs: on every 66-millisecond tick of the main window's timer (0x444445, call at 0x444496), during play on every tick of the map-area window's timer too (0x4257c9 calls 0x444445), and once in the orders step (0x4362da) (spec Formulas 30 .496108).
 
 ## Pseudocode
 

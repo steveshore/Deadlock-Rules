@@ -6,7 +6,7 @@
  "system": 10,
  "routine_sha256": "4d4be9d0745c9e6a68f0521f0a201e20155f6254fe200de996b8eba0208a7403",
  "arguments_cell": "stdcall ret 4; territory:ptr@[ebp+8] (territory record of the target)",
- "returns_cell": "ptr@eax the finished building of the mine, power plant, factory or missile family with the lowest building number, or 0 when there is none",
+ "returns_cell": "ptr@eax the finished building of family 2, 3, 4 or 10 (mines, power plants and Art Complex, factories, Missile Base and Anti-Colony Assault Silo) with the lowest building number, or 0 when there is none",
  "formula_file": "0x45130a_SabotageTargetBuildingOldest.py",
  "stubbed_routines": [],
  "runs_compared": 412,

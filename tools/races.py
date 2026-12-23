@@ -92,7 +92,8 @@ HEADER_NOTE = """\
 # all_best: best_pick "lowest" = the lowest of the 7 races but at most 100 (rows 21, 22, 40, 42, 45, 47), "highest" = the highest but at least 0.
 # field, reader and spec_ref are this script's labels: reader = code that reads the row in the working table (0x4b8600 + 14 x row);
 #   rows 0-17 are read by bar code (0x429ea5, 0x429ff7), bar names as in rewrite/data/names.tsv bar. A computer-player handicap or advantage
-#   (+-20) is added later to rows 0-17 and 20 (0x441497), not in this table.
+#   (+-20) is added to rows 0-17 and 20 of the working table at a new game (0x441497), but the table is built again before the first
+#   turn (0x44310d calls 0x41f02c), so it never acts in play (spec .77881, P4).
 """
 
 

@@ -5,7 +5,7 @@
  "name": "BestSquareForUpgradedBuilding",
  "system": 6,
  "routine_sha256": "5f7dbe2eeed86caf39d8e30a253dafb7d796a36b6595a632b358f46ad6dafda6",
- "arguments_cell": "stdcall ret 8; territory:ptr@[ebp+8] (territory record); building:ptr@[ebp+0xc] (building record of the 2x2 building being upgraded)",
+ "arguments_cell": "stdcall ret 8; territory:ptr@[ebp+8] (territory record); building:ptr@[ebp+0xc] (building record of the 2 x 2 building being upgraded)",
  "returns_cell": "i32@eax the square 0 to 35 the upgraded one-square building goes on: of the anchor, right, above and above-right squares, the first with the highest yield above 0, else the anchor square",
  "formula_file": "0x42a21d_BestSquareForUpgradedBuilding.py",
  "stubbed_routines": [],
