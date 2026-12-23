@@ -27,7 +27,7 @@ Paints the ground patches on the world picture's color map: five passes (colors 
 
 ## How it is used
 
-The fourth step of the world picture 0x43f115 (UI U4.6 .146559), after the land and sea colors 0x43e9e9 and before the shading step 0x43ea14. Draw order: per pass, row and cell (in that nesting), the halving draws (0x43e187: one, or two when the first is even; no third draw after two halvings), then per patch in turn x (0x43e1aa), y (0x43e1c9), size (0x43e1f5, only when size / 2 is not 0), percent (0x43e21d, only when percent / 2 is not 0), then the patch's own draws in 0x43dfe8, one per pixel of its square that lies inside the picture, row by row from the top, each row from the left; 0x438944, 0x454266 and SetDlgItemInt draw nothing.
+The fourth step of the world picture 0x43f115 (UI U4.6 .146559), after the land and sea colors 0x43e9e9 and before the shading step 0x43ea14. Draw order: per pass, row and cell (in that nesting), the halving draws (0x43e187: one, or two when the first is even; no third draw after two halvings), then per patch in turn x (0x43e1aa), y (0x43e1c9), size (0x43e1f5, only when size / 2 is not 0), percent (0x43e21d, only when percent / 2 is not 0), then the patch's own draws in 0x43dfe8, one per pixel of its square that lies inside the picture, row by row from the top, each row from the left; 0x438944, 0x454266 and SetDlgItemInt draw nothing from this generator (0x454266 can start an idle clip of the advisor, which draws from the first generator, 0x42aafe, 0x42ab43).
 
 ## Pseudocode
 

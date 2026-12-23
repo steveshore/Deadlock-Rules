@@ -7044,8 +7044,8 @@
   },
   {
    "memory": "0x4b6820",
-   "size": "0x60",
-   "name": "route list, 24 territory pointers, one for all colonies; the warhead launch site can read old entries past a route of one entry (.341202)",
+   "size": "0xC8",
+   "name": "route list, room for 50 territory pointers, one for all colonies (0x422c72 tests no limit, .323376); the warhead launch site can read old entries past a route of one entry (.341202)",
    "load_during_play": "kept",
    "load_from_start_menu": "kept",
    "new_game": "kept",

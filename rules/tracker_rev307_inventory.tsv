@@ -59,9 +59,9 @@ row	id	layer	item	status	class	address	specref	notes	system
 59	X0058	1 Data tables	Side-neighbor offsets (unused routine)	Not a rule	Unclassified	0x47f318		side-neighbor offsets dx 0, -1, 1, 0, dy -1, 0, 0, 1 for 0x43bf7e, which has no call or pointer (session 58)	0
 60	X0059	1 Data tables	Planet Type presets (size, terrain words)	Documented	Unclassified	0x47f3da	F18.1	Planet Type presets: words 20, 25, 35, 40 (width = height), then 0x47f3e2 5 terrain words per preset (0x43d7fc; .229681) (session 58)	1
 61	X0060	1 Data tables	Mountain roll table (3 x 3)	Documented	Unclassified	0x47f4cc	W4	center of the 3 x 3 mountain roll table 0x47f4bc (d[0x47f4cc + 4(3dx + dy)]: 10 30 20 / 30 100 100 / 20 100 100) (0x43eba3; .153048) (session 58)	1
-62	X0061	1 Data tables	World picture patch colors by pass	Not a rule	Unclassified	0x47f7a0	UI U4.6	World picture patch colors by pass (0x43e0b1) (session 50)	14
-63	X0062	1 Data tables	World picture patch sizes by kind and pass	Not a rule	Unclassified	0x47f82c	UI U4.6	World picture patch sizes by kind and pass (0x43e0b1) (session 50)	14
-64	X0063	1 Data tables	World picture patch percents by kind and pass	Not a rule	Unclassified	0x47f8a4	UI U4.6	World picture patch percents by kind and pass (0x43e0b1) (session 50)	14
+62	X0061	1 Data tables	World picture patch colors by pass	Documented	Unclassified	0x47f7a0	UI U4.6	World picture patch colors by pass (0x43e0b1) (session 50)	14
+63	X0062	1 Data tables	World picture patch sizes by kind and pass	Documented	Unclassified	0x47f82c	UI U4.6	World picture patch sizes by kind and pass (0x43e0b1) (session 50)	14
+64	X0063	1 Data tables	World picture patch percents by kind and pass	Documented	Unclassified	0x47f8a4	UI U4.6	World picture patch percents by kind and pass (0x43e0b1) (session 50)	14
 65	X0064	1 Data tables	Message Viewing Options switches (16 categories, 0 off / 1 show / 2 log only)	Documented	Rule	0x47fafc	Appendix: Event messages	defaults all 1 except categories 5 and 6 = 2; saved in DEADLOCK.PRF	13
 66	X0065	1 Data tables	Sprite-group lists emptied by Force Small Sprites	Documented	Unclassified	0x47fb8c	Assets, UI U10.1	52 list pointers (to 0x47fc5c) whose frames Force Small Sprites (0x47fac8) empties at start-up (0x442d5c; .270416): 519 frames; 47 groups, technology paintings 0x48496c, four planet lists (not Tropical 0x484b4c); sprite_groups.json record_tables (sessions 58, 96)	14
 67	X0066	1 Data tables	Metal spending order and values	Documented	Unclassified	0x47ff78	R1	metal spending order: resources 7, 6, 5, 4 (triidium, endurium, steel, iron), then their values 10, 5, 5, 1 (0x47ff88); read by 0x4438bd, 0x443935 (.156939) (session 58); formula_tables.json metal_order, metal_value (session 71)	4
@@ -1327,16 +1327,16 @@ row	id	layer	item	status	class	address	specref	notes	system
 1327	X1324	7 Functions	Function	Not a rule	Interface	0x43de10	F29.3	6 bytes; setup state 16 -> 17	1
 1328	X1325	7 Functions	Function	Not a rule	Interface	0x43de16	F29.3	6 bytes; setup state 17 -> 18 (start)	1
 1329	X1326	7 Functions	Function	Not a rule	Interface	0x43de1c	F29.3	460 bytes; setup screen state machine: entry by command line (MPLAYER 0x4b4cac -> 19, TEN 0x47fabc -> 8 or 13, else 1); states 1-19 -> routines; 0 quit, 18 start	1
-1330	X1327	7 Functions	Function	Not a rule	Unclassified	0x43dfe8	UI U4.6	201 bytes; world picture round patch of a color on non-sea pixels (session 50)	14
-1331	X1328	7 Functions	Function	Not a rule	Rule	0x43e0b1	UI U4.6	485 bytes; traced; world picture drawing step (color map; runtime draws on world seed 2, F18.2) (session 30)	14
-1332	X1329	7 Functions	Function	Not a rule	Rule	0x43e296	UI U4.6	795 bytes; traced; world picture drawing step (height map; runtime draws on world seed 2, F18.2); table 0x47f6e0 dwords +8, +0xC never read (sessions 30, 66)	14
-1333	X1330	7 Functions	Function	Not a rule	Interface	0x43e5b1	UI U4.6	682 bytes; world picture rivers (session 50)	14
-1334	X1331	7 Functions	Function	Not a rule	Unclassified	0x43e85b	UI U4.6	49 bytes; world picture color band by height and slope (session 50)	14
-1335	X1332	7 Functions	Function	Not a rule	Unclassified	0x43e88c	UI U4.6	349 bytes; world picture pixel shade and shadow (session 50)	14
-1336	X1333	7 Functions	Function	Not a rule	Unclassified	0x43e9e9	UI U4.6	43 bytes; world picture land/sea colors (session 50)	14
-1337	X1334	7 Functions	Function	Not a rule	Interface	0x43ea14	UI U4.6	399 bytes; world picture shading pass (session 50)	14
+1330	X1327	7 Functions	Function	Documented	Unclassified	0x43dfe8	UI U4.6	201 bytes; world picture round patch of a color on non-sea pixels (session 50)	14
+1331	X1328	7 Functions	Function	Documented	Rule	0x43e0b1	UI U4.6	485 bytes; traced; world picture drawing step (color map; runtime draws on world seed 2, F18.2) (session 30)	14
+1332	X1329	7 Functions	Function	Documented	Rule	0x43e296	UI U4.6	795 bytes; traced; world picture drawing step (height map; runtime draws on world seed 2, F18.2); table 0x47f6e0 dwords +8, +0xC never read (sessions 30, 66)	14
+1333	X1330	7 Functions	Function	Documented	Interface	0x43e5b1	UI U4.6	682 bytes; world picture rivers (session 50)	14
+1334	X1331	7 Functions	Function	Documented	Unclassified	0x43e85b	UI U4.6	49 bytes; world picture color band by height and slope (session 50)	14
+1335	X1332	7 Functions	Function	Documented	Unclassified	0x43e88c	UI U4.6	349 bytes; world picture pixel shade and shadow (session 50)	14
+1336	X1333	7 Functions	Function	Documented	Unclassified	0x43e9e9	UI U4.6	43 bytes; world picture land/sea colors (session 50)	14
+1337	X1334	7 Functions	Function	Documented	Interface	0x43ea14	UI U4.6	399 bytes; world picture shading pass (session 50)	14
 1338	X1335	7 Functions	Function	Documented	Rule	0x43eba3	W4	490 bytes; traced; world cell byte +5 by terrain (rolls on world seed 2), center cell 3, mountain cells near it 4 by table 0x47f4bc (session 30)	1
-1339	X1336	7 Functions	Function	Not a rule	Rule	0x43ed8d	UI U4.6	476 bytes; traced; world picture drawing step (F18.2) (session 30)	14
+1339	X1336	7 Functions	Function	Documented	Rule	0x43ed8d	UI U4.6	476 bytes; traced; world picture drawing step (F18.2) (session 30)	14
 1340	X1337	7 Functions	Function	Not a rule	Unclassified	0x43ef69	UI U4.5	208 bytes; overview backdrop from the world picture (session 50)	13
 1341	X1338	7 Functions	Function	Not a rule	Unclassified	0x43f039	UI U4.6	220 bytes; world picture heights to bytes, buffers packed (session 50)	14
 1342	X1339	7 Functions	Function	Documented	Rule	0x43f115	UI U4.6, F18.2	423 bytes; traced; world picture driver (from 0x4398bb and load 0x43875f); runtime draws per step tallied in F18.2 (square rolls 0x43c64d continue the stream) (session 63)	14

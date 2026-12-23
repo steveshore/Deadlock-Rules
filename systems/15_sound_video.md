@@ -1,6 +1,6 @@
 # 15 Sound and video
 
-<!-- made by rewrite/tools/docs.py from spec rev 2587, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2605, UI doc rev 976, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/15_sound_video/README.md](../pseudocode/15_sound_video/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -448,7 +448,7 @@ Blocks of other systems that name this system's rules or code:
 - [mghqw6rscwp.152552] system 13, U3 Menus, keys and mouse: Message pump (0x4411b8; not a rule; session 50). Waiting loops (still screens, the network ... (names 0x45417a)
 - [mghqw6rscwp.134768] system 13, U3 Menus, keys and mouse: A pick-up on the map (F37.13: colonists, a resource, a unit, Demolish, and the ... (names 0x45417a, advisor video)
 - [mghqw6rscwp.204546] system 13, U4 World map view: - Pass order (0x432dfc; session 64). On surface 1 the view rectangle (stats-bar record ... (names 0x44e7fa)
-- [mghqw6rscwp.144036] system 14, U4.6 World picture: World picture (0x43f115; not a rule; session 50). Made once by the world build ... (names 0x454266)
+- [mghqw6rscwp.144036] system 14, U4.6 World picture: World picture (0x43f115; session 50). It is more than a picture: its sea and ... (names 0x454266)
 - [mghqw6rscwp.199579] system 13, U5 Settlement view: Opening and size (0x44b0d5(stats bar flag 0x47faf0, cell x, y); session 64). It runs ... (names 0x44f431)
 - [mghqw6rscwp.234210] system 13, U6 Dialogs: Dialogs that Windows draws (session 87; dialogs.json opening.system_dialogs; rules spec F37.4). Two kinds of ... (names 0x41122c, 0x41138a, 0x44e1db, 0x44eb29)
 - [mghqw6rscwp.11275] system 13, U6.1 Setup dialogs: 9800 Select Your Race (0x45bcef, proc 0x45bbe9; T4) — 241 × 250, MS Sans ... (names 0x453b1b, 0x453d2e, 0x4540fe, 0x45417a)

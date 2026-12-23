@@ -61,7 +61,8 @@ while row < 32 (signed)     # tested at the end of each pass; the first pass alw
         if shade >= 7 (signed), shade = 7     # picked through the address of the smaller local ; 0x432841-0x43284e
         pixel = ramp | shade ; 0x432851-0x432853
         road = road + 1; color = color + 1 ; 0x432855-0x432856
-        ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), pixel)     # height, column_y and column_x each go up by 1 ; 0x432857-0x43286d
+        ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), pixel)     # the three steps on the next line are made while the arguments are pushed ; 0x432857-0x43286d
+        height = height + 1; column_y = column_y + 1; column_x = column_x + 1 ; 0x432857-0x43286d
         i32 pair_count = 0x1e ; 0x432872-0x432879
     else
         pair_count = 0x20 ; 0x43287b
@@ -79,7 +80,8 @@ while row < 32 (signed)     # tested at the end of each pass; the first pass alw
             pixel = pixel | shade     # picture pixel lightened, at most shade 7 ; 0x4328c9
         end
         road = road + 1; color = color + 1 ; 0x4328cb-0x4328cc
-        ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), pixel)     # height and column_x go up by 1 ; 0x4328cd-0x4328df
+        ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), pixel)     # the two steps on the next line are made while the arguments are pushed ; 0x4328cd-0x4328df
+        height = height + 1; column_x = column_x + 1     # column_y stays ; 0x4328cd-0x4328df
         # second pixel of the pair: then one screen row down
         if u8[road] != 0 ; 0x4328e4-0x4328e7
             pixel = sx8(i8[road])     # road pixel, drawn as it is ; 0x4328e9-0x4328ec
@@ -90,7 +92,8 @@ while row < 32 (signed)     # tested at the end of each pass; the first pass alw
             pixel = pixel | shade ; 0x432917
         end
         road = road + 1; color = color + 1 ; 0x432919-0x43291a
-        ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), pixel)     # height, column_y and column_x each go up by 1 ; 0x43291b-0x432931
+        ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), pixel)     # the three steps on the next line are made while the arguments are pushed ; 0x43291b-0x432931
+        height = height + 1; column_y = column_y + 1; column_x = column_x + 1 ; 0x43291b-0x432931
         pair = pair + 1     # tested again at the top ; 0x432936-0x43293f
     end
     if (u8 row & 1) == 0     # even row: one single pixel last ; 0x432945-0x432949

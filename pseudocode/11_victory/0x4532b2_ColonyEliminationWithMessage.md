@@ -27,7 +27,7 @@ Eliminates one colony (spec F25.3 .438872): with the debug see-all switch 0x4d1d
 
 ## How it is used
 
-The victory check 0x453338 calls it for each colony slot with no counted territory (empty slots included, which it skips) and for the local colony ended by the limited version at turn 40 after message 96. Draws no random number.
+The victory check 0x453338 calls it for each colony slot with no counted territory (empty slots included, which it skips) and for the local colony ended by the limited version at turn 40 after message 96. Draws no random number itself; the relayout 0x4253ce in 0x45318c draws from the first generator when the settlement view is open.
 
 ## Pseudocode
 

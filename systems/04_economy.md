@@ -1,6 +1,6 @@
 # 4 Economy (output, shipping, taxes, trade, upkeep)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2587, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2605, UI doc rev 976, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/04_economy/README.md](../pseudocode/04_economy/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -160,7 +160,7 @@ The order of these economy steps in the turn (L-3 to L-14) is F23 in system 2; t
 
 ### [.84036] 31. Construction, upgrades, research and unit building
 
-[.84091] Every building's workers produce outputs through its production bars (Formulas 2). What each output does at the end of the economy step:
+[.84091] Every building's workers produce outputs through its production bars (Formulas 2). What each output does when it is applied, in production pass 1 of the economy step (L-4; steel and triidium in pass 2, L-9; .207058):
 
 [.85592] - Trade adds its whole output to the treasury (0x42a830). Steel and triidium are made in the second production pass (0x42a7a1-0x42a7ba): each unit uses up one iron or one endurium of the territory (0x42a8d7-0x42a8fc). If the territory has too little, the shortage is first shipped in from the colony’s other territories, for the normal shipping fee and only as far as their stock and the treasury allow (0x42a85f-0x42a89c, 0x4440a0). The output is then limited to the iron or endurium in stock (0x42a8a1-0x42a8d4); nothing is bought from outside the colony.
 

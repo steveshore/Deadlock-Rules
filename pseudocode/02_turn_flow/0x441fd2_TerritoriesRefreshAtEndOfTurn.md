@@ -34,7 +34,7 @@ Step 7 of the end of turn, the territory refresh (spec F23.4 .199220). The argum
    - With argument 0: TerritoryCleanUpAfterBattle 0x4232da, TerritoryUnitPlacementCheck 0x42351d, then a territory with population 0 and an empty defenders list (+ 0x76) becomes unowned (TerritoryOwnerChange 0x441f8e with -1).
 3. Visibility levels (0x441d36, F23.6), the world map's roads between the local player's settled territories (0x448c8b, W4) and the bar refresh (AllTerritoriesBarsRefresh 0x440456, F23.1).
 4. With argument 0 and the turn (0x4ed500) above 1: Time Dilation (0x44dc78, Formulas 16).
-5. When the settlement view is open (view 0x47fa9c equal to 1) on a territory (0x577f7c not 0) whose seen level for the local player (signed byte territory + 0x66 + local player 0x4dd920) is below 3, the view switches back to the world view (0x435b18). Then, if the settlement view is still open on a territory, its ambience sounds are started again (0x44f431, UI U11.3).
+5. When the settlement view is open (view 0x47fa9c equal to 1) on a territory (0x577f7c not 0) whose seen level for the local player (signed byte territory + 0x66 + local player 0x4dd920) is below 3, the view switches back to the world view (0x435b18). Then, if the settlement view is still open on a territory, its ambience sounds are started again (0x44f431, UI U11.3), which draws from the first generator.
 
 ## How it is used
 

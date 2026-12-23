@@ -51,9 +51,11 @@ while row < 32 (signed)     # tested at the end of each pass; the first pass alw
     i32 column_y = argument 2 ; 0x43249e-0x4324a1
     if (u8 row & 1) == 0     # even row: one single pixel first ; 0x4324a4-0x4324a8
         if u8[road] != 0 ; 0x4324aa-0x4324ad
-            ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), sx8(i8[road]))     # road pixel; height, column_y and column_x each go up by 1 ; 0x4324af-0x4324cd
+            ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), sx8(i8[road]))     # road pixel; the three steps on the next line are made while the arguments are pushed ; 0x4324af-0x4324cd
+            height = height + 1; column_y = column_y + 1; column_x = column_x + 1 ; 0x4324af-0x4324cd
         else
-            ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), sx8(i8[color]))     # picture pixel; height, column_y and column_x each go up by 1 ; 0x4324cf-0x4324e8
+            ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), sx8(i8[color]))     # picture pixel; the three steps on the next line are made while the arguments are pushed ; 0x4324cf-0x4324e8
+            height = height + 1; column_y = column_y + 1; column_x = column_x + 1 ; 0x4324cf-0x4324e8
         end
         road = road + 1; color = color + 1 ; 0x4324ed-0x4324ee
         i32 pair_count = 0x1e ; 0x4324ef-0x4324f6
@@ -65,16 +67,20 @@ while row < 32 (signed)     # tested at the end of each pass; the first pass alw
     while pair < pair_count (signed) ; 0x432507-0x43250d
         # first pixel of the pair: same screen row as the one before
         if u8[road] != 0 ; 0x432513-0x432516
-            ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), sx8(i8[road]))     # height and column_x go up by 1 ; 0x432518-0x432532
+            ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), sx8(i8[road]))     # the two steps on the next line are made while the arguments are pushed ; 0x432518-0x432532
+            height = height + 1; column_x = column_x + 1     # column_y stays ; 0x432518-0x432532
         else
-            ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), sx8(i8[color]))     # height and column_x go up by 1 ; 0x432534-0x432549
+            ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), sx8(i8[color]))     # the two steps on the next line are made while the arguments are pushed ; 0x432534-0x432549
+            height = height + 1; column_x = column_x + 1     # column_y stays ; 0x432534-0x432549
         end
         road = road + 1; color = color + 1 ; 0x43254e-0x43254f
         # second pixel of the pair: then one screen row down
         if u8[road] != 0 ; 0x432550-0x432553
-            ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), sx8(i8[road]))     # height, column_y and column_x each go up by 1 ; 0x432555-0x432573
+            ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), sx8(i8[road]))     # the three steps on the next line are made while the arguments are pushed ; 0x432555-0x432573
+            height = height + 1; column_y = column_y + 1; column_x = column_x + 1 ; 0x432555-0x432573
         else
-            ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), sx8(i8[color]))     # height, column_y and column_x each go up by 1 ; 0x432575-0x43258e
+            ScreenHeightColumnDrawAboveColumnTop 0x454d8d(column_x, column_y, sx8(i8[height]), sx8(i8[color]))     # the three steps on the next line are made while the arguments are pushed ; 0x432575-0x43258e
+            height = height + 1; column_y = column_y + 1; column_x = column_x + 1 ; 0x432575-0x43258e
         end
         road = road + 1; color = color + 1 ; 0x432593-0x432594
         pair = pair + 1     # tested again at the top ; 0x432595-0x43259e

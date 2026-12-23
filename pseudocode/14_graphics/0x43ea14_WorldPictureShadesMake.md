@@ -27,7 +27,7 @@ Shades the world picture: row by row from the top, each row from the right edge 
 
 ## How it is used
 
-The fifth step of the world picture 0x43f115 (UI U4.6 .147337), after 'Scanning Terrain' and before the rivers 0x43e5b1. Every 16 pixel rows it runs the quit check 0x438944 (returning at once when the quit flag is set) and puts 100 x row / height (signed, rounding toward zero) into the progress bar; every pixel row it runs the movie tick 0x454266. Draw order per pixel, right to left: for band 0x38 the 1-in-6 draw (0x43eaa4) and, when it hits, the bump draw (0x43eab5); then the draws of 0x43e88c (one for water, height 0 or less; two for land, the up difference then the right difference); then, for band 0x20 with a shade over 2, the darkening draw (0x43eb57); 0x43e85b, 0x438944, 0x454266 and SetDlgItemInt draw nothing.
+The fifth step of the world picture 0x43f115 (UI U4.6 .147337), after 'Scanning Terrain' and before the rivers 0x43e5b1. Every 16 pixel rows it runs the quit check 0x438944 (returning at once when the quit flag is set) and puts 100 x row / height (signed, rounding toward zero) into the progress bar; every pixel row it runs the movie tick 0x454266. Draw order per pixel, right to left: for band 0x38 the 1-in-6 draw (0x43eaa4) and, when it hits, the bump draw (0x43eab5); then the draws of 0x43e88c (one for water, height 0 or less; two for land, the up difference then the right difference); then, for band 0x20 with a shade over 2, the darkening draw (0x43eb57); 0x43e85b, 0x438944, 0x454266 and SetDlgItemInt draw nothing from this generator (0x454266 can draw idle clips from the first generator, 0x42aafe, 0x42ab43).
 
 ## Pseudocode
 

@@ -27,7 +27,7 @@ Makes the world picture's height map (UI U4.6 Heights): first every cell's 32 x 
 
 ## How it is used
 
-Called by the world picture driver 0x43f115 after the generator has been reseeded with world seed 2. Draw order (its own draws; its callees draw nothing): for each cell, row by row and left to right, for each of the kind's bumps (count = table + 4: ocean 40, swamp 10, forest 2, plains 1, kind 4 25, mountains 150), four draws of SecondGeneratorNext 0x4636fc: x offset = draw % 31, y offset = draw % 31, peak entry = draw % 64, slope = draw % 16 + the kind's minimum, held to its maximum (all signed remainders of draws that are never negative). A quit stops the draws at the start of an even cell row.
+Called by the world picture driver 0x43f115 after the generator has been reseeded with world seed 2. Draw order (its own draws; its callees draw nothing from this generator; the movie tick 0x454266 can draw idle clips from the first generator, 0x42aafe, 0x42ab43): for each cell, row by row and left to right, for each of the kind's bumps (count = table + 4: ocean 40, swamp 10, forest 2, plains 1, kind 4 25, mountains 150), four draws of SecondGeneratorNext 0x4636fc: x offset = draw % 31, y offset = draw % 31, peak entry = draw % 64, slope = draw % 16 + the kind's minimum, held to its maximum (all signed remainders of draws that are never negative). A quit stops the draws at the start of an even cell row.
 
 ## Pseudocode
 

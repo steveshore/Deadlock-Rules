@@ -27,7 +27,7 @@ Lets Psycho Psusie (type 5) and Spyder the Spoiler (type 7) change personality, 
 
 ## How it is used
 
-Called once per computer player each turn by AllPlayersOrdersGive 0x4362ca, right after the territory counts. Draw order (its own draws; its callees draw none): at most one first-generator draw per call, raw number mod 100: Psusie at 0x414fb2 (below 10 changes), Spyder with no strong other player at 0x415014 (below 10 changes), Spyder with exactly one at 0x415033 (below 50 changes); no draw when the continent test fails.
+Called once per computer player each turn by AllPlayersOrdersGive 0x4362ca, right after the territory counts. Draw order (its own draws): at most one first-generator draw per call, raw number mod 100: Psusie at 0x414fb2 (below 10 changes), Spyder with no strong other player at 0x415014 (below 10 changes), Spyder with exactly one at 0x415033 (below 50 changes); no draw when the continent test fails. A change adds one draw: 0x4120a4 runs the setup of the new personality by pointer (0x412146; 0x411c9d for William the Cool, 0x4117b0 for Psycho Psusie), and both choose an opening script (0x417774), which draws once (0x4177a9).
 
 ## Pseudocode
 
