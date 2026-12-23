@@ -1,6 +1,6 @@
 # 4 Economy (output, shipping, taxes, trade, upkeep)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2605, UI doc rev 976, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2664, UI doc rev 979, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/04_economy/README.md](../pseudocode/04_economy/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -268,7 +268,7 @@ Blocks of other systems that name this system's rules or code:
 - [.204330] system 0, Developer labels in the code: Paying for things (0x430296) / Collect Req. Res (0x443935), Collect Material (0x4440a0) / Gathering ... (names 0x4440a0)
 - [.507502] system 16, Game header (block 2): 0x14 / 4 / 0x47fb54 / Fast Production / 0 or 1 (F7.1) (names F7.1)
 - [.510211] system 16, Player records (block 4): 0x09 / 1 / Unpaid / Bit 0 = upkeep could not be paid; ... (names 0x43fa10, Formulas 32)
-- [.513146] system 16, Territories (block 11): 0x1C / 4 / Flags / 0x4 barred for landing or launching, 0x10 ancient ... (names 0x443d36)
+- [.513146] system 16, Territories (block 11): 0x1C / 4 / Flags / 0x1 the selected territory of the world view ... (names 0x443d36)
 - [.513521] system 16, Territories (block 11): 0x29 / 1 / Starvation / Index into 0x47f98c (morale) (names 0x47f98c)
 - [.569611] system 16, Territories (block 11): 0x2A / 2 / Trade income / This turn's trade output, the sum of ... (names 0x42a312, treasury)
 - [.516570] system 16, Buildings (block 9): 0x02 / 2 / Flags / 0x2 all materials received (construction site paid; labor ... (names Formulas 31)

@@ -12,7 +12,7 @@
 | Tracker | 1804 |
 | Rules | F27.4 |
 | Arguments | stdcall ret 4; territory:ptr@[ebp+8] (territory record of the target) |
-| Returns | ptr@eax the finished building of the mine, power plant, factory or missile family with the lowest building number, or 0 when there is none |
+| Returns | ptr@eax the finished building of family 2, 3, 4 or 10 (mines, power plants and Art Complex, factories, Missile Base and Anti-Colony Assault Silo) with the lowest building number, or 0 when there is none |
 | Reads | territory + 0x154 + 32 x square (ptr building on square 0 to 35: square record + 0x14); building + 0x0 (u16 building number), + 0x5 (u8 family), + 0x14 (u16 0 when finished) |
 | Writes | none |
 | Random | none |
@@ -23,7 +23,7 @@
 
 ## What it does
 
-Walks the 36 squares of the territory and returns the building with the lowest building number (building + 0, the oldest) among those of family 2, 3, 4 or 10 (mine, power plant, factory, missile) that are finished (+ 0x14 is 0); the first of equal numbers is kept; 0 when there is none.
+Walks the 36 squares of the territory and returns the building with the lowest building number (building + 0, the oldest) among those of family 2, 3, 4 or 10 (mines, power plants and Art Complex, factories, Missile Base and Anti-Colony Assault Silo) that are finished (+ 0x14 is 0); the first of equal numbers is kept; 0 when there is none.
 
 ## Pseudocode
 
@@ -38,7 +38,7 @@ while square < 36 (signed)     # tested at the end of each pass; the first pass 
     ptr building = u32[territory + 0x154 + square * 32]     # square record (territory + 0x140 + 32 x square) + 0x14: the building on the square ; 0x45131f-0x451324
     if building != 0                                             ; 0x45132b-0x45132d
         u8 family = u8[building + 0x5]                           ; 0x45132f
-        # family - 2 below 3 unsigned (2 mine, 3 power plant, 4 factory), or family - 2 - 3 - 5 == 0 (10 missile)
+        # family - 2 below 3 unsigned (2 mine, 3 power plant or Art Complex, 4 factory), or family - 2 - 3 - 5 == 0 (10 Missile Base or Anti-Colony Assault Silo)
         if trunc8(family - 2) < 3 (unsigned) or trunc8(family - 10) == 0     # add 0xfe, sub 3, sub 5 ; 0x451332-0x45133f
             if zx16(u16[building + 0x0]) < lowest (signed) and u16[building + 0x14] == 0     # building number; + 0x14 == 0: finished ; 0x451341-0x45134d
                 target = building                                ; 0x45134f

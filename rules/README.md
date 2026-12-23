@@ -4,12 +4,12 @@ The working documents of the rules work, as local files. Each file name gives th
 
 | File | Document | Revision | Form |
 | --- | --- | --- | --- |
-| rules_spec_rev2605.txt | Deadlock Remake — Starter Rules Spec (the rules of the game as DEADLOCK.exe v1.31 implements them) | 2605 | Text. First line `rev 2605`; then one line per block: `[block id] text`; a heading line starts with `#`, `##` or `###` before its block id, a list item has `- ` after its block id, a table row is `[block id] \| cell \| cell \|`, one row per line. |
-| rules_spec_rev2605.xml | the same document in its full structure (paragraphs, lists, tables, inline marks), as the document service gives it | 2605 | XML, one element per block, `id` attributes `mrht1k1bnvz.N` |
-| rules_spec_rev2605_index.tsv | index of the rules spec: rule id, section, block id, the code addresses it cites, keywords, tag (Exe = confirmed from the code) | 2605 | tab-separated |
-| ui_doc_rev976.txt | Deadlock Remake — Original UI Spec (how the original looks and behaves on screen: dialogs, menus, keys, drawing) | 976 | Text, as the rules spec text, block ids `mghqw6rscwp.N` |
+| rules_spec_rev2664.txt | Deadlock Remake — Starter Rules Spec (the rules of the game as DEADLOCK.exe v1.31 implements them) | 2664 | Text. First line `rev 2664`; then one line per block: `[block id] text`; a heading line starts with `#`, `##` or `###` before its block id, a list item has `- ` after its block id, a table row is `[block id] \| cell \| cell \|`, one row per line. |
+| rules_spec_rev2664.xml | the same document in its full structure (paragraphs, lists, tables, inline marks), as the document service gives it | 2664 | XML, one element per block, `id` attributes `mrht1k1bnvz.N` |
+| rules_spec_rev2664_index.tsv | index of the rules spec: rule id, section, block id, the code addresses it cites, keywords, tag (Exe = confirmed from the code) | 2664 | tab-separated |
+| ui_doc_rev979.txt | Deadlock Remake — Original UI Spec (how the original looks and behaves on screen: dialogs, menus, keys, drawing) | 979 | Text, as the rules spec text, block ids `mghqw6rscwp.N` |
 | tracker_rev307_inventory.tsv | the tracker's Inventory sheet: one row per item of the exe (2,539 rows: data tables, functions, dialogs, strings...; status Documented 1,344, Not a rule 1,195), with its status, class, address, spec reference, notes and system (0-16) | 307 | tab-separated; columns row, id, layer, item, status, class, address, specref, notes, system |
-| remake_decisions_rev37.md | Deadlock Remake — Decisions (the choices for the web remake, kept out of the rules spec: the Remake notes table, the decisions of the design chat, the lists of corrected and copied faults, and the Decision log) | 37 | Markdown, exported from claude.ai on 2026-12-19; the changes of revisions 6 to 14 made on 2026-12-22, those of revisions 15 to 27 on 2026-12-23 |
+| remake_decisions_rev48.md | Deadlock Remake — Decisions (the choices for the web remake, kept out of the rules spec: the Remake notes table, the decisions of the design chat, the lists of corrected and copied faults, and the Decision log) | 48 | Markdown, exported from claude.ai on 2026-12-19; the changes of revisions 6 to 14 made on 2026-12-22, those of revisions 15 to 48 on 2026-12-23 |
 
 ## Ids
 

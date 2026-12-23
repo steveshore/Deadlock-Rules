@@ -23,7 +23,7 @@
 
 ## What it does
 
-The bar refresh (spec F23.1 .185889). For every territory from 1 to the territory count (u16 0x47fb68), it puts idle colonists to work (automatic assignment 0x4281d3, B13) and cuts each stockpile of resources 1 to 10 (Food to Art; i32 at territory + 0x3a + 4 x resource) to at most 10,000. The comparison is signed, and resource 0 (Money) is not touched. Then it rebuilds every building's bar kinds (AllBuildingsBarKindsRebuild 0x43ff3c).
+The bar refresh (spec F23.1 .185889). For every territory from 1 to the territory count (u16 0x47fb68), it runs the automatic worker assignment (0x4281d3, B13; colonists at home stay there) and cuts each stockpile of resources 1 to 10 (Food to Art; i32 at territory + 0x3a + 4 x resource) to at most 10,000. The comparison is signed, and resource 0 (Money) is not touched. Then it rebuilds the bar kinds of every building in a territory with an owner (AllBuildingsBarKindsRebuild 0x43ff3c).
 
 Territory records start at 0x4f241e and are 0x6ce (1,742) bytes long; territory 0 is skipped. The loop runs on a record pointer and stops after the record of the last territory (unsigned compare).
 
@@ -37,7 +37,7 @@ Called four times a turn: by the turn loop at step "1" (0x443265, before orders)
 frame push ebp; mov ebp, esp; push ebx                          ; 0x440456-0x440459
 ptr territory = 0x4f2aec          # territory 1 record          ; 0x44045a
 go to loop_test                                                 ; 0x44045f
-loop: call 0x4281d3(territory)    # automatic assignment of idle colonists (B13) ; 0x440461-0x440462
+loop: call 0x4281d3(territory)    # automatic worker assignment (B13); colonists at home stay there ; 0x440461-0x440462
 i32 resource = 1                                                ; 0x440467
 resource_loop: if i32[territory + 0x3a + resource * 4] > 10000 (signed)   # stockpile of the resource ; 0x44046c-0x440474
     i32[territory + 0x3a + resource * 4] = 10000                ; 0x440476

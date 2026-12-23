@@ -1,6 +1,6 @@
 # 11 Victory and elimination
 
-<!-- made by rewrite/tools/docs.py from spec rev 2605, UI doc rev 976, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2664, UI doc rev 979, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/11_victory/README.md](../pseudocode/11_victory/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -105,7 +105,7 @@ Blocks of other systems that name this system's rules or code:
 - [.966200] system 16, What a saved game does not hold: City Center target / 0x57e870 / The Game Options setting; a target raised by ... (names F25.4)
 - [.507378] system 16, Game header (block 2): 0x10 / 4 / 0x47fb4c / City Centers to win / Setup option (2, ... (names F25.4)
 - [.508726] system 16, Game header (block 2): 0x5C / 14 / 0x57e874 / Reached target last turn / 7 words, one ... (names F25.4)
-- [.513146] system 16, Territories (block 11): 0x1C / 4 / Flags / 0x4 barred for landing or launching, 0x10 ancient ... (names F25.2)
+- [.513146] system 16, Territories (block 11): 0x1C / 4 / Flags / 0x1 the selected territory of the world view ... (names F25.2)
 - [mghqw6rscwp.439834] system 13, U1 Screen flow: After the load, a load from the start menu and a Load Game during ... (names 0x4530cc, 0x453109)
 - [mghqw6rscwp.3424] system 13, U1 Screen flow: - When the home territory is lost: the surrender prompt (0x442929, F25.1). (names 0x442929, F25.1)
 - [mghqw6rscwp.8330] system 13, U6.1 Setup dialogs: — / group box + text / Victory Condition / 175, 4, 90, 95 ... (names Victory Condition)
