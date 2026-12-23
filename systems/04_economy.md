@@ -1,6 +1,6 @@
 # 4 Economy (output, shipping, taxes, trade, upkeep)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2515, UI doc rev 965, tracker rev 305; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2556, UI doc rev 973, tracker rev 305; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/04_economy/README.md](../pseudocode/04_economy/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -164,7 +164,7 @@ The order of these economy steps in the turn (L-3 to L-14) is F23 in system 2; t
 
 [.85592] - Trade adds its whole output to the treasury (0x42a830). Steel and triidium are made in the second production pass (0x42a7a1-0x42a7ba): each unit uses up one iron or one endurium of the territory (0x42a8d7-0x42a8fc). If the territory has too little, the shortage is first shipped in from the colony’s other territories, for the normal shipping fee and only as far as their stock and the treasury allow (0x42a85f-0x42a89c, 0x4440a0). The output is then limited to the iron or endurium in stock (0x42a8a1-0x42a8d4); nothing is bought from outside the colony.
 
-[.85727] - Art: each turn an Art Complex makes an art object with a chance (%) equal to its art output (message 49). Each art bar draws once a turn, in pass 1 of the turn's production only, a random number below 100 (0x42a497, second generator), and makes one object when the draw is below its output, compared unsigned with the whole output (0x42a49c), so an output of 100 or more always makes one. The draw is also made in the turn the Art Complex is finished or repaired, with output 0 (Construction): it never makes an object there but still moves the second generator.
+[.85727] - Art: each turn an Art Complex makes an art object with a chance (%) equal to its art output (message 49). Each art bar of a building that is switched on and has its materials draws once a turn (one that is not makes no draw, 0x42a37f-0x42a38d), in pass 1 of the turn's production only, a random number below 100 (0x42a497, second generator), and makes one object when the draw is below its output, compared unsigned with the whole output (0x42a49c), so an output of 100 or more always makes one. The draw is also made in the turn the Art Complex is finished or repaired, with output 0 (Construction): it never makes an object there but still moves the second generator.
 
 ### [.85821] 32. Upkeep and capturing territories
 

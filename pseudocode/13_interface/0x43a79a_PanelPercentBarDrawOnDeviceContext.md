@@ -23,7 +23,7 @@
 
 ## What it does
 
-Draws a percent bar on a device context: two sunken one-pixel bevels inside the rectangle, then the inside filled in the given color up to the percent and light gray beyond, with the centered one-line text white over the filled part and black over the rest. Two pixel columns between the two parts are not painted.
+Draws a percent bar on a device context: two sunken one-pixel bevels inside the rectangle, then the inside filled in the given color up to the percent and light gray beyond, with the centered one-line text white over the filled part and black over the rest. Two pixel columns between the two parts are not painted, except at 100 percent, where the light gray part runs backward over them.
 
 ## How it is used
 
@@ -62,7 +62,7 @@ if argument 5 != 0     # argument 5 text, 0 for none         ; 0x43a844-0x43a848
     SetTextColor 0x465afd(device_context, 0xffffff)     # white ; 0x43a84a-0x43a850
     DrawTextA 0x465a19(device_context, argument 5, -1, rectangle, 0x25)     # -1 zero-ended text; 0x25 = DT_CENTER 1 + DT_VCENTER 4 + DT_SINGLELINE 0x20 ; 0x43a855-0x43a85e
 end
-# the rest; columns filled_width and filled_width + 1 lie in neither clip region and keep what was there
+# the rest; columns filled_width and filled_width + 1 lie in neither clip region and keep what was there (at 100 percent the region runs backward and they are painted)
 region = CreateRectRgn 0x465b69(filled_width + 2, 2, i32[rectangle + 8], i32[rectangle + 0xc])     # at 100 percent the left side passed is 2 more than the right side ; 0x43a863-0x43a877
 SelectClipRgn 0x465b15(device_context, region)     # stays selected at the return ; 0x43a879-0x43a87b
 GraphicsObjectDelete 0x4305b5(region)                        ; 0x43a880-0x43a881

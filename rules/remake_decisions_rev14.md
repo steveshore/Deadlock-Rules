@@ -22,7 +22,7 @@ These notes were moved out of the Rules Spec on 2026-11-24. Every row is decided
 | Random streams in network play | Settled by the row Turns: only the server holds the game’s random streams, so no tick count is shared between clients and no client works out the game from its own data. In the original every machine does so and all must stay equal (Formulas 30 .496108; a sale between colonies, 0x44604e and 0x445fd6). | Formulas 30 | Decided (Steve, 2026-12-19) |
 | Endless border-battle rescan and off-field path flood | Guard both: stop the endless rescan of border battles (an ocean territory whose invaders from it are all land units, with an aircraft out over it; or a covert unit that names the attacking side while no other unit of its colony crossed, found by the emulator in session 180, Rules Spec .620249), and treat a battle square off the field as impassable in the path flood. The original hangs in the first case and in the second reads the battle memory past the field as path costs (Rules Spec .286617, .263904, .614698). | Review queue, session 178 | Decided (Steve, 2026-12-17) |
 | Timer and interface random draws | Draws made by the timer and the interface (the copy check on every 66 ms tick from turn 20, the advisor idle clips, sounds, the message pick 0x42a970) use a random stream of their own, so a computer turn’s draws follow from the seed alone. The original makes them from the first generator, which the computer turns also use, so its turns depend on wall-clock time and interface state (Rules Spec Formulas 30 .496108, .276379, .490157). | Review queue, session 179 (cold read of system 12) | Decided (Steve, 2026-12-17) |
-| Stack bytes the code never wrote | Where the original reads stack bytes it never wrote, the remake uses 0: the housing site value of the computer players’ site search (Rules Spec .301634), the uncleared count arrays of 0x41684e (.332263) and the kind of pass 3 of the enemy choice 0x4140a9 (.338721). The exe cannot give the original’s values: they are whatever earlier calls, Windows included, left there. | Review queue, session 179 (cold read of system 12) | Decided (Steve, 2026-12-17) |
+| Stack bytes the code never wrote | Where the original reads stack bytes it never wrote, the remake uses 0: the housing site value of the computer players’ site search (Rules Spec .301634) and the uncleared count arrays of 0x41684e (.332263). The exe cannot give the original’s values: they are whatever earlier calls, Windows included, left there. | Review queue, session 179 (cold read of system 12) | Decided (Steve, 2026-12-17) |
 | Early command 50 in network play | The remake holds command 50 until the world and the world picture are built. In the original, a machine other than the host that is still building them applies a command 50 that arrives early (when a player leaves before the host’s sync ends, or the host’s quit flag is set during its wait), and its random-number check then draws from the second generator in the middle of the passes, so its world and every later second-generator draw differ from the other machines’ (Rules Spec .428165, .150875). | Review queue, session 179 (open item O034) | Decided (Steve, 2026-12-17) |
 | Timing reference | Screen recordings of the original are wanted, later, with the play runs (rewrite\\review\\PLAY\_CHECKLIST.md), as the reference for animation, video and sound timing, which the exe does not give. | Review queue, session 178 (open item O088, L20) | Decided (Steve, 2026-12-17) |
 
@@ -41,7 +41,7 @@ Steve decided every row. D numbers are rows of DESIGN\_QUESTIONS.md; other numbe
 | Faults that crash, hang or damage memory | The remake does what was meant. Normal rules and numbers stay the same. The cases are listed under Faults the remake corrects. | 4.1 to 4.11, 4.14, 4.15 |
 | Faults with a clear but odd result | The first version copies them all. They are listed under Faults the remake copies, to choose from later. | 4.12, 4.13, 4.18 |
 | End of the game | A win or a defeat always shows its message and movie and ends the game, whatever the Change Borders setting. Messages 90 to 96 no longer depend on that setting. | 2.1, 4.20 |
-| War with nobody | Copied: when William the Cool or Spyder the Spoiler finds no enemy, the colony counts as at war from then on and does not choose an enemy on its own again. The declaration to nobody is not sent. | 4.3 |
+| War with nobody | Copied: when William the Cool or Spyder the Spoiler finds no enemy, the colony counts as at war from then on and does not choose an enemy on its own again, unless it becomes Psycho Psusie with no Attack or Ghosts task force, which ends that war (0x411ad6). The declaration to nobody is not sent, but its 1 in 2 draw is still made (0x4144d0). Its side effect is copied too: the odds of the colony one slot lower toward player 6 become −1, so in a game of seven that colony then prefers player 6 as its enemy (0x4144f2, .342651). | 4.3 |
 | Drawing faults | Drawn correctly: no stray border lines on maps 40 blocks wide or high, no missing roads, and every unit of a battle visible, also above 149. | 4.19 |
 | Diplomacy replies | The server works out every reply of a computer player at once, in the original’s order and with its odds. No reply depends on whether a message was shown. | 2.9 |
 | Landing screen | Only the first OK counts; each colony gets one home territory. | 2.13 |
@@ -53,21 +53,24 @@ Steve decided the rule on 2026-12-19: do what was meant. The last column applies
 
 | Item | Fault of the original | What the remake does |
 | --- | --- | --- |
-| 4.1 | A route with more than 50 entries overwrites the routine’s return address (.286314). | The list has no limit; the same territory is picked from the whole list. |
+| 4.1 | A route with more than 50 entries overwrites the routine’s own values, and from the 53rd entry its return address (.286314). | The list has no limit; the same territory is picked from the whole list. |
 | 4.2 | Arrow keys or F in a paused or finished battle overrun the list of drawn sprites (O032). | The list is emptied before every redraw. |
 | 4.3 | Messages read the race name of a colony that does not exist (O041). | No name is read; the message is worded without a colony. |
-| 4.4 | Militia and forts in an unowned territory read player record 255 (.239456). | They use the neutral values of the race table. |
+| 4.4 | Militia and forts in an unowned territory read the race of player record 255 and the unpaid flag of player record −1 (.239456). | They use the neutral values of the race table and count as paid. |
 | 4.5 | New Game or Quick Start after a cancelled Load Game starts with settings of 255 (.422294). | A cancelled load leaves the settings as they were. |
 | 4.6 | Next Territory from the last territory reads one record too many (0x435b3f). | The search goes on at territory 1. |
-| 4.7 | Territory record 0, which is not on the map, can be chosen for a spy report, a mercenary ship or a Spy task force (.810107). | Record 0 is never offered, chosen or counted. |
+| 4.7 | Territory record 0, which is not on the map, can be chosen for a spy report (0x4264ae), a mercenary ship (.810107), a Spy task force (.332263) or as the random destination of an Explore task force (.321353). | Record 0 is never offered, chosen or counted. When Explore draws 0, the draw is used up and the task force has no destination that turn. |
 | 4.8 | A computer slot that the route search does not reach gets no personality, and the first orders crash (.639921). | Slots left over get the next personalities of the same row of the table, lowest slot first. |
-| 4.9 | The block list of a territory with more than 48 blocks overwrites its first squares (.447331). | The list has room for all blocks. The map stays the same. |
+| 4.9 | The block list of a territory with more than 48 blocks shares its bytes with the first squares: at world creation the squares are written over the list, and later readers take square bytes as block addresses (.447331). | The list has room for all blocks. The map stays the same. |
 | 4.10 | An aircraft target or an occupied mark off the battle field reads other memory (.255523, .614698). | A cell off the field has no road, no cover and no mark. To be checked against the recorded battles when it is built. |
 | 4.11 | The target search of the OwnSeas task force can repeat without end (O006). | A target that was refused once is not tried again in that search. |
 | 4.14 | Energy supply divides by zero with a negative stock and no need (.51784); a route search can start from an address that was never set (.323992). | With no need, the supply is 100%. Without a start, no player and no territory are named. |
 | 4.15 | From the 26th Poison Land mission with Random Events off, the event overwrites the Skirineen deal log (O008). | The event is dropped and the deal log stays intact. Messages and experience are given as before. |
 | 4.17 | No music starts while Windows has been up for about 25 to 50 days (.736495). | Does not arise: the remake uses its own clock. |
 | 4.21 | The unit limit check of a sea territory repeats without end when more than 9 non-air units go down with the ships it disbands, for example with 7 full Sea Transports (.201624). | The check of a category ends when no unit of it is left to disband. Every other result stays the same. |
+| 4.22 | The Labor minister’s wanted list has 12 places and no limit; a 13th Museum in one turn overwrites its count, later ones the research wishes and turn counters (.308995). | The list has no limit; every entry stays in it and nothing else changes. |
+| 4.23 | With 32 or more continents the world build never ends, because the masks of linked continents hold 32 bits (.448687). | Every continent gets its own number and record, and the links have no limit of 32. |
+| 4.24 | Debug dialogs Minister Stats and AI Task Forces: the search for the next computer player can run without end in a game with none; a negative minister weight typed there stalls the share-out of workers (UI .42140, UI .72165, .298781). | The search ends after one round of all players. The share-out also ends when no minister that still asks has a weight above 0. |
 
 ## Faults the remake copies
 
@@ -90,6 +93,17 @@ These are the candidates for later improvement. The first version behaves as the
 | 4.18 | An upgrade from a 2 x 2 building can produce twice in one turn. | O013 |
 | 4.18 | A scandal can push morale below 0. | O065 |
 | 4.21 | When too many full Sea Transports share a sea territory, squads on the 3 ships that stay are disbanded too. | .201624 |
+| 4.25 | A turn’s 33rd battle takes the first battle record again, and a record used again keeps the Command Corps bonus of the battle before. | .198867, .255389 |
+| 4.25 | A third colony’s Command Corps in a border battle gives its bonus to the attackers, not to that colony. | .255389 |
+| 4.25 | A scandal’s cut below −128 makes morale wrap round to a high value. | .541747 |
+| 4.25 | Large amounts wrap at 16 bits: Steal Resources from a stock of 43,691 or more, a turn’s production above 32,767, and research points. | .435527, .800764 |
+| 4.25 | The value of a building site grows with every square and can wrap past 32 bits. | .302985 |
+| 4.25 | The Labor minister can place more workers than it was handed. | .310175 |
+| 4.25 | A demolition rebuilds the roads of record 0, not those of its territory. | .153048 |
+| 4.25 | Technology 0 (Nothing) can be learned from defectors and stops a later theft. | .188461, .435527 |
+| 4.25 | Group orders give every unit the clicked unit’s battle order, also one it may not have. | .168385 |
+| 4.25 | Ground units that are destroyed or leave the field after moving leave their last cell marked as occupied. | .614698 |
+| 4.25 | A second Attack or Ghosts task force against the same enemy is never ended. | .357323 |
 
 ## Decision log
 
@@ -100,3 +114,4 @@ These are the candidates for later improvement. The first version behaves as the
 | 2026-12-17 | Five remake decisions from the review queue (Remake notes rows): guard the endless border-battle rescan and the off-field path flood; a separate random stream for timer and interface draws; 0 for stack bytes the code never wrote; hold an early command 50 until the world and world picture are built; screen recordings of the original as the timing reference, with the play runs. |
 | 2026-12-19 | Design chat: all open rows of DESIGN\_QUESTIONS.md, the Proposed and Open rows of the Remake notes, and Part 4 of the gap review decided (see Decisions of the design chat). |
 | 2026-12-22 | Item 4.21, found in the check of the rules, added under the two rules of 2026-12-19: the endless unit limit check at sea is corrected; the extra squads it disbands are copied. |
+| 2026-12-22 | Items 4.22 to 4.25, found in the ninth check of the rules, added under the two rules of 2026-12-19: the full Labor list, the 32 continents and the debug dialogs are corrected; eleven odd results are copied. Rows 4.1, 4.4, 4.7, 4.9, War with nobody and Stack bytes made exact; Explore no longer goes to record 0. |

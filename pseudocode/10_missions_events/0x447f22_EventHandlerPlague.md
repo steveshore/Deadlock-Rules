@@ -27,7 +27,7 @@ Handler of event type 1, 'Plague' (entry 1 of the handler table 0x4808e4, name t
 
 ## How it is used
 
-Draw order (own draws): for a new event only (length 0), RandomBelowLimit(territory count, 'Plague') at 0x447f3d for the territory, then, only when the territory qualifies, RandomBelowLimit(2, 'Plague') at 0x447f76 for the length; a plague spread by moving colonists (EventRecordCreateInTerritory 0x447e60, length 2) draws nothing. The callees TerritoryWorkersAssignAutomatically 0x4281d3 and EventRecordClear 0x447efd draw nothing; the message posts 0x437021 and 0x437118 run the computer players' message reaction on the host (indirect call 0x43710b / 0x4371a2), whose draws are not yet traced.
+Draw order (own draws): for a new event only (length 0), RandomBelowLimit(territory count, 'Plague') at 0x447f3d for the territory, then, only when the territory qualifies, RandomBelowLimit(2, 'Plague') at 0x447f76 for the length; a plague spread by moving colonists (EventRecordCreateInTerritory 0x447e60, length 2) draws nothing. The callees TerritoryWorkersAssignAutomatically 0x4281d3 and EventRecordClear 0x447efd draw nothing; the message posts 0x437021 and 0x437118 run the computer players' message reaction on the host (indirect call 0x43710b / 0x4371a2), whose draws stand in the files of those reactions (0x4153dd, 0x415138).
 
 ## Pseudocode
 

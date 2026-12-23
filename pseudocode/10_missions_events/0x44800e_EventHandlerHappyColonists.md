@@ -27,7 +27,7 @@ Handler of event type 6, 'HappyCol' (entry 6 of the handler table 0x4808e4, name
 
 ## How it is used
 
-Draw order (own draws): one, RandomBelowLimit(territory count, 'Happy') at 0x448032 for the territory, only when record + 4 is 0 (always, from the event step 0x448774). The callees TerritoryWorkersAssignAutomatically 0x4281d3 and EventRecordClear 0x447efd draw nothing; the message posts 0x437021 and 0x437118 run the computer players' message reaction on the host (indirect call 0x43710b / 0x4371a2), whose draws are not yet traced.
+Draw order (own draws): one, RandomBelowLimit(territory count, 'Happy') at 0x448032 for the territory, only when record + 4 is 0 (always, from the event step 0x448774). The callees TerritoryWorkersAssignAutomatically 0x4281d3 and EventRecordClear 0x447efd draw nothing; the message posts 0x437021 and 0x437118 run the computer players' message reaction on the host (indirect call 0x43710b / 0x4371a2), whose draws stand in the files of those reactions (0x4153dd, 0x415138).
 
 ## Pseudocode
 

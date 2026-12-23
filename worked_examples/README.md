@@ -7,7 +7,7 @@ Three sets of Python programs that an AI wrote on 2026-12-18 from this folder al
 279 routines in the original's order and with its addresses, on a copy of the program's memory. Standard library only.
 
 - `python -B -X utf8 turn.py new_game_human 3` works out turn 3 from its autosave and compares every field with the next saved game. Sets and turns: `../tests/turns/README.md`.
-- `python -B -X utf8 vectors.py` runs the test vectors of the routines it holds (162 files, 5,054 vectors, all equal; in 25 vectors only the list of drawing calls differs).
+- `python -B -X utf8 vectors.py` runs the test vectors of the routines it holds (167 files, 5,214 vectors: 5,192 equal, 22 not run because the elimination of a colony in a network game is not ported; in 25 vectors only the list of drawing calls differs).
 
 Result: in all ten turns the second generator's value, every unit's damage and experience and the human colonies' fields match, apart from marks and later moves that `../tests/turns/README.md` explains. Not included: drawing and network play; the computer players' orders are the next set. The turns of the sets sea_and_elimination, demolition_partly_delivered, message_log_text_limit and message_log_entry_limit match as well (boarding a sea transport, moves over several turns, the elimination of a colony, the refund for a demolished building, a full message log).
 

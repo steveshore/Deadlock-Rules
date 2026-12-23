@@ -14,7 +14,7 @@ Check of 2026-12-22: O113 settled in the code and dropped from this list. Two an
 
 Setting up a network game (tried in run 4, on one computer): two computers on the same local network, each with this game; on each, with the start menu open, run press11.py 11 (Deadlock Work\play\run4_2026-12-18), which sends the start menu the command of its hidden button 11 and changes no file. Multi-Player Setup opens; its choices are covered by its group boxes but work when clicked. One computer takes Start New Game and Network (LAN) and waits in Waiting for More Players; the other takes Join Game. Both need NetBIOS over TCP/IP on that network, and a VPN is better off. The game refuses to start twice on one desktop (0x442dd1). Not tried: a second computer joining. Do not press Cancel in Join a Network Game: in the one try the game then stayed busy and had to be stopped.
 
-## 1. Runs (4 open items)
+## 1. Runs (3 open items, and O038, which is marked unknowable)
 
 Each row: what to set up and watch; the addresses the code path runs through; the spec or UI text written from the code. A run that shows the behavior closes the item in open_items.tsv (Result "settled in play", with the save or capture that shows it).
 

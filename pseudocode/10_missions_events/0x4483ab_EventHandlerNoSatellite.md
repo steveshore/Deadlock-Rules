@@ -27,7 +27,7 @@ Handler of event type 4, 'NoSatellite' (entry 4 of the handler table 0x4808e4, n
 
 ## How it is used
 
-Draws nothing of its own; EventRecordClear 0x447efd and 0x441d36 draw nothing; the message posts 0x437021 and 0x437118 run the computer players' message reaction on the host (indirect call 0x43710b / 0x4371a2), whose draws are not yet traced.
+Draws nothing of its own; EventRecordClear 0x447efd and 0x441d36 draw nothing; the message posts 0x437021 and 0x437118 run the computer players' message reaction on the host (indirect call 0x43710b / 0x4371a2), whose draws stand in the files of those reactions (0x4153dd, 0x415138).
 
 ## Pseudocode
 
