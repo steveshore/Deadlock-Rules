@@ -1,6 +1,6 @@
 # 16 Files (save/load, settings, original file formats)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2515, UI doc rev 965, tracker rev 305; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2556, UI doc rev 973, tracker rev 305; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/16_files/README.md](../pseudocode/16_files/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -331,7 +331,7 @@ Original file formats (.121832): SPRITELG.DAT (raw pixels; frames placed only by
 | 0x0E | 2 | Weight | F33.8 |
 | 0x10 | 4 | Destination | Territory pointer (saved as its index, (pointer − 0x4f241e) / 0x6CE, 0x437ffe; 0 means none, so territory 0 would also come back as none; the index read back is not range-checked, 0x43806e) |
 | 0x14 | 4 | Target continent | Transport Units and Colonize; Suicide countdown |
-| 0x18 | 4 | Counter | Attack and Ghosts set it to 0; an Expand task force gets the score its target had to beat (0x41bcbb); Strike sets it to 1 as the committed mark (0x4505c0), and Pummel counts in it the turns waited (0x41e6cf) |
+| 0x18 | 4 | Counter | Attack and Ghosts set it to 0; an Expand task force gets the score its target had to beat (0x41bcbb); Strike sets it to 1 as the committed mark (0x4505c0), Pummel counts in it the turns waited (0x41e6cf), back to 0 once it has a target (0x41e8e5), Transport Units and Colonize Cont. keep their state in it, 0 or more (0x41da67, 0x41db4f, 0x41dd7b; .334299), and OwnSeas sets it to 0 or 1 (0x41eb09, 0x41ed0b, 0x41ed24, 0x41ed66) |
 | 0x1C | 4 | Value | By kind: Transport Units (kind 5), the number of member slots that held a unit when last counted (0x41db8e-0x41dba2; a change sets the wait turns to 3); Soften (kind 7), 1 once it has struck (0x41e445), else 0 (0x41e45d, 0x41e49b); Pummel (kind 12), 1 when it has chosen a target (0x41e8e8), else 0 (0x41e8f3); for these two it is read by 0x4500ff (0x45018e); OwnSeas (kind 13), the memory address of the Sea Transport it escorted last time, 0 for none (written at 0x41ecd7 and 0x41ecf0; compared with the transport found this turn at 0x41ecb4 and 0x41ecc5, F33.15; tried first by 0x41e8ff at 0x41e909, which takes it only while it is a Sea Transport of the lead’s owner in a task force on the lead’s continent). The save writes the field as it stands and the load does not convert it (0x43817a); since the unit reader packs the unit records into slots 0 to count − 1 (0x437d05), a saved address can name another unit’s record or an empty one after the load |
 | 0x20 | 4 | Wait turns | Turns to wait: Transport Units (0x41da1e) sets 3 when its member count (+0x1C) changes and counts down (0x41dba5, 0x41dbae); the Attack split (0x450b7e) sets 3 + random & 7 and splits when it has counted down (0x450b9b, 0x450ba3); the Attack and Ghosts tail tests it (0x450edc) (session 106) |
 | 0x24 | 32 | Members | 16 words: a unit's number, −class for a unit still wanted, 0 empty |

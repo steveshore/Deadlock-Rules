@@ -27,7 +27,7 @@ Handler of event type 7, 'NewBonus' (entry 7 of the handler table 0x4808e4, name
 
 ## How it is used
 
-Draw order: RandomBelowLimit(territory count, 'Bonus') at 0x4480e0 for the territory, only when record + 4 is 0 (always, from the event step); then, only when the territory has colonists, RandomBelowLimit(5, 'Bonus2') at 0x448100 for the kind, then the callee's own draw RandomBelowLimit(36, 'AddB') at 0x43c4b7 (ResourceBonusSquareAdd 0x43c4a4) for the starting square. EventRecordClear 0x447efd draws nothing; the message posts 0x437021 and 0x437118 run the computer players' message reaction on the host (indirect call 0x43710b / 0x4371a2), whose draws are not yet traced.
+Draw order: RandomBelowLimit(territory count, 'Bonus') at 0x4480e0 for the territory, only when record + 4 is 0 (always, from the event step); then, only when the territory has colonists, RandomBelowLimit(5, 'Bonus2') at 0x448100 for the kind, then the callee's own draw RandomBelowLimit(36, 'AddB') at 0x43c4b7 (ResourceBonusSquareAdd 0x43c4a4) for the starting square. EventRecordClear 0x447efd draws nothing; the message posts 0x437021 and 0x437118 run the computer players' message reaction on the host (indirect call 0x43710b / 0x4371a2), whose draws stand in the files of those reactions (0x4153dd, 0x415138).
 
 ## Pseudocode
 

@@ -29,7 +29,7 @@ Sets the seed of the second random-number generator (spec F30 .428165). That see
 
 Six calls set the second generator's seed:
 - startup (0x443059 in 0x442dd1), from the clock;
-- a new game (0x441680): with 0 in the tutorial (0x4416b6), so the tutorial game is always the same, and otherwise with the game seed 0x4ed504 (0x4416c4);
+- a new game (0x441680): with 0 in the tutorial (0x4416b6), so this generator's sequence is always the same in the tutorial, and otherwise with the game seed 0x4ed504 (0x4416c4);
 - world creation (0x439737): with a world seed just drawn by SecondGeneratorNextShort (0x439772), and later with the second world seed (0x4398b5);
 - loading a game (0x438579) that rebuilds the world picture, with the world seed 0x47fb64 (0x438759).
 
