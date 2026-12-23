@@ -42,7 +42,7 @@ while (rows_left = rows_left - 1) != 0     # tested at the end of each pass; the
     while (pixels_left = pixels_left - 1) != 0     # tested at the end of each pass (the loop instruction); the first pass always runs ; 0x454a3b
         u8 shade = u8[pixel] & 7     # index bits 0 to 2         ; 0x454a1c-0x454a1e
         shade = trunc8(shade + u8 argument 5)     # the low byte of the shade change ; 0x454a20
-        if sx8(shade) < 0, shade = 0     # with 4 nop bytes of padding ; 0x454a23-0x454a29
+        if sx8(shade) < 0 (signed), shade = 0     # with 4 nop bytes of padding ; 0x454a23-0x454a29
         if (shade & 8) != 0, shade = 7     # tests bit 3 only, enough for changes of -8 to 8; with 4 nop bytes of padding ; 0x454a2b-0x454a33
         u8[pixel] = u8[pixel] & 0xf8     # keeps the ramp        ; 0x454a35
         u8[pixel] = u8[pixel] | shade                            ; 0x454a38

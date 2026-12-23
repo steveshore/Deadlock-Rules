@@ -55,7 +55,7 @@ else if message == 0x138     # WM_CTLCOLORSTATIC; the code subtracts 0x27 more ;
 }
 else
 {
-    go on to return 0     # any other message                    ; 0x43b98b
+    return 0     # any other message                    ; 0x43b98b
 }
 return 0     # not handled: Windows does its default work        ; 0x43b9d3
 frame pop ebp; ret 0x10     # returns in eax                     ; 0x43b9d5-0x43b9d6

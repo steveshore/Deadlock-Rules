@@ -79,10 +79,10 @@ else
     halving_value = origin_x                                     ; 0x432efa
 end
 i32 half_origin_x = halving_value >> 1 (signed)                  ; 0x432efc-0x432efe
-if half_origin_x < 0 (signed), half_origin_x = half_origin_x + the bit shifted out     # with the lines above: origin x / 2 rounded down (toward minus infinity) ; 0x432f00-0x432f02
+if half_origin_x < 0 (signed), half_origin_x = half_origin_x + (halving_value & 1)     # the bit shifted out; with the lines above: origin x / 2 rounded down (toward minus infinity) ; 0x432f00-0x432f02
 i32 run_start_column = half_origin_x + rows_down                 ; 0x432f05-0x432f07
 i32 half_again = halving_value >> 1 (signed)     # the same half, worked out again ; 0x432f0a
-if half_again < 0 (signed), half_again = half_again + the bit shifted out ; 0x432f0c-0x432f0e
+if half_again < 0 (signed), half_again = half_again + (halving_value & 1)     # the bit shifted out ; 0x432f0c-0x432f0e
 i32 run_start_row = rows_down - half_again - 1                   ; 0x432f11-0x432f14
 u32 road_style = RoadStyleOfLocalPlayer 0x432dbf()               ; 0x432f17-0x432f1c
 i32 run_start_x = i32[0x4d1e58]                                  ; 0x432f1f-0x432f24

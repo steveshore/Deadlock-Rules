@@ -50,7 +50,7 @@ if text != 0     # no text: no balloon, only the rest counter is cleared ; 0x426
     text_rect.right = text_rect.right + 10     # the balloon's width ; 0x4262f0
     text_rect.bottom = text_rect.bottom + 10     # the balloon's height ; 0x4262f4
     ReleaseDC 0x465a7f(parent, dc)                           ; 0x4262f8-0x4262fa
-    i32 place_x = u32[0x478194]     # point template, 0 in the exe; overwritten below without being read ; 0x4262ff-0x426305
+    i32 place_x = u32[0x478194]     # place_x at [ebp-0x10] and place_y at [ebp-0xc] are one 8-byte point; point template, 0 in the exe; overwritten below without being read ; 0x4262ff-0x426305
     i32 place_y = u32[0x478198]     # as above ; 0x426308-0x42630e
     place_x = half_cursor_width + u32[0x4bf6f0]     # pointer x ; 0x426311-0x426317
     place_y = u32[0x4bf6f4] + half_cursor_height     # pointer y ; 0x42631a-0x426322

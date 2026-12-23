@@ -43,7 +43,7 @@ if message <= 0x1c (signed)     # also every message from 0x80000000 up, read as
         MainWindowApplicationActivationChanged 0x4444f4(word_parameter, long_parameter)     # word_parameter 0 when the game loses the focus ; 0x4452b4-0x4452b6
         return 0     # jumps to the frame exit                   ; 0x4452bb-0x4452bd
     end
-    switch message through jump table 0x4451c7 (84 bytes, cases 0 to 20)     # cases from d.sh func; a message above 0x14 (unsigned), 0x15 to 0x1b or from 0x80000000 up, and cases 0, 3, 4, 7 to 15 and 17 to 19 go to DefWindowProcA below ; 0x4451b7-0x4451c0
+    switch message through jump table 0x4451c7 (84 bytes, cases 0 to 20)     # a message above 0x14 (unsigned), 0x15 to 0x1b or from 0x80000000 up, and cases 0, 3, 4, 7 to 15 and 17 to 19 go to DefWindowProcA below ; 0x4451b7-0x4451c0
     # table 0x4451c7, 84 bytes (jump)
         case 1: MainWindowCreateGameTimerStart 0x444374(window)     # WM_CREATE: timer 1, 66 milliseconds ; 0x44525d-0x44525e
             return 0                                             ; 0x445263-0x445265

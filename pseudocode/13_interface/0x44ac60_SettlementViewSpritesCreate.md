@@ -52,14 +52,14 @@ while place < 36 (signed)     # tested at the end of each pass; the first pass a
     SettlementViewSquareToWindowPoint 0x449b13(square mod 6, square / 6, address of i32 x, address of i32 y) ; 0x44ace7-0x44ad05
     if own_view == 0                                         ; 0x44ad0a-0x44ad0e
         if u8[square_record + 0x1a] != 0     # remembered building type ; 0x44ad10-0x44ad14
-            # a building record made on the stack from the square's remembered copy (local_0x134); its other bytes are not set
-            u16 seen_building[+0x2] = 2     # flags: materials in only, never switched on (bit 0x4) ; 0x44ad16
-            u8 seen_building[+0x4] = u8[square_record + 0x1a]     # type ; 0x44ad1f-0x44ad22
-            u8 seen_building[+0x5] = u8[0x4979ab + sx8(i8 seen_building[+0x4]) * 40]     # building table byte 7 family ; 0x44ad28-0x44ad39
-            u8 seen_building[+0x6] = u8[square_record + 0x19]     # remembered race ; 0x44ad3f-0x44ad42
-            u16 seen_building[+0x8] = u16[territory + 0x1a]     # territory number ; 0x44ad48-0x44ad4f
-            u16 seen_building[+0x14] = trunc16(sx8(i8[square_record + 0x1b]))     # remembered labor (low byte of labor left) ; 0x44ad56-0x44ad5a
-            u8 seen_building[+0x18] = u8[square_record + 0x1d]     # remembered workers ; 0x44ad61-0x44ad64
+            # a building record made on the stack from the square's remembered copy (seen_building: local_0x134); its other bytes are not set
+            u16[address of seen_building + 0x2] = 2     # flags: materials in only, never switched on (bit 0x4) ; 0x44ad16
+            u8[address of seen_building + 0x4] = u8[square_record + 0x1a]     # type ; 0x44ad1f-0x44ad22
+            u8[address of seen_building + 0x5] = u8[0x4979ab + sx8(i8[address of seen_building + 0x4]) * 40]     # building table byte 7 family ; 0x44ad28-0x44ad39
+            u8[address of seen_building + 0x6] = u8[square_record + 0x19]     # remembered race ; 0x44ad3f-0x44ad42
+            u16[address of seen_building + 0x8] = u16[territory + 0x1a]     # territory number ; 0x44ad48-0x44ad4f
+            u16[address of seen_building + 0x14] = trunc16(sx8(i8[square_record + 0x1b]))     # remembered labor (low byte of labor left) ; 0x44ad56-0x44ad5a
+            u8[address of seen_building + 0x18] = u8[square_record + 0x1d]     # remembered workers ; 0x44ad61-0x44ad64
             building = address of seen_building              ; 0x44ad6a
             if sx8(i8[0x4979ad + sx8(i8[building + 0x4]) * 40]) == 2     # building table byte 9 size: 2 x 2 ; 0x44ad70-0x44ad82
                 x = x - 100                                  ; 0x44ad84-0x44ad88

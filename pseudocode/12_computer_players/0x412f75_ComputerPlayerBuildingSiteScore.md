@@ -51,7 +51,7 @@ while rank < 36 (signed)     # tested at the end of each pass; the first pass al
         i32 iron = YieldOfBuildingSquares 0x429c1e(territory, territory + 0x140 + square * 32, 3, 100, size)     # bar 3 iron (local_0x2c) ; 0x413025-0x41303d
         i32 endurium4 = YieldOfBuildingSquares 0x429c1e(territory, territory + 0x140 + square * 32, 4, 100, size) << 2     # n = 4 x endurium yield, wraps (eax) ; 0x413040-0x413058
         # below, every product is signed with the lower 32 bits kept, and every sum and difference wraps
-        switch family through jump table 0x41306e; above 14 (unsigned) takes the default     # cases from d.sh func ; 0x41305b-0x413067
+        switch family through jump table 0x41306e; above 14 (unsigned) takes the default ; 0x41305b-0x413067
         # table 0x41306e, 60 bytes (jump)
         case 1: if argument 3 == 13     # farm wanted for wood ; 0x4130aa-0x4130ae
                 i32 half = (energy * energy + iron * iron + endurium4 * endurium4) / 2     # sar 1 with the sign fix-up: rounds toward zero (edx) ; 0x4130b0-0x4130cb

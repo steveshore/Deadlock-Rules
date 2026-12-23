@@ -46,7 +46,7 @@ else if message == 0x110     # WM_INITDIALOG; the code subtracts 0xfc more ; 0x4
     SetFocus 0x465a1f(GetDlgItem 0x465a61(dialog, 14))     # the code edit box ; 0x4448e0-0x4448e9
     SendDlgItemMessageA 0x4659f5(dialog, 14, 0xb1 EM_SETSEL, 0, -1)     # selects the whole text of the edit box ; 0x4448ee-0x4448fa
     DialogPlaceCenteredUpperThird 0x441339(dialog)     # places the dialog: centered across, a third of the way down the screen ; 0x4448ff-0x444900
-    go on to return 0     # the focus was set here               ; 0x444905
+    return 0     # the focus was set here               ; 0x444905
 }
 else if message == 0x111     # WM_COMMAND; the code subtracts 1 more ; 0x4448ad-0x4448ae
 {
@@ -58,10 +58,9 @@ else if message == 0x111     # WM_COMMAND; the code subtracts 1 more ; 0x4448ad-
         # compare the text with "MAKE IT SO" (result 1), character by character up to the ending 0
         ptr typed = address of command_text                      ; 0x444939
         ptr code = 0x480060 "MAKE IT SO"                         ; 0x44493c
-        # u8 character: the character being compared (register cl)
         while character != 0     # tested at the end of each pass; the first pass always runs; two characters per pass ; 0x444959-0x44495b
         {
-            character = u8[typed]                                ; 0x444941
+            u8 character = u8[typed]     # the character being compared (register cl) ; 0x444941
             if character != u8[code], go to try_ghoti            ; 0x444943-0x444945
             if character == 0, break     # equal up to the ending 0 ; 0x444947-0x444949
             character = u8[typed + 1]                            ; 0x44494b
@@ -71,7 +70,7 @@ else if message == 0x111     # WM_COMMAND; the code subtracts 1 more ; 0x4448ad-
         }
         if character != 0, go to try_ghoti     # the jump tests the flags of the last character test; never taken, as both ways out of the loop end on a zero character ; 0x44495d
         EndDialog 0x4659a7(dialog, 1)     # "MAKE IT SO"         ; 0x44495f-0x444962
-        go on to return 0                                        ; 0x444967
+        return 0                                        ; 0x444967
         # compare the text with "GHOTI" (result 2), character by character up to the ending 0
         try_ghoti: typed = address of command_text               ; 0x44496c
         code = 0x48006b "GHOTI"                                  ; 0x44496f
@@ -87,7 +86,7 @@ else if message == 0x111     # WM_COMMAND; the code subtracts 1 more ; 0x4448ad-
         }
         if character != 0, go to try_frodo     # the jump tests the flags of the last character test; never taken, as both ways out of the loop end on a zero character ; 0x444990
         EndDialog 0x4659a7(dialog, 2)     # "GHOTI"              ; 0x444992-0x444995
-        go on to return 0                                        ; 0x44499a
+        return 0                                        ; 0x44499a
         # compare the text with "FRODO" (result 3), character by character up to the ending 0
         try_frodo: typed = address of command_text               ; 0x44499f
         code = 0x480071 "FRODO"                                  ; 0x4449a2
@@ -103,7 +102,7 @@ else if message == 0x111     # WM_COMMAND; the code subtracts 1 more ; 0x4448ad-
         }
         if character != 0, go to try_touche     # the jump tests the flags of the last character test; never taken, as both ways out of the loop end on a zero character ; 0x4449c3
         EndDialog 0x4659a7(dialog, 3)     # "FRODO"              ; 0x4449c5-0x4449c8
-        go on to return 0                                        ; 0x4449cd
+        return 0                                        ; 0x4449cd
         # compare the text with "TOUCHE" (result 4), character by character up to the ending 0
         try_touche: typed = address of command_text              ; 0x4449cf
         code = 0x480077 "TOUCHE"                                 ; 0x4449d2
@@ -119,7 +118,7 @@ else if message == 0x111     # WM_COMMAND; the code subtracts 1 more ; 0x4448ad-
         }
         if character != 0, go to try_sage_rat     # the jump tests the flags of the last character test; never taken, as both ways out of the loop end on a zero character ; 0x4449f3
         EndDialog 0x4659a7(dialog, 4)     # "TOUCHE"             ; 0x4449f5-0x4449f8
-        go on to return 0                                        ; 0x4449fd
+        return 0                                        ; 0x4449fd
         # compare the text with "SAGE RAT" (result 5), character by character up to the ending 0
         try_sage_rat: typed = address of command_text            ; 0x4449ff
         code = 0x48007e "SAGE RAT"                               ; 0x444a02
@@ -135,9 +134,9 @@ else if message == 0x111     # WM_COMMAND; the code subtracts 1 more ; 0x4448ad-
         }
         if character != 0, go to no_code     # the jump tests the flags of the last character test; never taken, as both ways out of the loop end on a zero character ; 0x444a23
         EndDialog 0x4659a7(dialog, 5)     # "SAGE RAT"           ; 0x444a25-0x444a28
-        go on to return 0                                        ; 0x444a2d
+        return 0                                        ; 0x444a2d
         no_code: EndDialog 0x4659a7(dialog, -1)     # no code is equal: the opener 0x444a4a does nothing ; 0x444a2f-0x444a32
-        go on to return 0                                        ; 0x444a37
+        return 0                                        ; 0x444a37
     }
     else if control == 2     # Cancel id: Esc or the close box; the code subtracts 1 more ; 0x444913-0x444916
     {
@@ -145,7 +144,7 @@ else if message == 0x111     # WM_COMMAND; the code subtracts 1 more ; 0x4448ad-
     }
     else
     {
-        go on to return 0     # any other control                ; 0x44491c
+        return 0     # any other control                ; 0x44491c
     }
 }
 else if message == 0x138     # WM_CTLCOLORSTATIC; the code subtracts 0x27 more ; 0x4448b0-0x4448b3
@@ -154,7 +153,7 @@ else if message == 0x138     # WM_CTLCOLORSTATIC; the code subtracts 0x27 more ;
 }
 else
 {
-    go on to return 0     # any other message                    ; 0x4448b5
+    return 0     # any other message                    ; 0x4448b5
 }
 return 0     # every message but WM_ERASEBKGND and WM_CTLCOLORSTATIC ; 0x444a41
 frame pop ebx; mov esp, ebp; pop ebp; ret 0x10                   ; 0x444a43-0x444a47

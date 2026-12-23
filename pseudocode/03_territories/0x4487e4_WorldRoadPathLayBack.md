@@ -39,10 +39,10 @@ ptr previous_cell = cell                                         ; 0x448806-0x44
 i32 best_distance = sx16(i16[cell + 8])     # road distance of the far end ; 0x44880c-0x448813
 i32 best_direction = 0     # set once, before the loop; not reset per step ; 0x448816-0x448818
 if best_distance == 0, go to done     # the far end is the start ; 0x44881b-0x44881f
-# repeat: the while at the end of this block is tested after each pass
+while best_distance != 0     # tested at the end of each pass; the first pass always runs; distance 0 is the start ; 0x4488ef-0x4488f3
     ptr current_cell = cell                                      ; 0x448825-0x448828
     i32 direction = 0                                            ; 0x44882b
-    # repeat: the while at the end of this block is tested after each pass
+    while direction < 4 (signed)     # tested at the end of each pass; the first pass always runs ; 0x4488b2-0x4488b5
         # direction 0 up (0, -1), 1 right (+1, 0), 2 down (0, +1), 3 left (-1, 0)
         i32 next_x = sx8(i8[current_cell + 0]) + sx16(i16[0x480a34 + direction * 2])     # cell x + step x ; 0x44882d-0x44883b
         i32 next_y = sx8(i8[current_cell + 1]) + sx16(i16[0x480a3c + direction * 2])     # cell y + step y ; 0x44883d-0x44884c
@@ -58,12 +58,12 @@ if best_distance == 0, go to done     # the far end is the start ; 0x44881b-0x44
         cell = next_cell                                         ; 0x4488ab
         best_direction = direction                               ; 0x4488ae
         skip: direction = direction + 1                          ; 0x4488b1
-    while direction < 4 (signed)                                 ; 0x4488b2-0x4488b5
+    end
     # cell is now the nearest neighbor toward the start, or still the same cell when none is nearer
     if u8[cell + 6] != 0, best_distance = 0     # it already has road: stop after this step ; 0x4488bb-0x4488c6
     u8[previous_cell + 6] = u8[previous_cell + 6] | u8[0x480a24 + best_direction * 2]     # link toward the step: 1 up, 2 right, 4 down, 8 left ; 0x4488c9-0x4488d6
     u8[cell + 6] = u8[cell + 6] | u8[0x480a2c + best_direction * 2]     # link back: 4, 8, 1, 2 ; 0x4488d9-0x4488e6
     previous_cell = cell                                         ; 0x4488e9-0x4488ec
-while best_distance != 0     # distance 0 is the start ; 0x4488ef-0x4488f3
+end
 done: frame pop esi; pop ebx; mov esp, ebp; pop ebp; ret 0x10 ; 0x4488f9-0x4488fe
 ```

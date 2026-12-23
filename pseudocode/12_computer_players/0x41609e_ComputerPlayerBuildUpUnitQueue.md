@@ -38,7 +38,7 @@ i32 queued = 0                                                   ; 0x4160aa
 i32 unit_class = sx8(i8[0x49854b + argument 2 * 24])     # unit table byte 11 class of the unit type ; 0x4160ac-0x4160b2
 # i32 family, local_0x8: not set for class 0 (No Unit), class 10 (fortification) or any class above 9, so it keeps what the stack held
 if unit_class <= 9 (unsigned)     # above 9 skips the switch     ; 0x4160ba-0x4160bd
-    switch unit_class through jump table 0x4160c6 (40 bytes)     # cases from d.sh func ; 0x4160bf
+    switch unit_class through jump table 0x4160c6 (40 bytes) ; 0x4160bf
         case 1, 2: family = 4     # infantry, artillery: factory ; 0x4160ee-0x4160fe
         case 3: family = 8     # aircraft: airport               ; 0x416100-0x416107
         case 4, 5: family = 7     # Sea Transport, warship: shipyard ; 0x416109-0x416119

@@ -40,7 +40,7 @@ if unit == 0                                                     ; 0x452b5a-0x45
 end
 i32 class = sx8(i8[0x49854b + u32[unit + 0x4] * 24])     # unit table byte 11 class ; 0x452b6d-0x452b73
 if class > 10 (unsigned), go to other_class                      ; 0x452b7b-0x452b7e
-switch on the index byte u8[0x452b8d + class] through jump table 0x452b98 (20 bytes)     # cases from d.sh func; classes 0, 1, 4, 6, 7, 8 go to other_class ; 0x452b80-0x452b86
+switch on the index byte u8[0x452b8d + class] through jump table 0x452b98 (20 bytes)     # classes 0, 1, 4, 6, 7, 8 go to other_class ; 0x452b80-0x452b86
     case 2: i32 death_sound = 0x1c     # artillery: sound 28 tankdie ; 0x452bac
         i32 explosion_group = 0x87     # sprite group 135        ; 0x452bb3
         i32 smoke_group = 0x8b     # sprite group 139 smoke ; 0x452bb8

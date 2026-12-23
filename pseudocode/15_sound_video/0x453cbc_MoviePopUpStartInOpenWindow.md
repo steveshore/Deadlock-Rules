@@ -46,5 +46,6 @@ u32[0x4a75fc] = saved_window     # unchanged: the close does not write it ; 0x45
 u32[0x4a75cc] = saved_repeat_count     # the repeat count the close cleared is put back ; 0x453d06
 u32[0x57e994] = argument 3     # 0x57e994 close at the end = the close argument ; 0x453d0c-0x453d0f
 result = VideoMovieOpen 0x453d2e(u32[0x4a75fc], argument 2, argument 1, argument 4)     # the movie open (window, popup, name, caption): 1 opened, 0 refused or failed ; 0x453d14-0x453d23
-done: frame pop esi; pop ebx; pop ebp; ret 0x10     # returns result ; 0x453d28-0x453d2b
+done: return result     # in eax ; 0x453d28
+frame pop esi; pop ebx; pop ebp; ret 0x10 ; 0x453d28-0x453d2b
 ```

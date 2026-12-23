@@ -39,7 +39,7 @@ while pass < 2 (signed)     # tested at the end of each pass; the first pass alw
             if sx8(i8[territory + 0x20]) == argument 1     # the territory's owner is the player ; 0x41acb3-0x41acba
                 u32 family_index = sx8(i8[building + 5]) - 4     # building family - 4 ; 0x41acc0-0x41acc4
                 if family_index <= 8 (unsigned)     # family 4 to 12 ; 0x41acc7-0x41acca
-                    switch family_index through jump table 0x41acd7     # cases from d.sh func; cases 1, 2, 7, 8 (families 5, 6, 11, 12) do nothing ; 0x41acd0
+                    switch family_index through jump table 0x41acd7     # cases 1, 2, 7, 8 (families 5, 6, 11, 12) do nothing ; 0x41acd0
                     # table 0x41acd7, 36 bytes (jump)
                     case 5: i32 continent = 0     # family 9 City Center ; 0x41acfb
                         while continent <= 32 (signed)     # tested at the end of each pass; the first pass always runs ; 0x41adb2-0x41adb5

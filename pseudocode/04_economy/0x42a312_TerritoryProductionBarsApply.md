@@ -52,7 +52,7 @@ while square < 36 (signed)     # tested at the end of each pass; the first pass 
         while bar < 5 (signed)     # tested at the end of each pass; the first pass always runs ; 0x42a7be-0x42a7c1
             i32 kind = sx8(i8[building + 0x1e + bar])     # bar kind, read anew for every bar (case 2 can change the kinds of the later bars) ; 0x42a3a7
             if kind <= 17 (unsigned)     # a kind above 17, or a negative one, does nothing ; 0x42a3ac-0x42a3af
-                switch kind     # jump table 0x42a3bc, 18 entries; cases checked against d.sh func ; 0x42a3b5
+                switch kind     # jump table 0x42a3bc, 18 entries ; 0x42a3b5
                 case 0, 1: nothing     # the table sends both straight to the end of the bar; the jump just after the table (0x42a404) is reached by no case ; 0x42a3b5
                 case 4: if argument 3 == 1, resource_sums[6] = resource_sums[6] + sx16(trunc16(outputs[bar]))     # endurium, pass 1; the low 16 bits of the output, sign-extended, added as 32 bits ; 0x42a409-0x42a41b
                 case 3: if argument 3 == 1, resource_sums[4] = resource_sums[4] + sx16(trunc16(outputs[bar]))     # iron, pass 1 ; 0x42a420-0x42a432

@@ -48,15 +48,15 @@ if (recipients & (1 << u32[0x4dd920])) != 0     # 0x4dd920 local player: the loc
     # 0x478538 never written, always 0, so the pop-up is always tried; place 0 (top right), popup 1, close at the end 1, caption the transcript
     if u32[0x478538] != 0 or MoviePopUpWindowOpenAndPlay 0x454013(movie_name, 0, 1, 1, transcript) == 0     # the pop-up was refused: video off, window minimized, advisor box open, or the file missing ; 0x42ae18-0x42ae39
     {
-        # 12-byte dialog record at [ebp-0x18c]: first copied from the zero record 0x478e8c, then filled
-        u32 record_0 = u32[0x478e8c]     # 0x478e8c zero 12-byte record, 16-bit value 0 ; 0x42ae3b-0x42ae41
-        u32 record_4 = u32[0x478e90]     # 0x478e90 zero 12-byte record, 16-bit value 1 ; 0x42ae47-0x42ae4d
-        u32 record_8 = u32[0x478e94]     # 0x478e94 zero 12-byte record, 16-bit value 2 ; 0x42ae53-0x42ae59
-        record_0 = file_name     # not read by the box ; 0x42ae5f
-        record_4 = address of transcript     # the box's text ; 0x42ae65-0x42ae6b
-        record_8 = sx8(i8[0x4ed50e + argument 1 * 0x25e])     # 0x4ed50e player records + 2 race of the sender (imul by 0x12f, then x 2) ; 0x42ae71-0x42ae80
+        # record: a 12-byte dialog record at [ebp-0x18c]: first copied from the zero record 0x478e8c, then filled
+        u32[address of record + 0] = u32[0x478e8c]     # 0x478e8c zero 12-byte record, 16-bit value 0 ; 0x42ae3b-0x42ae41
+        u32[address of record + 4] = u32[0x478e90]     # 0x478e90 zero 12-byte record, 16-bit value 1 ; 0x42ae47-0x42ae4d
+        u32[address of record + 8] = u32[0x478e94]     # 0x478e94 zero 12-byte record, 16-bit value 2 ; 0x42ae53-0x42ae59
+        u32[address of record + 0] = file_name     # not read by the box ; 0x42ae5f
+        u32[address of record + 4] = address of transcript     # the box's text ; 0x42ae65-0x42ae6b
+        u32[address of record + 8] = sx8(i8[0x4ed50e + argument 1 * 0x25e])     # 0x4ed50e player records + 2 race of the sender (imul by 0x12f, then x 2) ; 0x42ae71-0x42ae80
         u32 parent = GetActiveWindow 0x46598f() ; 0x42ae86-0x42ae92
-        DialogBoxParamA 0x465ab5(u32[0x4dd8bc], 0x27d8, parent, 0x42abf6, address of record_0)     # custom message box 10200, procedure 0x42abf6; its result is not used ; 0x42ae97-0x42aea3
+        DialogBoxParamA 0x465ab5(u32[0x4dd8bc], 0x27d8, parent, 0x42abf6, address of record)     # custom message box 10200, procedure 0x42abf6; its result is not used ; 0x42ae97-0x42aea3
     }
 }
 if u32[0x47fab8] == u32[0x4dd920]     # 0x47fab8 host player: only the host runs the computer players' reactions ; 0x42aea8-0x42aeb3

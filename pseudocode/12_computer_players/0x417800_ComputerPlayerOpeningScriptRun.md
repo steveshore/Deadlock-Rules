@@ -39,7 +39,7 @@ ptr player_record = player * 0x25e + 0x4ed50c     # player records (signed produ
 while i32[0x4b56fc + player * 4] != 0 and turn_ended == 0     # opening script running flag; tested first: the jump at 0x417820 enters at the test ; 0x417820, 0x417c27-0x417c35
     ptr entry = u32[0x4b56c4 + player * 4]     # opening script position: the current 12-byte entry (esi) ; 0x417825
     i32 operation = sx8(i8[entry + 0x0])                         ; 0x41782c
-    switch operation through jump table 0x41783f; above 11 (unsigned, so also any negative byte) takes case 11     # cases from d.sh func ; 0x41782f-0x417838
+    switch operation through jump table 0x41783f; above 11 (unsigned, so also any negative byte) takes case 11 ; 0x41782f-0x417838
     # table 0x41783f, 48 bytes (jump)
     # case 0: start building type b1 for minister b2, purpose b3
     case 0: ptr minister_slot = sx8(i8[entry + 0x2]) * 0x56 + player_record + 0x5a     # minister slot b2 (signed product, lower 32 bits kept; edi) ; 0x41786f-0x417879

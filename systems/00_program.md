@@ -1,6 +1,6 @@
 # 0 Program structure
 
-<!-- made by rewrite/tools/docs.py from spec rev 2400, UI doc rev 917, tracker rev 304; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2515, UI doc rev 965, tracker rev 305; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/00_program/README.md](../pseudocode/00_program/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -99,7 +99,7 @@ What the program does at startup and exit, screen by screen, is in system 13 (U1
 | Main routine, turn loop (0x430296) | 0.1–0.8, then 1, 2, 4, 5, 7, 8, 9, 11, 12, 13, 14, 10, 15–23 (no 3), and 6 before the shipping messages | Start-of-turn steps 0.1–0.8; then 1 bar refresh, 2 sprites, 4–5 hint page, 7 orders, 8 square display, 9 autosave, 11–14 queue, windows and sync, 10 shuffle, 15 first mission pass, 16 economy, 17 battles, 18 upkeep, 19 bar refresh, 20 second mission pass, 21 territory refresh, 22 victory, 23 cursor (F23.2) |
 | Economy step 0x4404a9 (0x430296) | L-1 to L-17 | One label before each pass. Every pass runs over all territories or all players before the next starts (Formulas 23 step 3, F23.5) |
 | Paying for things (0x430296) | Collect Req. Res (0x443935), Collect Material (0x4440a0) | Gathering a site's missing materials |
-| Random rolls (0x440678, 0x44066c) | GameSeed, Combat, Art, DoRiot, Revolt, Revolt2, Revolt3, AiTeam, FindArtifact, WaitSync, TestWaitSync, NetSyncDone, Plague, Happy, Bonus, Bonus2, NoBonus, NoBonus2, Natives, Natives2, Earthquake, Earthquake2, Crop, Scandal–Scandal5, CreateRnd, CreateRnd2, Steal Tech, AnyKnown, Give Experience, Uncloak, SpyCaught, Sabotage, Shaman, StealTechM, AddB, RemoveB, SBld, SBld2, SelRace, RaceInit, SelectInit | 51 labeled rolls in 32 routines; the label says what each roll is for (list made with a scan of every call, 2026-11-25) |
+| Random rolls (0x440678, 0x44066c) | GameSeed, Combat, Art, DoRiot, Revolt, Revolt2, Revolt3, AiTeam, FindArtifact, WaitSync, TestWaitSync, NetSyncDone, Plague, Happy, Bonus, Bonus2, NoBonus, NoBonus2, Natives, Natives2, Earthquake, Earthquake2, Crop, Scandal–Scandal5, CreateRnd, CreateRnd2, Steal Tech, AnyKnown, Give Experience, Uncloak, SpyCaught, Sabotage, Shaman, StealTechM, AddB, RemoveB, SBld, SBld2, SelRace, RaceInit, SelectInit, Place, Place2 | 51 labeled rolls in 32 routines; the label says what each roll is for (list made with a scan of every call, 2026-11-25) |
 
 [.205019] The settings dump written to DEBUG.TXT at the start of a game (0x43018d, main routine call 26 at 0x4430fe, which opens DEBUG.TXT itself; the wrapper 0x430287 only passes one text on to 0x430140) also names the setup values the code keeps: Players, World W., World H., Humans, Cities, AI Flags, lowMem, Small Spr., netGame, Fast Prod, Music On, Sound On, Video On. Fast Prod is the Fast Production setup option (GAP-11). lowMem (0x47fa84) is set by the memory check before each start menu (0x442ca5-0x442cc6, called at 0x443070) when the physical memory in whole megabytes plus 1 is below 12, or below 20 with MPLAYER or TEN, and nothing clears it; it only makes the Combat Report free every sprite set before it shows a battle (0x43588e, 0x4358ee; UI U10.1, Sprite memory).
 
@@ -131,7 +131,7 @@ Blocks of other systems that name this system's rules or code:
 - [.279251] system 10, Diplomacy, black market and random events: - The black market also opens by itself (Exe, 0x42b445, run at the start ... (names main routine)
 - [.52594] system 5, 6. Morale (answers P11): - Morale can rise by at most 10 per turn. The morale of a ... (names main routine)
 - [.79735] system 10, 14. Black-market scandals: Skirineen prices (code). Information on a territory costs 25 credits (picked in the Skirineen ... (names DEBUG.TXT)
-- [.80120] system 10, 14. Black-market scandals: A unit costs 10 × √(strength), where strength = attack × defense × hit ... (names DEBUG.TXT)
+- [.80120] system 10, 14. Black-market scandals: A unit costs 10 × √(strength), the root rounded down to a whole number ... (names DEBUG.TXT)
 - [.62939] system 1, 18. Building the world map: Territories record which territories they touch, land and ocean in one list (territory record ... (names 0x477270)
 - [.431347] system 1, 18. Building the world map: Game Options dialog (dialog 9000; init 0x459273, commands 0x45957c). Number of Players: Two to ... (names 0x479338)
 - [.448687] system 1, 18. Building the world map: - Records (0x43c170): every territory record from 0 to the count, both included (0x43c27d; ... (names DEBUG.TXT)
@@ -151,7 +151,7 @@ Blocks of other systems that name this system's rules or code:
 - [.496108] system 2, 30. Random-number generator: From turn 20 on, a copy check (0x42fe65) draws one number from the first ... (names 0x42fd99, 0x42fdf4, 0x479338)
 - [.639921] system 12, 33. How the original computer players work: Which personality each computer gets at a new game (0x441680, 0x4417e3-0x4418c7): the computer slots ... (names DEBUG.TXT)
 - [.320042] system 12, 33. How the original computer players work: - Filling task forces (0x41c2f8 'FillTaskForce'; for all of them each turn, 0x41cfcb, and ... (names DEBUG.TXT)
-- [.332263] system 12, 33. How the original computer players work: - Spy (kind 6, phase 1, 0x41684e): only the first member counts; if it ... (names DEBUG.TXT)
+- [.332263] system 12, 33. How the original computer players work: - Spy (kind 6, phase 1, 0x41684e): only the first slot counts (0x41685a); if ... (names DEBUG.TXT)
 - [.90040] system 2, 34. Turn order and ties between players: - During planning, each order takes effect at once on the machine where it ... (names 0x446945, 0x44717a)
 - [.92616] system 13, 36. Cursors: - while sending or syncing orders in network games (at 0x445300 only when the ... (names 0x445300)
 - [.393524] system 13, 37. Menus, keys and dialogs (answers GAP-20): Commands with a key or a toolbar button but no menu item: arrow keys ... (names 0x430140, 0x430287, DEBUG.TXT)

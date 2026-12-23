@@ -38,14 +38,14 @@ i32 x = argument 1     # window column of the square, from 0x449b13 ; 0x44a1dc
 i32 group = -1     # sprite group; -1 draws nothing           ; 0x44a1df
 i32 variant = sx16(i16[u32[0x577f7c] + 0x1a]) + argument 5     # territory number of the shown territory + the square's drawing place (0 to 35) ; 0x44a1e2-0x44a1eb
 i32 type = argument 3     # square type, the low 12 bits of the type value ; 0x44a1ee
-# i32 frame_number lives in the slot [ebp-4] made by the push of ecx at 0x44a1d6: until it is written it holds the caller's ecx
+i32 frame_number = ecx     # the register as the caller left it: the slot [ebp-4] made by the push of ecx; kept only for a rough square with terrain 5 or more ; 0x44a1d6
 # "variant % 2" and "variant % 4" below are signed remainders (and 0x80000001 or 0x80000003, then dec, or, inc when negative): they round toward zero and take the sign of variant, so an odd negative variant gives -1
 if type > 3 (signed)                                             ; 0x44a1f1-0x44a1f4
     if type == 4     # rocky square                              ; 0x44a213-0x44a216
         group = 101     # ground features                        ; 0x44a28a
         frame_number = (variant % 4) + 8     # frames 8 to 11     ; 0x44a28f-0x44a2a1
     else
-        group stays -1     # water (type 0xfff) and every other type above 4: the test of 0xfff (type - 4 - 0xffb == 0) and the jump after it both go to the draw test ; 0x44a218-0x44a224
+        nothing     # group stays -1: water (type 0xfff) and every other type above 4: the test of 0xfff (type - 4 - 0xffb == 0) and the jump after it both go to the draw test ; 0x44a218-0x44a224
     end
 else if type == 3     # densely wooded square                    ; 0x44a1f6
     group = 102     # trees                                      ; 0x44a2c3
@@ -63,14 +63,14 @@ else if type == 1     # rough square                             ; 0x44a205
     else if terrain == 3     # swamp                             ; 0x44a23e-0x44a240
         frame_number = (variant % 2) + 6     # frames 6 and 7     ; 0x44a276-0x44a288
     else
-        frame_number not written     # terrain 5 to 255: group is 101 and frame_number still holds the caller's ecx (the push at 0x44a1d6) ; 0x44a246
+        nothing     # frame_number is not written: terrain 5 to 255: group is 101 and frame_number still holds the caller's ecx (the push at 0x44a1d6) ; 0x44a246
     end
 else if type == 2     # lightly wooded square                    ; 0x44a207-0x44a208
     group = 102     # trees                                      ; 0x44a2a3
     frame_number = variant % 2     # frames 0 and 1               ; 0x44a2a8-0x44a2b4
     if argument 4 road_links == 0, frame_number = frame_number + 2     # no road link: frames 2 and 3 ; 0x44a2b7-0x44a2c1
 else
-    group stays -1     # a negative type: nothing drawn           ; 0x44a20e
+    nothing     # group stays -1: a negative type: nothing drawn           ; 0x44a20e
 end
 if group != -1                                                   ; 0x44a2e4-0x44a2e7
     ptr frame_list = u32[0x479470 + group * 12]     # sprite group table: frame list of the group ; 0x44a2e9-0x44a2ec

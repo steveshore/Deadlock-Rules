@@ -72,7 +72,7 @@ else if control_id - 24 < 4 (unsigned)     # controls 24 to 27, the material and
         end
     end
 else
-    no color     # any other control keeps the default color; the jump to the end ; 0x447cb3
+    nothing     # no color: any other control keeps the default color; the jump to the end ; 0x447cb3
 end
 return brush                                               ; 0x447da7
 frame pop edi; pop esi; pop ebx; pop ebp; ret 0xc                ; 0x447da9-0x447dad

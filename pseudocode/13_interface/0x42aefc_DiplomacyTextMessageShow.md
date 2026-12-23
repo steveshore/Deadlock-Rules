@@ -39,14 +39,14 @@ if (recipients & (1 << u32[0x4dd920])) != 0     # 0x4dd920 local player: the loc
     # the race of the sender is read as sx8(i8[0x4ed50e + argument 1 * 0x25e]) (imul by 0x12f, then x 2): player records + 2 race
     ptr clip_record = VideoClipPickBySpeakerAndSituation 0x42a970(sx8(i8[0x4ed50e + argument 1 * 0x25e]), 0x27, -1)     # a random clip of the sender race's situation 39 (Custom); one first-generator draw ; 0x42af2e-0x42af42
     # 12-byte dialog record at [ebp-0xc]: first copied from the zero record 0x478e98, then every 16-bit value overwritten
-    u32 record_0 = u32[0x478e98]     # 0x478e98 zero 12-byte record, 16-bit value 0 ; 0x42af47-0x42af4d
-    u32 record_4 = u32[0x478e9c]     # 0x478e9c zero 12-byte record, 16-bit value 1 ; 0x42af50-0x42af56
-    u32 record_8 = u32[0x478ea0]     # 0x478ea0 zero 12-byte record, 16-bit value 2 ; 0x42af59-0x42af5f
-    record_0 = u32[clip_record + 0x2]     # the picked clip's file name; the box never reads this 16-bit value ; 0x42af62-0x42af65
-    record_4 = argument 3     # the message text, shown by the box ; 0x42af68-0x42af6b
-    record_8 = sx8(i8[0x4ed50e + argument 1 * 0x25e])     # player records + 2 race of the sender: the box's title and its own clip pick ; 0x42af6e-0x42af7d
+    u32[address of record + 0] = u32[0x478e98]     # record: a local 12-byte dialog record at [ebp-0xc]; 0x478e98 zero 12-byte record, 16-bit value 0 ; 0x42af47-0x42af4d
+    u32[address of record + 4] = u32[0x478e9c]     # 0x478e9c zero 12-byte record, 16-bit value 1 ; 0x42af50-0x42af56
+    u32[address of record + 8] = u32[0x478ea0]     # 0x478ea0 zero 12-byte record, 16-bit value 2 ; 0x42af59-0x42af5f
+    u32[address of record + 0] = u32[clip_record + 0x2]     # the picked clip's file name; the box never reads this 16-bit value ; 0x42af62-0x42af65
+    u32[address of record + 4] = argument 3     # the message text, shown by the box ; 0x42af68-0x42af6b
+    u32[address of record + 8] = sx8(i8[0x4ed50e + argument 1 * 0x25e])     # player records + 2 race of the sender: the box's title and its own clip pick ; 0x42af6e-0x42af7d
     ptr parent = GetActiveWindow 0x46598f()                  ; 0x42af80-0x42af89
-    DialogBoxParamA 0x465ab5(u32[0x4dd8bc], 0x27d8, parent, 0x42abf6, address of record_0)     # 0x4dd8bc program handle; custom message box 10200, procedure 0x42abf6; modal; its result is not used ; 0x42af8e-0x42af9a
+    DialogBoxParamA 0x465ab5(u32[0x4dd8bc], 0x27d8, parent, 0x42abf6, address of record)     # 0x4dd8bc program handle; custom message box 10200, procedure 0x42abf6; modal; its result is not used ; 0x42af8e-0x42af9a
 end
 if u32[0x47fab8] == u32[0x4dd920]     # 0x47fab8 host player: only the host hands the text to the computer players ; 0x42af9f-0x42afaa
     i32 player = 0                                           ; 0x42afac

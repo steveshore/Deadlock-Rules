@@ -58,7 +58,7 @@ else
 end
 u32 purpose = argument 4     # the purpose the building is wanted for ; 0x4137c9
 if purpose <= 15 (unsigned)     # above 15 keeps Expand purpose 0 ; 0x4137cc-0x4137cf
-    switch purpose through index table 0x4137de and jump table 0x4137ee     # cases from d.sh func; the byte load keeps the upper bytes of eax, which are 0; cases 0, 1, 2, 5 to 11 and 14 keep Expand purpose 0 ; 0x4137d1-0x4137d7
+    switch purpose through index table 0x4137de and jump table 0x4137ee     # the byte load keeps the upper bytes of eax, which are 0; cases 0, 1, 2, 5 to 11 and 14 keep Expand purpose 0 ; 0x4137d1-0x4137d7
     # table 0x4137de, 16 bytes (index)
     # table 0x4137ee, 24 bytes (jump)
         case 12: expand_purpose = 1     # farm wanted for food   ; 0x413806-0x41380d

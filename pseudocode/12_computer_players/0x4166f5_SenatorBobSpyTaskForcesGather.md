@@ -77,5 +77,6 @@ while found_index < 8 (signed)     # tested at the end of each pass; the first p
     next_found: found_index = found_index + 1                    ; 0x416839
 end
 none_found: result = 0                                           ; 0x416843
-finish: frame pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp; ret 4     # returns result in eax ; 0x416845-0x41684b
+finish: return result     # in eax ; 0x416845
+frame pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp; ret 4 ; 0x416845-0x41684b
 ```

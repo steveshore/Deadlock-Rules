@@ -4,7 +4,7 @@ Everything gathered about Deadlock: Planetary Conquest (Accolade, 1996) for writ
 
 This folder is self-contained. It is written for an AI that has never seen the project. To start a new session, give it the text of `STARTING_PROMPT.md`.
 
-Document revisions: rules spec 2400, Original UI Spec 917, tracker 304, Remake decisions 6. Put together on 2026-12-18; corrected against the code on 2026-12-19 and 2026-12-22.
+Document revisions: rules spec 2515, Original UI Spec 965, tracker 305, Remake decisions 6. Put together on 2026-12-18; corrected against the code on 2026-12-19 and 2026-12-22.
 
 ## The goal, and three rules
 
@@ -107,7 +107,7 @@ A remake does not port these scripts. It ports the pseudocode and then checks it
 
 ## What is still open
 
-- **Five items need the original running** (`review/PLAY_CHECKLIST.md`): four need a network game with a second computer (O023, O061, O085, O113), and one a very long game (O057: whether an unchanged game ever reaches a known overflow; what it does is known).
+- **Four items need the original running** (`review/PLAY_CHECKLIST.md`): three need a network game with a second computer (O023, O061, O085), and one a very long game (O057: whether an unchanged game ever reaches a known overflow; what it does is known).
 - **Nine items cannot be known** from the program (`review/open_items.tsv`, result "unknowable").
 - **Faults of the original are documented as faults.** What the remake does with them was decided on 2026-12-19 (`rules/remake_decisions_rev6.md`): faults that crash, hang or damage memory are corrected, and faults with a clear result are copied; both lists are there. All state that a saved game of the original does not hold (the list is `.958866`) is saved.
 - **Battle speed**: the code gives 132 ms for a battle step; the recordings show about 156 ms. Windows rounding the game's 66 ms timer up would explain it; this was not tested on another computer.

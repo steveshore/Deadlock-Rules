@@ -42,7 +42,7 @@ if u32[0x47fa90] busy_bits == 0     # no busy bit set: the full switch, mouse me
     if message > 0x115 (signed)                                  ; 0x425edc-0x425ee2
         test = message - 0x200                                   ; 0x425f11
         if test <= 4 (unsigned)     # 0x200 to 0x204; any other message above 0x115 goes to DefWindowProcA below ; 0x425f17-0x425f1a
-            switch test through jump table 0x425f27 (20 bytes, cases 0 to 4)     # cases from d.sh func ; 0x425f20
+            switch test through jump table 0x425f27 (20 bytes, cases 0 to 4) ; 0x425f20
             # table 0x425f27, 20 bytes (jump)
                 case 0: MapAreaPointerMove 0x425b38(word_parameter, long_parameter)     # WM_MOUSEMOVE (0x200): key state, point ; 0x425f96-0x425f98
                     return 0     # jumps to the frame exit       ; 0x425f9d-0x425f9f

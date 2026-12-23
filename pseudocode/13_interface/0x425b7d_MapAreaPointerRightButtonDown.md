@@ -40,7 +40,7 @@ if u32[0x499c20] tutorial_runs != 0, go to done     # no right-click help in the
 i32 part = MainWindowPartAtPoint 0x424ff8(x, y, address of inside_x, address of inside_y)     # i32 inside_x (local_0x4), inside_y (local_0x8): the point less the part's top left corner ; 0x425ba6-0x425bb5
 if part == -1, go to done     # no part, or the battle view       ; 0x425bb7-0x425bba
 if part > 4 (unsigned), go to done                               ; 0x425bc0-0x425bc3
-switch part through jump table 0x425bd0     # cases from d.sh func ; 0x425bc9
+switch part through jump table 0x425bd0 ; 0x425bc9
 # table 0x425bd0, 20 bytes (jump): 0 -> 0x425bf5, 1 -> 0x425be4, 2 -> 0x425db3, 3 -> 0x425dc1, 4 -> 0x425dcf
 case 1: HelpDialogOpenAtEntry 0x43b9d9(argument 1, 0, 0x14)     # satellite view; window = argument 1, the map-area window; Interface: Satellite View ; 0x425be4-0x425beb
     go to done                                                   ; 0x425bf0

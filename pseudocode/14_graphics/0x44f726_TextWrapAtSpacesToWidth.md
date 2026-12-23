@@ -29,7 +29,7 @@ Wraps a text in place to a pixel width in the selected font: newlines become spa
 
 ```
 frame push ebp; mov ebp, esp; push ebx; push esi; push edi       ; 0x44f726-0x44f72b
-i32 width_limit = argument 2     # the width in pixels a line may reach ; 0x44f72c
+i32 width_limit = argument 2     # the width in pixels a line may reach; with 0 or less and a text that is not empty the routine never ends ; 0x44f72c
 ptr place = argument 1     # the text, ended by a 0 byte, changed in place ; 0x44f72f
 TextNewlinesToSpaces 0x44f70c(place)     # every newline becomes a space first ; 0x44f732-0x44f733
 while u8[place] != 0     # one pass per line; tested before each pass ; 0x44f738, 0x44f777-0x44f77a

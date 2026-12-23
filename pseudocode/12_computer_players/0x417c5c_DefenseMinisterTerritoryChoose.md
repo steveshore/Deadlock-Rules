@@ -50,7 +50,7 @@ while entry != 0x4b4d60     # tested at the end of each pass; the first pass alw
         ptr building = u32[territory + 0x154 + square * 32]     # square record (territory + 0x140 + 32 x square) + 0x14: building pointer, 0 when the square is empty ; 0x417ce5-0x417ced
         if building != 0                                         ; 0x417cf4-0x417cf6
             i32 family = sx8(i8[building + 0x5])                 ; 0x417cfc
-            switch family through index table 0x417d12 and jump table 0x417d21; above 14 (unsigned) takes the default     # cases from d.sh func ; 0x417d00-0x417d0b
+            switch family through index table 0x417d12 and jump table 0x417d21; above 14 (unsigned) takes the default ; 0x417d00-0x417d0b
             # table 0x417d12, 15 bytes (index)
             # table 0x417d21, 20 bytes (jump)
                 case family 9 (City Center): value = value + 200 ; 0x417d35-0x417d3b

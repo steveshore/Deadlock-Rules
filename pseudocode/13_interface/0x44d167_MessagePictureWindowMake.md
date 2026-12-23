@@ -55,8 +55,8 @@ end
 u32 text_control = GetDlgItem 0x465a61(dialog, 8)     # the message text ; 0x44d1e9-0x44d1f1
 GetWindowRect 0x465a91(GetDlgItem 0x465a61(dialog, 0x2b), address of rectangle)     # frame control 43 around the text, screen coordinates ; 0x44d1f3-0x44d200
 MapWindowPoints 0x465953(0, dialog, address of rectangle, 2)     # into the dialog's client coordinates ; 0x44d205-0x44d20e
-MoveWindow 0x46592f(text_control, left + width + 0xc, top + 2, (right - left) - (width + 0x10), (bottom - top) - 4, 1)     # the text moves right of the picture, inside the frame; repainted ; 0x44d213-0x44d23c
-u32 picture_window = CreateWindowExA 0x4659d1(0, 0x499e51, 0x499e50, 0x50000000, left + 4, top + 4, width, height, dialog, 0x138b, u32[0x4dd8bc], 0)     # class 'XenoWinG', empty title (the zero that ends 'SPRITELG.DAT'), child and visible, control id 5003, program handle ; 0x44d241-0x44d277
+MoveWindow 0x46592f(text_control, i32[address of rectangle + 0] + width + 0xc, i32[address of rectangle + 4] + 2, (i32[address of rectangle + 8] - i32[address of rectangle + 0]) - (width + 0x10), (i32[address of rectangle + 12] - i32[address of rectangle + 4]) - 4, 1)     # the text moves right of the picture, inside the frame; repainted ; 0x44d213-0x44d23c
+u32 picture_window = CreateWindowExA 0x4659d1(0, 0x499e51, 0x499e50, 0x50000000, i32[address of rectangle + 0] + 4, i32[address of rectangle + 4] + 4, width, height, dialog, 0x138b, u32[0x4dd8bc], 0)     # class 'XenoWinG', empty title (the zero that ends 'SPRITELG.DAT'), child and visible, control id 5003, program handle ; 0x44d241-0x44d277
 if picture_window != 0                                           ; 0x44d279-0x44d27b
     u32 surface = GetWindowLongA 0x465935(picture_window, 0xc)     # the window's off-screen surface number ; 0x44d27d-0x44d280
     if surface != 0                                              ; 0x44d285-0x44d287

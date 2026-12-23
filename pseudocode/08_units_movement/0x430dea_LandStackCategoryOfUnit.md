@@ -33,7 +33,7 @@ ptr unit = argument 1                                            ; 0x430ded
 i32 class = sx8(i8[unit + 7])     # unit class                   ; 0x430df0
 if class > 10 (unsigned), return 0     # also a negative class   ; 0x430df4-0x430df7, 0x430e46
 u8 case_index = u8[0x430e06 + class]     # index table in the code section, only al changes, the upper bits of eax are already 0 ; 0x430df9
-switch on class through jump table 0x430e11     # cases from d.sh func ; 0x430dff
+switch on class through jump table 0x430e11 ; 0x430dff
     case 1, 6, 7: return 0     # infantry, Command Corps, Scout  ; 0x430e29-0x430e2b
     case 2, 8: return 1     # artillery, Colonizer               ; 0x430e2d-0x430e32
     case 3: return 2     # aircraft                              ; 0x430e34-0x430e39

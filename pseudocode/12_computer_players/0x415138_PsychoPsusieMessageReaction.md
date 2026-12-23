@@ -48,7 +48,7 @@ else
 end
 if message <= 88 (unsigned)     # a larger message, or a negative one, has no case ; 0x415188-0x41518b
     u8 case_index = u8[0x41519e + message]     # byte table of the switch; the upper 24 bits of the register are 0 as message <= 88 ; 0x415191
-    switch case_index through jump table 0x4151f7     # cases by message number from d.sh func ; 0x415197
+    switch case_index through jump table 0x4151f7     # cases by message number ; 0x415197
     # table 0x41519e, 89 bytes (index)
     # table 0x4151f7, 88 bytes (jump)
         case 3: chance = 5; kind = 0     # a unit became elite        ; 0x41524f-0x415256

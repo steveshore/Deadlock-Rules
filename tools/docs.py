@@ -650,7 +650,10 @@ def main():
             cand = [(it.id, it.text)] if it.kind == 'para' else \
                 [(r, t) for r, t in it.rows] if it.kind == 'table' else []
             for bid, txt in cand:
-                hit = [k for k, p in zip(sorted(keys), pats) if p.search(txt)]
+                # U1 to U10 are also section numbers of the UI doc: a text of the UI doc, "UI U6" and "U6.3" mean those
+                hit = [k for k, p in zip(sorted(keys), pats) if p.search(txt) and not (
+                    re.fullmatch(r'U\d+', k) and (bid.startswith('mghqw6rscwp') or not re.search(
+                        r'(?<![\w.])(?<!UI )' + k + r'(?![\w])(?!\.\d)', txt)))]
                 for k in hit:
                     used_keys.add(k)
                 if hit:

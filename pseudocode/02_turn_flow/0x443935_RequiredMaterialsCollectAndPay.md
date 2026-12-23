@@ -39,7 +39,7 @@ WantedLevelsOfAllTerritoriesClear 0x4435c5()     # nothing is kept back in the s
 i32 resource = 1     # local_0x8                                 ; 0x443952
 while resource < 11 (signed)     # tested at the end of each pass; the first pass always runs ; 0x443ad6-0x443ada
     if i32[argument 2 cost + 4 + resource * 4] > i32[argument 3 paid + resource * 4] (signed)     # still owed ; 0x443959-0x44396c
-        switch resource through index table 0x443987 (11 bytes) and jump table 0x443992 (16 bytes); above 10 (unsigned) takes the first case     # cases from d.sh func ; 0x443972-0x443980
+        switch resource through index table 0x443987 (11 bytes) and jump table 0x443992 (16 bytes); above 10 (unsigned) takes the first case ; 0x443972-0x443980
         case 1, 2, 3, 8, 9 (food, energy, wood, electronics, anti-matter; 0 and above 10 never come): i32 held = i32[argument 1 territory + 0x3a + resource * 4]     # stock (eax) ; 0x4439a2-0x4439a8
             i32 missing = i32[argument 2 + 4 + resource * 4] - i32[argument 3 + resource * 4]     # wraps (local_0xc) ; 0x4439ac-0x4439c2
             if missing - held > 0 (signed; the difference wraps)     # the stock does not cover it ; 0x4439c5-0x4439cb

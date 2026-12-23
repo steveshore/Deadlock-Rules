@@ -114,5 +114,6 @@ else
     u32[0x4a75f4] = 0                                            ; 0x453ffe-0x454000
     result = 1     # the movie is open                           ; 0x454005
 end
-done: frame pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp; ret 0x10     # returns result ; 0x45400a-0x454010
+done: return result     # in eax ; 0x45400a
+frame pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp; ret 0x10 ; 0x45400a-0x454010
 ```

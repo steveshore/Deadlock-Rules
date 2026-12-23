@@ -53,5 +53,6 @@ u32[0x4b526c + enemy * 28 + player * 4] = 0xffffffff     # diplomacy odds [enemy
 i32 result = 1                                               ; 0x41451c
 go to exit                                                   ; 0x414521
 refused: result = 0                                          ; 0x414523
-exit: frame pop esi; pop ebx; pop ebp; ret 8     # returns result in eax ; 0x414525-0x414528
+exit: return result     # in eax ; 0x414525
+frame pop esi; pop ebx; pop ebp; ret 8 ; 0x414525-0x414528
 ```

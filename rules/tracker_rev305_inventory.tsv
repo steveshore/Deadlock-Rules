@@ -180,7 +180,7 @@ row	id	layer	item	status	class	address	specref	notes	system
 180	X0177	3 Turn steps	Main routine, call 30: count owned territories and City Centers per player	Documented	Rule	0x453109	F25.2	called at 0x443120; same counter the victory check 0x453338 uses; City Centers count only when finished (no labor left)	11
 181	X0178	3 Turn steps	Main routine, call 31: morale update, all territories	Documented	Rule	0x43fef6	Formulas 6	called at 0x443127, once each time the main routine starts a game from the setup screens (new or loaded), before the turn loop	5
 182	X0179	3 Turn steps	Main routine, call 32: visibility levels 0-4 per territory and player	Documented	Rule	0x441d36	F23.4, F23.6	called at 0x44312c; level rules 0x441c11 read (row 1399, F23.6)	2
-183	X0180	3 Turn steps	Main routine, call 33: draw the world map	Not a rule	Interface	0x4253ce		called at 0x443131; drawing calls and InvalidateRect only	13
+183	X0180	3 Turn steps	Main routine, call 33: redraw the map area	Not a rule	Interface	0x4253ce		called at 0x443131; drawing calls and InvalidateRect only	13
 184	X0181	3 Turn steps	Main routine, call 34: load settlement-view sprites	Not a rule	Interface	0x43ba6c		called at 0x443153	14
 185	X0182	3 Turn steps	Main routine, call 35: clear the computer players' message queue	Not a rule	Computer player	0x42b357	GAP-19	called at 0x44316a; queue 0x4bf91c, 42 entries of 28 bytes; filled by 0x42b204 from computer-player code, read in the orders step at 0x4363ac	12
 186	X0183	3 Turn steps	Main routine, call 36: clear the message log	Not a rule	Interface	0x4371aa	F23.2	called at 0x44316f	2
@@ -827,7 +827,7 @@ row	id	layer	item	status	class	address	specref	notes	system
 827	X0824	7 Functions	Function	Not a rule	Interface	0x425287	UI U2.4	traced; redraw stats part 4 (0x4247b3)	13
 828	X0825	7 Functions	Function	Not a rule	Interface	0x4252f4	UI U2.4	traced; redraw stats part 2 (0x4245b5)	13
 829	X0826	7 Functions	Function	Not a rule	Interface	0x425361	UI U2.4	traced; redraw stats part 3 (0x4242c8)	13
-830	X0827	7 Functions	Draw the world map	Not a rule	Interface	0x4253ce		145 bytes; drawing calls only	13
+830	X0827	7 Functions	Redraw the map area of the current view	Not a rule	Interface	0x4253ce		145 bytes; drawing calls only	13
 831	X0828	7 Functions	Function	Documented	Rule	0x42545f	F37.10	Balloon text for screen parts: satellite owner, Happy/Unhappy Colonists, research, stockpile	13
 832	X0829	7 Functions	Function	Not a rule	Interface	0x42568e	UI U2	traced; XenoBackground create: SetTimer id 1, 66 ms	13
 833	X0830	7 Functions	Function	Not a rule	Interface	0x4256a3	UI U2	traced; XenoBackground destroy: KillTimer 1, free picture 0x421115	13
@@ -882,8 +882,8 @@ row	id	layer	item	status	class	address	specref	notes	system
 882	X0879	7 Functions	Buy a technology from the Skirineen (command 43)	Documented	Rule	0x4275ed	Formulas 14; Assets: Videos	learn tech, pay; local: Oolan tech topic, research dialog situation 17 if current research	10
 883	X0880	7 Functions	Function	Not a rule	Interface	0x427695	Formulas 14	197 bytes; technology offer description: name, research cost, leads to	13
 884	X0881	7 Functions	Function	Not a rule	Interface	0x42775a	UI U6.3	traced; LB_GETCURSEL of a list, -1 none (BM tech dialog)	13
-885	X0882	7 Functions	Purchase Arms dialog init	Documented	Interface	0x42777d	Formulas 14, Assets: Videos	Skirineen technology dialog init (not arms: lists technologies, 0x4273be); none offered -> message; Skirineen 7	13
-886	X0883	7 Functions	Purchase Arms dialog commands	Documented	Interface	0x427824	Formulas 14, Assets: Videos, F37.7 (.404628), UI U6.3	Skirineen technology dialog commands: Buy refused when treasury < shown price (4 x cost + 250); else command 43 (charges 5 x cost, 0x4275ed), removed from list; help; Skirineen 7 after sub-dialogs	13
+885	X0882	7 Functions	Skirineen technology dialog init	Documented	Interface	0x42777d	Formulas 14, Assets: Videos	Skirineen technology dialog init (not arms: lists technologies, 0x4273be); none offered -> message; Skirineen 7	13
+886	X0883	7 Functions	Skirineen technology dialog commands	Documented	Interface	0x427824	Formulas 14, Assets: Videos, F37.7 (.404628), UI U6.3	Skirineen technology dialog commands: Buy refused when treasury < shown price (4 x cost + 250); else command 43 (charges 5 x cost, 0x4275ed), removed from list; help; Skirineen 7 after sub-dialogs	13
 887	X0884	7 Functions	Function	Not a rule	Unclassified	0x4279cc	UI U6.3	traced; BM tech dialog proc (10250): erase, init 0x42777d, commands 0x427824, ctlcolor (.185686)	13
 888	X0885	7 Functions	Mercenary price: 10 x square root of strength	Documented	Rule	0x427a34	Formulas 14, F14.1	traced	10
 889	X0886	7 Functions	Build the list of mercenaries on offer	Documented	Rule	0x427a62	F14.1	traced; table 0x478268 (11 x 36 bytes: turn, unit type, a name that is never read); bought mask player +0x3e (session 78)	10
@@ -1082,7 +1082,7 @@ row	id	layer	item	status	class	address	specref	notes	system
 1082	X1079	7 Functions	Function	Not a rule	Interface	0x432dfc	UI U4.3	traced; isometric world view (0x47faf4 = 1, default)	13
 1083	X1080	7 Functions	Function	Not a rule	Unclassified	0x433174	UI U5.2	world-map animation handler (isometric): empty	14
 1084	X1081	7 Functions	Function	Not a rule	Interface	0x43317b	UI U4.1	isometric world view size (not the settlement view): 0x4d1e48-0x4d1e54, 0x4d1e68/6c, steps (session 64)	13
-1085	X1082	7 Functions	Count human players (type 1 or 2)	Documented	Rule	0x4333a0	F23.2, T8	55 bytes; traced; counts slots whose type byte is not 0 and below 3, so unclaimed slots (-1) count as humans (T8, session 120)	2
+1085	X1082	7 Functions	Count human players (type 1, 2 or -1, unclaimed)	Documented	Rule	0x4333a0	F23.2, T8	55 bytes; traced; counts slots whose type byte is not 0 and below 3, so unclaimed slots (-1) count as humans (T8, session 120)	2
 1086	X1083	7 Functions	Count computer colonies (type >= 3)	Documented	Rule	0x4333d7	T8	traced; slots below player count with type >= 3	2
 1087	X1084	7 Functions	Count colonies (type not 0)	Documented	Rule	0x4333fd	T8	traced; slots below player count with type != 0 (includes unclaimed -1); the turn waits for this many	2
 1088	X1085	7 Functions	Function	Documented	Interface	0x433420	F37.11, UI U6	Game Options view proc (18000): read-only settings text; init returns 0 and sets no focus (.243564)	13
@@ -1938,7 +1938,7 @@ row	id	layer	item	status	class	address	specref	notes	system
 1938	X1935	7 Functions	Function	Documented	Rule	0x4584b5	F37.9, F37.12, UI U7	Statistics double-click: orders; no tutorial test (any building completes step 33); Unit Orders owned by the main window; list not refilled (round 35)	13
 1939	X1936	7 Functions	Function	Documented	Unclassified	0x45858f	F37.9	Statistics commands: filters, Advice box	13
 1940	X1937	7 Functions	Function	Not a rule	Rule	0x45866a	UI U6.3	race colonist pictures in a list item: +40, +12; frame 0 x happy, frame 13 x unhappy (callers 0x4588c1, 0x4589f5) (session 64)	13
-1941	X1938	7 Functions	Territory list draw item: building icons 40x40 (own: building race; others: slot race, frame 71 Construction Site; Native Shrine +7)	Not a rule	Interface	0x4586fe	UI U6.3	Statistics 13400 draw item; entry kinds by item bit: colony, territory, building, materials (never made), techs, research, unit; seen level below 4: remembered square copy, Construction Site when labor +0x1b is not 0	13
+1941	X1938	7 Functions	Statistics list draw item, every kind of row: building icons 40x40 (own: building race; others: slot race, frame 71 Construction Site; Native Shrine +7)	Not a rule	Interface	0x4586fe	UI U6.3	Statistics 13400 draw item; entry kinds by item bit: colony, territory, building, materials (never made), techs, research, unit; seen level below 4: remembered square copy, Construction Site when labor +0x1b is not 0	13
 1942	X1939	7 Functions	Function	Not a rule	Unclassified	0x458d43	UI U7	traced; Statistics measure item: 40 x 40 (session 53)	13
 1943	X1940	7 Functions	Function	Documented	Interface	0x458d61	F37.9	Statistics proc	13
 1944	X1941	7 Functions	Function	Documented	Interface	0x458e2c	F37.7, UI U7.1	Event Log commands: 1, 2 close; 9 help topic 8	13
@@ -2041,7 +2041,7 @@ row	id	layer	item	status	class	address	specref	notes	system
 2041	X2038	7 Functions	Black market dialog init	Documented	Interface	0x45dec3	Black market; Assets: Videos	lParam 1 (automatic) situation 3, else 7; tech/arms buttons need option 3 = 10; reschedules next visit	13
 2042	X2039	7 Functions	Function	Not a rule	Interface	0x45df90	UI U6.3	104 bytes; Choose Your Poison 13000 proc (Skirineen; opened 0x42b482 and 0x4359d3): init 0x45dfac, commands 0x45dfe0 (session 87)	13
 2043	X2040	7 Functions	Function	Not a rule	Interface	0x45dff8	UI U6.1	start menu commands 2, 11-15 EndDialog(id) (session 54)	13
-2044	X2041	7 Functions	Start menu dialog proc (dialog 8900: Quick Start, Tutorial, New Game, Load Game, Exit Game); picture = planet painting 2	Documented	Interface	0x45e01e	F29.3, F37.4, Assets: Planet paintings (.270416)	start menu proc: init disables Load, Tutorial, Quick Start, New Game with MPLAYER; version key 6 = 0 disables Load; default button Quick Start if 0x47fac4 else Tutorial; WM_COMMAND 2, 0xb-0xf -> EndDialog(id); results in F29.3 (session 25)	13
+2044	X2041	7 Functions	Start menu dialog proc (dialog 8900: Quick Start, Tutorial, New Game, Load Game, Exit Game); picture = planet painting 2, or 0 with Force Small Sprites on	Documented	Interface	0x45e01e	F29.3, F37.4, Assets: Planet paintings (.270416)	start menu proc: init disables Load, Tutorial, Quick Start, New Game with MPLAYER; version key 6 = 0 disables Load; default button Quick Start if 0x47fac4 else Tutorial; WM_COMMAND 2, 0xb-0xf -> EndDialog(id); results in F29.3 (session 25)	13
 2045	X2042	7 Functions	Function	Documented	Rule	0x45e154	F37.9	92 bytes; traced; Set Tax Rates Next: next land territory of the local colony after 0x57f644, wrapping; -1 if none (session 28)	13
 2046	X2043	7 Functions	Function	Documented	Rule	0x45e1b0	F37.9	89 bytes; traced; Set Tax Rates Previous: the same backwards (session 28)	13
 2047	X2044	7 Functions	Function	Documented	Rule	0x45e209	F37.9	261 bytes; traced; Set Tax Rates readouts: Local Revenue 0x43f5dc, Morale Effect 0x47f934, Total Revenue 0x43f4b5 +0xc, colony morale effect (session 28)	13

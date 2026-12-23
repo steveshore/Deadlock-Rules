@@ -37,6 +37,7 @@ ptr building = argument 3     # building record                  ; 0x445c0d
 ptr player = argument 2     # player record of the owner         ; 0x445c10
 ptr territory = argument 1     # territory record of the building ; 0x445c13
 SendCommand 0x446945(sx8(i8[player + 0]), 0x18, zx16(u16[building]), argument 4, sx16(i16[territory + 0x1a]))     # sends command 24: player number, building identifier, queue place, territory number ; 0x445c16-0x445c28
-UnitQueueRemoveUnit 0x4297cc(territory, player, building, argument 4)     # then applies it on this machine; its 1 or 0 stays in eax ; 0x445c2d-0x445c33
+u32 result = UnitQueueRemoveUnit 0x4297cc(territory, player, building, argument 4)     # then applies it on this machine: 1 or 0 ; 0x445c2d-0x445c33
+return result     # in eax, as the callee left it; no caller of this routine reads it ; 0x445c33
 frame pop edi; pop esi; pop ebx; pop ebp; ret 0x10               ; 0x445c38-0x445c3c
 ```

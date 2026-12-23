@@ -10,9 +10,11 @@ Play run 4 of 2026-12-18 settled and dropped: O060, O087 (notes: Deadlock Work\p
 
 Play run 5 of 2026-12-18: the recordings of section 3 made; 106 exact captures added (screens\exact); ten whole turns saved before and after with their generator values (rewrite\tests\turns). Notes: Deadlock Work\play\run5_2026-12-18.
 
+Check of 2026-12-22: O113 settled in the code and dropped from this list. Two and three machines run from the code: the other machines disband the unit, its owner's machine keeps it, and the games then go out of step (spec .406075; open_items.tsv).
+
 Setting up a network game (tried in run 4, on one computer): two computers on the same local network, each with this game; on each, with the start menu open, run press11.py 11 (Deadlock Work\play\run4_2026-12-18), which sends the start menu the command of its hidden button 11 and changes no file. Multi-Player Setup opens; its choices are covered by its group boxes but work when clicked. One computer takes Start New Game and Network (LAN) and waits in Waiting for More Players; the other takes Join Game. Both need NetBIOS over TCP/IP on that network, and a VPN is better off. The game refuses to start twice on one desktop (0x442dd1). Not tried: a second computer joining. Do not press Cancel in Join a Network Game: in the one try the game then stayed busy and had to be stopped.
 
-## 1. Runs (5 open items)
+## 1. Runs (4 open items)
 
 Each row: what to set up and watch; the addresses the code path runs through; the spec or UI text written from the code. A run that shows the behavior closes the item in open_items.tsv (Result "settled in play", with the save or capture that shows it).
 
@@ -21,8 +23,7 @@ Each row: what to set up and watch; the addresses the code path runs through; th
 | O023 | Network game: let another player surrender or leave, so that the Opponent Surrenders box (only button OK) opens. Press Enter and see whether the box closes or stays. | 0x441d98 0x47fcc0 0x4412dd | Sessions 184 (W1) and 186 (B1): open_items.tsv Answer. BWCC32.DLL hands the box to USER32 unchanged, so Enter and the focus are Windows' alone and undocumented here; also note whether any button shows a focus rectangle. |
 | O061 | Network game: load a saved game as the host and note the font of the text in the Downloading Save Game bar, on either computer (the list rows and the other bars are settled). | 0x43a85e 0x43a8d5 0x43abe2 0x456beb 0x45e9a3 0x410121 | UI .259681. Session 186 (B2): BWCC32.DLL leaves the game's buttons Windows buttons (the four BeginPaint bars are in the system font); still open: the draw-item device contexts of the list rows and the Downloading Save Game bar. |
 | O038 | Whether the flood queue of 0x42de4b can pass 511 entries (no in-queue mark). | 0x42de4b | Session 185: not settled by any route, marked unknowable (open_items.tsv Answer; spec F20.2 .871561): at most 1,181 waiting proven, 386 the most found for fields of the battle's structure. A run can show an overflow only if one happens (watch the highest tail 0x4d1c74 - head 0x4d1c70 during battles), never that none can. |
-| O057 | a long game where one computer colony owns 12 or more territories (11 with its Farm want) with no Labor-minister culture building and negative morale from patrols, starvation or overpopulation; with a debugger watch the count 0x4b58c4 after the Labor score step 0x41956e: 13 entries make it 22 (entry 21 at 0x4b58fa) and overwrite the research wishes 0x4b58f0. | 0x4b587c 0x4b58c4 0x418c8b 0x418caa | What the overflow does was seen in run 4 from a changed save (spec .308995); left is only whether an unchanged game gets there. |
-| O113 | network game of two or more human machines: on one machine Shift-press a unit of the other human colony on the world map, press Delete and OK; look on each machine whether the unit is still there. | 0x425b61 0x425b71 0x4546ad 0x45ad9b |  |
+| O057 | a long game where one computer colony owns 13 or more territories (12 with its Farm want) with no Labor-minister culture building and negative morale from patrols, starvation or overpopulation; with a debugger watch the count 0x4b58c4 after the Labor score step 0x41956e: 13 entries make it 22 (entry 21 at 0x4b58fa) and overwrite the research wishes 0x4b58f0. | 0x4b587c 0x4b58c4 0x418c8b 0x418caa | What the overflow does was seen in run 4 from a changed save (spec .308995); left is only whether an unchanged game gets there. |
 
 ## 2. Screenshots (1 capture target left of 16, L15/L19)
 

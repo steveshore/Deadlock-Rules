@@ -53,5 +53,6 @@ while part < 5 (signed)     # the five screen parts: 0 map area, 1 satellite vie
     part = part + 1                                              ; 0x42505a
 end
 none: part = -1     # or eax, -1                                 ; 0x425060
-done: frame pop esi; pop ebx; pop ebp; ret 0x10     # returns part ; 0x425063-0x425066
+done: return part     # in eax ; 0x425063
+frame pop esi; pop ebx; pop ebp; ret 0x10 ; 0x425063-0x425066
 ```

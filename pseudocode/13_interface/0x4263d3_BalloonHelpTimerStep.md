@@ -32,10 +32,10 @@ Called by the 66-millisecond game timer step 0x444445 at 0x444488, only when the
 ## Pseudocode
 
 ```
-frame push ebp; mov ebp, esp; add esp, -8     # local point: i32 pointer_x at [ebp - 8], i32 pointer_y at [ebp - 4] ; 0x4263d3-0x4263d6
+frame push ebp; mov ebp, esp; add esp, -8     # point: 8 bytes at [ebp - 8], the pointer's x and then its y ; 0x4263d3-0x4263d6
 if u32[0x47faec] != 0     # Balloon Help Enabled ; 0x4263d9-0x4263e0
-    GetCursorPos 0x465983(address of point)     # the pointer's screen position into pointer_x, pointer_y ; 0x4263e2-0x4263e6
-    if pointer_x == i32[0x47817c] and pointer_y == i32[0x478180]     # kept pointer x and y of the previous tick: the pointer has not moved ; 0x4263eb-0x4263ff
+    GetCursorPos 0x465983(address of point)     # the pointer's screen position ; 0x4263e2-0x4263e6
+    if i32[address of point + 0] == i32[0x47817c] and i32[address of point + 4] == i32[0x478180]     # kept pointer x and y of the previous tick: the pointer has not moved ; 0x4263eb-0x4263ff
         if u32[0x478170] == 0     # balloon window: none is open; an open balloon leaves the counter as it is ; 0x426401-0x426408
             u32[0x478174] = u32[0x478174] + 1     # balloon rest counter ; 0x42640a
             if i32[0x478174] >= 5 (signed)     # rested 5 ticks ; 0x426410-0x426418
@@ -51,8 +51,8 @@ if u32[0x47faec] != 0     # Balloon Help Enabled ; 0x4263d9-0x4263e0
         end
         u32[0x478174] = count                                  ; 0x426434
     end
-    i32[0x47817c] = pointer_x     # kept for the next tick     ; 0x426439-0x42643c
-    i32[0x478180] = pointer_y                                  ; 0x426441-0x426449
+    i32[0x47817c] = i32[address of point + 0]     # kept for the next tick     ; 0x426439-0x42643c
+    i32[0x478180] = i32[address of point + 4]                                  ; 0x426441-0x426449
 else
     # Balloon Help switched off: close an open balloon, and the kept pointer position is not updated
     if u32[0x478170] != 0     # balloon window             ; 0x42644b-0x426452

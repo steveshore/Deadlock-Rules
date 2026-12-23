@@ -69,7 +69,7 @@ else if message == 0x110     # WM_INITDIALOG                 ; 0x457b70
     end
     i32 picture_x = (i32 local_0x1c - widths_sum) / 2     # client width less the picture width; sar, then the carry added when negative: rounds toward zero ; 0x457c26-0x457c2f
     StillPictureWindowMake 0x43c940(dialog, picture_x, 0x14, widths_sum, 0x484f6c, 0x4afc70, 0x20, 0xa, 0x4af017 " ")     # centered across the box at y 20; colors from live entries 32 to 41 themselves (0x4afc70); text a single space ; 0x457c32-0x457c4a
-after_picture: if u32[0x4b4cac] != 0     # 0x4b4cac MPLAYER mode ; 0x457c4f-0x457c56
+    after_picture: if u32[0x4b4cac] != 0     # 0x4b4cac MPLAYER mode ; 0x457c4f-0x457c56
         WorldBuildingProgressDialogMplayerCancelRemove 0x4111fc(dialog)     # no system menu, no Cancel ; 0x457c58-0x457c59
     end
     DialogPlaceCenteredUpperThird 0x441339(dialog)           ; 0x457c5e-0x457c5f

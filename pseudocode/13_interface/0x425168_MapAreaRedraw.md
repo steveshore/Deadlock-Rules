@@ -57,7 +57,7 @@ else
     SettlementViewDraw 0x44a66f() ; 0x4251b0
 }
 PointerPictureRedrawInPlace 0x430962() ; 0x4251b5
-rectangle = the 16 bytes at 0x4780bc     # all four fields are overwritten below, so this copy has no effect ; 0x4251ba-0x4251c7
+rectangle = the 16 bytes at 0x4780bc     # rectangle: 16 bytes at [ebp-0x10], left, top, right, bottom; all four fields are overwritten below, so this copy has no effect ; 0x4251ba-0x4251c7
 i32 rectangle.left = i32[map_part + 0x8]     # 0x477edc ; 0x4251c9-0x4251cc
 i32 rectangle.top = i32[map_part + 0xc]     # 0x477ee0 ; 0x4251cf-0x4251d2
 i32 rectangle.right = i32[map_part + 0x8] + i32[map_part + 0x10] - i32[0x478024] vertical scroll bar width ; 0x4251d5-0x4251e1

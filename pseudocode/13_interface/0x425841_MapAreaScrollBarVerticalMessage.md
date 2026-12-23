@@ -53,17 +53,17 @@ if code <= 7 (unsigned)     # 8 (end scroll) and any other code, -1 included (0x
     case 4, 5: if u32[0x47fa9c] view == 0     # thumb position, thumb track; the world view ; 0x4258d5-0x4258dc
             if u32[0x47faf4] isometric world view switch == 0     # top-down ; 0x4258de-0x4258e5
                 u32 position = zx16(trunc16(message_word >> 16))     # the new row; shr is unsigned and the and with 0xffff changes nothing ; 0x4258e7-0x4258ee
-                WorldMapViewTopDownOriginSet 0x435171(u32[0x478018] top-down column, kept; position as the row) ; 0x4258f1-0x4258f8
+                WorldMapViewTopDownOriginSet 0x435171(u32[0x478018], position)     # column (kept), row ; 0x4258f1-0x4258f8
                 # on to the redraw ; 0x4258fd
             else
                 u32 position = zx16(trunc16(message_word >> 16))     # the new y ; 0x4258ff-0x425906
-                WorldMapViewIsometricOriginSet 0x435205(u32[0x47a70c] isometric x, kept; position as y) ; 0x425909-0x425910
+                WorldMapViewIsometricOriginSet 0x435205(u32[0x47a70c], position)     # isometric x (kept), y ; 0x425909-0x425910
                 # on to the redraw ; 0x425915
             end
         else
             # the settlement view (1) and the battle view (2, which has no scroll bars)
             u32 position = zx16(trunc16(message_word >> 16))     # the new pixels down ; 0x425917-0x42591e
-            SettlementViewOriginSet 0x435284(u32[0x480a78] pixels across, kept; position as the pixels down) ; 0x425921-0x425928
+            SettlementViewOriginSet 0x435284(u32[0x480a78], position)     # pixels across (kept), pixels down ; 0x425921-0x425928
         end
         MapAreaRedraw 0x425168()                                  ; 0x42592d
         WorldMapViewSatellitePanelRefresh 0x42521a()              ; 0x425932

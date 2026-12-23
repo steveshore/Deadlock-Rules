@@ -39,7 +39,7 @@ i32 player = i32[ebp + 8]     # the computer colony that got the message ; 0x415
 u32 case_number = message - 14                                       ; 0x4153ef-0x4153f1
 if case_number <= 0x18 (unsigned)     # messages 14 to 38; any other message goes straight to Psusie's reaction below ; 0x4153f4-0x4153f7
     u8 case_index = u8[0x41540a + case_number]     # byte table of the switch; the upper 24 bits of the register are 0 as case_number <= 0x18 ; 0x4153fd
-    switch case_index through jump table 0x415423     # cases by message number from d.sh func ; 0x415403
+    switch case_index through jump table 0x415423     # cases by message number ; 0x415403
     # table 0x41540a, 25 bytes (index)
     # table 0x415423, 16 bytes (jump)
         case messages 14, 16, 19, 21, 32, 33, 38: u32 other_bit = 1 << (other_colony mod 32)     # attacked by s; shl by cl ; 0x415433-0x41543c

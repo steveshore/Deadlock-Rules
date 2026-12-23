@@ -44,7 +44,7 @@ while territory_number <= sx16(i16[0x47fb68]) (signed)     # 0x47fb68 territory 
         if kind_is_zero == 4, go to next_cell     # never taken: the value is 0 or 1 ; 0x43ebe2-0x43ebe5
         i32 terrain = sx8(i8[territory + 0x21])     # territory terrain ; 0x43ebeb
         if terrain > 4 (unsigned), go to next_cell     # a negative terrain is above 4 unsigned ; 0x43ebef-0x43ebf2
-        switch terrain through jump table 0x43ebff     # cases from d.sh func ; 0x43ebf8
+        switch terrain through jump table 0x43ebff ; 0x43ebf8
             case 0: u8[cell + 5] = 0     # ocean                    ; 0x43ec13-0x43ec1a
             case 1: u32 draw = SecondGeneratorNext 0x4636fc()     # plains: 3, or 4 on a 1-in-16 roll ; 0x43ec25
                 i32 roll = draw & 0x8000000f     # signed remainder of draw by 16 ; 0x43ec2a

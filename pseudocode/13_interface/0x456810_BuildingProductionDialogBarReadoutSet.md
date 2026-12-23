@@ -37,15 +37,15 @@ if row == 4 and i32[0x57eb0c + 4 * 4] != i32[0x4aefa8]     # the fifth bar's out
     i32[0x4aefa8] = i32[0x57eb0c + 4 * 4] ; 0x45685b-0x45685e
 end
 if row == 0     # construction or upgrade: the turns left instead of the output ; 0x456863-0x456865
-    # output below stands for i32[0x57eb0c], the output of bar 0, read again from memory at each use
-    if output == 0 ; 0x45686b-0x45686e
+    # i32[0x57eb0c] is the output of bar 0, read again from memory at each use
+    if i32[0x57eb0c] == 0 ; 0x45686b-0x45686e
         call 0x461e8c(address of readout_text, u32[0x4a11ec] "Never")     # C runtime sprintf ; 0x456870-0x456882
     else
         if u16[u32[0x57eb40] building + 0x14] != 0     # building record of the Building Production screen, + 0x14 labor left: a construction site or a damaged building ; 0x456887-0x456891
-            i32 turns = (sx16(i16[u32[0x57eb40] building + 0x14]) + output - 1) / output     # rounded up for positive numbers (the division itself is signed and rounds toward zero) ; 0x456893-0x4568a4
+            i32 turns = (sx16(i16[u32[0x57eb40] building + 0x14]) + i32[0x57eb0c] - 1) / i32[0x57eb0c]     # rounded up for positive numbers (the division itself is signed and rounds toward zero) ; 0x456893-0x4568a4
         else
             i32 upgrade_labor = UpgradeLaborOfBuilding 0x42864f(u32[0x57eb40] building)     # labor the upgrade needs, -1 when the building cannot upgrade ; 0x4568a6-0x4568ac
-            turns = (upgrade_labor - sx16(i16[u32[0x57eb40] building + 0x16]) + output - 1) / output     # + 0x16 upgrade progress; same rounding ; 0x4568b1-0x4568c3
+            turns = (upgrade_labor - sx16(i16[u32[0x57eb40] building + 0x16]) + i32[0x57eb0c] - 1) / i32[0x57eb0c]     # + 0x16 upgrade progress; same rounding ; 0x4568b1-0x4568c3
         end
         if turns == 0 ; 0x4568c5-0x4568c7
             call 0x461e8c(address of readout_text, u32[0x4a11f8] "Finished")     # C runtime sprintf ; 0x4568c9-0x4568db

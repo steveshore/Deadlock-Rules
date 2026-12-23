@@ -146,5 +146,6 @@ else
     u32[0x4bfdd0] = u32[0x4bfdd0] + 1     # defenders alive      ; 0x42c003
 end
 result = battle_unit                                             ; 0x42c009
-done: frame pop edi; pop esi; pop ebx; pop ecx; pop ebp; ret 4     # returns result in eax ; 0x42c00b-0x42c010
+done: return result     # in eax ; 0x42c00b
+frame pop edi; pop esi; pop ebx; pop ecx; pop ebp; ret 4 ; 0x42c00b-0x42c010
 ```

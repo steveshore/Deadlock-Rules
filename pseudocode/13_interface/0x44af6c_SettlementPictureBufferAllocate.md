@@ -33,7 +33,8 @@ Called when play begins; on 0 the start of play 0x44279a shows 'Out of Memory Er
 
 ```
 frame push ebp; mov ebp, esp; add esp, -8; push ebx          ; 0x44af6c-0x44af72
-i32 height_left = i32[0x4dd8f0] screen_height - GetSystemMetrics 0x46595f(4)     # 4 = the height of a window caption ; 0x44af73-0x44af82
+i32 caption_height = GetSystemMetrics 0x46595f(4)     # 4 = the height of a window caption ; 0x44af73-0x44af75
+i32 height_left = i32[0x4dd8f0] screen_height - caption_height ; 0x44af7a-0x44af82
 height_left = height_left - GetSystemMetrics 0x46595f(15)     # 15 = the height of a one-line menu bar ; 0x44af83-0x44af8c
 i32 height_limit = 1280     # local_0x4                      ; 0x44af8e
 height_left = height_left - i32[0x577f8c] toolbar_height     # local_0x8 ; 0x44af95-0x44af9b

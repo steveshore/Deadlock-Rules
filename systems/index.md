@@ -1,6 +1,6 @@
 # Docs by game system
 
-<!-- made by rewrite/tools/docs.py from spec rev 2400, UI doc rev 917, tracker rev 304 -->
+<!-- made by rewrite/tools/docs.py from spec rev 2515, UI doc rev 965, tracker rev 305 -->
 
 Each system has a docs file here and a pseudocode folder (one file per routine) whose README gives its entry routines, call tree and build order (column Pseudocode). Record layouts (the structures the routines read and write, one page each): [pseudocode/layouts/](../pseudocode/layouts/), list in [pseudocode/layouts/README.md](../pseudocode/layouts/README.md).
 

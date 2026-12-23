@@ -29,7 +29,8 @@ Makes the main window's two child windows: the map area (class XenoBackground) b
 
 ```
 frame push ebp; mov ebp, esp; push ebx ; 0x442586-0x442589
-i32 map_area_height = u32[0x4dd8f0] screen_height - GetSystemMetrics 0x46595f(4)     # 4 = height of a window caption ; 0x44258a-0x442597
+i32 caption_height = GetSystemMetrics 0x46595f(4)     # 4 = height of a window caption ; 0x44258a-0x44258c
+i32 map_area_height = u32[0x4dd8f0] screen_height - caption_height ; 0x442591-0x442597
 map_area_height = map_area_height - GetSystemMetrics 0x46595f(15)     # 15 = height of a one-line menu bar ; 0x442599-0x4425a0
 map_area_height = map_area_height - u32[0x577f8c] toolbar_height - 1 ; 0x4425b2-0x4425b8
 # both windows: style 0x56000000 (child, visible, clips its siblings and children), 0x47fcff an empty title; the results are tested by the caller 0x44279a

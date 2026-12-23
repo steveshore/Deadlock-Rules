@@ -41,5 +41,6 @@ while index < 5 (signed)     # tested at the end of each pass; the first pass al
     index = index + 1                                            ; 0x412e6c
 end
 index = -1     # no bar of that kind                             ; 0x412e72
-done: frame pop ebx; pop ebp; ret 8     # returns index in eax   ; 0x412e75-0x412e77
+done: return index     # in eax ; 0x412e75
+frame pop ebx; pop ebp; ret 8 ; 0x412e75-0x412e77
 ```

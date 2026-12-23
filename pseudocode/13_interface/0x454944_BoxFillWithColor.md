@@ -37,7 +37,7 @@ frame enter 8, 0; push edi; push ebx; push ecx; push edx         ; 0x454944-0x45
 ptr destination = i32[ptr[0x4d2d70] row_table + argument 2 (y) * 4] + argument 1 (x) + ptr[0x4d2d6c]     # current surface: byte offset of the row, column, pixels ; 0x45494c-0x454961
 i32 row_skip = i32[0x4d2d7c] row_step - argument 3 (width)       ; 0x454963-0x454969
 i32 rows_left = argument 4 (height)                              ; 0x45496c
-// width_left is argument 3 (width), changed in its argument slot [ebp+0x10]
+i32 width_left = argument 3 (width)     # the argument slot [ebp+0x10] itself, changed below ; 0x454963
 i32 bytes_before = 0     # local [ebp-4]                         ; 0x45496f
 i32 misalignment = destination & 3     # of the first row's address; its result serves every row ; 0x454976
 if misalignment != 0                                             ; 0x454979

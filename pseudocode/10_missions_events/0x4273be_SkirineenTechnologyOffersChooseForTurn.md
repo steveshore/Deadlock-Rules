@@ -50,7 +50,7 @@ while technology < 36 (signed)     # tested at the end of each pass; the first p
             i32 allowed = 0                                  ; 0x42741f
             i32 level = sx16(i16[record + 0x1c])     # technology level ; 0x427421
             if level > 6 (unsigned), go to decided     # also every negative level: not offered ; 0x427425-0x427428
-            switch on level through jump table 0x427435     # cases from d.sh func; case 0 jumps straight to decided (not offered) ; 0x42742e
+            switch on level through jump table 0x427435     # case 0 jumps straight to decided (not offered) ; 0x42742e
                 case 1: allowed = 1 if u32[0x4ed500] < 40 (signed), else 0     # level 1: before turn 40 ; 0x427451-0x427461
                 go to decided                                ; 0x427463
                 case 2: allowed = 1 if u32[0x4ed500] >= 10 (signed), else 0     # level 2: from turn 10 ; 0x427465-0x427475

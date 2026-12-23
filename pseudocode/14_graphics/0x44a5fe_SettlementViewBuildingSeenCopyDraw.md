@@ -32,14 +32,14 @@ Draws a building as the local player last saw it (UI U5.3 .210768): it fills a b
 ## Pseudocode
 
 ```
-frame push ebp; mov ebp, esp; add esp, -0x114     # local building record of 0x114 bytes at [ebp-0x114]; only + 0x2, + 0x4, + 0x6 and + 0x14 are filled ; 0x44a5fe-0x44a601
+frame push ebp; mov ebp, esp; add esp, -0x114     # record: a local building record of 0x114 bytes at [ebp-0x114]; only + 0x2, + 0x4, + 0x6 and + 0x14 are filled ; 0x44a5fe-0x44a601
 ptr square = argument 1     # territory square record (territory + 0x140 + 32 x square) ; 0x44a607
-u16 record_flags = 2     # record + 0x2: bit 0x2 materials in; bit 0x4 (switched on) never set ; 0x44a60a
-u8 record_type = u8[square + 0x1a]     # record + 0x4: remembered type ; 0x44a613-0x44a616
-u8 record_variant = u8[square + 0x19]     # record + 0x6: remembered race, the picture variant ; 0x44a61c-0x44a61f
-u16 record_labor_left = trunc16(sx8(i8[square + 0x1b]))     # record + 0x14: remembered labor, the low byte of the labor left, read signed ; 0x44a625-0x44a629
-if record_labor_left != 0, record_flags = record_flags | 0x20     # construction site ; 0x44a630-0x44a63a
-ptr frame_record = SettlementViewBuildingFrame 0x449f6e(address of the local record)     ; 0x44a642-0x44a658
-SettlementViewBuildingDraw 0x44a0a7(argument 2 x, argument 3 y, frame_record, sx8(i8 record_type), address of the local record)     ; 0x44a65d-0x44a664
+u16[address of record + 0x2] = 2     # record + 0x2: bit 0x2 materials in; bit 0x4 (switched on) never set ; 0x44a60a
+u8[address of record + 0x4] = u8[square + 0x1a]     # record + 0x4: remembered type ; 0x44a613-0x44a616
+u8[address of record + 0x6] = u8[square + 0x19]     # record + 0x6: remembered race, the picture variant ; 0x44a61c-0x44a61f
+u16[address of record + 0x14] = trunc16(sx8(i8[square + 0x1b]))     # record + 0x14: remembered labor, the low byte of the labor left, read signed ; 0x44a625-0x44a629
+if u16[address of record + 0x14] != 0, u16[address of record + 0x2] = u16[address of record + 0x2] | 0x20     # construction site ; 0x44a630-0x44a63a
+ptr frame_record = SettlementViewBuildingFrame 0x449f6e(address of record)     ; 0x44a642-0x44a658
+SettlementViewBuildingDraw 0x44a0a7(argument 2 x, argument 3 y, frame_record, sx8(i8[address of record + 0x4]), address of record)     ; 0x44a65d-0x44a664
 frame mov esp, ebp; pop ebp; ret 0xc                             ; 0x44a669-0x44a66c
 ```

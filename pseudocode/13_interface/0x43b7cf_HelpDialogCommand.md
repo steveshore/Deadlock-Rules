@@ -63,7 +63,8 @@ go to done                                                       ; 0x43b8ab
 # list 6 (6): a double click acts as Detail; a selection change redraws the picture panel
 list_notice: if trunc16(command >> 16) == 2, go to detail     # LBN_DBLCLK ; 0x43b8b0-0x43b8be
 if trunc16(command >> 16) != 1, go to done     # LBN_SELCHANGE; any other notification does nothing ; 0x43b8c0-0x43b8cb
-HelpDialogPicturePanelDraw 0x43b40e(u32[0x4dcec4], SendMessageA 0x465a73(u32[0x4dceb8], 0x188, 0, 0))     # 0x4dceb8 help dialog list 6 window; LB_GETCURSEL: the selected row as the index ; 0x43b8d1-0x43b8ec
+i32 selected_row = SendMessageA 0x465a73(u32[0x4dceb8], 0x188, 0, 0)     # 0x4dceb8 help dialog list 6 window; LB_GETCURSEL ; 0x43b8d1-0x43b8e0
+HelpDialogPicturePanelDraw 0x43b40e(u32[0x4dcec4], selected_row) ; 0x43b8e5-0x43b8ec
 go to done                                                       ; 0x43b8f1
 
 # Detail... (22): the child selected in list 6, when the shown entry has children

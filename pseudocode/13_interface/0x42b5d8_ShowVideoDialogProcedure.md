@@ -70,7 +70,7 @@ else if message == 0x111     # WM_COMMAND; the code subtracts 1 more ; 0x42b5f1-
             LoadStringA 0x465917(u32[0x4dd8bc], sx16(i16[0x4a772a + chosen_clip * 8]) the clip's transcript string number, address of caption, 0x100) ; 0x42b713-0x42b72e
             MoviePopUpClipPlayAndWait 0x454402(u32[0x4a7726 + chosen_clip * 8] the clip's file name (clip table + 2), 1 pop-up, address of caption)     # plays the clip as a modal pop-up with the transcript over it, and returns when it closes; its result is not read ; 0x42b733-0x42b743
         }
-        go on to return 1                                        ; 0x42b748
+        return 1                                        ; 0x42b748
     }
     else if control == 2     # Done, Esc or the close box; the code subtracts 1 more ; 0x42b6de-0x42b6e1
     {
@@ -78,7 +78,7 @@ else if message == 0x111     # WM_COMMAND; the code subtracts 1 more ; 0x42b5f1-
     }
     else
     {
-        go on to return 1     # any other control, the list included ; 0x42b6e3
+        return 1     # any other control, the list included ; 0x42b6e3
     }
     return 1                                                     ; 0x42b755-0x42b75a
 }

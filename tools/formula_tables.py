@@ -247,8 +247,9 @@ TABLES = [
                   ("0x41ca22", "0x41c995 computer units over the stack limit (F33.15)",
                    "categories 0, 2 and 3 (never 1): excess = count - limit")],
          spec="F12.2 .224424, F23.4 .201624, F33.15 .322256",
-         note="The table ends at the unit table 0x498540. Category 1 (9) is never reached in "
-              "play: a ground unit boarding a ship is checked only for a free cargo slot (F12.2)."),
+         note="The table ends at the unit table 0x498540. Category 1 (9) is not reached by "
+              "moving or making units: a ground unit boarding a ship is checked only for a free cargo slot (F12.2). The "
+              "end-of-turn check reaches it, when 4 or more full transports enter an unowned ocean (0x42351d)."),
     # Session 138: the settlement square roll tables and the mountain spread chances.
     dict(key="square_kind_roll", address=0x47f338, element="int16", shape=[5, 10],
          title="Settlement square kind rolled for each square, by the territory's terrain (10 slots a terrain)",

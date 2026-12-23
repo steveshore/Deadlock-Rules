@@ -54,20 +54,20 @@ if code <= 7 (unsigned)     # 8 (end scroll) and any other code, -1 included (0x
             if u32[0x47faf4] isometric world view switch == 0     # top-down ; 0x4259e0-0x4259e7
                 u32 row = u32[0x47801c]     # top-down row, kept; pushed first, so it is argument 2 ; 0x4259e9
                 u32 position = zx16(trunc16(message_word >> 16))     # the new column; shr is unsigned and the and with 0xffff changes nothing ; 0x4259ef-0x4259f6
-                WorldMapViewTopDownOriginSet 0x435171(position as the column, row) ; 0x4259f9-0x4259fa
+                WorldMapViewTopDownOriginSet 0x435171(position, row)     # column, row (kept) ; 0x4259f9-0x4259fa
                 # on to the redraw ; 0x4259ff
             else
                 u32 y = u32[0x47a710]     # isometric y, kept; argument 2 ; 0x425a01
                 u32 position = zx16(trunc16(message_word >> 16))   ; 0x425a07-0x425a0e
                 position = position + u32[0x4d1e48]     # isometric origin x lower limit (minus the world rows): the bar counts from 0 ; 0x425a11
-                WorldMapViewIsometricOriginSet 0x435205(position as x, y) ; 0x425a17-0x425a18
+                WorldMapViewIsometricOriginSet 0x435205(position, y)     # isometric x, y (kept) ; 0x425a17-0x425a18
                 # on to the redraw ; 0x425a1d
             end
         else
             # the settlement view (1) and the battle view (2, which has no scroll bars)
             u32 down = u32[0x480a7c]     # pixels down, kept; argument 2 ; 0x425a1f
             u32 position = zx16(trunc16(message_word >> 16))     # the new pixels across ; 0x425a25-0x425a2c
-            SettlementViewOriginSet 0x435284(position as the pixels across, down) ; 0x425a2f-0x425a30
+            SettlementViewOriginSet 0x435284(position, down)     # pixels across, pixels down (kept) ; 0x425a2f-0x425a30
         end
         MapAreaRedraw 0x425168()                                  ; 0x425a35
         WorldMapViewSatellitePanelRefresh 0x42521a()              ; 0x425a3a

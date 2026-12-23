@@ -51,8 +51,8 @@ i32 box_width = box.right - box.left                             ; 0x42ac56-0x42
 i32 box_height = box.bottom - box.top                            ; 0x42ac62-0x42ac68
 i32 half = box_width - 148                                       ; 0x42ac6e
 half = half / 2     # signed; sar, then the dropped bit added back to a negative result: rounds toward zero ; 0x42ac73-0x42ac77
-picture_x = half + box.left     # a 148-pixel picture centered across the box ; 0x42ac7a-0x42ac80
-picture_y = box.top + 4                                          ; 0x42ac83-0x42ac8c
+i32 picture_x = half + box.left     # a 148-pixel picture centered across the box ; 0x42ac7a-0x42ac80
+i32 picture_y = box.top + 4                                          ; 0x42ac83-0x42ac8c
 MoveWindow 0x46592f(GetDlgItem 0x465a61(dialog, 5), picture_x, picture_y + 152, 148, box_height - 164, 1)     # text box 5 under the picture, repainted; 0x454851 below moves it again to the same place ; 0x42ac8f-0x42acb2
 ptr clip = VideoClipPickBySpeakerAndSituation 0x42a970(u32[record + 8] race, 39, -1)     # a random clip of situation 39 (Custom) of the sender's race: one draw of the first generator ; 0x42acb7-0x42acbe
 AdvisorClipPlayInDialog 0x454851(dialog, u32[record + 8] race, clip)     # the clip's transcript into text box 5 and the clip played in the advisor box ; 0x42acc3-0x42acc8

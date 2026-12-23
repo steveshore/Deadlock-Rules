@@ -14,7 +14,7 @@
 | Arguments | stdcall ret 0x10; dialog:ptr@[ebp+8] (window handle of the Enter Name dialog 8980); message:u32@[ebp+0xc] (Windows message number); word_parameter:u32@[ebp+0x10] (wParam: device context for WM_CTLCOLORSTATIC; for WM_COMMAND the low 16 bits are the control id and the whole value is passed to EndDialog); long_parameter:u32@[ebp+0x14] (lParam: the static control's window for WM_CTLCOLORSTATIC) |
 | Returns | i32@eax 1 for WM_ERASEBKGND; the brush from 0x43b177 for WM_CTLCOLORSTATIC; 0 for WM_INITDIALOG (the focus was set here), WM_COMMAND and any other message |
 | Reads | 0x4a1620-0x4a1660:u8 network game name (64-byte text buffer, "Game 1" at first; shown in edit box 14); 0x4a1a5c:ptr text "Please name this game." (shown in control 8); 0x4dd8e0:u32 background tile picture (bitmap handle, 128 x 64) |
-| Writes | 0x4a1620-0x4a1660:u8 network game name (filled from edit box 14 on OK, at most 63 characters and the ending 0) |
+| Writes | 0x4a1620-0x4a1660:u8 network game name (filled from edit box 14 on OK, at most 62 characters and the ending 0) |
 | Random | none |
 | Calls | 0x43b1e0 DialogBackgroundErase; 0x43b177 DialogLabelBackgroundBrushChoose; 0x465a55; 0x465a61; 0x465a1f; 0x4659f5; 0x4659ef; 0x441339 DialogPlaceCenteredUpperThird; 0x465971; 0x4659a7 |
 | Called by | ptr in 0x43d642; export @GameNameDialog$qpvuiuil |
@@ -55,9 +55,9 @@ else if message == 0x111     # WM_COMMAND; the code subtracts 1 more ; 0x43d57f-
     u16 control = trunc16(argument 3)     # low 16 bits of the wParam: the control id ; 0x43d608
     if control == 1     # OK; the code subtracts 1 and tests for 0  ; 0x43d60c-0x43d60f
     {
-        GetDlgItemTextA 0x465971(dialog, 14, 0x4a1620 network game name, 0x3f (at most 63 characters and the ending 0)) ; 0x43d618-0x43d622
+        GetDlgItemTextA 0x465971(dialog, 14, 0x4a1620 network game name, 0x3f (at most 62 characters and the ending 0)) ; 0x43d618-0x43d622
         EndDialog 0x4659a7(dialog, argument 3)     # the whole wParam is the dialog's result ; 0x43d627-0x43d62b
-        go on to return 0                                        ; 0x43d630
+        return 0                                        ; 0x43d630
     }
     else if control == 2     # Cancel: the name is kept as it was ; 0x43d611-0x43d614
     {
@@ -65,7 +65,7 @@ else if message == 0x111     # WM_COMMAND; the code subtracts 1 more ; 0x43d57f-
     }
     else
     {
-        go on to return 0     # any other control                ; 0x43d616
+        return 0     # any other control                ; 0x43d616
     }
 }
 else if message == 0x138     # WM_CTLCOLORSTATIC; the code subtracts 0x27 more ; 0x43d586-0x43d589
@@ -74,7 +74,7 @@ else if message == 0x138     # WM_CTLCOLORSTATIC; the code subtracts 0x27 more ;
 }
 else
 {
-    go on to return 0     # any other message                    ; 0x43d58b
+    return 0     # any other message                    ; 0x43d58b
 }
 return 0     # not handled                                       ; 0x43d63b
 frame pop ebx; pop ebp; ret 0x10                                 ; 0x43d63d-0x43d63f

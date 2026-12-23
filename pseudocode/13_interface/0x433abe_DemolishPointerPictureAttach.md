@@ -32,14 +32,14 @@ Run by the command switch 0x444b09 for command 807 (key D, no menu item) only in
 ## Pseudocode
 
 ```
-frame push ebp; mov ebp, esp; add esp, -8     # local point: x at [ebp - 8], y at [ebp - 4] ; 0x433abe-0x433ac1
+frame push ebp; mov ebp, esp; add esp, -8     # point: 8 bytes at [ebp - 8], x and then y ; 0x433abe-0x433ac1
 GetCursorPos 0x465983(address of point)     # the pointer's place in screen coordinates ; 0x433ac4-0x433ac8
 MapWindowPoints 0x465953(0, u32[0x4dd8cc] map_picture_window, address of point, 1)     # from the screen into the map picture window's client coordinates ; 0x433acd-0x433adb
 ptr territory = u32[0x577f7c] territory_of_the_settlement_view ; 0x433ae0
 i32 local_player = u32[0x4dd920] local_player                ; 0x433ae5
 if sx8(i8[territory + 0x66 + local_player]) == 4     # the local player's seen level of the territory: 4 is the player's own territory ; 0x433aeb-0x433af3
     ptr frame = u32[0x479530] demolish_frame     # sprite group 016 entry +0: its frame record (the demolish pointer picture) ; 0x433af5
-    PointerPictureAttach 0x430a66(u32[0x4dd8cc] map_picture_window, u32[frame + 0x8] pixels, x of point, y of point, sx16(i16[frame + 0x4]) width, sx16(i16[frame + 0x6]) height, 0, 0x4339cd)     # anchor 0: centered on the point; the drop routine is DemolishClickOnSettlementSquare 0x4339cd ; 0x433afa-0x433b1a
+    PointerPictureAttach 0x430a66(u32[0x4dd8cc] map_picture_window, u32[frame + 0x8] pixels, i32[address of point + 0], i32[address of point + 4], sx16(i16[frame + 0x4]) width, sx16(i16[frame + 0x6]) height, 0, 0x4339cd)     # anchor 0: centered on the point; the drop routine is DemolishClickOnSettlementSquare 0x4339cd ; 0x433afa-0x433b1a
     PointerPictureRedrawInPlace 0x430962()     # the picture shows at once ; 0x433b1f
     go to done                                               ; 0x433b24
 end

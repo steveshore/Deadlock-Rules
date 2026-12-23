@@ -30,11 +30,11 @@ Sets text control 80 of Trading Materials 13050 to the unit price of the traded 
 ```
 frame push ebp; mov ebp, esp; add esp, -0x80     # local_0x80 is the 128-byte text ; 0x426c33-0x426c36
 i32 total = argument 2     # credits the trade costs or brings ; 0x426c39
-# u32 resource below is u32[0x4bf754], the resource being traded (1 to 10), read again at each use
+# u32[0x4bf754] is the resource being traded (1 to 10), read again at each use
 if u32[0x4bf750] buying != 0                                 ; 0x426c3c-0x426c43
-    call 0x461e8c(address of local_0x80, u32[0x4a1484] "%d cr.\n%d\n\n%d", i32[0x4781e8 + resource * 4] purchase_price, i32[0x4bf724 + resource * 4] working_stock, total)     # C runtime sprintf; cdecl, the caller removes 20 bytes ; 0x426c45-0x426c70
+    call 0x461e8c(address of local_0x80, u32[0x4a1484] "%d cr.\n%d\n\n%d", i32[0x4781e8 + u32[0x4bf754] * 4] purchase_price, i32[0x4bf724 + u32[0x4bf754] * 4] working_stock, total)     # C runtime sprintf; cdecl, the caller removes 20 bytes ; 0x426c45-0x426c70
 else
-    call 0x461e8c(address of local_0x80, u32[0x4a1484] "%d cr.\n%d\n\n%d", i32[0x4781bc + resource * 4] sale_price, i32[0x4bf724 + resource * 4] working_stock, total)     # the same with the sale price ; 0x426c72-0x426c9a
+    call 0x461e8c(address of local_0x80, u32[0x4a1484] "%d cr.\n%d\n\n%d", i32[0x4781bc + u32[0x4bf754] * 4] sale_price, i32[0x4bf724 + u32[0x4bf754] * 4] working_stock, total)     # the same with the sale price ; 0x426c72-0x426c9a
 end
 SetDlgItemTextA 0x465a55(argument 1, 80, address of local_0x80)     # text control 80 (0x50) ; 0x426c9d-0x426ca6
 frame mov esp, ebp; pop ebp; ret 8                           ; 0x426cab-0x426cae

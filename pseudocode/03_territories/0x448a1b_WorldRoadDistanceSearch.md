@@ -35,14 +35,14 @@ Called by 0x448b32 for each pair of neighboring settled territories of the local
 frame push ebp; mov ebp, esp; add esp, -8; push ebx; push esi; push edi ; 0x448a1b-0x448a23
 i32 best_to_target = 0x7fff                                      ; 0x448a24
 i32 row = 0                                                      ; 0x448a2b
-# repeat (the while at the end is tested after each pass): a fixed 40 x 40 block of cells, whatever the world size
+while row < 40 (signed)     # tested at the end of each pass; the first pass always runs; a fixed 40 x 40 block of cells, whatever the world size ; 0x448a49-0x448a4c
     i32 column = 0                                               ; 0x448a2d
-    # repeat: the while at the end of this block is tested after each pass
+    while column < 40 (signed)     # tested at the end of each pass; the first pass always runs ; 0x448a43-0x448a46
         u16[0x4ee5a6 + row * 0x190 + column * 10] = 0x7fff     # world cell + 8 road distance ; 0x448a2f-0x448a3c
         column = column + 1                                      ; 0x448a42
-    while column < 40 (signed)                                   ; 0x448a43-0x448a46
+    end
     row = row + 1                                                ; 0x448a48
-while row < 40 (signed)                                          ; 0x448a49-0x448a4c
+end
 i32[0x5751e4] = 0     # queue tail ; 0x448a4e-0x448a50
 i32[0x5751e0] = 0     # queue head ; 0x448a55
 u16[0x4ee5a6 + argument 2 * 0x190 + argument 1 * 10] = 0     # the start cell (argument 1 x, argument 2 y) ; 0x448a5a-0x448a6b
@@ -50,7 +50,7 @@ WorldRoadSearchQueueAdd 0x448901(argument 1, argument 2)         ; 0x448a71-0x44
 go to take                                                       ; 0x448a7c
 expand: i32 distance = sx16(i16[0x4ee5a6 + argument 2 * 0x190 + argument 1 * 10])     # arguments 1 and 2 now hold the taken cell ; 0x448a81-0x448a96
 i32 direction = 0                                                ; 0x448a99
-# repeat (the while at the end is tested after each pass): direction 0 up (0, -1), 1 right (+1, 0), 2 down (0, +1), 3 left (-1, 0)
+while direction < 4 (signed)     # tested at the end of each pass; the first pass always runs; direction 0 up (0, -1), 1 right (+1, 0), 2 down (0, +1), 3 left (-1, 0) ; 0x448b0f-0x448b12
     i32 next_x = sx16(i16[0x480a34 + direction * 2]) + argument 1 ; 0x448a9b-0x448aa3
     i32 next_y = sx16(i16[0x480a3c + direction * 2]) + argument 2 ; 0x448aa6-0x448aae
     if WorldRoadCellIsPassable 0x448993(next_x, next_y) != 0     ; 0x448ab1-0x448aba
@@ -67,7 +67,7 @@ i32 direction = 0                                                ; 0x448a99
         end
     end
     next_direction: direction = direction + 1                    ; 0x448b0e
-while direction < 4 (signed)                                     ; 0x448b0f-0x448b12
+end
 take: if WorldRoadSearchQueueTake 0x44893e(address of argument 1, address of argument 2) != 0, go to expand     # writes the taken x, y over arguments 1 and 2 ; 0x448b14-0x448b23
 frame pop edi; pop esi; pop ebx; pop ecx; pop ecx; pop ebp; ret 0x10 ; 0x448b29-0x448b2f
 ```

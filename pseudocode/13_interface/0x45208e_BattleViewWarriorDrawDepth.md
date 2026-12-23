@@ -34,9 +34,9 @@ u8 place_depths[9] = u8[0x4a74e8 + 0] to u8[0x4a74e8 + 8]     # copied to [ebp-0
 if sx8(i8[0x498551 + u32[unit + 0x4] * 24]) == 3     # unit table byte 17, movement type 3: aircraft ; 0x4520b5-0x4520c6
     return 30003     # jumps to the frame exit                   ; 0x4520c8-0x4520cd
 end
-i32 column_third = sx8(i8[unit + 0x19])                          ; 0x4520d2
-i32 row_third = sx8(i8[unit + 0x1a])                             ; 0x4520d6
-// every division by 3 below is unsigned (xor edx, edx; div)
+u32 column_third = sx8(i8[unit + 0x19])     # used unsigned in the divisions ; 0x4520d2
+u32 row_third = sx8(i8[unit + 0x1a])     # used unsigned in the divisions ; 0x4520d6
+// both are u32, so every division and remainder by 3 below is unsigned (xor edx, edx; div)
 if column_third >= 18 (signed)     # east of the settlement's 6 squares ; 0x4520da-0x4520dd
     i32 depth = (row_third / 3 + i32[0x480b0c]) * 100 + 160     # 0x480b0c is entry 35, the last, of the place table 0x480a80: 35 ; 0x4520df-0x4520f3
     return depth + zx8(place_depths[(column_third % 3) * 3 + row_third % 3])     # jumps to the frame exit ; 0x4520f9-0x452120

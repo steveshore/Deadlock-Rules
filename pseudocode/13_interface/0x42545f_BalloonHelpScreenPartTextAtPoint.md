@@ -37,8 +37,8 @@ ptr cursor_point = argument 1     # the cursor's point in screen coordinates (x 
 if u32[0x4dd8cc] == 0     # background window not made yet ; 0x425468-0x42546f
     go to no_text                                             ; 0x42546f
 end
-i32 point_x = u32[0x47810c]     # 0: overwritten at once below ; 0x425475-0x42547b
-i32 point_y = u32[0x478110]     # 0: overwritten at once below ; 0x42547e-0x425484
+i32 point_x = u32[0x47810c]     # 0: overwritten at once below; point_x at [ebp-8] and point_y at [ebp-4] are one 8-byte point ; 0x425475-0x42547b
+i32 point_y = u32[0x478110]     # 0: overwritten at once below; point_x at [ebp-8] and point_y at [ebp-4] are one 8-byte point ; 0x42547e-0x425484
 point_x = i32[cursor_point]                                   ; 0x425487-0x425489
 point_y = i32[cursor_point + 4]                               ; 0x42548c-0x42548f
 MapWindowPoints 0x465953(0, u32[0x4dd8cc], address of point_x, 1)     # from the screen into the background window's client coordinates ; 0x425492-0x4254a0

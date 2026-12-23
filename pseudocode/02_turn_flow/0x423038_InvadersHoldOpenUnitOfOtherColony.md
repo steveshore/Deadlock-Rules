@@ -45,5 +45,6 @@ end
 next: unit = u32[unit + 0x54]     # next unit in the list       ; 0x423060
 if unit != 0, go to loop                                        ; 0x423063-0x423065
 none: result = 0                                                ; 0x423067
-done: frame pop esi, ebx; pop ebp; ret 4     # returns result in eax ; 0x423069-0x42306c
+done: return result     # in eax ; 0x423069
+frame pop esi, ebx; pop ebp; ret 4 ; 0x423069-0x42306c
 ```

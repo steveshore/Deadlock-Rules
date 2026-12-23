@@ -32,7 +32,7 @@ Draws the building of one square during a battle replay from its battle state s 
 ## Pseudocode
 
 ```
-frame push ebp; mov ebp, esp; add esp, -0x118; push ebx; push esi; push edi     # local building record of 0x118 bytes at [ebp-0x118]; only + 0x2 and + 0x4 are filled ; 0x44a494-0x44a49f
+frame push ebp; mov ebp, esp; add esp, -0x118; push ebx; push esi; push edi     # record: a local building record of 0x118 bytes at [ebp-0x118]; only + 0x2 and + 0x4 are filled ; 0x44a494-0x44a49f
 ptr square = argument 1     # territory square record (territory + 0x140 + 32 x square) ; 0x44a4a0
 i32 type = sx8(i8[square + 0x18])     # battle copy: building type ; 0x44a4a3
 i32 state = SettlementViewBuildingReplayStateGet 0x42f731(square)     # battle state of the square's building: -2 none (or no battle), else the battle building's 16-bit value + 0xa (twice the construction site group, 0 finished, -2 a defense that is not a unit) made odd while its damage is below its hit points, or 1 / 0 for a living / dead defense unit at the cell ; 0x44a4a7-0x44a4a8
@@ -80,10 +80,10 @@ else
         frame_record = u32[0x479470 + group * 12]     # frame 0 of the group instead ; 0x44a597-0x44a59a
     }
 }
-if site_group == 0 or site_group == -1, u16 record_flags = 0     # record + 0x2 ; 0x44a5a1-0x44a5b3
-else record_flags = 0x20     # labeled 'Construction Site' when flat ; 0x44a5b5
-if sx8(i8[0x4979ab + type * 40]) == 14 and site_group == 0, u8 record_type = 0xff     # record + 0x4: -1, no label for a defense unit ; 0x44a5be-0x44a5d9
-else record_type = trunc8(type)                                  ; 0x44a5db
-SettlementViewBuildingDraw 0x44a0a7(argument 2 x, argument 3 y, frame_record, type, address of the local record)     ; 0x44a5e1-0x44a5f0
+if site_group == 0 or site_group == -1, u16[address of record + 0x2] = 0     # record + 0x2 ; 0x44a5a1-0x44a5b3
+else u16[address of record + 0x2] = 0x20     # labeled 'Construction Site' when flat ; 0x44a5b5
+if sx8(i8[0x4979ab + type * 40]) == 14 and site_group == 0, u8[address of record + 0x4] = 0xff     # record + 0x4: -1, no label for a defense unit ; 0x44a5be-0x44a5d9
+else u8[address of record + 0x4] = trunc8(type)                                  ; 0x44a5db
+SettlementViewBuildingDraw 0x44a0a7(argument 2 x, argument 3 y, frame_record, type, address of record)     ; 0x44a5e1-0x44a5f0
 frame pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp; ret 0xc  ; 0x44a5f5-0x44a5fb
 ```

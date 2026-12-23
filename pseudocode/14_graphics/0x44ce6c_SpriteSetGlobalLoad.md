@@ -69,5 +69,6 @@ MemoryAllocationTableFree 0x41f260(place)     # frees the moved read place: the 
 u32 zero = 0                                                     ; 0x44cf36
 u32[0x49776c] = zero                                             ; 0x44cf38
 result = 0                                                       ; 0x44cf3d
-finish: frame pop edi; pop esi; pop ebx; pop ebp; ret 8     # returns result in eax ; 0x44cf3f-0x44cf43
+finish: return result     # in eax ; 0x44cf3f
+frame pop edi; pop esi; pop ebx; pop ebp; ret 8 ; 0x44cf3f-0x44cf43
 ```

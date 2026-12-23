@@ -49,7 +49,7 @@ if case_index > 4 (unsigned)     # any result but 11 to 15: Exit Game, -1 when t
     return 0     # quit                                          ; 0x43d31f
     frame pop ebp; ret                                           ; 0x43d321-0x43d322
 end
-switch on result through jump table 0x43d2dc, indexed by result - 11     # cases from d.sh func ; 0x43d2d5
+switch on result through jump table 0x43d2dc, indexed by result - 11 ; 0x43d2d5
 # table 0x43d2dc, 20 bytes (jump)
     case 11: return 4     # the hidden, disabled button: Multi-Player Setup ; 0x43d318
         frame pop ebp; ret                                       ; 0x43d31d-0x43d31e

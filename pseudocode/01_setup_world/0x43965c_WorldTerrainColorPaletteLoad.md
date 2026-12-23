@@ -35,7 +35,7 @@ Last step of the world build 0x439737 (F18.2) and of loading a saved game 0x4385
 frame push ebp; mov ebp, esp                                     ; 0x43965c-0x43965d
 i32 color = sx8(i8[0x47fb6c])     # Terrain Color of the world, 0 to 4 ; 0x43965f
 if color > 4 (unsigned), go to common     # a negative value is also above 4 unsigned: no planet colors are copied ; 0x439666-0x439669
-switch color through jump table 0x439676 (20 bytes)     # cases from d.sh func ; 0x43966f
+switch color through jump table 0x439676 (20 bytes) ; 0x43966f
     case 0: call 0x45f2dc(0x4afc30, 0x4afff0, 0x100); go to common     # C runtime copy: planet colors 0 Earth like to live palette entries 16 to 79 ; 0x43968a-0x4396a1
     case 1: call 0x45f2dc(0x4afc30, 0x4b00f0, 0x100); go to common     # planet colors 1 Tropical ; 0x4396a3-0x4396ba
     case 2: call 0x45f2dc(0x4afc30, 0x4b01f0, 0x100); go to common     # planet colors 2 Martian ; 0x4396bc-0x4396d3

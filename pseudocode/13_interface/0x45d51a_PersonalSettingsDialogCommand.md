@@ -38,7 +38,7 @@ u32 detail_changed_in_settlement_view = 0                          ; 0x45d521
 u32 control_id = zx16(trunc16(command_word))     # the notification code is not looked at ; 0x45d523
 if control_id > 28 (unsigned), go to done                          ; 0x45d526-0x45d529
 # byte index table 0x45d53c (29 entries) into jump table 0x45d559 (14 targets); ids 0, 3 to 8, 10 and 20 to 23 go to done
-switch on control_id     # cases from d.sh func ; 0x45d52f-0x45d535
+switch on control_id ; 0x45d52f-0x45d535
 case 1: if u32[0x47fa9c] == 1     # OK; 0x47fa9c view: 1 the settlement view ; 0x45d591-0x45d598
     {
         if u32[0x57f610] != u32[0x47fad8]     # working Settlement Detail differs from Settlement Detail ; 0x45d59a-0x45d5a6

@@ -1,6 +1,6 @@
 # 16 Files (save/load, settings, original file formats)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2400, UI doc rev 917, tracker rev 304; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2515, UI doc rev 965, tracker rev 305; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/16_files/README.md](../pseudocode/16_files/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -68,7 +68,7 @@ Original file formats (.121832): SPRITELG.DAT (raw pixels; frames placed only by
 | Running random events | 0x5749a0, 50 records of 28 bytes | As it was | The events of the game before go on in the territories of the same numbers (F15.1), and the events of the saved game are lost when the program was started again since. The territory’s plague flag (0x20) is saved, so it then stays set: only the event’s own handler clears it (0x447fa2). The plague kills no more there, but the plague sign stays, computer players take no colonists from the territory (0x416be9), and moving colonists out still starts a plague in the destination (0x43f72c). The ion storm flag (0x571da0 bit 0) also stays, until a later ion storm’s event ends it (F15.5). |
 | Continent links: continents next to each continent (+0x8) and two steps away (+0xc) | 0x4b8f78 + 0x14E × continent | Load: as it was. New game: worked out when the world is made (0x41fbd8, its only writer) | Right only when the loaded game has the world that was made last in this run of the program; otherwise they are that other world’s links, or 0. With 0, computer players hardly act across the sea: no Sea Transport joins a Colonize Continent or Transport Units task force (0x41c2af), no such transport is arranged for units two steps away (0x41c352-0x41c41c), War asks for and queues no units for continents two steps away (0x41ac65, 0x41a430), no launch ocean is set (0x41d6f8), and levels 1 and 4 are never given to a player on a continent (0x420332, F33.15). The territories’ own neighbor masks (+0x5C0, +0x5D0, +0x5D4) are saved. |
 | Number of territories of each continent (+0x6) | 0x4b8f7e + 0x14E × continent | Load: as it was. New game: counted while the landing site is picked (0x41f462 from 0x45cb49) | Read in play only by the personality changes (0x414f00, F33.16). With 0, no personality changes while the colony sees a territory of its home continent. |
-| Power-share counters | 0x4b5368, 6 × 2 bytes, one set for all colonies | As it was | F33.6 |
+| Power-share counters | 0x4b5368, 6 × 2 bytes per player | As it was | F33.6 |
 | Short-of-food marks | 0x4b58c8, one per player | As it was | The first orders read the mark of the game before (F33.13). |
 | Defense building counts by family | 0x4b5718, 15 × 4 bytes, one set for all colonies | As it was | The first computer colony’s Defense score reads the counts left by the last computer colony of the game before (F33.9). |
 | War’s building site | 0x4b6804, one per player | As it was | A territory address. Read before it is set again only when War wishes for a Missile Base without a site (0x41b590-0x41b59e). |
@@ -191,7 +191,7 @@ Original file formats (.121832): SPRITELG.DAT (raw pixels; frames placed only by
 | 0x40 | 2 | Upkeep copy | +0x3C as set by the score routine |
 | 0x42 | 2 | Labor |  |
 | 0x44 | 2 | Wanted building | Building type |
-| 0x46 | 2 | First tried | Turn the build was first tried; given up after 3 turns (0x41372f) |
+| 0x46 | 2 | First tried | Turn a build that found only a poor site was first tried; after 3 turns it is cleared and the building goes on the poor site (0x4137b9-0x4137c4, 0x41372f) |
 | 0x48 | 14 | Unused | Never read or written |
 
 #### [.512347] Territories (block 11)
@@ -331,7 +331,7 @@ Original file formats (.121832): SPRITELG.DAT (raw pixels; frames placed only by
 | 0x0E | 2 | Weight | F33.8 |
 | 0x10 | 4 | Destination | Territory pointer (saved as its index, (pointer − 0x4f241e) / 0x6CE, 0x437ffe; 0 means none, so territory 0 would also come back as none; the index read back is not range-checked, 0x43806e) |
 | 0x14 | 4 | Target continent | Transport Units and Colonize; Suicide countdown |
-| 0x18 | 4 | Counter | Attack and Ghosts set it to 0; an Expand task force gets the score its target had to beat (0x41bcbb) |
+| 0x18 | 4 | Counter | Attack and Ghosts set it to 0; an Expand task force gets the score its target had to beat (0x41bcbb); Strike sets it to 1 as the committed mark (0x4505c0), and Pummel counts in it the turns waited (0x41e6cf) |
 | 0x1C | 4 | Value | By kind: Transport Units (kind 5), the number of member slots that held a unit when last counted (0x41db8e-0x41dba2; a change sets the wait turns to 3); Soften (kind 7), 1 once it has struck (0x41e445), else 0 (0x41e45d, 0x41e49b); Pummel (kind 12), 1 when it has chosen a target (0x41e8e8), else 0 (0x41e8f3); for these two it is read by 0x4500ff (0x45018e); OwnSeas (kind 13), the memory address of the Sea Transport it escorted last time, 0 for none (written at 0x41ecd7 and 0x41ecf0; compared with the transport found this turn at 0x41ecb4 and 0x41ecc5, F33.15; tried first by 0x41e8ff at 0x41e909, which takes it only while it is a Sea Transport of the lead’s owner in a task force on the lead’s continent). The save writes the field as it stands and the load does not convert it (0x43817a); since the unit reader packs the unit records into slots 0 to count − 1 (0x437d05), a saved address can name another unit’s record or an empty one after the load |
 | 0x20 | 4 | Wait turns | Turns to wait: Transport Units (0x41da1e) sets 3 when its member count (+0x1C) changes and counts down (0x41dba5, 0x41dbae); the Attack split (0x450b7e) sets 3 + random & 7 and splits when it has counted down (0x450b9b, 0x450ba3); the Attack and Ghosts tail tests it (0x450edc) (session 106) |
 | 0x24 | 32 | Members | 16 words: a unit's number, −class for a unit still wanted, 0 empty |
@@ -339,7 +339,7 @@ Original file formats (.121832): SPRITELG.DAT (raw pixels; frames placed only by
 
 #### [.525306] Small blocks (1, 3, 5, 6, 7, 8)
 
-[.525338] Id block (1): 0x7A bytes built on the stack by 0x4373dc and checked by 0x43746c (U1.2): +0x00 the text 0x47d414 'Deadlock (c)1996 Accolade Inc. All Rights Reserved.' (53 characters, with two spaces after 'Deadlock' and two after ‘Inc.’) with its terminating 0 (0x36 bytes, compared in full); +0x36 dword version 0x47fb44 (0x131 in v1.31), must match; +0x3A dword 0, must be 0; +0x3E dword 0x4d2adc, read back into 0x4d2adc (the save routine 0x43846e sets it to 1 first; nothing else reads it); +0x42 dword −1, a switch that is always −1, so the next 0x14 bytes are zeros and the text 0x47d450 'If you read this...' is never copied; +0x46 0x14 bytes 0; +0x5A 0x20 bytes never set: whatever the stack held (not read back). The reader tests only that ReadFile succeeded, not the count of bytes read (0x437486), so a file of 0x42 bytes or more whose first 0x42 bytes are right passes the check, and for a shorter file the missing bytes are whatever the reader's stack held.
+[.525338] Id block (1): 0x7A bytes built on the stack by 0x4373dc and checked by 0x43746c (U1.2): +0x00 the text 0x47d414 'Deadlock (c)1996 Accolade Inc. All Rights Reserved.' (53 characters, with two spaces after 'Deadlock' and two after ‘Inc.’) with its terminating 0 (0x36 bytes, compared in full); +0x36 dword version 0x47fb44 (0x131 in v1.31), must match; +0x3A dword 0, must be 0; +0x3E dword 0x4d2adc, read back into 0x4d2adc (the save routine 0x43846e sets it to 1 first; nothing else reads it); +0x42 dword −1, a switch that is always −1, so the next 0x14 bytes are zeros and the text 0x47d450 'If you read this...' is never copied; +0x46 0x14 bytes 0; +0x5A 0x20 bytes never set: whatever the stack held (not read back). The reader tests only that ReadFile succeeded, not the count of bytes read (0x437486), so a file of 0x3e bytes or more whose first 0x3e bytes are right passes the check, and for a shorter file the missing bytes are whatever the reader's stack held.
 
 [.525990] World seeds (3): 0x14 bytes from 0x47fb60, written by 0x43768a and read back to the same place by 0x4376a8 (F18.2): +0x00 dword world seed 1; +0x04 dword world seed 2; +0x08 word territory count (0x47fb68); +0x0A byte map width and +0x0B byte map height in cells (0x47fb6a, 0x47fb6b); +0x0C byte planet color, the Terrain Color 0–4 (0x47fb6c: a random pick for a Planet Type preset, 0x43d8ad, or the World Creation choice 0x57f80c, 0x45eb9d; read by the palette loader 0x43965c); +0x0D 5 bytes terrain percentages: oceans, plains, forests, marshes, mountains (0x47fb6d); +0x12 byte territory size (0x47fb72); +0x13 byte unused (no reference).
 
@@ -420,7 +420,7 @@ Blocks of other systems that name this system's rules or code:
 - [.323992] system 12, 33. How the original computer players work: - Attack and Ghosts target (0x4506ff): the destination stays while it is the enemy's, ... (names 0x4b5330)
 - [.324972] system 12, 33. How the original computer players work: - Attack and Ghosts act (0x450d1b, phase 1; Attack routes with flag 1, Ghosts ... (names 0x4b5330)
 - [.329598] system 12, 33. How the original computer players work: - Pummel (kind 12, phase 0, 0x41e6cf): with n members it looks for a ... (names 0x4b5330)
-- [.332263] system 12, 33. How the original computer players work: - Spy (kind 6, phase 1, 0x41684e): only the first member counts; if it ... (names 0x4b5330)
+- [.332263] system 12, 33. How the original computer players work: - Spy (kind 6, phase 1, 0x41684e): only the first slot counts (0x41685a); if ... (names 0x4b5330)
 - [.339771] system 12, 33. How the original computer players work: - Drop an enemy (0x4143c0(p, q); from 0x41445d, 0x41455d, 0x41557b, 0x415a6c, 0x41ce59, 0x4509ff): returns ... (names 0x4b5330)
 - [.342651] system 12, 33. How the original computer players work: - Declare war (0x41447d(p, q); from the personality routines 0x4116c7, 0x411a05, 0x411b16, 0x411b38, 0x411d84, ... (names 0x43817a, 0x4b5330, saved game)
 - [.344005] system 12, 33. How the original computer players work: - Territory counts (0x4206f5, before each computer player p's turn, p as viewer; run ... (names 0x437ea3, saved game)

@@ -35,7 +35,7 @@ The first of the three balloon text sources tried by 0x4261de (then the screen p
 frame push ebp; mov ebp, esp; add esp, -8                    ; 0x44c701-0x44c704
 ptr screen_point = argument 1     # a point in screen coordinates: x (i32 at + 0), y (i32 at + 4) ; 0x44c707
 if u32[0x4dd8c8] == 0, return 0     # no toolbar window; jumps to 0x44c798 ; 0x44c70a-0x44c711
-i32 point_x = i32[0x4816e0]     # the zero point's x; overwritten two lines below ; 0x44c717-0x44c71d
+i32 point_x = i32[0x4816e0]     # point_x at [ebp-8] and point_y at [ebp-4] are one 8-byte point; the zero point's x; overwritten two lines below ; 0x44c717-0x44c71d
 i32 point_y = i32[0x4816e4]     # the zero point's y; overwritten two lines below ; 0x44c720-0x44c726
 point_x = i32[screen_point + 0]                              ; 0x44c729-0x44c72b
 point_y = i32[screen_point + 4]                              ; 0x44c72e-0x44c731

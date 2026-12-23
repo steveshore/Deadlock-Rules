@@ -33,6 +33,7 @@ Called once, at startup, for bitmap resource 2, the 128 x 64 background tile (0x
 
 ```
 frame push ebp; mov ebp, esp; add esp, -0x428; push ebx; push esi; push edi     # local bitmap information: 40-byte header at [ebp-0x428], then 256 color entries at [ebp-0x400] ; 0x43b267-0x43b272
+ptr bitmap = esi     # the register as the caller left it, returned as it is when the resource is not found ; 0x43b271
 ptr window = argument 1                                      ; 0x43b273
 ptr resource_place = FindResourceA 0x4657f1(u32[0x4dd8bc], argument 2, 2)     # 0x4dd8bc program handle; argument 2 the resource number; 2 RT_BITMAP ; 0x43b276-0x43b281
 ptr resource = LoadResource 0x46587b(u32[0x4dd8bc], resource_place)     # the resource's bytes: header + 0 u32 header size, + 0xe u16 bits a pixel ; 0x43b286-0x43b292
@@ -41,7 +42,7 @@ if resource != 0                                             ; 0x43b294-0x43b296
     call 0x45f2dc(address of local_0x428, resource, 0x28)     # C runtime memcpy: the 40-byte header; cdecl ; 0x43b2b1-0x43b2c0
     call 0x45f2dc(address of local_0x400, 0x4afbf0, 0x400)     # C runtime memcpy: 0x4afbf0 live palette table, 256 entries of blue, green, red, 0, in place of the resource's own colors; cdecl ; 0x43b2c3-0x43b2d9
     ptr device_context = GetDC 0x46597d(window)              ; 0x43b2dc-0x43b2e2
-    ptr bitmap = CreateDIBitmap 0x465ad9(device_context, address of local_0x428, 4, u32[0x4dceb4], address of local_0x428, 0)     # 4 CBM_INIT: filled with the pixels; 0 DIB_RGB_COLORS ; 0x43b2e4-0x43b302
+    bitmap = CreateDIBitmap 0x465ad9(device_context, address of local_0x428, 4, u32[0x4dceb4], address of local_0x428, 0)     # 4 CBM_INIT: filled with the pixels; 0 DIB_RGB_COLORS ; 0x43b2e4-0x43b302
     ReleaseDC 0x465a7f(window, device_context)               ; 0x43b304-0x43b306
 end
 return bitmap     # when the resource is not found, register esi as the caller left it, not 0 ; 0x43b30b

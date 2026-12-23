@@ -1,6 +1,6 @@
 # 4 Economy (output, shipping, taxes, trade, upkeep)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2400, UI doc rev 917, tracker rev 304; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2515, UI doc rev 965, tracker rev 305; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/04_economy/README.md](../pseudocode/04_economy/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -87,7 +87,7 @@ The order of these economy steps in the turn (L-3 to L-14) is F23 in system 2; t
 
 [.583686] Exe (0x429d62, the five bars of one building; potential mode when its last argument is not 0): with no building on the square nothing is written; in actual mode a switched-off building (+2 bit 0x4 clear) gets 0 for all five bars. The bar codes are the building's (+0x1e) or, in potential mode, the building table's (+0x18); code 0 gives 0. Actual mode: w = building +0x18, S = building +0x19 + bar, and S = S × territory energy % (+0x35) ÷ 100, rounded toward zero, when the building table's energy-upkeep low byte (+0xc) is not 0 and the building is finished (+0x14 = 0). Potential mode: w = the smaller of the table's worker limit (+8) and the territory's housing room (0x43f788), S = 100. E = table 0x4977ac at row min(current worker limit 0x4280c8, 10), column min(w, 10); output = E × S × race-table word of the bar code (0x4b8600) × building rate (+0xe + 2 × bar) ÷ 1,000,000, each product kept to 32 bits signed and the division rounded toward zero. Bar codes 3, 4, 12, 13 and 15 then go through the yield 0x429c1e above; the other bars are doubled under Fast Production (0x47fb54).
 
-[.49465] Other bar rates: Factory / Automated / Robotic / Replication: trade 20/40/60/80, steel 10/15/20/25, triidium 10/15/25/40, units 20/50/100/200. University / Tech Lab / Collective: research 25/50/100, electronics 5/10/15. Culture Center 10, Museum 20, Art Complex 50 culture/art. Shipyard trade 80, units 25; Hydroport 60, 75. Airport trade 60, units 25; Military Airbase 30, 75. Missile Base units 50, Assault Silo 100. City Center trade 50, culture 15, units 25. Native Shrine culture 20, research 30 (0x4979a4).
+[.49465] Other bar rates: Factory / Automated / Robotic / Replication: trade 20/40/60/80, steel 10/15/20/25, triidium 10/15/25/40, units 20/50/100/200. University / Tech Lab / Collective: research 25/50/100, electronics 5/10/15. Culture Center 10 and Museum 20 culture, Art Complex 50 art. Shipyard trade 80, units 25; Hydroport 60, 75. Airport trade 60, units 25; Military Airbase 30, 75. Missile Base units 50, Assault Silo 100. City Center trade 50, culture 15, units 25. Native Shrine culture 20, research 30 (0x4979a4).
 
 ### [.51525] 5. Food and energy
 
@@ -201,12 +201,12 @@ Blocks of other systems that name this system's rules or code:
 - [.41211] system 10, Diplomacy, black market and random events: Diplomacy (Exe: messages are commands 14–16; a canned message (a clip message, command 14) ... (names R7)
 - [.41312] system 10, Diplomacy, black market and random events: - Sell resources to another colony at a price you set; if they accept, ... (names 0x4461a4)
 - [.42128] system 10, Diplomacy, black market and random events: - Art objects have no set price between colonies: the seller names the price ... (names 0x443c1e, 0x4460d7)
-- [.52354] system 5, 6. Morale (answers P11): - F, food: the starvation penalty above (0x47f98c, 0x43fe03). (names 0x47f98c)
+- [.52354] system 5, 6. Morale (answers P11): - F, food: the starvation penalty of Formulas 5 (0x47f98c, 0x43fe03). (names 0x47f98c, Formulas 5)
 - [.52538] system 5, 6. Morale (answers P11): - C: the territory's culture output this turn (the sum of its culture bars, ... (names Formulas 2)
-- [.55496] system 7, 10. Corrections and additions to the catalog: - Time Dilation (not "Distillation"): level 8, 5,000 labor, has no parent: it becomes ... (names Formulas 16)
+- [.55496] system 7, 10. Corrections and additions to the catalog: - Time Dilation (not "Distillation"): level 8, 5,000 research points, has no parent: it ... (names Formulas 16)
 - [.79735] system 10, 14. Black-market scandals: Skirineen prices (code). Information on a territory costs 25 credits (picked in the Skirineen ... (names treasury)
 - [.425031] system 10, 14. Black-market scandals: Skirineen technology offers (code; dialog init 0x42777d, commands 0x427824, list 0x4273be). The list is ... (names treasury)
-- [.80120] system 10, 14. Black-market scandals: A unit costs 10 × √(strength), where strength = attack × defense × hit ... (names treasury)
+- [.80120] system 10, 14. Black-market scandals: A unit costs 10 × √(strength), the root rounded down to a whole number ... (names treasury)
 - [.470621] system 3, 19. Water: - Choosing a building (Start Construction, Select Building dialog 12800, 0x45c074, list 0x45bfc7): the ... (names 0x4437dc)
 - [.205492] system 2, 23. End-of-turn order (answers T6): - L-1 (0x443516): clear the shipment log: last turn's economy shipments, already reported at ... (names 0x443536)
 - [.205699] system 2, 23. End-of-turn order (answers T6): - L-3 (0x440405): taxes, every territory (Formulas 7). (names 0x440405, Formulas 7)
@@ -229,7 +229,7 @@ Blocks of other systems that name this system's rules or code:
 - [.84466] system 6, 31. Construction, upgrades, research and unit building: - Upgrade: a building can upgrade to the next building of the same family ... (names 0x429c1e)
 - [.298676] system 12, 33. How the original computer players work: - Every personality's turn routine except William the Cool's also takes its units' upkeep ... (names 0x43f9c8)
 - [.312915] system 12, 33. How the original computer players work: - Square score (0x412f75): every free square, in a fixed order (0x478418), gets the ... (names 0x429c1e)
-- [.304937] system 12, 33. How the original computer players work: - Orders: the building is placed (0x41372f) in the territory found for it (F33.8) ... (names 0x428d9a)
+- [.304937] system 12, 33. How the original computer players work: - Orders: units are queued first, from the same money (0x41baf9 calls 0x41a430); then ... (names 0x428d9a)
 - [.306077] system 12, 33. How the original computer players work: - Forecast (0x418055; bar code to resource table 0x476958): the colony's credits and stocks, ... (names 0x429d62, Formulas 2)
 - [.307060] system 12, 33. How the original computer players work: - Orders: it places every building on its list (F33.8); a mine is wanted ... (names R1)
 - [.308724] system 12, 33. How the original computer players work: - Score: every turn it sets the colony-wide tax level to light (command 33, ... (names Formulas 2)

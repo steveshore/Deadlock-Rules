@@ -98,9 +98,9 @@ else
 end
 if u32[0x4dd92c] > 1 (signed)     # more than the game master has joined ; 0x45a865-0x45a86c
     if u32[0x4b4cac] != 0     # MPLAYER mode                 ; 0x45a86e-0x45a875
-        # the joined count is pushed (as sprintf's last argument) before NetGetNumPlayers is called
-        i32 still_to_join = call through u32[0x574970]() - u32[0x4dd92c]     # 0x574970 NetGetNumPlayers, less the joined count read again after the call ; 0x45a877-0x45a883
-        call 0x461e8c(address of local_0x100, u32[0x4a1358], still_to_join, u32[0x4dd92c])     # sprintf: "Waiting for %d players.\n\nIncluding you, the game now has %d players."; caller removes 16 bytes; then jumps past the else ; 0x45a889-0x45a89f
+        u32 joined_count = u32[0x4dd92c]     # sprintf's last argument, read before NetGetNumPlayers is called ; 0x45a877
+        i32 still_to_join = call through u32[0x574970]() - u32[0x4dd92c]     # 0x574970 NetGetNumPlayers, less the joined count read again after the call ; 0x45a87d-0x45a883
+        call 0x461e8c(address of local_0x100, u32[0x4a1358], still_to_join, joined_count)     # sprintf: "Waiting for %d players.\n\nIncluding you, the game now has %d players."; caller removes 16 bytes; then jumps past the else ; 0x45a889-0x45a89f
     else
         call 0x461e8c(address of local_0x100, u32[0x4a1358], u32[0x47fb48], u32[0x4dd92c])     # sprintf, the same text with the player count (not the number still to join) and the joined count ; 0x45a8a1-0x45a8bf
     end

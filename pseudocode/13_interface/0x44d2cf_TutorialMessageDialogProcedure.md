@@ -96,7 +96,7 @@ else if control == 10     # Repeat; the code subtracts 8 more  ; 0x44d3f4-0x44d3
 }
 else
 {
-    go on to return 1     # any other id                         ; 0x44d3fa
+    return 1     # any other id                         ; 0x44d3fa
 }
 return 1     # for every command; jumps to the frame exit        ; 0x44d43d-0x44d442
 not_handled: return 0                                            ; 0x44d444

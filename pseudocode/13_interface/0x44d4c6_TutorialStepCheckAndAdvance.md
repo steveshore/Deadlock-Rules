@@ -67,7 +67,7 @@ if turn == 1                                                     ; 0x44d523
 {
     u32 step = u32[0x499c34] current_tutorial_step               ; 0x44d565
     if step - 8 > 15 (unsigned), go to done     # steps 8 to 23 only; step - 8 wraps below 8 ; 0x44d56a-0x44d570
-    switch on step through jump table 0x44d57d, indexed by step - 8     # cases from d.sh func ; 0x44d576
+    switch on step through jump table 0x44d57d, indexed by step - 8 ; 0x44d576
     # table 0x44d57d, 64 bytes (jump)
     # steps 9, 10, 12, 16, 17 and 22 go to done; step 17 is moved to 18 by the City Center double-click (0x434116)
         case 8: if MovieWindowIsOpen 0x454219() != 0, go to done     # waits while a movie plays ; 0x44d5bd-0x44d5c4
@@ -136,7 +136,7 @@ if turn == 2     # turn - 1 counted down once more ; 0x44d525-0x44d526
 {
     u32 step = u32[0x499c34] current_tutorial_step               ; 0x44d80f
     if step - 25 > 13 (unsigned), go to done     # steps 25 to 38 only ; 0x44d814-0x44d81a
-    switch on step through jump table 0x44d827, indexed by step - 25     # cases from d.sh func ; 0x44d820
+    switch on step through jump table 0x44d827, indexed by step - 25 ; 0x44d820
     # table 0x44d827, 56 bytes (jump)
     # steps 29 and 35 go to done
         case 25: if MovieWindowIsOpen 0x454219() != 0, go to done     # waits while a movie plays ; 0x44d85f-0x44d866
@@ -168,7 +168,7 @@ if turn == 2     # turn - 1 counted down once more ; 0x44d525-0x44d526
             if TutorialMessageShow 0x44d44d(30) == 0, go to done     # record 30: string 5024 press Morale ; 0x44d961-0x44d96a
             u32[0x499c34] current_tutorial_step = 31     # the action-done flag is left as it is ; 0x44d970
             frame pop ebp; ret                                   ; 0x44d97a-0x44d97b
-        case 31: if u32[0x499c30] tutorial_step_action_done != 0     # Morale opened; when not, on to step 32's test ; 0x44d97c-0x44d983
+        case 31: if u32[0x499c30] tutorial_step_action_done != 0     # Morale opened; either way step 31 then runs on into case 32 ; 0x44d97c-0x44d983
             {
                 ToolbarButtonsEnableOnlyByIdentifier 0x44c7a0(999)     # no button enabled ; 0x44d985-0x44d98a
                 if TutorialMessageShow 0x44d44d(31) == 0, go to done     # record 31: string 5025 what changes morale ; 0x44d98f-0x44d998
@@ -218,7 +218,7 @@ if turn == 3     # turn - 1 counted down twice more ; 0x44d52c-0x44d52d
 {
     u32 step = u32[0x499c34] current_tutorial_step               ; 0x44db06
     if step - 40 > 9 (unsigned), go to done     # steps 40 to 49 only ; 0x44db0b-0x44db11
-    switch on step through jump table 0x44db1e, indexed by step - 40     # cases from d.sh func ; 0x44db17
+    switch on step through jump table 0x44db1e, indexed by step - 40 ; 0x44db17
     # table 0x44db1e, 40 bytes (jump)
     # steps 41, 42, 45, 46 and 47 go to done
         case 40: ToolbarButtonsEnableOnlyByIdentifier 0x44c7a0(999)     # no movie test: runs on the first tick of turn 3 with no box open ; 0x44db46-0x44db4b

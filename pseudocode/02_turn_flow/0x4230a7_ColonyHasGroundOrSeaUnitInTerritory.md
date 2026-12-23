@@ -55,5 +55,6 @@ found_defender: result = 1; go to done                          ; 0x42313b-0x423
 defender_next: unit = u32[unit + 0x54]                          ; 0x423142
 if unit != 0, go to defender_loop                               ; 0x423145-0x423147
 none: result = 0                                                ; 0x423149
-done: frame pop edi, esi, ebx; pop ebp; ret 8     # returns result in eax ; 0x42314b-0x42314f
+done: return result     # in eax ; 0x42314b
+frame pop edi, esi, ebx; pop ebp; ret 8 ; 0x42314b-0x42314f
 ```

@@ -45,7 +45,7 @@ else if control == 21     # Next Player (control - 1 - 0x14) ; 0x41d577-0x41d57b
         end
     end
 else
-    nothing is done     # any other command                       ; 0x41d57d
+    nothing     # any other command                       ; 0x41d57d
 end
 frame pop ebp; ret 8                                         ; 0x41d5d0-0x41d5d1
 ```
