@@ -23,7 +23,7 @@
 
 ## What it does
 
-Handles the Assign Research Project dialog's commands by control id (the lower 16 bits of wParam): OK marks the tutorial step's action done, takes the list's selected technology (the automatic pick 0x44ddb9 when none is selected), sends it when it differs from the research at opening (0x445e48), redraws the stats bar's Research part and ends the dialog with wParam; Cancel ends the dialog with wParam, but in the tutorial shows the current message again and leaves it open; Advice, with a technology t selected, closes the advisor movie, opens help entry t - 1 of the Technology topic and then plays a random situation 0 clip; any command from list 6 refills the panel for the selected technology and draws a first-generator number, playing a random situation 14 clip when it is a multiple of 10 and no tutorial runs.
+Handles the Assign Research Project dialog's commands by control id (the lower 16 bits of wParam): OK marks the tutorial step's action done, takes the list's selected technology (the automatic pick 0x44ddb9 when none is selected), sends it when it differs from the research at opening (0x445e48), redraws the stats bar's Research part and ends the dialog with wParam; Cancel ends the dialog with wParam, but in the tutorial shows the current message again and leaves it open; Advice, with a technology t selected, closes the advisor movie, opens help entry t - 1 of the Technology topic and then, outside the tutorial, plays a random situation 0 clip (the clip is drawn in both cases); any command from list 6 refills the panel for the selected technology and draws a first-generator number, playing a random situation 14 clip when it is a multiple of 10 and no tutorial runs.
 
 ## How it is used
 

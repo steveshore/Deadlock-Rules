@@ -8,7 +8,7 @@ The screen was read about 48 times a second and every changed rectangle was kept
 
 - `NAME.frames`: the screen. `frames.py` rebuilds pictures (`list`, `at`, `last`, `range`); its first lines also describe the file form.
 - `NAME.wav`: the sound that the computer played. **The sound file starts later than the screen file**: its first sample belongs to the time given as "first sample at" in `NAME.txt`. Recording time = time in the WAV file + that number. Silent gaps were filled in, so nothing shifts after that.
-- `NAME.txt`: the log, with "time 0" on the computer's clock.
+- `NAME.txt`: the log, with "time 0" on the computer's clock (not in the logs of `end_turn77_events_battle`, `world_move_orders` and `world_to_settlement`).
 - `NAME.memory.tsv` (battles only): each change of the battle's memory, with the computer's clock. Recording time = clock - "time 0". `0x4bfdb8` is the battle block: seven 32-bit numbers (battle record count, turn, **battle tick**, end tick, warhead share level, attackers alive, defenders alive); `0x4d1864` is the battle random seed; `0x4bfdd4` the battle units (`../pseudocode/layouts/battle_unit.md`).
 
 ## What each one shows

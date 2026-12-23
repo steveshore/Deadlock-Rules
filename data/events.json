@@ -2,7 +2,7 @@
   "file": "events.json",
   "source": "DEADLOCK.exe v1.31 (GOG), SHA-256 c60867df...",
   "made_by": "rewrite/tools/events.py",
-  "notes": ["Values as stored in the exe; addresses are virtual addresses (image base 0x400000).", "readers: [address of the instruction that reads the table, routine, how it indexes].", "Random draws: every draw named here ('CreateRnd', 'Plague', ...) is a 'random below n' of the first generator (0x440678, Formulas 30).", "Elsewhere: message switches 0x47fafc in setup.json; advisor clip tables in audio_video.json; computer players' message reactions (0x470b24) in computer_players.json; Event Log frames 0x483fcc in sprite_groups.json; race row 45 in races.csv."],
+  "notes": ["Values as stored in the exe; addresses are virtual addresses (image base 0x400000).", "readers: [address of the instruction that reads the table, routine, how it indexes].", "Random draws: every draw named here ('CreateRnd', 'Plague', ...) is a 'random below n' of the second generator, the game's own stream (0x440678, which draws from 0x4636fc; Formulas 30).", "Elsewhere: message switches 0x47fafc in setup.json; advisor clip tables in audio_video.json; computer players' message reactions (0x470b24) in computer_players.json; Event Log frames 0x483fcc in sprite_groups.json; race row 45 in races.csv."],
   "tables": {
     "event_messages": {
       "title": "Event messages: priority, handler, number, category, picture, advisor situation, text",
@@ -27,7 +27,7 @@
         ["0x437049", "0x437021 post", "category w[+8]; -1 skips the switch test"],
         ["0x437070", "0x437021", "priority w[+0] when the log is full (0x436e83 make room)"],
         ["0x437099", "0x437021", "text pointer d[+14] as the format for 0x461e8c (arguments 3-6)"],
-        ["0x436ea8", "0x436e83 make room", "priority of each logged message"],
+        ["0x436ea8", "0x436e83 make room", "priority of entry 0 only, after the log is sorted highest first (0x436e95)"],
         ["0x436f88", "0x436f73 log", "priority"],
         ["0x436481", "0x436463 sort compare", "priority, highest first"],
         ["0x4364e4", "0x4364c0 show one", "category w[+8], advisor situation w[+12], handler d[+2]"],
@@ -37,7 +37,7 @@
         ["0x458f20", "0x458efa Event Log", "picture w[+10] -> 32x32 frame of 0x483fcc"]
       ],
       "spec": "Appendix: Event messages .118267 (tables .118380, .118890); Assets: Event messages .107777 (table .108114)",
-      "note": "Record 0 (\"No event.\", picture 1) is what an unknown number finds. Messages 11, 12, 35, 36, 37, 68 and 91 have no post site. Text arguments (%s, %d) come from the post call's arguments 3-6; 0x437118 also stores two extra dwords in the log entry (+8, +0xc). Message switches: setup.json table message_switches (0x47fafc); category -1 is shown only while 0x47faf8 = 1. Computer players get the message through their handler table 0x470b24 (computer_players.json). Message texts are also in strings.json.",
+      "note": "Record 0 (\"No event.\", picture 1) is what an unknown number finds. Messages 4, 11, 12, 35, 36, 37, 68, 77, 78, 80 to 83, 87 to 89 and 91 have no post site. Text arguments (%s, %d) come from the post call's arguments 3-6; 0x437118 also stores two extra dwords in the log entry (+8, +0xc). Message switches: setup.json table message_switches (0x47fafc); category -1 is shown only while 0x47faf8 = 1. Computer players get the message through their handler table 0x470b24 (computer_players.json). Message texts are also in strings.json.",
       "records": [
         {
           "index": 0,
@@ -877,7 +877,7 @@
           "advisor_situation_name": "Research finished",
           "advisor_code": "TECH",
           "handler": "0x436b07",
-          "handler_does": "research dialog for the technology named (advisor situation 17 when it is the current research)",
+          "handler_does": "research dialog, only when the player's present research (+0x3a) is still the one stored with the message (log entry +8) and 0x44ddb9 finds a next technology (0x436b19-0x436b34); advisor situation 17",
           "text_ptr": "0x47bd52",
           "text": "%s technology has just been developed!",
           "posted_at": [
@@ -895,7 +895,7 @@
           "advisor_situation_name": "Research finished",
           "advisor_code": "TECH",
           "handler": "0x436b07",
-          "handler_does": "research dialog for the technology named (advisor situation 17 when it is the current research)",
+          "handler_does": "research dialog, only when the player's present research (+0x3a) is still the one stored with the message (log entry +8) and 0x44ddb9 finds a next technology (0x436b19-0x436b34); advisor situation 17",
           "text_ptr": "0x47bd79",
           "text": "Our research center has come on-line.  We may now begin to research new technologies.",
           "posted_at": [
@@ -1130,7 +1130,7 @@
           "advisor_situation_name": "Great news (windfall)",
           "advisor_code": "GRAN",
           "handler": "0x436c04",
-          "handler_does": "research dialog for the artifact's technology (situation 17)",
+          "handler_does": "research dialog, only when the player's present research (+0x3a) is still the one stored with the message (log entry +8) and 0x44ddb9 finds a next technology (0x436c1f-0x436c36); advisor situation 17",
           "text_ptr": "0x47c0b8",
           "text": "An ancient artifact was dug up in %s.  It has given us %s technology!",
           "posted_at": [
@@ -1221,7 +1221,7 @@
           "advisor_situation_name": "Great news (windfall)",
           "advisor_code": "GRAN",
           "handler": "0x436c85",
-          "handler_does": "research dialog for the defectors' technology (situation 17)",
+          "handler_does": "research dialog, only when the player's present research (+0x3a) equals log entry +8 and 0x44ddb9 finds a next technology (0x436ca0-0x436cb7); message 65 is posted by 0x437021, which leaves +8 at 0, so only when nothing is being researched; advisor situation 17",
           "text_ptr": "0x47c229",
           "text": "The %s defectors brought us a gift -- %s technology!",
           "posted_at": [
@@ -1881,7 +1881,7 @@
         ["0x43c4c0", "0x43c4a4 add bonus", "square type (+0x142 & 0xfff) must equal square_type[kind]; bonus byte +0x144 = kind"]
       ],
       "spec": "F15.7 .192842; F27.6 .435527",
-      "note": "0x43c515 (faulty scan) removes the first square whose bonus byte is the kind, with no square-type test.",
+      "note": "0x43c515 (faulty scan) starts at a random square (0x43c521) and, going on from there round the 36 squares, removes the first whose bonus byte is the kind, with no square-type test.",
       "values": [
         {
           "draw": 0,

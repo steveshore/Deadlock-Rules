@@ -11,8 +11,8 @@
 | Build order | 3 |
 | Tracker | 1206;203 |
 | Rules | Appendix: Save file layout; F23.2 |
-| Arguments | stdcall ret 8; name:ptr@[ebp+8] (path of the save file; 0 = ask for it with the save dialog 0x43834f(1)); retry:u32@[ebp+0xc] (0 from the autosave 0x4432eb: a failure just returns 0; 1 from the other callers: a failure asks Save Game Error, Yes saves again) |
-| Returns | i32@eax 1 when every block was written; 0 when the dialog was canceled, or on a failure with retry 0 or answered No; after Yes, the result of the save again |
+| Arguments | stdcall ret 8; name:ptr@[ebp+8] (path of the save file; 0 = ask for it with the save dialog 0x43834f(1)); retry:u32@[ebp+0xc] (0 from the autosave 0x4432eb: a failure just returns 0; 1 from the other callers: a failure asks Save Game Error; Yes and No both end with 0) |
+| Returns | i32@eax 1 when every block was written; 0 when the dialog was canceled, or on a failure, whatever retry is and whatever is answered |
 | Reads | 0x4a17f0:u32 pointer to the text "Save Game Error" (message box title); 0x4a17f4:u32 pointer to the text "Unable to save current game. Would you like to try again?"; 0x481adc:ptr frame record 0 of the 64 x 64 frame table of sprite group 014 (the message box picture, passed on) |
 | Writes | 0x4d2adc:u32 saved flag (set to 1 before the file is opened, also when the save then fails; the id block writer 0x4373dc writes it into the file) |
 | Random | none |
@@ -23,7 +23,7 @@
 
 ## What it does
 
-Saves the game (Appendix Save file layout .498032): takes the name from the save dialog when none is given, sets the saved flag 0x4d2adc, opens the file with CreateFileA (write access, OPEN_ALWAYS, so a longer old file keeps its tail) and calls the twelve block writers in file order, stopping at the first that returns 0. On success it closes the file and returns 1; on any failure it closes the handle and, when retry is not 0, shows the Save Game Error box (Yes and No) and on Yes calls itself again with the same name argument and retry 1, else returns 0.
+Saves the game (Appendix Save file layout .498032): takes the name from the save dialog when none is given, sets the saved flag 0x4d2adc, opens the file with CreateFileA (write access, OPEN_ALWAYS, so a longer old file keeps its tail) and calls the twelve block writers in file order, stopping at the first that returns 0. On success it closes the file and returns 1; on any failure it closes the handle and, when retry is not 0, shows the Save Game Error box (Yes and No), then returns 0. The code compares the answer with 6 and would then call itself again with the same name argument and retry 1, but the box returns 1 for Yes and 2 for No (0x45a2cc-0x45a2db), so that call never runs: Yes does the same as No.
 
 ## How it is used
 
@@ -66,8 +66,8 @@ failed: CloseHandle 0x46590b(file)     # also called with -1 when the file could
 if retry != 0     # u32 retry = argument 2: 0 from the autosave, 1 from the other callers ; 0x438535-0x438539
     # message box: title u32[0x4a17f0] "Save Game Error", text u32[0x4a17f4] "Unable to save current game. Would you like to try again?", style 0x18 (Yes and No), picture 0x481adc
     i32 answer = MessageBoxShow 0x45a5fc(u32[0x4a17f0], u32[0x4a17f4], 0x18, 0, 0x481adc) ; 0x43853b-0x438550
-    if answer == 6     # 6 = Yes                               ; 0x438555-0x438558
-        return SavedGameFileWrite 0x43846e(name, 1)     # the same name again (0: the dialog opens again), retry 1 ; 0x43855a-0x438562
+    if answer == 6     # meant as Yes, but the box returns 1 for Yes and 2 for No: never true                          ; 0x438555-0x438558
+        return SavedGameFileWrite 0x43846e(name, 1)     # never reached; the same name again, retry 1 ; 0x43855a-0x438562
     end
 end
 return 0                                                      ; 0x438564-0x438566

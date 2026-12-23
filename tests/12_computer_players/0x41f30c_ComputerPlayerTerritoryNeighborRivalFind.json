@@ -6,7 +6,7 @@
  "system": 12,
  "routine_sha256": "23e24273a64bb5fdb93dbbe62c393b8f696d3cceec2bf44093169333c19bdf1c",
  "arguments_cell": "stdcall ret 8; player:i32@[ebp+8] (player number 0 to 6); territory:ptr@[ebp+0xc] (territory record)",
- "returns_cell": "i32@eax the owner (0 to 6) of the first neighbouring territory owned by another player that the player has seen, or -1 when there is none",
+ "returns_cell": "i32@eax the owner (0 to 6) of the first neighboring territory owned by another player that the player has seen, or -1 when there is none",
  "formula_file": "0x41f30c_ComputerPlayerTerritoryNeighborRivalFind.py",
  "stubbed_routines": [],
  "runs_compared": 407,

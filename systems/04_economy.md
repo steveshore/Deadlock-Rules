@@ -1,6 +1,6 @@
 # 4 Economy (output, shipping, taxes, trade, upkeep)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2664, UI doc rev 979, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2736, UI doc rev 984, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/04_economy/README.md](../pseudocode/04_economy/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -95,7 +95,7 @@ The order of these economy steps in the turn (L-3 to L-14) is F23 in system 2; t
 
 [.51624] - A starvation counter goes up 1 (max 7) each turn food runs out and down 1 each fed turn. Morale penalty per turn by counter: 0, −1, −1, −3, −5, −10, −15, −20 (table 0x47f98c, counter terr +0x29; 0x43fe07). The owner is told on the first starving turn only (message 43, 0x43fbdd).
 
-[.51784] - Energy demand is the sum of the energy upkeep of working buildings. If short, energy-using buildings run at stock ÷ demand, but never below 50%. The owner is told every short turn (message 44, 0x43fca3). Exe (0x43fb62 food, 0x43fc2b energy): the amount taken is the smaller of stock and need (32-bit signed compare), of which only the low 16 bits, signed, are subtracted from the stock (0x43fb93, 0x43fc55); no effect while the need is below 32,768. The energy supply % is the amount used × 100 ÷ need, rounded toward zero, at least 50, kept in territory +0x35; message 44 carries 100 minus it. A negative energy stock with a need of 0 would divide by zero (0x43fc63); nothing guards it.
+[.51784] - Energy demand is the sum of the energy upkeep of the working buildings: those that are finished and switched on, with or without workers (0x43fab4-0x43faf4). If short, energy-using buildings run at stock ÷ demand, but never below 50%. The owner is told every short turn (message 44, 0x43fca3). Exe (0x43fb62 food, 0x43fc2b energy): the amount taken is the smaller of stock and need (32-bit signed compare), of which only the low 16 bits, signed, are subtracted from the stock (0x43fb93, 0x43fc55); no effect while the need is below 32,768. The energy supply % is the amount used × 100 ÷ need, rounded toward zero, at least 50, kept in territory +0x35; message 44 carries 100 minus it. A negative energy stock with a need of 0 would divide by zero (0x43fc63); nothing guards it.
 
 ### [.52929] 7. Taxes
 
@@ -323,7 +323,7 @@ Blocks of other systems that name this system's rules or code:
 | buildings.csv | (whole file), also read here by 0x429d62, 0x42a312, 0x43fa9a (listed under system 6) | 0x4979a4 0x497f1c 0x42c277 | Appendix .119505 |
 | races.csv | (whole file), also read here by 0x429d62, 0x42a312, 0x43f5dc, 0x443e91 (listed under system 1) | 0x499184 0x41f02c 0x4b8600 | Formulas 29 |
 | technologies.csv | (whole file), also read here by 0x4437dc, 0x443e91, 0x44dc78 (listed under system 7) | 0x498be4 0x45ade8 0x4977a4 | Formulas 24, Appendix .526746 |
-| units.csv | (whole file), also read here by 0x43f9c8, 0x43fa10 (listed under system 8) | 0x498540 0x498798 | Appendix .119788 |
+| units.csv | (whole file), also read here by 0x43f9c8, 0x43fa10 (listed under system 8) | 0x498540 0x498798 0x430b2b | Appendix .119788 |
 
 ## Code map
 

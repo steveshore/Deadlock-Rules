@@ -495,7 +495,7 @@
       ]
     },
     "aircraft_veer": {
-      "title": "Aircraft heading after a veer (another living unit of the same type just left this cell with the same heading)",
+      "title": "Aircraft heading after a veer (another living unit of the same type, earlier in the battle list, just left this cell with the same heading, 0x42e110-0x42e153)",
       "address": "0x479010",
       "element": "uint8 x 13",
       "index": [
@@ -1080,7 +1080,7 @@
           "value": -2,
           "at": "0x42ecd2",
           "routine": "0x42eaec",
-          "meaning": "fire countdown += fire delay + this",
+          "meaning": "the target's fire countdown += fire delay of the unit using Mind Control + this, held at 0 or more (0x42eccc-0x42eced)",
           "spec": "F11.2 .256059"
         },
         "juggernaut_self_damage": {

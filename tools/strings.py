@@ -204,10 +204,10 @@ HELP_READERS = [
     (0x43BA3D, "8b0485e2ef4700", "0x43b9d9 open help", "entry e of topic t = children (+0xe) of topic t + 28e"),
     (0x43B538, "03430e", "0x43b4d7 display", "child i = children (+0xe) + 28i (imul 0x1c at 0x43b535), names listed"),
     (0x43B582, "0fbf4316", "0x43b4d7 display", "number of children (+0x16)"),
-    (0x43B630, "f6430c10", "0x43b4d7 display", "+0xc bit 0x10 shows Previous"),
-    (0x43B64C, "f6430c08", "0x43b4d7 display", "+0xc bit 0x8 shows Next"),
-    (0x43B668, "f6430c02", "0x43b4d7 display", "+0xc bit 0x2 shows Detail"),
-    (0x43B684, "f6430c04", "0x43b4d7 display", "+0xc bit 0x4 shows Overview"),
+    (0x43B630, "f6430c10", "0x43b4d7 display", "+0xc bit 0x10 enables Previous (clear: grayed, EnableWindow)"),
+    (0x43B64C, "f6430c08", "0x43b4d7 display", "+0xc bit 0x8 enables Next (clear: grayed)"),
+    (0x43B668, "f6430c02", "0x43b4d7 display", "+0xc bit 0x2 enables Detail (clear: grayed)"),
+    (0x43B684, "f6430c04", "0x43b4d7 display", "+0xc bit 0x4 enables Overview (clear: grayed)"),
     (0x43B6A2, "66817b064905", "0x43b4d7 display", "clip +6: 0 none, 0x549 random narrator clip (0x42a970(8, 2, -1)), "
                                                    "else clip table 0x4a7724 + 8 x clip (0x454851)"),
     (0x43B460, "8b4308", "0x43b40e picture", "picture +8 (frame record), shown with separator 0x488efc and the "
@@ -294,7 +294,7 @@ def help_tree(exe, strings):
                 ["6-7", "clip", "int16: 0 none, 0x549 (1353) a random narrator clip of situation 2, else clip number"],
                 ["8-11", "picture", "pointer to a frame record (16 bytes) of the sprite groups (sprite_groups.json); "
                                     "0 none"],
-                ["12-13", "flags", "buttons shown: 0x10 Previous, 0x8 Next, 0x4 Overview, 0x2 Detail; bit 0x1 is "
+                ["12-13", "flags", "buttons enabled (all four are always shown, the others grayed): 0x10 Previous, 0x8 Next, 0x4 Overview, 0x2 Detail; bit 0x1 is "
                                    "set in every entry and never tested"],
                 ["14-17", "children", "pointer to the first child entry (children are consecutive), 0 none"],
                 ["18-21", "parent", "pointer to the parent entry, 0 for the root"],
@@ -2131,7 +2131,7 @@ def check(T, spec_path, exe):
     m = find(p, r"\+0xc: 0x(\d+) Previous, 0x(\d+) Next, 0x(\d+) Overview, 0x(\d+) Detail", "F37.3 flags")
     if m:
         cmp("F37.3 button bits", [b for b, _ in BUTTONS], [int(x, 16) for x in m.groups()])
-    m = find(p, r"Topics have all four buttons, the (\d+) entries all but Detail, the root only Detail", "F37.3 buttons")
+    m = find(p, r"topics can use all four, the (\d+) entries all but Detail, the root only Detail", "F37.3 buttons")
     if m:
         cmp("F37.3 topic buttons", {tuple(r["buttons"]) for r in topics}, {("Previous", "Next", "Overview", "Detail")})
         ent = [r for r in H if r["level"] == "entry" and r["index"] != (HELP_TIME_DILATION - HELP_FIRST) // HELP_SIZE]

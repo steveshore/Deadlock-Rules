@@ -6,7 +6,7 @@
  "system": 1,
  "routine_sha256": "6293303093615f9ea20433ed2f55fde1569df412a6ae428ce570b18da60a8093",
  "arguments_cell": "stdcall ret 4; territory:ptr@[ebp+8] (territory record)",
- "returns_cell": "i32@eax the number of the territory's 36 grid squares whose type word is not 0xfff, 0 to 36",
+ "returns_cell": "i32@eax the number of the territory's 36 grid squares whose type 16-bit value is not 0xfff, 0 to 36",
  "formula_file": "0x41f3e0_TerritoryBuildingSitesCount.py",
  "stubbed_routines": [],
  "runs_compared": 405,

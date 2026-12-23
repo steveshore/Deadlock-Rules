@@ -329,13 +329,14 @@ def personality_setup(exe, pers):
         "element": "one row per personality; the arrays are indexed by player number (ebx x 4)",
         "index": ["player type - 3"],
         "readers": [["0x412146", "0x4120a4", "call d[ebx+0x46]: the setup of the record copied to the player",
-                     "new game 0x41214f for each player of type 3 or more; again after a load (0x4387a1)"]],
+                     "new game 0x4418b2, when each computer player's record is made (the loop 0x41214f, over players of type 3 or more, finds none yet, .364794); again after a load (0x4387a1), when a human player's place becomes a computer player's (0x43827f, 0x410556) and when a player's personality changes (0x415076)"]],
         "spec": "F33.16 Setup .364794; F33.1 .291722; F33.2 .294953; F33.15 .303382; personality table .88488",
         "note": ["Each setup routine was walked instruction by instruction to its ret 4; it writes only the "
                  "arrays listed, calls only 0x412de5 (minister slots from the list; third argument 1 = clear "
                  "each slot first), 0x417774 (race opening script) and the random generator 0x440696.",
-                 "null = the setup does not write that array (it keeps the value cleared at a new game, "
-                 "0x41214f)."],
+                 "null = the setup does not write that array: it keeps the value it had, which is 0 in a new game (0x41214f) "
+                 "and the old personality's value after a change of personality. Only research_list differs: the two "
+                 "setups with null there write 0 (0x4117c4, 0x411cb1), no research list."],
         "arrays": arrays,
         "rows": rows,
     }
@@ -747,7 +748,8 @@ def opening_script_runner(exe, names):
     for a, name, what in ((SCRIPT_POINTER, "script_pointer", "address of the player's current script entry"),
                           (SCRIPT_INDEX, "script_index", "index of the race script chosen (0-11)"),
                           (SCRIPT_RUNNING, "script_running", "1 while the player's opening script runs; not saved: "
-                                                             "the load clears it (0x4381ed)")):
+                                                             "the load clears it (0x4381ed) and then runs every computer player's setup again (0x4387a1), "
+                                                             "which chooses a script anew (0x417774, or Senator Bob's own, 0x41162c) and starts it at its first step (.89100)")):
         found = refs(exe, a, a + 4 * PLAYERS)
         if any(v != a for _, v, _, _ in found):
             raise ValueError("%s: a reference into the middle of the array" % name)
@@ -1043,7 +1045,10 @@ def build_up(exe, names, T):
              "0x4b54a0[type] finished + 0x4b5590[type] under construction (buildings), 0x4b552c[type] owned + "
              "0x4b561c[type] queued (units), 0x4b5680[kind] (task forces)"],
             [", ".join(field[3]), "0x4163b4", "movsx b[entry +0x3]: count", "the step is met when the counted "
-             "number is at least this (signed compare)"],
+             "number is at least this (signed compare); the runner goes on to the next step only when the finished "
+             "buildings or the owned units alone reach it (0x416553-0x416564, 0x41661a-0x41662b): when it is reached "
+             "only with those under way, the run ends for this turn (.355010); a task-force step makes what is missing and the "
+             "run always goes on (0x41664c-0x416697)"],
             ["0x416363, 0x41638a", "0x41634e", "movsx b[entry +0x1]: type", "cost (0x4295cd) and start "
              "(0x416039) of a building step; called at 0x416439, 0x416500 and 0x416547 with the entry"],
             ["0x416381", "0x41634e", "movsx b[entry +0x2]: minister", "the minister that owns the started "
@@ -1435,7 +1440,11 @@ def commerce_tables(exe, names):
         "note": ["Only the families of the building types in commerce_building_by_resource can be on the list: "
                  "families %s (reachable)." % ", ".join(str(f) for f in reach),
                  "The square score reads a purpose only for families 1 (13 = wood), 2 (4 = endurium) and 7 "
-                 "(a side of the territory); the other entries have no effect.",
+                 "(a side of the territory). The placing routine 0x41372f reads it for every family when the site found is "
+                 "poor and the 3 turns of waiting are not over (0x41379a-0x4137c4). A purpose with a case in 0x4137de then "
+                 "asks for an Expand task force of its kind (15, energy: kind 4), but only when the site is worth less than "
+                 "15, and builds at once if none is made (0x41385a-0x413878); wood with a stock below the limit builds at "
+                 "once (0x41380f-0x41381a); a purpose without a case asks for one for housing (0x41383e-0x413857).",
                  "The table has one entry for each of the 15 families and ends at Labor's wish list 0x476a0c."],
         "values": purpose,
         "value_names": [bar(c) for c in purpose],
@@ -1572,7 +1581,8 @@ def task_force_tables(exe, names):
         "index": ["wanted unit class 0-10", "pass 0-3 (pass 0 is the class itself, except in the fortification row)"],
         "readers": [
             ["0x41c210", "0x41c1f7", "d[class x 16 + 0x476ef0 + 4 x pass]", "0x41c1f7(task force, pass, class), "
-             "called at 0x41c340 by the fill routine: the class looked for in this pass; 0 = none"],
+             "called at 0x41c340 by the fill routine: the class looked for in this pass; 0 = none; in a pass for class 7 (Scout) "
+             "any unit that may spy fits too (0x455cc5, 0x41c23b-0x41c24c)"],
             ["0x41c137", "0x41c110", "d[k x 16 + 0x476ef0 + 4 x i], i = 0-3, k = -(member word) of each of the 16 slots",
              "adding a unit to a task force: it takes the first wanting slot one of whose four classes is the "
              "unit's class (unit byte +0x7)"],
@@ -1657,7 +1667,7 @@ def reply_tables(exe, names):
         rows = [dwords(exe, table + 16 * r, 4) for r in range(3)]
         tables.append({"address": h(table), "received": s, "received_name": SITUATIONS[s], "pushed_at": h(push),
                        "weights": rows,
-                       "complain_share": [max(0, 100 - sum(r[:3])) for r in rows], "row_sums": [sum(r) for r in rows]})
+                       "complain_share": [max(0, 99 - sum(r[:3])) for r in rows], "row_sums": [sum(r) for r in rows]})
     if len(calls) != 4:
         raise ValueError("reply picker: %d calls" % len(calls))
     order = sorted(t["address"] for t in tables)
@@ -1678,8 +1688,10 @@ def reply_tables(exe, names):
              "one push in each of the cases of situations 35, 36, 37, 38 (0x4157b7, 0x415819, 0x41587b, 0x415927)"],
         ],
         "spec": "F33.16 replies to diplomacy messages .379612",
-        "note": ["complain_share = 100 less the first three weights: the chance of the answer 38, since r is 0-99. "
-                 "It equals the stored fourth weight except where a row does not sum to 100 (row_sums).",
+        "note": ["complain_share = 99 less the first three weights: the chance in 100 of the answer 38. r is 0-99 and an "
+                 "answer is taken as soon as r less the weights so far is 0 or less (0x415762), so the first answer has "
+                 "one more chance than its weight and the last one less than the stored fourth weight (which nothing "
+                 "reads), where the row sums to 100 (row_sums).",
                  "The tables lie between the reaction table (message_reactions, ends 0x4759c4) and the string "
                  "0x475a84 (strings.json)."],
         "answer_names": [SITUATIONS[s] for s in range(35, 39)],
@@ -1757,7 +1769,7 @@ def message_reactions(exe, names):
         "index": ["race 0-6 (player byte +0x2)", "comment kind 0-20"],
         "readers": [
             ["0x415397", "0x415138", "entry = race x 0xaaa + kind x 0x82 + 0x470f1e (0x415389, 0x41538f)",
-             "reached when the message has a reaction (reactions) and a random number mod 100 (0x415369) is below its chance"],
+             "reached when the game is not being left (0x4dd918 = 0, 0x41514a), the player's comment flag 0x4b53c8 is 0 (0x415156), the message has a reaction (reactions) and a random number mod 100 (0x415369) is below its chance"],
             ["0x41539d, 0x4153aa", "0x415138", "b[entry +0x4]: count (unsigned)", "0 = no comment and the flag stays clear"],
             ["0x4153b3", "0x415138", "movsx w[entry +0x6 + 2 x (random number mod count)]: clip number", "second draw 0x4153a3; "
              "0x4b53c8[player] = 1, then the message queue 0x42b204(player, 0x7f, kind, clip, and the routine's "
@@ -2505,7 +2517,7 @@ def check(data, spec_path):
     # Expand purposes (.301634)
     p = para(".301634")
     EP = T["expand_purposes"]
-    m = re.search(r"at most one per purpose(?: among [^(]*\([^)]*\))? \((.+?); (0x[0-9a-f]+)\)", p)
+    m = re.search(r"at most one per purpose.*? \((0 housing, .+?); (0x[0-9a-f]+)\)", p)
     cmp("Expand table address (.301634)", EP["address"].split(": ")[1].split(" ")[0], m.group(2))
     got = []
     for c in range(6):

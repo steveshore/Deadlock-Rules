@@ -27,7 +27,7 @@ Runs the territory's automatic assignment (0x4281d3), then puts up to count idle
 
 ## How it is used
 
-Command 31 (computer players only): the sender 0x445a88 applies it at once with fill_passes = marked_pass = 1, the receiver 0x445a07 takes them from message bits 0x4000 and 0x8000. All other callers pass 0, 0: a disbanded Colonizer (0x4227a4, count 1, no building), starting a building (0x429329, count -1 and the new site, human colonies only), automatic placement (0x4294c2, count -1 and the new site), population growth (0x43f847, the new hundreds, no building).
+Command 31 (computer players only): the sender 0x445a88 applies it at once with fill_passes = marked_pass = 1, the receiver 0x445a07 takes them from message bits 0x4000 and 0x8000. All other callers pass 0, 0: a disbanded Colonizer (0x4227a4, count 1, no building), starting a building (0x429329, count -1 and the new site, human colonies only), automatic placement (0x4294c2, count -1 and the new site), population growth (0x43f847, no building; the count is the new population / 100 less the old population + 100, so it is above 0 only for a colony of 100 colonists or fewer, 0x43f94f-0x43f96b).
 
 ## Pseudocode
 

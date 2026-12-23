@@ -916,6 +916,11 @@ def id_uses(exe, code, fields):
 NOT_RECORD = {
     0x43897B: "world cells: lea edi,[edi*8+0x4ee596] with edi = 0x32 x row, then [edi+10x] (8 bytes before the cell array 0x4ee59e)",
     0x438A90: "world cells: the same form as 0x43897b",
+    0x438999: "world cells: [row x 400 + 0x4ee410 + 10x], the territory of the cell above",
+    0x4389F3: "world cells: [row x 400 + 0x4ee406 + 10x], the territory of the cell above to the west",
+    0x438A5A: "world cells: [row x 400 + 0x4ee41a + 10x], the territory of the cell above to the east",
+    0x438AB0: "world cells: the same form as 0x438999",
+    0x4392BE: "world cells: the same form as 0x438999",
     0x439288: "world cells: lea ebx,[ebx*8+0x4ee596], the same form",
 }
 # Fields the code reaches only through a pointer passed in: offset -> [(instruction, kind)], each decoded:
@@ -1047,7 +1052,7 @@ CELL_FIELDS = [(0, 1, "x", ""), (1, 1, "y", ""), (2, 2, "Territory number", ""),
                (5, 1, "Ground kind", "W4"), (6, 1, "Road links", "W4"), (7, 1, "Unused", ""), (8, 2, "Road distance", "W4")]
 LOG_FIELDS = [(0, 2, "Message number", ""), (2, 2, "Unused", ""), (4, 4, "Text pointer", ""), (8, 4, "Value 1", ""),
               (0xC, 4, "Value 2", "")]
-TECH_FIELDS = [(0, 2, "Known by player bits", ""), (2, 2, "Visible to player bits", ""), (4, 2, "Fixed data", ""),
+TECH_FIELDS = [(0, 2, "Known by player bits", ""), (2, 2, "Visible to player bits", ""), (4, 2, "Research dialog list row", "written when the dialog fills its list (0x45ade8, 0x45ae38); not saved"),
                (6, 14, "Research progress", ""), (0x14, 0x14, "Fixed data", "")]
 
 
@@ -1072,6 +1077,8 @@ def small_blocks(exe, code, stubs):
     for f in tf:
         if f["name"] == "Fixed data" and any(k.endswith("write") for k in f.get("uses", {})):
             raise SystemExit("technology %s is written in play" % f["offset"])
+        if int(f["offset"], 16) == 4 or int(f["offset"], 16) >= 0x14:
+            f["saved"] = False                             # the block holds +0, +2 and +6 to +0x13 only (0x437763)
     out["technologies"] = {"block": 6, "memory": h(TECHS), "record_size": TECH_SIZE, "records": N_TECHS,
                            "saved_per_record": [["0x00", 2, "record +0"], ["0x02", 2, "record +2"], ["0x04", 14, "record +6 to +0x13: players 0-6"]],
                            "file_bytes": 0x12 * N_TECHS, "fields": tf, "holders": held}
@@ -1310,7 +1317,7 @@ NOT_SAVED = [
     (0x4B8F78, 0x29C0, "continent records, 32 of 0x14e bytes: + 0x2 land, + 0x4 terrain kinds, + 0x8 continents next to it, + 0xc two steps away "
      "(all written only by 0x41fbd8), + 0x6 territory count (from 0x4b8f7e; 0x41f462); the other fields are counted anew in every computer turn (0x41fe57)",
      KEPT, KEPT, "worked out for the new world", [0x43C28F, 0x45CB49]),
-    (0x4B5368, 0xC, "power-share counters, 6 x i16, one set for all colonies", KEPT, KEPT, KEPT, []),
+    (0x4B5368, 0x54, "power-share counters, 6 x i16 for each of the 7 players", KEPT, KEPT, KEPT, []),
     (0x4B58C8, 0x1C, "short-of-food marks, 7 x u32", KEPT, KEPT, KEPT, []),
     (0x4B5718, 0x3C, "Defense building counts by family, 15 x u32, one set for all colonies", KEPT, KEPT, KEPT, []),
     (0x4B6804, 0x1C, "War's building site, 7 territory pointers", KEPT, KEPT, KEPT, []),
@@ -2286,6 +2293,11 @@ CHECK_ELSEWHERE = {
     0x423096: "test of territory flag 0x10, ancient artifact (F10.1; territory flags row .513146)",
     0x431493: "test of territory flag 0x1, the selected territory of the world view (territory flags row .513146)",
     0x431B8E: "test of territory flag 0x40, the crop plague sign (territory flags row .513146)",
+    0x41B6AA: "makes task forces for free Colonizers and writes their purpose +0x04 (computer_players.json; F33)",
+    0x41B6F1: "store of the purpose +0x04 in 0x41b6aa",
+    0x41B738: "store of the purpose +0x04 in 0x41b6aa",
+    0x45A2CC: "the message box's result 1 (Yes), which the Save Game Error test compares with 6",
+    0x45A2DB: "the message box's result 2 (No)",
     0x4AEC58: "mission name pointers, the names of the values of unit +0x25 (strings.json pointer_tables)",
 }
 # Field names that the JSON words differently from the spec tables: (table, offset) -> JSON name.
@@ -2479,7 +2491,8 @@ def check(data, spec_path, ui_path, code):
         named = offsets_in(paras[bid])
         for o in offs:
             if rec == "technologies" and o in (4, 0x14):
-                D.ok("%s fixed data +0x%X" % (bid, o), "(+4, +0x14 on) is fixed data" in paras[bid])
+                D.ok("%s not saved +0x%X" % (bid, o), ("+4 is the row of the technology in the Research dialog" if o == 4 else
+                                                       "+0x14 on is fixed data") in paras[bid])
                 continue
             D.ok("%s %s +0x%X named" % (bid, rec, o), o in named)
         D.ok("%s offsets named are fields" % bid, named <= set(offs),

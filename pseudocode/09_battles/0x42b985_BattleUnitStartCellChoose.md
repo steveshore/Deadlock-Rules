@@ -23,7 +23,7 @@
 
 ## What it does
 
-Gives a battle unit its start cell (spec F20.1 .232483): a warhead goes to column 127, row 9; any other unit takes the list of its side and field (settlement field: land attackers 54 cells or land defenders 72 cells; any other field: the sea lists of 72 cells), starts at the number of its side's units already added plus its unit number remainder 4, and walks on while BattleCellMoveCost 0x42dd0c gives 19 or more (tested as a ground unit, with no fortification cover); when the list runs out it takes the number already added remainder the list length, with no test. An attacking aircraft on a settlement field is then moved 5 columns further east.
+Gives a battle unit its start cell (spec F20.1 .232483): a warhead goes to column 127, row 9; any other unit takes the list of its side and field (settlement field: land attackers 54 cells or land defenders 72 cells; any other field: the sea lists of 72 cells), starts at the number of its side's units already added plus its unit number remainder 4, and walks on while BattleCellMoveCost 0x42dd0c gives 19 or more (an aircraft is tested as a ground unit, a ship as a ship, with no fortification cover); when the list runs out it takes the number already added remainder the list length, with no test. An attacking aircraft on a settlement field is then moved 5 columns further east.
 
 ## How it is used
 
@@ -62,7 +62,7 @@ else
         list_length = 0x48     # 72 cells                        ; 0x42ba47
     end
 end
-# the cell costs below are those of a ground unit (aircraft count as ground) with no fortification cover
+# the cell costs below are those of the unit's own movement type, aircraft counted as ground, with no fortification cover
 u32[0x4d186c] = sx8(i8[0x498551 + u32[unit + 0x4] * 24])     # movement type of the unit acting = unit table byte 17 ; 0x42ba4c-0x42ba5a
 if u32[0x4d186c] == 3, u32[0x4d186c] = 1     # air counts as ground ; 0x42ba5f-0x42ba68
 u32[0x478f48] = 0     # attacker-moving flag off                 ; 0x42ba72-0x42ba74

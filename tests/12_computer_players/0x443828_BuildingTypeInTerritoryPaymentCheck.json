@@ -6,7 +6,7 @@
  "system": 12,
  "routine_sha256": "c4849a26b9294890b76bc264bbe736d6ede1cf393531594ecd224b05b4d04a78",
  "arguments_cell": "stdcall ret 8; building_type:i32@[ebp+8] (building type; 35 or more is refused); territory:ptr@[ebp+0xc] (territory record; its owner pays)",
- "returns_cell": "u32@eax 0 when the owner can pay; bit 0x1000 when the technology is not known, bit 1 when the credits are short (both can be set); -1 (0xffffffff) when the building type is 35 or more",
+ "returns_cell": "u32@eax 0 when the owner can pay; bit 0x1000 when the technology is not known, the value 1 (bit 0) when the credits are short (both can be set); -1 (0xffffffff) when the building type is 35 or more",
  "formula_file": "0x443828_BuildingTypeInTerritoryPaymentCheck.py",
  "stubbed_routines": [],
  "runs_compared": 423,

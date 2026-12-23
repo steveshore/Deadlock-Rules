@@ -12,7 +12,7 @@
 | Tracker | 1217 |
 | Rules | F18.2 |
 | Arguments | stdcall ret 0xc; x:i32@[ebp+8] (block column of the free block); y:i32@[ebp+0xc] (block row); direction:i32@[ebp+0x10] (0 up, 1 down, 2 right, 3 left) |
-| Returns | i16@ax territory number of the neighbor block in that direction when its territory accepts the block, or -1 (0xffff) when the neighbor is off the map, free, refused by the 1-in-6 draw, or its territory has 48 blocks; eax is 0xffffffff for off the map, refused or full, else the territory 16-bit value in the lower 16 bits and the caller's ebx upper 16 bits (0 at the only call site); the caller tests only the lower 16 bits |
+| Returns | i16@ax territory number of the neighbor block in that direction when its territory accepts the block, or -1 (0xffff) when the neighbor is off the map, free, refused by the draw (above 28 blocks it accepts 1 time in 6), or its territory has 48 blocks; eax is 0xffffffff for off the map, refused or full, else the territory 16-bit value in the lower 16 bits and the caller's ebx upper 16 bits (0 at the only call site); the caller tests only the lower 16 bits |
 | Reads | 0x47d4bc:i32 column step by direction (4 entries: 0, 0, 1, -1); 0x47d4cc:i32 row step by direction (4 entries: -1, 1, 0, 0); 0x47fb6a:i8 world width in cells; 0x47fb6b:i8 world height in cells; 0x4ee5a0:u16 world cell + 2 territory number (cells 0x4ee59e, 10 bytes each, block (x, y) at + 400 x y + 10 x x); 0x4f249c:i8 territory record + 0x7e block count (territory records 0x4f241e + 0x6ce x number) |
 | Writes | none |
 | Random | second generator x1 @0x438e29 |

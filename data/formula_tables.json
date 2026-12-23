@@ -17,7 +17,7 @@
       "readers": [
         ["0x429e78", "0x429d62 bar output (Formulas 2)", "row min(W, 10), column min(w, 10)"],
         ["0x429fe1", "0x429f55 bar output for a given worker count (F33.13)", "row W and column w not capped"],
-        ["0x417597", "0x417493 (unused: no call or pointer)", "row W not capped, column min(W, worker count 0x42868d)"]
+        ["0x417597", "0x417493 (never runs: called only at 0x4175fa in 0x4175e0, which has no call or pointer)", "row W not capped, column min(W, worker count 0x42868d)"]
       ],
       "spec": "Formulas 2 .48406",
       "note": "Row 0 is 10 then 0s; a column above the row reads 0. Rows 11 on would run into the 20 bytes before the building table 0x4979a4 and then that table; only Housing types have limits above 10 (Luxury Housing 15, doubled for ChCh-t), and 0x429f55 is only asked for food bars (bar code 12: 0x418fd0, 0x4148cb, 0x4164d0), whose buildings have limits of 8 at most.",
@@ -525,7 +525,7 @@
       "readers": [
         ["0x44a862", "0x44a66f SettlementViewDraw, square pass (UI U5.2 .207135)", "the square: sprite depth D = 100 x place"],
         ["0x44acd9", "0x44ac60 SettlementViewSpritesCreate (UI U5.4)", "the square: 100 x place"],
-        ["0x451e8d", "0x451e85 SettlementRoadTrafficDepthSet (UI .331380)", "the walker's square: depth 100 x place + 1"],
+        ["0x451e8d", "0x451e85 SettlementRoadTrafficDepthSet (UI .331380)", "the walker's square: depth 100 x place + 1, one more for a walker going in direction 1 or 2 (0x451e96-0x451ea2)"],
         ["0x4520ea", "0x45208e BattleViewWarriorDrawDepth (UI .212089)", "entry 35 only (0x480b0c): depth (row third / 3 + 35) x 100 + 160 for column third 18 or more"],
         ["0x452189", "0x45208e BattleViewWarriorDrawDepth (UI .212089)", "square (row third / 3) x 6 + column third / 3, held to 0-35: depth 100 x place + 60"]
       ],
@@ -567,7 +567,7 @@
       "title": "Color (palette ramp) of a terrain: the No Detail settlement view and the satellite map borders",
       "index": ["terrain terr +0x21"],
       "readers": [
-        ["0x449c0b", "0x449bd3 BattleViewGroundPictureMake, No Detail (UI .83271)", "the shown territory's terrain (0x577f7c +0x21): the whole picture in this color with its low two bits set (shade 3)"],
+        ["0x449c0b", "0x449bd3 SettlementPictureGroundMake, No Detail (UI .83271)", "the shown territory's terrain (0x577f7c +0x21): the whole picture in this color with its low two bits set (shade 3)"],
         ["0x44b49c", "0x44b434 WorldMapViewSatelliteTerritoryBordersDraw (UI .113424)", "the territory's terrain 1-4 (ocean takes 0x40 without the table), when the Borders setting 0x47faf8 is 1 and no color is given"]
       ],
       "spec": "UI .83271, .113424",

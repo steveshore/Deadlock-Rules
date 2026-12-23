@@ -6,7 +6,7 @@
  "system": 10,
  "routine_sha256": "3d79f9593b1df420791f853a0e55c0995538bf0f9e0745be544d25b513987139",
  "arguments_cell": "stdcall ret 8; thief_player:i32@[ebp+8] (colony that gains the technology); victim_player:i32@[ebp+0xc] (colony that knows it)",
- "returns_cell": "i32@eax a technology number 1 to 35 that the victim knows and the thief does not, or 0 when there is none",
+ "returns_cell": "i32@eax the first technology number (0 to 35) in the walk that the victim knows and the thief does not, or 0 when there is none; technology 0 found returns 0 too, which callers read as none",
  "formula_file": "0x450fc8_TechnologyToStealPick.py",
  "stubbed_routines": [],
  "runs_compared": 411,

@@ -36,7 +36,7 @@ The routine takes one argument (the turn number, as the turn loop passes it) and
 
 ## How it is used
 
-The turn loop calls it twice a turn: at step "0.3" (0x4431d3), before the start-of-turn messages are shown and orders are given, and at step "14" (0x443346), before the order lists are shuffled and the resolve starts. The landing stage of a new game (0x45cd1c) also calls it, with 0.
+The turn loop calls it twice a turn: at step "0.3" (0x4431d3), before the start-of-turn messages are shown and orders are given, and at step "14" (0x443346), before the order lists are made again and the resolve starts. The landing stage of a new game (0x45cd1c) also calls it, with 0.
 
 ## Pseudocode
 

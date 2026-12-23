@@ -6,7 +6,8 @@
     "The initial values of the DATA section: the memory a test vector of rewrite/tests does not name (memory_rule: \"memory a vector does not name holds the exe's initial value\").",
     "The bytes 0x470000 up to 0x4b4400 are those the exe file stores at file offset 0x56400 (0x44400 bytes); the rest of the section, 0x4b4400 up to 0x580000, is 0 when the program starts and is not listed.",
     "lines: one per 32 bytes, in address order: the address of the first byte, a space, the bytes in hex, lowest address first (the last line holds what is left).",
-    "Not here: the header, CODE (0x410000) and the sections after DATA (.idata 0x580000, .edata, .reloc, .rsrc). rewrite/tools/emulator.py reads this file when DEADLOCK.exe is not there: replay then runs each vector through the formula file beside it on these bytes."
+    "code_constants: the only bytes outside the DATA section that a formula of rewrite/tests reads (two numbers that the program keeps among its code).",
+    "Not here: the header, the rest of CODE (0x410000) and the sections after DATA (.idata 0x580000, .edata, .reloc, .rsrc). rewrite/tools/emulator.py reads this file when DEADLOCK.exe is not there: replay then runs each vector through the formula file beside it on these bytes."
   ],
   "data_section": {
     "title": "The DATA section's initial bytes",
@@ -8757,5 +8758,17 @@
       "0x4b43c0 0000000000000000000000000000000000000000000000000000000000000000",
       "0x4b43e0 0000000000000000000000000000000000000000000000000000000000000000"
     ]
-  }
+  },
+  "code_constants": [
+    {
+      "address": "0x42c014",
+      "bytes": "00d8a3703d0ad7a3f83f",
+      "what": "80-bit float 0.01, read at 0x42be45 (0x42bcbc)"
+    },
+    {
+      "address": "0x42c020",
+      "bytes": "0000003f",
+      "what": "32-bit float 0.5, read at 0x42be4d (0x42bcbc)"
+    }
+  ]
 }

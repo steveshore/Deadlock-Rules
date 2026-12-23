@@ -774,7 +774,9 @@ def menu_state(exe, menu):
                 "same program run. 0x4b4cac is set once, at program start (0x442e35 or 0x442e43). The version "
                 "pointer 0x479338 can only go from the limited function to the full one (stores at 0x42fee1 and, "
                 "when a network host's setup data says so, 0x446620), so Load Game and Save Game, once grayed "
-                "under the limited version, also stay grayed after that.",
+                "under the limited version, also stay grayed after that. In this exe the case does not arise: the "
+                "start-up sets the full version (0x4407fc), and the only store of the limited one, 0x42fd2c, is in "
+                "0x42fc40, which nothing calls.",
                 "The nine Map items of the replay condition are set both ways on every WM_INITMENU. Show Flat "
                 "Buildings (412) and every item of Reports, Diplomacy, Taxes and Help are never grayed one by one.",
                 "Commands 513 to 518 and 991 to 994 are not items of menu 100 and nothing adds items, so the seven "
@@ -2290,8 +2292,8 @@ def battle_keys(exe, acc, cmds, state):
             k["command_sent"] = "no: the item is grayed at WM_INITMENU while a battle is replayed (0x444592)"
             sent = "no"
         elif e["menu"] in grayed_places:
-            k["command_sent"] = ("not known: the item itself is not grayed, its menu is, by its place on the bar "
-                                 "(0x43576f)")
+            k["command_sent"] = ("not sent in play: the item itself is not grayed, but its menu is, by its place on the "
+                                 "bar (0x43576f), and Windows then sends no command (see notes)")
             sent = "not known"
         else:
             k["command_sent"] = "yes: neither the item nor its menu is grayed"
@@ -2352,13 +2354,14 @@ def battle_keys(exe, acc, cmds, state):
             "nine items of the Map menu at WM_INITMENU (commands %s); Windows sends that message for a key "
             "whose command is a menu item before it looks at the item, and sends no command for a grayed "
             "item (Microsoft's description of TranslateAccelerator)." % ", ".join(str(x) for x in grayed_items),
-            "command_sent says what follows from that for each key. For the keys of items in the five menus "
-            "grayed by place it is not known: whether Windows also stops a key when only its menu is grayed "
-            "is not in the exe. in_the_battle_view says what the command's routine does in view 2 when the "
+            "command_sent says what follows from that for each key. Whether Windows also stops a key when only its "
+            "menu is grayed is not in the exe, but the running game shows it: F3 and F4, two keys of the five menus "
+            "grayed by place, did nothing during a replay (2026-12-18; the other 14 were not tried; spec .559128). "
+            "So none of these 16 keys acts in the battle view. in_the_battle_view says what the command's routine does in view 2 when the "
             "command is sent.",
             "The replay's own controls (Replay, Previous Battle, Next Battle, Exit Battle Report) are toolbar "
             "buttons: their routines are held only by the button tables (replay_routines) and no key reaches "
-            "them. Esc does not end a replay: its command 410 only cancels the mouse mode.",
+            "them. Esc does not end a replay: its command 410 only cancels the mouse mode and closes a movie, an advisor clip and the balloon help (0x4444d1).",
             "The battle view takes no mouse press on the map (F37.13), so the Shift and Alt tests of "
             "key_state, which are in the world and settlement presses and drops, are not reached in it."],
         "view_cell": {"address": h(VIEW_CELL), "values": {"0": "world", "1": "settlement", "2": "battle"},

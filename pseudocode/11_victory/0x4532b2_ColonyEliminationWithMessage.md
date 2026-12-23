@@ -19,7 +19,7 @@
 | Calls | 0x437021 EventMessagePost; 0x437118 EventMessagePostWithLogValues; 0x45318c ColonyEliminationRemoveEverything |
 | Called by | 0x453338 VictoryCityCenterCheck |
 | Data | none |
-| Tests |  |
+| Tests | T3-0x4532b2-01 |
 
 ## What it does
 

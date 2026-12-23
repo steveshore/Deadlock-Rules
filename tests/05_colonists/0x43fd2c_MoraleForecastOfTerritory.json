@@ -6,7 +6,7 @@
  "system": 5,
  "routine_sha256": "fd0e5193fe35bafe7efe58084abd5b1ca6229fce86917caaa43ec29cb682b8b2",
  "arguments_cell": "stdcall ret 4; territory:ptr@[ebp+8] (territory record)",
- "returns_cell": "i32@eax the territory's morale for next turn, 0 to 100 (100 for a territory with no owner, 80 for a Cyth owner)",
+ "returns_cell": "i32@eax the territory's morale for next turn, 0 to 100 (100 for a territory with no owner, 80 for an owner whose race table row 21 is 0: Cyth in the standard table)",
  "formula_file": "0x43fd2c_MoraleForecastOfTerritory.py",
  "stubbed_routines": [
   "0x423b25"

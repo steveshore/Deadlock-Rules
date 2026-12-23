@@ -6,7 +6,7 @@
  "system": 4,
  "routine_sha256": "67c427f46073ec9a205e814ce613a53089bb5f98f335f0db45117b0c087745b2",
  "arguments_cell": "stdcall ret 12; player:ptr@[ebp+8] (player record); territory:i32@[ebp+0xc] (not read); cost:ptr@[ebp+0x10] (cost record filled by 0x4295cd)",
- "returns_cell": "u32@eax 0 when payable; bit 0x1000 when the technology is not known, bit 1 when the credits are short (both can be set)",
+ "returns_cell": "u32@eax 0 when payable; bit 0x1000 when the technology is not known, the value 1 (bit 0) when the credits are short (both can be set)",
  "formula_file": "0x4437dc_BuildingOrUnitPaymentCheck.py",
  "stubbed_routines": [],
  "runs_compared": 425,

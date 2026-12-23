@@ -113,7 +113,7 @@ CONSTANTS = [
     ("special_experience_cc", 0x42bfa5, "66c7430a", 2, "0x42bcbc", "the same for the Command Corps name", ".239172", False),
     ("special_damage", 0x42cfa6, "83fb", 1, "0x42cf85 damage", "the only damage a special unit takes", ".239172"),
     ("mind_control_damage", 0x42ed04, "6a", 1, "0x42eaec fire", "damage of a Mind Control hit", "F11.2 .256059"),
-    ("mind_control_delay_sub", 0x42ecd2, "83c0", 1, "0x42eaec", "fire countdown += fire delay + this", "F11.2 .256059"),
+    ("mind_control_delay_sub", 0x42ecd2, "83c0", 1, "0x42eaec", "the target's fire countdown += fire delay of the unit using Mind Control + this, held at 0 or more (0x42eccc-0x42eced)", "F11.2 .256059"),
     ("juggernaut_self_damage", 0x42d6a1, "6a", 1, "0x42d619 Juggernaut", "damage to itself per shot at an adjacent building", ".235546"),
     ("experience_gain_cap", 0x45106e, "66817b28", 2, "0x451067 experience", "gain only while experience is below this", ".259385"),
     ("experience_gain_random", 0x45107b, "6a", 1, "0x451067", "random(n) 0x440678, second generator", ".259385"),
@@ -205,7 +205,7 @@ def build(exe, names):
         readers=[["0x42e0ef", "0x42e049 aircraft flight", "b[13 x heading + mask], only when |dx| + |dy| >= 2; target column > 21 or row > 18 counts as 9"]],
         heading_names={str(k): v for k, v in HEADINGS.items()}, spec="F20.2 .264187", rows=turn)
     T["aircraft_veer"] = dict(
-        title="Aircraft heading after a veer (another living unit of the same type just left this cell with the same heading)",
+        title="Aircraft heading after a veer (another living unit of the same type, earlier in the battle list, just left this cell with the same heading, 0x42e110-0x42e153)",
         address="0x479010", element="uint8 x 13", index=["heading"],
         readers=[["0x42e141", "0x42e049", "b[heading], movement type 3 only, after the turn step"]],
         spec="F20.2 .264187", values=veer)

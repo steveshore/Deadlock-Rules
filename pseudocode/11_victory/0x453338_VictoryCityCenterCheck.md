@@ -19,7 +19,7 @@
 | Calls | 0x453109 VictoryTerritoryAndCityCenterCount; 0x4635dc; indirect@0x4533c4; indirect@0x4533d1; 0x45f37c; 0x437021 EventMessagePost; 0x4532b2 ColonyEliminationWithMessage; indirect@0x45358f; indirect@0x45359c; 0x437118 EventMessagePostWithLogValues; 0x45318c ColonyEliminationRemoveEverything |
 | Called by | 0x442dd1 MainRoutineAndTurnLoop |
 | Data | none |
-| Tests |  |
+| Tests | T3-0x453338-01 |
 
 ## What it does
 

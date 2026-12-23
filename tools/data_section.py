@@ -4,7 +4,8 @@ The initial values of the exe's DATA section, the memory a test vector does not 
 (rewrite/tests/README.md, memory_rule "memory a vector does not name holds the exe's initial value"):
 the bytes 0x470000 up to 0x4b4400 as the exe file stores them (file offset 0x56400, 0x44400 bytes);
 the rest of the section, 0x4b4400 up to 0x580000, is 0 when the program starts and is not listed.
-The header, CODE and the other sections are not in the file. rewrite/tools/emulator.py reads it when
+The header, the rest of CODE and the other sections are not in the file; code_constants holds the two numbers
+among the code that a formula reads. rewrite/tools/emulator.py reads it when
 DEADLOCK.exe is not there (replay of a vector file against its formula file).
 
 Usage (any Python 3.8+, no packages):
@@ -21,6 +22,10 @@ from buildings import Exe, TOOLS, DEF_EXE  # noqa: E402
 
 SECTION_ADDRESS = 0x470000        # the DATA section (spec .117274: data at 0x470000, file offset 0x56400)
 BYTES_PER_LINE = 32
+CODE_CONSTANTS = [               # numbers that lie between the routines in CODE and are read by a formula of rewrite/tests
+    (0x42C014, 10, "80-bit float 0.01, read at 0x42be45 (0x42bcbc)"),
+    (0x42C020, 4, "32-bit float 0.5, read at 0x42be4d (0x42bcbc)"),
+]
 
 
 def section_of(exe):
@@ -47,7 +52,9 @@ def build(exe):
             % (va, va + rsize, raw, rsize, va + rsize, end),
             "lines: one per %d bytes, in address order: the address of the first byte, a space, the bytes in hex, "
             "lowest address first (the last line holds what is left)." % BYTES_PER_LINE,
-            "Not here: the header, CODE (0x410000) and the sections after DATA (.idata 0x580000, .edata, .reloc, "
+            "code_constants: the only bytes outside the DATA section that a formula of rewrite/tests reads (two numbers "
+            "that the program keeps among its code).",
+            "Not here: the header, the rest of CODE (0x410000) and the sections after DATA (.idata 0x580000, .edata, .reloc, "
             ".rsrc). rewrite/tools/emulator.py reads this file when DEADLOCK.exe is not there: replay then runs each "
             "vector through the formula file beside it on these bytes.",
         ],
@@ -61,6 +68,8 @@ def build(exe):
             "bytes_per_line": BYTES_PER_LINE,
             "lines": lines,
         },
+        "code_constants": [{"address": "0x%x" % a, "bytes": exe.read(a, n).hex(), "what": what}
+                           for a, n, what in CODE_CONSTANTS],
     }
 
 
@@ -94,6 +103,8 @@ def check(exe, path, spec_path):
     cmp("file: end of the section", int(d["end"], 16), end)
     cmp("file: SHA-256 of the initial bytes", d["initial_bytes_sha256"], hashlib.sha256(data).hexdigest())
     cmp("file: SHA-256 of the exe", d["exe_sha256"], hashlib.sha256(exe.data).hexdigest())
+    for c in json.load(open(path, encoding="utf-8"))["code_constants"]:
+        cmp("file: code constant %s" % c["address"], c["bytes"], exe.read(int(c["address"], 16), len(c["bytes"]) // 2).hex())
     p = next((l for l in open(spec_path, encoding="utf-8") if l.startswith("[.117274]")), "")
     m = re.search(r"data at 0x([0-9a-f]+) \(file offset 0x([0-9a-f]+)\)", p)
     if not m:

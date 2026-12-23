@@ -5,7 +5,7 @@
  "name": "ComputerTaskForceCreate",
  "system": 12,
  "routine_sha256": "dd7de3da189757334a4f77cd838ef68bc1570834a462b3d1bb4486a1fa718d58",
- "arguments_cell": "stdcall ret 0x18; player:i32@[ebp+8] (player number); region:i32@[ebp+0xc] (low word stored at task force + 0xc, region or target, -1 for none); enemy:i32@[ebp+0x10] (low word stored at + 0x8, enemy player, -1 for none); destination:ptr@[ebp+0x14] (territory record stored at + 0x10, 0 for none); kind:i32@[ebp+0x18] (task-force kind 1 to 14); weight:i32@[ebp+0x1c] (low word stored at + 0xe)",
+ "arguments_cell": "stdcall ret 0x18; player:i32@[ebp+8] (player number); region:i32@[ebp+0xc] (lower 16 bits stored at task force + 0xc, the region number of a territory, -1 for none); enemy:i32@[ebp+0x10] (lower 16 bits stored at + 0x8, enemy player, -1 for none); destination:ptr@[ebp+0x14] (territory record stored at + 0x10, 0 for none); kind:i32@[ebp+0x18] (task-force kind 1 to 14); weight:i32@[ebp+0x1c] (lower 16 bits stored at + 0xe)",
  "returns_cell": "ptr@eax the new task-force record, or 0 when every slot of the player holds a higher weight",
  "formula_file": "0x41cec4_ComputerTaskForceCreate.py",
  "stubbed_routines": [

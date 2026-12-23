@@ -6,7 +6,7 @@
  "system": 12,
  "routine_sha256": "96297b1d9a160b89208b08c088d122b0f4ae842392c428d1135afb1c6ddef61f",
  "arguments_cell": "stdcall ret 4; player:i32@[ebp+8]",
- "returns_cell": "ptr@eax the destination territory (+0x10) of the next of the player's task forces, from the cursor on, that has a weight above 0, a destination, and a slot that wants a warhead (member word -9) or holds a warhead (member unit class 9); 0 when no record is left",
+ "returns_cell": "ptr@eax the destination territory (+0x10) of the next of the player's task forces, from the cursor on, that has a weight above 0, a destination, and a slot that wants a warhead (member 16-bit value -9) or holds a warhead (member unit class 9); 0 when no record is left",
  "formula_file": "0x419fb8_WarMinisterWarheadTaskForceDestinationNext.py",
  "stubbed_routines": [],
  "runs_compared": 414,

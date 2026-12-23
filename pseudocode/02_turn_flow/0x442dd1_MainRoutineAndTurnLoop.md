@@ -32,7 +32,7 @@ This is the program's main routine (the Windows entry routine that the runtime l
 
 The GOG release's added code (0x440808-0x44084c and 0x465bbf-0x465be4) works only because the program always loads at its preferred address 0x400000 (the exe allows no other): the relocation table still lists the replaced code's entries, five of which (0x4407ff, 0x440812, 0x440837, 0x440845, 0x442ec5) fall inside the new instructions, and the new absolute addresses (0x57ce05 and its fields, 0x47fc98) have no entries.
 
-The step labels are passed to a routine that does nothing (0x430296); they are kept in the pseudocode because the spec and the tracker name the steps by them. The labels do not run in number order: "6" (shipping messages) is a start-of-turn step, "10" (shuffle the order lists) runs after "14", and there is no "3".
+The step labels are passed to a routine that does nothing (0x430296); they are kept in the pseudocode because the spec and the tracker name the steps by them. The labels do not run in number order: "6" (shipping messages) is a start-of-turn step, "10" (make the order lists again) runs after "14", and there is no "3".
 
 Return values: 0 after a normal exit, or when another Deadlock window was found; -1 when the window classes cannot be registered; -2 when the screen set-up fails; -3 when the main window cannot be created; -4 when the introduction routine reports a failure.
 
@@ -236,7 +236,7 @@ MovieAndAdvisorClipWindowsClose 0x45417a()                   # close the video w
 call 0x430296("14" text_block + 0x25d)                          ; 0x443338-0x44333f
 call 0x4424e5(u32[0x4ed500])      # NetworkSynchronizationWait(turn_number) ; 0x443344-0x443346
 call 0x430296("10" text_block + 0x260)                          ; 0x44334b-0x443352
-call 0x442c6b()                   # shuffle the order in which units and buildings are handled (F27.1) ; 0x443357
+call 0x442c6b()                   # make the order lists of units and buildings again, sorted by number, no draw (F27.1) ; 0x443357
 if u32[0x4dd918] quit_flag != 0, go to turn_end                 ; 0x44335c-0x44335f
 call 0x430296("15" text_block + 0x263)                          ; 0x443365-0x44336c
 call 0x451365(1)                  # missions, first pass (F27.1) ; 0x443371-0x443373

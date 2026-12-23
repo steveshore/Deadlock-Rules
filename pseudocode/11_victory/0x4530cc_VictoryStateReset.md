@@ -19,7 +19,7 @@
 | Calls | 0x453109 VictoryTerritoryAndCityCenterCount; 0x45f34c |
 | Called by | 0x442dd1 MainRoutineAndTurnLoop |
 | Data | none |
-| Tests |  |
+| Tests | T3-0x4530cc-01 |
 
 ## What it does
 

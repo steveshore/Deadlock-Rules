@@ -310,7 +310,7 @@ def build(exe, names):
         "set_by_code": dict(fixed, computer_skill=0, auto_end_on=0, last_player_on=0, racial_abilities=0),
         "effective_computer_flags": "0x%x" % dwords(exe, 0x4af074, 1)[0],
         "note": "Game setup 0x441680 then runs as for any new game: skill 0 < 5, so 0x4416ca replaces "
-                "the flags with skill_flags[0] (Hog Tied). The generator is seeded with 0 (0x4416ab) "
+                "the flags with skill_flags[0] (Hog Tied). The second generator is seeded with 0 (0x4416ab) "
                 "and the world seeds are not redrawn (0x4416e4).",
         "world_block": {"address": "0x499c0c", "copied_to": "0x47fb60 (20 bytes, 0x44d04f)", "values": tw},
         "message_switches": {"address": "0x499bcc", "copied_to": "0x47fafc (64 bytes, 0x44d063)",

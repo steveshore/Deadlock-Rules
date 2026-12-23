@@ -19,7 +19,7 @@
 | Calls | 0x4227fb UnitRemoveWithCargo; 0x428caa BuildingDemolishWithRefund; 0x446dd6 NetworkSessionDropPlayer; 0x4333a0 HumanPlayersCount; 0x441d70 EndTurnOfAllComputerColonies; 0x4253ce MapAreaLayOutAgainAndRedraw |
 | Called by | 0x4532b2 ColonyEliminationWithMessage; 0x453338 VictoryCityCenterCheck |
 | Data | none |
-| Tests |  |
+| Tests | T3-0x45318c-01 |
 
 ## What it does
 

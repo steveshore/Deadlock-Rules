@@ -13,7 +13,7 @@
 | Rules | F37.1 |
 | Arguments | cdecl; none |
 | Returns | none |
-| Reads | 0x47a728-0x47a742:advisor question record template (26 bytes: +4 situation 25, +0x10 u16 picture frame 4; the rest filled here); 0x47fa78:ptr local player record, + 2 (i8 race); 0x4a15d4:ptr text "Surrender Now or Die!"; 0x4a15d8:ptr text "Are you sure you wish to surrender?"; 0x4a1058:ptr text "Ok"; 0x4a105c:ptr text "Cancel"; 0x4dd8bc:u32 program handle; 0x4dd8c4:u32 main window |
+| Reads | 0x47a728-0x47a742:advisor question record template (26 bytes: +4 situation 25, +0x10 u16 picture frame 4; the rest filled here); 0x47fa78:ptr local player record, + 2 (i8 race); 0x4a15d4:ptr text "Surrender Now or Die!"; 0x4a15d8:ptr text "Are you sure you wish to surrender?"; 0x4a1058:ptr text "OK"; 0x4a105c:ptr text "Cancel"; 0x4dd8bc:u32 program handle; 0x4dd8c4:u32 main window |
 | Writes | 0x4dd918:u32 quit flag (set to 1 when the current game is to end) |
 | Random | none |
 | Calls | 0x465ab5; 0x43846e SavedGameFileWrite |
@@ -37,7 +37,7 @@ copy 26 bytes from 0x47a728 to question     # the advisor question record [ebp-0
 i32 question.speaker = sx8(i8[u32[0x47fa78] + 2])     # the local player's race: the player's own advisor speaks ; 0x435ca9-0x435cb2
 question.title = u32[0x4a15d4]     # "Surrender Now or Die!" ; 0x435cb5-0x435cba
 question.text = u32[0x4a15d8]     # "Are you sure you wish to surrender?" ; 0x435cbd-0x435cc2
-question.first_button_text = u32[0x4a1058]     # "Ok" (control 10, closes with 1) ; 0x435cc5-0x435cca
+question.first_button_text = u32[0x4a1058]     # "OK" (control 10, closes with 1) ; 0x435cc5-0x435cca
 question.second_button_text = u32[0x4a105c]     # "Cancel" (control 2, closes with 2) ; 0x435ccd-0x435cd2
 i32 answer = DialogBoxParamA 0x465ab5(u32[0x4dd8bc] program handle, 0x27d8 (dialog 10200), u32[0x4dd8c4] main window, 0x43694d, address of question) ; 0x435cd5-0x435cef
 if answer != 2     # Cancel (or Esc) keeps the game ; 0x435cf4-0x435cf7

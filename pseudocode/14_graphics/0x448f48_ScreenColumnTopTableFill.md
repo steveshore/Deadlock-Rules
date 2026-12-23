@@ -11,7 +11,7 @@
 | Build order | 0 |
 | Tracker | 1619 |
 | Rules | UI U9.2 |
-| Arguments | stdcall ret 4; top_value:u32@[ebp+8] (the bottom limit a column may be drawn up from: the picture height 0x577f78 for the battle field ground, the column clip box's bottom 0x4d1e64 for the isometric world map) |
+| Arguments | stdcall ret 4; top_value:u32@[ebp+8] (the bottom limit a column may be drawn up from: the picture height 0x577f78 for the ground picture of the settlement view and of a replayed battle, the column clip box's bottom 0x4d1e64 for the isometric world map) |
 | Returns | none |
 | Reads | none |
 | Writes | 0x575468-0x576868:u32 column top table, 1,280 entries, one per screen column (the top of what that column already holds), each set to top_value |

@@ -6,7 +6,7 @@
  "system": 12,
  "routine_sha256": "7c4a2d9491925e20dcf9696784ed04f693359adce6d40628affc39361fbfafa0",
  "arguments_cell": "stdcall ret 4; territory:ptr@[ebp+8] (territory record)",
- "returns_cell": "i32@eax the territory's colonists / 100 (food need, also the number of militia)",
+ "returns_cell": "i32@eax the territory's colonists / 100 (food need)",
  "formula_file": "0x43fb03_FoodNeedOfTerritory.py",
  "stubbed_routines": [],
  "runs_compared": 413,

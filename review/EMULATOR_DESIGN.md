@@ -55,7 +55,7 @@ Run (cd rewrite\tools, full Python path, -I -X utf8):
   - `inputs`: the case, with the seeds always explicit;
   - `expected`: `outcome`, `returns`, `writes` as [place, hex bytes] with `record+0xNN` places, `first_seed_after`, `second_seed_after`, `draws` and `calls`.
 - Kept: the noted edge cases first (at most half of `KEEP`, default 40), then evenly spaced random ones. Files are 7 to 32 KB.
-- Open: vector ids. DESIGN.md of the pseudocode names Tests ids `T3-0xADDR-NN`. pseudocode.py --check calls every empty Tests cell a difference as soon as one id exists under rewrite\tests, so the files carry no ids yet, and the Tests cells stay empty (queued for Steve, session 175).
+- Vector ids: a Tests cell of routines.tsv names a vector file as `T3-0xADDR-NN`, NN being the NN-th vector file of the routine in name order (DESIGN.md of the pseudocode, check 8); all are 01 so far. The files themselves carry no id.
 
 ## 5. Can a routine run on its own
 emulator_runnable.py decides this statically, from the Calls column; the run has the last word.

@@ -29,7 +29,7 @@ The division is signed (`idiv`). The draw is never negative, so the remainder is
 
 ## How it is used
 
-Most game rules get their random numbers here (46 call sites): riots and defections, random events, Skirineen scandals, artifacts and free technologies, uncloaking, experience, covert missions, production-bar effects and new-game placements.
+Most game rules get their random numbers here (46 call sites, one of them (0x45103b) in code that never runs): riots and defections, random events, Skirineen scandals, artifacts and free technologies, uncloaking, experience, covert missions, production-bar effects and new-game placements.
 
 ## Pseudocode
 

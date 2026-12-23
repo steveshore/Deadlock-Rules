@@ -372,7 +372,7 @@ def sound_rules(exe):
     death = [[c, sound_at[targets[k]]] for c, k in enumerate(index)]
     return {
         "player": {"routine": "0x44ec58", "arguments": "sound n, volume % v, pitch % q, pan p (0 left - 127 right), force f",
-                   "refused": "when Sound Effects On 0x47fad4 is 0, when the sound is paused (0x4a04b8, any reason) and f is 0, when WAIL32.DLL or the driver is missing, or when no channel is free; all four wrappers pass f = 0, so no effect starts while paused (the test 0x4a04b8 & ~1 at 0x44ec6d never fires: pause 0x44f44a writes 1 and resume 0x44f4b7 writes 0, the reason bits are in 0x4a04bc)",
+                   "refused": "when Sound Effects On 0x47fad4 is 0, when the sound is paused (0x4a04b8, any reason) and f is 0, when WAIL32.DLL or the driver is missing, when no channel is free, or when the sound's file cannot be loaded, which also sets Sound Effects On to 0 (0x44ea92-0x44eaa2); all four wrappers pass f = 0, so no effect starts while paused (the test 0x4a04b8 & ~1 at 0x44ec6d never fires: pause 0x44f44a writes 1 and resume 0x44f4b7 writes 0, the reason bits are in 0x4a04bc)",
                    "volume": "min(v x sound volume 0x47fb40 / 100, sound volume)",
                    "rate_hz": "q x %d / 100" % rate,
                    "reload": "the file is loaded again (0x44e95a) unless the channel's record says it holds sound n already"},
@@ -582,6 +582,7 @@ def build(exe, data_dir):
         "clip_picks": {
             "title": "Every call of the clip picker 0x42a970 (speaker, situation, variant; -1 = a random clip of the range)",
             "columns": ["call", "routine", "speaker", "situation", "variant", "condition", "shown by"],
+            "note": "The calls in 0x4364c0 come only after its own draws are won (0x436518-0x43653a, .247584): until a clip has won in this opening of the dialog an even first-generator number or, failing that, a second one that 5 divides (3 in 5); after that one that 5 divides (1 in 5). Only 0x43665e (an idle clip) comes when the draws are lost: while no clip has won in this opening, for the first entry of the list or while 0x47a860 is set (0x436631-0x436649).",
             "spec": "Assets: Videos .110006 (Triggered by), .276379, .277347, .278074, .278820", "ui": "U11.4",
             "calls": picks,
         },
@@ -1366,7 +1367,7 @@ VIDEO_CALLS = {
         0x4543CE: ("0x4542ec", "advisor window, 0, name, no caption", "6a00ff75186a00ff35f8754a00", "advisor box clip"),
     },
     0x454473: {
-        0x436D55: ("0x436d06", "the message number", "ffb3b81d5700", "game-end messages 92 and 93 (90 and 91 never come here: their handler is 0x436aa8); fails -> a still with no text"),
+        0x436D55: ("0x436d06", "the message number", "ffb3b81d5700", "never runs: the branch is for messages 90 and 91 (0x436d29-0x436d3a), whose handler is 0x436aa8, not this routine; 92 and 93 go to 0x436d8f; fails -> a still with no text"),
         0x436D8F: ("0x436d06", "the message number (92 or 93)", "ffb3b81d5700", "defeat movie; fails -> the defeat speech on a still"),
         0x436DF8: ("0x436d06", "the message number (94)", "ffb3b81d5700", "victory movie; fails -> the transcript on a still"),
         0x442AE3: ("surrender accepted (0x4428e1)", "92", "6a5c", "defeat movie after accepting surrender"),

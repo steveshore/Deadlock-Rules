@@ -59,8 +59,8 @@ if TerritoryHasRoomForUnitType 0x422521(home, unit_type) != 0    ; 0x422692-0x42
         u32 name_number = zx16(u16[unit + 0x0]) & 0x3ff     # low 10 bits of the number ; 0x42270e-0x422716
         ptr type_name = u32[0x4a14ec + unit_type * 4]     # unit type name string ; 0x422717
         ptr race_name = u32[0x4a1068 + sx8(i8[0x4ed50e + sx8(i8[unit + 0x8]) * 0x25e]) * 4]     # race name string of the owner's race (player record + 2) ; 0x42271e-0x422730
-        call 0x461e8c(address of text[0x10c], 0x477d59, race_name, type_name, name_number)     # writes '%s %s #%d' into the local text; cdecl ; 0x422737-0x422748
-        call 0x45f4c4(unit + 0xb, address of text[0x10c], 0x18)     # copies the name, at most 24 bytes, the rest of the 24 filled with 0; cdecl ; 0x42274b-0x42275d
+        call 0x461e8c(address of the 256-byte local text [ebp - 0x10c], 0x477d59, race_name, type_name, name_number)     # writes '%s %s #%d' into the local text; cdecl ; 0x422737-0x422748
+        call 0x45f4c4(unit + 0xb, address of the 256-byte local text [ebp - 0x10c], 0x18)     # copies the name, at most 24 bytes, the rest of the 24 filled with 0; cdecl ; 0x42274b-0x42275d
         u32[unit + 0x38] = home     # start-of-turn territory            ; 0x422760-0x422763
         u32[unit + 0x40] = home     # came-from territory (move path)         ; 0x422766-0x422769
         u32[unit + 0x3c] = home     # current territory           ; 0x42276c-0x42276f

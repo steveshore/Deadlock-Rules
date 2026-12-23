@@ -1080,7 +1080,7 @@
        "size": 24,
        "name": "Granted",
        "uses": {
-        "indexed": ["0x412595", "0x412c10", "0x412c4a", "0x412d21", "0x412d50", "0x4389a0", "0x4389fa", "0x438ab7", "0x4392c5"],
+        "indexed": ["0x412595", "0x412c10", "0x412c4a", "0x412d21", "0x412d50"],
         "read": ["0x4127e7", "0x41284c", "0x4128e5", "0x414b39", "0x414b6d", "0x414b77", "0x414b81", "0x414b8b", "0x414b9f", "0x414ba9", "0x414bb3"]
        }
       },
@@ -1090,7 +1090,7 @@
        "name": "Requested",
        "uses": {
         "address": ["0x416ca9"],
-        "indexed": ["0x41259d", "0x412c54", "0x412c62", "0x438a61"],
+        "indexed": ["0x41259d", "0x412c54", "0x412c62"],
         "read": ["0x4127f1", "0x412856", "0x4128f0", "0x414b34", "0x414b68", "0x414b72", "0x414b7c", "0x414b86", "0x414b90", "0x414b9a", "0x414ba4", "0x414bae"]
        }
       },
@@ -1431,41 +1431,13 @@
      "record_offset": "0x00"
     },
     {"at": "0x43897b", "not_this_array": "world cells: lea edi,[edi*8+0x4ee596] with edi = 0x32 x row, then [edi+10x] (8 bytes before the cell array 0x4ee59e)"},
-    {
-     "at": "0x438999",
-     "form": "lea edi,[edi*8+0x4ee410]",
-     "register": "edi",
-     "uses": [["0x4389a0", "0xF04", "indexed"]],
-     "until": "edi changed at 0x4389b3",
-     "record_offset": "0xD0"
-    },
-    {
-     "at": "0x4389f3",
-     "form": "lea edi,[edi*8+0x4ee406]",
-     "register": "edi",
-     "uses": [["0x4389fa", "0xEFA", "indexed"]],
-     "until": "edi changed at 0x438a11",
-     "record_offset": "0xC6"
-    },
-    {"at": "0x438a5a", "form": "lea edx,[edx*8+0x4ee41a]", "register": "edx", "uses": [["0x438a61", "0xF0E", "indexed"]], "until": "ret", "record_offset": "0xDA"},
+    {"at": "0x438999", "not_this_array": "world cells: [row x 400 + 0x4ee410 + 10x], the territory of the cell above"},
+    {"at": "0x4389f3", "not_this_array": "world cells: [row x 400 + 0x4ee406 + 10x], the territory of the cell above to the west"},
+    {"at": "0x438a5a", "not_this_array": "world cells: [row x 400 + 0x4ee41a + 10x], the territory of the cell above to the east"},
     {"at": "0x438a90", "not_this_array": "world cells: the same form as 0x43897b"},
-    {
-     "at": "0x438ab0",
-     "form": "lea edi,[edi*8+0x4ee410]",
-     "register": "edi",
-     "uses": [["0x438ab7", "0xF04", "indexed"]],
-     "until": "edi changed at 0x438ace",
-     "record_offset": "0xD0"
-    },
+    {"at": "0x438ab0", "not_this_array": "world cells: the same form as 0x438999"},
     {"at": "0x439288", "not_this_array": "world cells: lea ebx,[ebx*8+0x4ee596], the same form"},
-    {
-     "at": "0x4392be",
-     "form": "lea ebx,[ebx*8+0x4ee410]",
-     "register": "ebx",
-     "uses": [["0x4392c5", "0xF04", "indexed"]],
-     "until": "ebx changed at 0x4392c5",
-     "record_offset": "0xD0"
-    },
+    {"at": "0x4392be", "not_this_array": "world cells: the same form as 0x438999"},
     {
      "at": "0x43bb97",
      "form": "mov edi,0x4ed50c",
@@ -1727,7 +1699,14 @@
       "write": ["0x41047f", "0x4104c0", "0x437808", "0x44dedb", "0x44df17", "0x44dff7", "0x44e006", "0x44e00c"]
      }
     },
-    {"offset": "0x04", "size": 2, "name": "Fixed data", "uses": {"read": ["0x45ae97", "0x45aeac"]}},
+    {
+     "offset": "0x04",
+     "size": 2,
+     "name": "Research dialog list row",
+     "spec": "written when the dialog fills its list (0x45ade8, 0x45ae38); not saved",
+     "uses": {"read": ["0x45ae97", "0x45aeac"]},
+     "saved": false
+    },
     {
      "offset": "0x06",
      "size": 14,
@@ -1745,7 +1724,8 @@
        "0x44df7d", "0x44dff0", "0x44dfff", "0x45193d", "0x4587c1", "0x458b25", "0x458b47", "0x458c58", "0x45abcc", "0x45abd3", "0x45abda", "0x45abe5", "0x45abec",
        "0x45abf3", "0x45abfe", "0x45ac05", "0x45ac0c", "0x45ac26", "0x45ae04", "0x45bebd"
       ]
-     }
+     },
+     "saved": false
     }
    ],
    "holders": [
@@ -7008,8 +6988,8 @@
   },
   {
    "memory": "0x4b5368",
-   "size": "0x0C",
-   "name": "power-share counters, 6 x i16, one set for all colonies",
+   "size": "0x54",
+   "name": "power-share counters, 6 x i16 for each of the 7 players",
    "load_during_play": "kept",
    "load_from_start_menu": "kept",
    "new_game": "kept",

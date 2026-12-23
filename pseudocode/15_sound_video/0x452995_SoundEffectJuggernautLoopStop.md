@@ -27,7 +27,7 @@ Stops the Juggernaut engine loop of a battle unit: when the unit holds the first
 
 ## How it is used
 
-Called when a Juggernaut hits its building (0x452a38), when it dies (0x452b50 at 0x452d26), leaves the field (BattleUnitLeaveFieldAndMoveToRetreatTerritory 0x42e3da, replay only) or is mind controlled (BattleUnitFireStep 0x42eaec); outside the replay no loop is ever set (0x45287b runs only in the replay), so the slots are 0 and the call changes nothing. The comments of both written callers agree with the code.
+Called when a Juggernaut hits its building (0x452a38), when it dies (0x452b50 at 0x452d26) or leaves the field (BattleUnitLeaveFieldAndMoveToRetreatTerritory 0x42e3da, replay only). BattleUnitFireStep 0x42eaec has a call for the case that a Mind Control succeeds, but it tests the unit that used it, always a Command Corps and never a Juggernaut (0x42ec71-0x42ec7c), so that call never runs and the loop of a Juggernaut taken that way goes on; outside the replay no loop is ever set (0x45287b runs only in the replay), so the slots are 0 and the call changes nothing. The comments of both written callers agree with the code.
 
 ## Pseudocode
 

@@ -6,7 +6,7 @@
  "system": 4,
  "routine_sha256": "5033e1fe1333d92f3d097ec10e3f7518d6fecd2a8849f514d3cb33abe350522c",
  "arguments_cell": "stdcall ret 4; value:i32@[ebp+8]",
- "returns_cell": "i32@eax the whole square root of the value (largest r with r x r <= value), except 2 for a value of 2; for a negative value, minus the root of its absolute value",
+ "returns_cell": "i32@eax the whole square root of the value (largest r with r x r <= value), except 2 for a value of 2 and more than 46,340 for a value of 2,147,395,600 or more (r x r wraps); for a negative value, minus the root of its absolute value, but 0 for -2,147,483,648",
  "formula_file": "0x43f2bc_WholeSquareRoot.py",
  "stubbed_routines": [],
  "runs_compared": 426,

@@ -5,7 +5,7 @@
  "name": "ScreenColumnTopTableFill",
  "system": 14,
  "routine_sha256": "a4f777adfb092563966e72e343fdef35cd9518baebbe5329565d4031c33ed653",
- "arguments_cell": "stdcall ret 4; top_value:u32@[ebp+8] (the bottom limit a column may be drawn up from: the picture height 0x577f78 for the battle field ground, the clip rectangle's bottom 0x4d1e64 for the isometric world map)",
+ "arguments_cell": "stdcall ret 4; top_value:u32@[ebp+8] (the bottom limit a column may be drawn up from: the picture height 0x577f78 for the ground picture of the settlement view and of a replayed battle, the column clip box's bottom 0x4d1e64 for the isometric world map)",
  "returns_cell": "none",
  "formula_file": "0x448f48_ScreenColumnTopTableFill.py",
  "stubbed_routines": [],

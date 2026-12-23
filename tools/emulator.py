@@ -540,13 +540,17 @@ class Machine:
 
 class DataSectionImage:
     """Stands in for the Machine when the exe is not there: the DATA section's initial bytes from
-    rewrite\\data\\data_section.json, the rest of the section 0. The code and the other sections are not there,
+    rewrite\\data\\data_section.json, the rest of the section 0, and the two numbers the formulas read out of the code (code_constants). The rest of the
+    code and the other sections are not there,
     so only the formula side runs (replay_without_exe)."""
 
     def __init__(self, path=DATA_SECTION):
         if not os.path.exists(path):
             raise SystemExit('neither the exe (%s) nor %s is there' % (EXE, path))
-        document = json.load(open(path, encoding='utf8'))['data_section']
+        whole = json.load(open(path, encoding='utf8'))
+        document = whole['data_section']
+        self.code_constants = {int(c['address'], 16) + k: b for c in whole.get('code_constants', [])
+                               for k, b in enumerate(bytes.fromhex(c['bytes']))}
         lo = int(document['address'], 16)
         image = bytearray(int(document['end'], 16) - lo)
         filled = 0
@@ -596,7 +600,9 @@ class Model:
                 return self.image[address - self.image_lo]
             if HEAP_BASE <= address < HEAP_BASE + HEAP_SIZE:
                 return 0
-            raise ModelFault('memory outside the machine at 0x%x' % address)
+            b = getattr(self.harness.machine, 'code_constants', {}).get(address)
+            if b is None:
+                raise ModelFault('memory outside the machine at 0x%x' % address)
         return b
 
     def bytes(self, address, size):

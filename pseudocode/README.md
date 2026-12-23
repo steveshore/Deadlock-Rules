@@ -28,7 +28,7 @@ The exact form is set out in DESIGN.md (approved by Steve in sessions 116 and 11
 
 ## Writing a routine
 
-1. Pick the routine. Build order 0 routines call nothing that is still to be written; writing in build order means every callee is already done.
+1. Pick the routine. Build order 0 routines call nothing that is still to be written; writing in build order means every callee named in the Calls cell is already done, if all systems are written together: the numbers run through all of them (BUILD_ORDER.md). Routines that call each other in a circle share a number, and a routine called only through a pointer or a table does not count.
 2. `--new 0x<address> <Name>` sets the name and writes the file. The file holds the fact table, the headings, and the routine's instructions as `asm ...` lines.
 3. Fill the hand-written cells of its routines.tsv row: Arguments, Returns, Reads, Writes, Random and Data. Write `none` when a cell has nothing. Tests stays empty until `rewrite\tests` has vectors.
 4. Write "What it does" in one or two plain sentences, and replace every `asm` line with pseudocode. Add "How it is used" only when it says something the Called by cell does not (DESIGN.md section 7.2).

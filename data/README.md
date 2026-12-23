@@ -88,6 +88,10 @@ Sections keyed by name: `menu` (menu resource 100: `popups`, each with its `item
 
 The layout of a saved game: `about`, `file` (save, load, file dialog), `blocks` (a list of the 12 blocks in file order: name, writer, reader and their calls), `records` (an object keyed by record name: id block, game header, world seeds, player, race table, technologies, message log, world cells, buildings, units, territories, computer players; each with its block, memory address, record size and count and its `fields` by offset), `settings_file` (DEADLOCK.PRF), `pointer_conversions`, `after_load`, `not_saved` (what lasts in memory but is in no block: memory address, size, name, and what a load during play, a load from the start menu and a new game do to it; spec .958866), `block_constants` and `routines` (each with a SHA-256 of its bytes). `--check`: the spec Appendix "Save file layout" (.498015, the master copy; block table .498579) and the UI doc; with `--saves` and `--prf`, real save and settings files read by the layout.
 
+### data_section.json (data_section.py)
+
+The initial bytes of the exe's DATA section, for replaying the test vectors without the exe: `data_section` (address, end, `lines` of 32 bytes in hex, SHA-256) and `code_constants` (the two numbers a formula reads out of the code). It holds no meanings: those are in the other files. `--check`: the exe, and the section's place in the spec (.117274).
+
 ### names.tsv
 
-The project's names list: building, technology, unit, resource, race, minister and bar names by code. Tab-separated, no header: kind (`bldg`, `tech`, `unit`, `res`, `race`, `minister`, `bar`), code, name. A bar's name is followed by `:` and the buildings and bars that make it. The data scripts read it with `--names` to put names beside codes.
+The project's names list: building, technology, unit, resource, race, minister and bar names by code. Tab-separated; the first line is a comment (`#`), and there is no header line: kind (`bldg`, `tech`, `unit`, `res`, `race`, `minister`, `bar`), code, name. A bar's name is followed by `:` and the buildings and bars that make it. The data scripts read it with `--names` to put names beside codes.

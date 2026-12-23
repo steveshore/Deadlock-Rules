@@ -1,7 +1,7 @@
 # buildings.csv - DEADLOCK.exe v1.31 (GOG, SHA-256 c60867df...), made by rewrite/tools/buildings.py
 # One row per record of the building table 0x4979a4 (40 bytes) joined with the cost table 0x497f1c (44 bytes); index = record number (0 = no building).
 # Building table bytes (spec Appendix .119505): 0-3 name_ptr (name = the string it points to); 4-5 sprite_group; 6 icon_frame; 7 family;
-#   8 max_workers (housing: capacity in hundreds); 9 size (1 = one square, 2 = 2x2); 10-11 labor; 12-13 energy_upkeep;
+#   8 max_workers (housing: capacity in hundreds); 9 size (1 = one square, 2 = 2x2); 10-11 labor; 12 energy_upkeep (read as one byte by all its readers; 13 is 0);
 #   14-15 bar0_rate; 16-17, 18-19, 20-21, 22-23 bar1_rate..bar4_rate; 24 bar0_code; 25-28 bar1_code..bar4_code;
 #   29-36 build_unit1..build_unit8; 37 tech; 38-39 hit_points (the battle code reads byte 38 alone, 0x42c277, 0x42c29a, 0x42ce9c, 0x42cec5; byte 39 is 0 in every record). Words are signed 16-bit little-endian, bytes signed 8-bit.
 # Cost table (spec Appendix .138408): 11 signed 32-bit dwords at +0, +4, ... +40 = cost_credits ... cost_art.
