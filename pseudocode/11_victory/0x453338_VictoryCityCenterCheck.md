@@ -27,7 +27,7 @@ The victory check of every turn (spec F25.3 .438872, Formulas 34 .90461), skippe
 
 ## How it is used
 
-Main routine call 67 (step "22", 0x4433ee), once per turn. In TEN mode it also reports the local player's City Center count as 'myCities' each turn and, on one winner, 'winner' y or n, through the network library pointers TenAddStringParam 0x574950 and TenPlayerState 0x57495c (indirect calls at 0x4533c4, 0x4533d1, 0x45358f, 0x45359c). Draws no random number.
+Main routine call 67 (step "22", 0x4433ee), once per turn. In TEN mode it also reports the local player's City Center count as 'myCities' each turn and, on one winner, 'winner' y or n, through the network library pointers TenAddStringParam 0x574950 and TenPlayerState 0x57495c (indirect calls at 0x4533c4, 0x4533d1, 0x45358f, 0x45359c). Draws no random number itself; when a colony is eliminated, the relayout 0x4253ce in 0x45318c draws from the first generator when the settlement view is open.
 
 ## Pseudocode
 

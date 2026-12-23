@@ -1,6 +1,6 @@
 # 14 Graphics (palette, sprites, fonts, drawing)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2587, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2605, UI doc rev 976, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/14_graphics/README.md](../pseudocode/14_graphics/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -286,7 +286,7 @@ Drawing: the game draws into 8-bit WinG surfaces (ten records at 0x4dcd84, mghqw
 
 #### [mghqw6rscwp.408807] U4.6 World picture
 
-[mghqw6rscwp.144036] World picture (0x43f115; not a rule; session 50). Made once by the world build (0x439737, after the second world seed, F18.2) and when a saved game is loaded (0x43875f). Two buffers of W × 32 by H × 32 pixels (W, H = world columns and rows, 0x47fb6a, 0x47fb6b; sizes 0x4dd888, 0x4dd884): a color map (0x4dd87c, a palette index per pixel) and a height map (0x4dd880, signed words). If either cannot be allocated, a message box "Out of Memory (RAM) Error" says "Not enough Memory for world map. Try playing on a smaller world, or in a lower screen resolution." (0x45a5fc) and the quit flag 0x4dd918 is set. The progress box (dialog 9850) shows "Preparing Long Range Scan" in its text line (control 8), "Scanning Terrain" before step 6, "Detaching Colony Ship" before step 7 and "Colonists Descending Towards Planet" at the end; its bar (control 12) restarts in each step. The two cell passes (heights 0x43e296, patches 0x43e0b1) test the quit flag and set the bar on even cell rows (0x43e34e, 0x43e0c9) and keep the box's movie running (0x454266) at cell columns 0, 16 and 32 of every cell row (0x43e38b-0x43e391, 0x43e11d-0x43e123); the two pixel passes (shading 0x43ea14, rivers 0x43e5b1) test the flag and set the bar every 16 pixel rows from row 0 (0x43ea24, 0x43e5c4) and keep the movie running on every pixel row (0x43ea53, 0x43e5f2). A pass returns at once when the flag is set (0x438944: message pump, then 0x4dd918, which Cancel sets). Step 1 (cell kinds and the two fills) has no test and runs even when the flag is already set (0x43f1fa-0x43f22a); the heights' base fill has none either and always completes, so a quit during the bumps leaves the cells from that even row on with their base height (0x43e359). The driver tests the flag before each of steps 2 to 6 and ends at once when it is set before step 6 (0x43f22d-0x43f258: no 'Scanning Terrain', no 'Detaching Colony Ship', no rivers); when it is set during step 6 the rivers are still called but return at their first test, at row 0, before any change or bar update (0x43e5c4-0x43e5d1), so after Cancel no river is drawn; packing and the last text are skipped (0x43f28f). Steps, in order:
+[mghqw6rscwp.144036] World picture (0x43f115; session 50). It is more than a picture: its sea and rivers decide which settlement squares are water, and its draws come before the rolls of the square types and bonuses in the same random stream (Rules Spec .50652), so it has to be made with exactly these steps and draws. Made once by the world build (0x439737, after the second world seed, F18.2) and when a saved game is loaded (0x43875f). Two buffers of W × 32 by H × 32 pixels (W, H = world columns and rows, 0x47fb6a, 0x47fb6b; sizes 0x4dd888, 0x4dd884): a color map (0x4dd87c, a palette index per pixel) and a height map (0x4dd880, signed words). If either cannot be allocated, a message box "Out of Memory (RAM) Error" says "Not enough Memory for world map. Try playing on a smaller world, or in a lower screen resolution." (0x45a5fc) and the quit flag 0x4dd918 is set. The progress box (dialog 9850) shows "Preparing Long Range Scan" in its text line (control 8), "Scanning Terrain" before step 6, "Detaching Colony Ship" before step 7 and "Colonists Descending Towards Planet" at the end; its bar (control 12) restarts in each step. The two cell passes (heights 0x43e296, patches 0x43e0b1) test the quit flag and set the bar on even cell rows (0x43e34e, 0x43e0c9) and keep the box's movie running (0x454266) at cell columns 0, 16 and 32 of every cell row (0x43e38b-0x43e391, 0x43e11d-0x43e123); the two pixel passes (shading 0x43ea14, rivers 0x43e5b1) test the flag and set the bar every 16 pixel rows from row 0 (0x43ea24, 0x43e5c4) and keep the movie running on every pixel row (0x43ea53, 0x43e5f2). A pass returns at once when the flag is set (0x438944: message pump, then 0x4dd918, which Cancel sets). Step 1 (cell kinds and the two fills) has no test and runs even when the flag is already set (0x43f1fa-0x43f22a); the heights' base fill has none either and always completes, so a quit during the bumps leaves the cells from that even row on with their base height (0x43e359). The driver tests the flag before each of steps 2 to 6 and ends at once when it is set before step 6 (0x43f22d-0x43f258: no 'Scanning Terrain', no 'Detaching Colony Ship', no rivers); when it is set during step 6 the rivers are still called but return at their first test, at row 0, before any change or bar update (0x43e5c4-0x43e5d1), so after Cancel no river is drawn; packing and the last text are skipped (0x43f28f). Steps, in order:
 
 [mghqw6rscwp.145164] - Cell kinds (0x43eba3, cell byte +5, W4): 0 ocean, 1 swamp, 2 forest, 3 plains and every settlement cell, 4 for 1 in 16 plains cells, 1 in 8 forest cells and, by chance, mountain cells round a settlement cell, 5 mountains. The cells are taken territory by territory in number order, each through its block list (0x43ebb6-0x43ec94; the order of the draws is in the Rules Spec, .448687). The height map is then set to −1 and the color map to 0.
 
@@ -585,9 +585,9 @@ Tracker rows of this system (by their Spec ref, else by their address in this sy
 | --- | --- | --- | --- | --- |
 | 55 | 0x47f194 | Battle sprite groups always loaded (13 groups: 93-100, 16, 12, 101-103) | Not a rule | Assets, UI U10.1 |
 | 56 | 0x47f1c8 | Battle effect groups always loaded (134-137, 139, 140) | Not a rule | Assets: Effects, UI U10.1 |
-| 62 | 0x47f7a0 | World picture patch colors by pass | Not a rule | UI U4.6 |
-| 63 | 0x47f82c | World picture patch sizes by kind and pass | Not a rule | UI U4.6 |
-| 64 | 0x47f8a4 | World picture patch percents by kind and pass | Not a rule | UI U4.6 |
+| 62 | 0x47f7a0 | World picture patch colors by pass | Documented | UI U4.6 |
+| 63 | 0x47f82c | World picture patch sizes by kind and pass | Documented | UI U4.6 |
+| 64 | 0x47f8a4 | World picture patch percents by kind and pass | Documented | UI U4.6 |
 | 66 | 0x47fb8c | Sprite-group lists emptied by Force Small Sprites | Documented | Assets, UI U10.1 |
 | 95 | 0x4af448 | Planet Type painting frames by size | Not a rule | Planet paintings, Appendix |
 | 184 | 0x43ba6c | Main routine, call 34: load settlement-view sprites | Not a rule |  |
@@ -637,15 +637,15 @@ Tracker rows of this system (by their Spec ref, else by their address in this sy
 | 1282 | 0x43be88 | Function | Not a rule | UI U10.1 |
 | 1299 | 0x43c940 | Function | Not a rule | UI U10.1 |
 | 1300 | 0x43ca91 | Function | Not a rule | UI U10.1 |
-| 1330 | 0x43dfe8 | Function | Not a rule | UI U4.6 |
-| 1331 | 0x43e0b1 | Function | Not a rule | UI U4.6 |
-| 1332 | 0x43e296 | Function | Not a rule | UI U4.6 |
-| 1333 | 0x43e5b1 | Function | Not a rule | UI U4.6 |
-| 1334 | 0x43e85b | Function | Not a rule | UI U4.6 |
-| 1335 | 0x43e88c | Function | Not a rule | UI U4.6 |
-| 1336 | 0x43e9e9 | Function | Not a rule | UI U4.6 |
-| 1337 | 0x43ea14 | Function | Not a rule | UI U4.6 |
-| 1339 | 0x43ed8d | Function | Not a rule | UI U4.6 |
+| 1330 | 0x43dfe8 | Function | Documented | UI U4.6 |
+| 1331 | 0x43e0b1 | Function | Documented | UI U4.6 |
+| 1332 | 0x43e296 | Function | Documented | UI U4.6 |
+| 1333 | 0x43e5b1 | Function | Documented | UI U4.6 |
+| 1334 | 0x43e85b | Function | Documented | UI U4.6 |
+| 1335 | 0x43e88c | Function | Documented | UI U4.6 |
+| 1336 | 0x43e9e9 | Function | Documented | UI U4.6 |
+| 1337 | 0x43ea14 | Function | Documented | UI U4.6 |
+| 1339 | 0x43ed8d | Function | Documented | UI U4.6 |
 | 1341 | 0x43f039 | Function | Not a rule | UI U4.6 |
 | 1342 | 0x43f115 | Function | Documented | UI U4.6, F18.2 |
 | 1375 | 0x4406c7 | Function | Not a rule | UI U10.1 |

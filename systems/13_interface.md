@@ -1,6 +1,6 @@
 # 13 Interface (screens, dialogs, menus, keys)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2587, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2605, UI doc rev 976, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/13_interface/README.md](../pseudocode/13_interface/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -1818,7 +1818,7 @@ Blocks of other systems that name this system's rules or code:
 - [.422294] system 1, 29. Setup options from the code: - Start menu (dialog 8900, 0x43d264; buttons in F37.4). Opening it ends any tutorial ... (names 0x44d0f5, F37.12, F37.4)
 - [.423207] system 1, 29. Setup options from the code: - Memory check (0x43c89c): when the world has more than 900 blocks (width × ... (names 0x45a6cc)
 - [.423684] system 1, 29. Setup options from the code: - Multi-Player Setup (dialog 8975, 0x43d43f): Start New Game or Join Game, over Network ... (names 0x43cc73, 0x459d68)
-- [.428165] system 2, 30. Random-number generator: The second is the runtime library's (seed 0x4b3e44, 64 bits; 0x4636fc): seed = seed ... (names 0x438944, 0x4423ce, 0x44252a)
+- [.428165] system 2, 30. Random-number generator: The second is the runtime library's (seed 0x4b3e44, 64 bits; 0x4636fc): seed = seed ... (names 0x438944, 0x4423ce, 0x44252a, settlement view)
 - [.496108] system 2, 30. Random-number generator: From turn 20 on, a copy check (0x42fe65) draws one number from the first ... (names 0x4257c9, 0x444445, F37.6)
 - [.729853] system 2, 30. Random-number generator: Sounds, music and battle playback draw from the first generator as follows. Every battle ... (names 0x4257c9, 0x44aed7, 0x44b0d5, 0x44b346)
 - [.740024] system 2, 30. Random-number generator: Animation scripts draw from the first generator too: in each animation step (0x421ac3, called ... (names 0x425168, 0x44ac60, settlement view)
@@ -1904,7 +1904,7 @@ Blocks of other systems that name this system's rules or code:
 - [mghqw6rscwp.119302] system 14, U2 Main window: Framed panel 0x439fda(x, y, w, h, inside) (closed in session 43; U13): a one-pixel ... (names 0x4245b5, 0x439fda, 0x43a1b8, 0x43a36f)
 - [mghqw6rscwp.120624] system 14, U2 Main window: Box fill 0x43a565(x, y, w, h, value, mode), cut to the current drawing clip ... (names 0x43a565, 0x44b58f, 0x454944, 0x4549ee)
 - [mghqw6rscwp.138268] system 14, U2 Main window: Line helpers (session 49). 0x43a48b(x, y, length, color) and 0x43a4f8 (vertical) are the clipped ... (names 0x43a36f, 0x43a3ca, 0x43a425, 0x43a458)
-- [mghqw6rscwp.144036] system 14, U4.6 World picture: World picture (0x43f115; not a rule; session 50). Made once by the world build ... (names 0x438944, 0x45a5fc, message box)
+- [mghqw6rscwp.144036] system 14, U4.6 World picture: World picture (0x43f115; session 50). It is more than a picture: its sea and ... (names 0x438944, 0x45a5fc, message box)
 - [mghqw6rscwp.104197] system 14, U5 Settlement view: Animation tick (0x436220; called on the game timer path 0x425801 while 0x4bf68c is set ... (names 0x430a58, 0x44a66f, 0x44ab03, 0x451fcb)
 - [mghqw6rscwp.211136] system 14, U5 Settlement view: Battle replay buildings (0x44a494(square, x, y)). State s = 0x42f731(square): −2 when there is ... (names 0x42f731)
 - [mghqw6rscwp.274626] system 14, U5 Settlement view: What the settlement sprites' scripts show (session 95; rewrite data sprite_groups.json, animation scripts; U10.1). ... (names 0x451f44)

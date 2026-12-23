@@ -23,7 +23,7 @@
 
 ## What it does
 
-Takes a colony out of the game (spec F25.3 .438872): when its player type is not 0 it removes each of its units with their cargo (0x4227fb), and for each territory it owns (records 1 to the territory count) sets the population to 0 and the owner to -1, then demolishes every building anchored on the 36 squares with the refund of G9 (0x428caa, refund to the eliminated colony's player record and the territory's stockpile); a human colony in a network game leaves it through 0x446dd6, the player type becomes 0, and when another colony was eliminated in a network game, exactly one human is left and the game is not won, the game drops the network inline (network flag 0, connection kind -1, host = local player) and ends every computer colony's turn (0x441d70). Last, in every case, it redraws the world map (0x4253ce).
+Takes a colony out of the game (spec F25.3 .438872): when its player type is not 0 it removes each of its units with their cargo (0x4227fb), and for each territory it owns (records 1 to the territory count) sets the population to 0 and the owner to -1, then demolishes every building anchored on the 36 squares with the refund of G9 (0x428caa, refund to the eliminated colony's player record and the territory's stockpile); a human colony in a network game leaves it through 0x446dd6, the player type becomes 0, and when another colony was eliminated in a network game, exactly one human is left and the game is not won, the game drops the network inline (network flag 0, connection kind -1, host = local player) and ends every computer colony's turn (0x441d70). Last, in every case, it lays out the map area again and redraws it (0x4253ce), which draws from the first generator when the settlement view is open.
 
 ## How it is used
 

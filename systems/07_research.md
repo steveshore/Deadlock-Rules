@@ -1,6 +1,6 @@
 # 7 Research
 
-<!-- made by rewrite/tools/docs.py from spec rev 2587, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2605, UI doc rev 976, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/07_research/README.md](../pseudocode/07_research/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
