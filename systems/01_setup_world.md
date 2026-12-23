@@ -1,6 +1,6 @@
 # 1 Setup and world creation
 
-<!-- made by rewrite/tools/docs.py from spec rev 2578, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2587, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/01_setup_world/README.md](../pseudocode/01_setup_world/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -30,7 +30,7 @@ Read in this order: Game setup and F29.3, F18.1 and F29.2, Formulas 29 with Race
 | Random events | On or off (Formulas 15) | Exe |
 | Fast production | Doubles production, population growth and tax income (Formulas 2, 4, 7). | Exe |
 | Computer skill | Preset levels, or custom advantages and handicaps (Formulas 29) | Exe |
-| Last-player timer | Once every colony but one has ended its turn, the last one has X seconds; when they run out, every colony's turn not yet done is ended at once (T2). Computer colonies count (0x4361eb), but Game Options switches the timer off and disables its controls in a single-player game (0x45932d-0x459358), so a single-player game set up there is played without it; a loaded saved game takes the setting stored in it (0x437661). X is 3–960 seconds, default 60 (F18.1). | Exe |
+| Last-player timer | Once every colony but one has ended its turn, the last one has X seconds; when they run out, every colony's turn not yet done is ended at once (T2). A colony that leaves the game does not start the countdown (T2). Computer colonies count (0x4361eb), but Game Options switches the timer off and disables its controls in a single-player game (0x45932d-0x459358), so a single-player game set up there is played without it; a loaded saved game takes the setting stored in it (0x437661). X is 3–960 seconds, default 60 (F18.1). | Exe |
 | Auto end turn | Every turn ends after X seconds (T2). X is 3–960 seconds, default 30 (F18.1). | Exe |
 | Racial abilities | Standard, none, all races get the best abilities, or all races share one race's abilities (Formulas 29) | Exe |
 | Planet size | Small to huge, or custom width, height and average territory size (bigger territories = fewer of them); at most 40×40 blocks and 104 territories (Formulas 18). Preset values: GAP-11. | Exe |

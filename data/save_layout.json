@@ -7043,6 +7043,15 @@
    "sites": []
   },
   {
+   "memory": "0x4b6820",
+   "size": "0x60",
+   "name": "route list, 24 territory pointers, one for all colonies; the warhead launch site can read old entries past a route of one entry (.341202)",
+   "load_during_play": "kept",
+   "load_from_start_menu": "kept",
+   "new_game": "kept",
+   "sites": []
+  },
+  {
    "memory": "0x4b53c0",
    "size": "0x07",
    "name": "patrol flags, 7 x u8 (cleared by the colony's next orders)",

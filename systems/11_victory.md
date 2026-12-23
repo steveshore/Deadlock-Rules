@@ -1,6 +1,6 @@
 # 11 Victory and elimination
 
-<!-- made by rewrite/tools/docs.py from spec rev 2578, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2587, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/11_victory/README.md](../pseudocode/11_victory/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -90,6 +90,7 @@ Blocks of other systems that name this system's rules or code:
 - [.197021] system 2, 23. End-of-turn order (answers T6): F23.2 Turn loop (Exe, main routine 0x442dd1, loop 0x443188–0x443416; the step labels "0.1"–"0.8" and ... (names 0x4428d6, 0x442929, F25.1)
 - [.86601] system 9, 32. Upkeep and capturing territories: - Capturing a colony's home territory gives only the messages of any capture (36 ... (names Formulas 25)
 - [.460592] system 12, 33. How the original computer players work: - Personality changes (0x414f00(p); each computer turn right after the territory counts, from 0x4362ca; ... (names City Centers needed to win)
+- [.90040] system 2, 34. Turn order and ties between players: - During planning, each order takes effect at once on the machine where it ... (names 0x4428d6)
 - [.111048] system 15, Race advisor situations: 10 / City Center news / XENO / 4/4/4/4/4/4/4 / messages 53, 54; the ... (names F25.2)
 - [.111990] system 15, Race advisor situations: 22 / Battle taunt: we overran you / DCDE / 1/1/1/1/1/1/1 / surrender prompt ... (names 0x442929, F25.1)
 - [.112067] system 15, Race advisor situations: 23 / Battle taunt: you are conquered / DCDE / 1/1/1/1/1/1/1 / surrender prompt, ... (names 0x442929)

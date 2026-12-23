@@ -1314,6 +1314,7 @@ NOT_SAVED = [
     (0x4B58C8, 0x1C, "short-of-food marks, 7 x u32", KEPT, KEPT, KEPT, []),
     (0x4B5718, 0x3C, "Defense building counts by family, 15 x u32, one set for all colonies", KEPT, KEPT, KEPT, []),
     (0x4B6804, 0x1C, "War's building site, 7 territory pointers", KEPT, KEPT, KEPT, []),
+    (0x4B6820, 0x60, "route list, 24 territory pointers, one for all colonies; the warhead launch site can read old entries past a route of one entry (.341202)", KEPT, KEPT, KEPT, []),
     (0x4B53C0, 7, "patrol flags, 7 x u8 (cleared by the colony's next orders)", KEPT, KEPT, KEPT, [0x413EE2]),
     (0x4B53C8, 0x1C, "message reaction flags, 7 x u32", KEPT, "0", "0", [0x4432F0]),
     (0x4BF91C, 0x498, "computer players' message ring, 42 entries of 28 bytes; read and write positions 0x478ea8 and 0x478eac", KEPT, "emptied", "emptied", [0x44316A]),

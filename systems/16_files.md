@@ -1,6 +1,6 @@
 # 16 Files (save/load, settings, original file formats)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2578, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2587, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/16_files/README.md](../pseudocode/16_files/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -58,7 +58,7 @@ Original file formats (.121832): SPRITELG.DAT (raw pixels; frames placed only by
 
 #### [.958866] What a saved game does not hold
 
-[.499788] The twelve blocks above are all that a saved game holds (Exe). The tables below list everything else that lasts from one step or turn to a later one and can change the rules, the computer players’ choices or what the player is shown, with what a load and a new game do to it. A load during play is Load Game from the File menu (command 120): it goes on in the orders step and the computer players give their orders again. A load from the start menu and a new game also run the start-up path of the main routine (0x4430fe-0x443174) and then a whole turn from its start (Original UI Spec, Loading a saved game). “As it was” means the value left by the game played before in the same run of the program; when the program has just been started it is 0 unless the row says otherwise. Memory that is not listed is worked out again before it is read.
+[.499788] The twelve blocks above are all that a saved game holds (Exe). The tables below list everything else that lasts from one step or turn to a later one and can change the rules, the computer players’ choices or what the player is shown, with what a load and a new game do to it. A load during play is Load Game from the File menu (command 120): it goes on in the orders step and the computer players give their orders again. A load from the start menu and a new game also run the start-up path of the main routine (0x4430fe-0x443174) and then a whole turn from its start (Original UI Spec, Loading a saved game). “As it was” means the value left by the game played before in the same run of the program; when the program has just been started it is 0 unless the row says otherwise. Memory that is not listed is worked out again before it is read, except the old entries of the route list 0x4b6820 (left as they were by every load and new game), which the warhead launch site can read past the end of a route of one entry (.341202).
 
 [.959009] Left as it was by a load during play. The third column gives a load from the start menu and a new game, which are alike unless the cell says otherwise.
 
