@@ -1,6 +1,6 @@
 # 5 Colonists (growth, morale, riots, workers)
 
-<!-- made by rewrite/tools/docs.py from spec rev 2556, UI doc rev 973, tracker rev 305; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2578, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/05_colonists/README.md](../pseudocode/05_colonists/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 

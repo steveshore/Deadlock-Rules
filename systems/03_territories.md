@@ -1,6 +1,6 @@
 # 3 Territories, settlement grid, squares, roads
 
-<!-- made by rewrite/tools/docs.py from spec rev 2556, UI doc rev 973, tracker rev 305; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2578, UI doc rev 975, tracker rev 306; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/03_territories/README.md](../pseudocode/03_territories/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -148,6 +148,7 @@ Blocks of other systems that name this system's rules or code:
 - [.199871] system 2, 23. End-of-turn order (answers T6): - Display work for the local player (0x448c8b: the world map's roads between the ... (names 0x448c8b, W4)
 - [.438872] system 11, 25. Victory, elimination and surrender (answers V5, V6): F25.3 The victory check, in order (Exe, 0x453338, step 22 of every turn; skipped ... (names 0x428caa, G9)
 - [.82962] system 8, 26. Aircraft fuel: - Fuel Depot itself: 50 credits, 50 labor, 20 energy, 25 metal; one square; ... (names 0x428ad8)
+- [.428165] system 2, 30. Random-number generator: The second is the runtime library's (seed 0x4b3e44, 64 bits; 0x4636fc): seed = seed ... (names settlement grid)
 - [.740024] system 2, 30. Random-number generator: Animation scripts draw from the first generator too: in each animation step (0x421ac3, called ... (names W4)
 - [.315443] system 12, 33. How the original computer players work: - Power figure (worked out by the allocator 0x412aa2 at 0x412aec-0x412b4f, with R taken ... (names 0x445dd5)
 - [.299937] system 12, 33. How the original computer players work: - In the follow-up step of War, Gov., Commerce and Tech (each passes 25 ... (names 0x445dd5)

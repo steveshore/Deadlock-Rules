@@ -13,7 +13,7 @@
 | Rules | F33.9 |
 | Arguments | stdcall ret 4; player:i32@[ebp+8] (player number) |
 | Returns | ptr@eax the territory record where the Defense minister places its next defense (the needing territory of highest value above 0), or 0 when none |
-| Reads | 0x4b4d60:the colony's territory list ring, first entry (entry + 0 territory, + 4 next entry; the address is used as a number, the loop end); 0x476914:i32 starting count of defenses (0 in the file, never written); 0x476918:i32 starting count of finished defenses (0); 0x47691c:i32 starting count of older defenses (0); 0x4b5234:i32 defense level by player number (-1, 0 or 1); 0x4b5718:u32 building counts by family, 15 x 32-bit (filled by 0x413a44 in the Defense orders step), indexed by family; 0x4b5754:u32 Defense minister's wanted building type (28 to 30); territory + 0x30 (i16 colonists), + 0x154 + 32 x square (ptr building of square 0 to 35), + 0x60e (i32 own defense buildings' strength), + 0x616 (i32 own units' strength), + 0x64c (i32 enemy ground and sea strength that can reach it), + 0x650 (i32 all enemy strength that can reach it); building + 0x4 (i8 type), + 0x5 (i8 family), + 0x14 (u16 labor left) |
+| Reads | 0x4b4d60:the colony's territory list ring, first entry (entry + 0 territory, + 4 next entry; the address is used as a number, the loop end); 0x476914:i32 starting count of defenses (0 in the file, never written); 0x476918:i32 starting count of finished defenses (0); 0x47691c:i32 starting count of older defenses (0); 0x4b5234:i32 defense level by player number (-1, 0 or 1); 0x4b5718:u32 building counts by family, 15 x 32-bit (filled by 0x413a44 in the Defense orders step), indexed by family; 0x4b5754:u32 Defense minister's wanted building type (28 to 30); territory + 0x30 (i16 colonists), + 0x154 + 32 x square (ptr building of square 0 to 35), + 0x60e (i32 own defense and colonist strength), + 0x616 (i32 own units' strength), + 0x64c (i32 enemy ground and sea strength that can reach it), + 0x650 (i32 all enemy strength that can reach it); building + 0x4 (i8 type), + 0x5 (i8 family), + 0x14 (u16 labor left) |
 | Writes | none (SendBuildingDemolish 0x44587e demolishes) |
 | Random | none |
 | Calls | 0x44587e SendBuildingDemolish |
@@ -38,7 +38,7 @@ ptr best_territory = 0     # returned; stays 0 when no territory needs a defense
 i32 best_value = 0                                               ; 0x417c71-0x417c73
 while entry != 0x4b4d60     # tested at the end of each pass; the first pass always runs ; 0x417c76
     ptr territory = u32[entry + 0x0]                             ; 0x417c76-0x417c7b
-    i32 own_strength = i32[territory + 0x60e] + i32[territory + 0x616]     # A: own defense buildings' strength + own units' strength there; the sum wraps ; 0x417c7e-0x417c90
+    i32 own_strength = i32[territory + 0x60e] + i32[territory + 0x616]     # A: own defense and colonist strength + own units' strength there; the sum wraps ; 0x417c7e-0x417c90
     i32 threat = i32[territory + 0x64c] + i32[territory + 0x650] / 4     # B: enemy ground and sea strength that can reach it + a quarter of all enemy strength that can reach it; the quarter rounds toward zero (adds 3 before the signed shift when negative) ; 0x417c93-0x417cb1
     i32 value = sx16(i16[territory + 0x30]) / 500     # colonists; signed, rounds toward zero ; 0x417cb4-0x417cc3
     i32 defense_count = i32[0x476914]     # all defenses on the squares so far; 0x476914 holds 0 in the file and nothing writes it ; 0x417cc5-0x417ccb

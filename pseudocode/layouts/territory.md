@@ -68,7 +68,7 @@ Memory: 0x4f241e; 112 records of 1742 bytes; saved: save_layout.json records.ter
 | +0x5ee |  | inside Not saved (+0x5d8) | no | 0x412f75 ComputerPlayerBuildingSiteScore | - | `family 10` x1 | - |
 | +0x5f6 |  | inside Not saved (+0x5d8) | no | 0x413bae ComputerPlayerExtraDefensesPlace, 0x41e307 ComputerTaskForceSoftenAction, 0x41e6cf ComputerTaskForcePummelAction, 0x450a29 ComputerTaskForceAttackFallbackDestinationSet, 0x450d1b ComputerTaskForceAttackAndGhostsAction | 0x413bae ComputerPlayerExtraDefensesPlace | `defense count` x2; `defense-building count the player sees` x1 (0x41e307); `defenses the player sees` x1 (0x41e6cf); `defense-building count` x1 (0x450a29); `defenses the player sees in the target territory` x1 (0x450d1b) | - |
 | +0x5f8 |  | inside Not saved (+0x5d8) | no | - | 0x41ffd9 ComputerPlayerSeenUnitStrengthsCount, 0x420190 ComputerPlayerSeenBuildingsCount | `the viewer's unit count per class` x1 (0x41ffd9); `unit count per class` x1 (0x420190) | - |
-| +0x60e |  | inside Not saved (+0x5d8) | no | 0x413bae ComputerPlayerExtraDefensesPlace, 0x414a20 ComputerPlayerEmptyTerritoriesRaze, 0x417c5c DefenseMinisterTerritoryChoose, 0x41e4e3 ComputerTaskForceReserveAndDefendAction | 0x420190 ComputerPlayerSeenBuildingsCount, 0x420567 ComputerPlayerSeenColonistStrengthsCount | `own defense buildings' strength` x2; `the viewer's defense and colonist strength` x2; `own defense strength` x1 (0x414a20); `own defense and colonist strength` x1 (0x41e4e3) | - |
+| +0x60e |  | inside Not saved (+0x5d8) | no | 0x413bae ComputerPlayerExtraDefensesPlace, 0x414a20 ComputerPlayerEmptyTerritoriesRaze, 0x417c5c DefenseMinisterTerritoryChoose, 0x41e4e3 ComputerTaskForceReserveAndDefendAction | 0x420190 ComputerPlayerSeenBuildingsCount, 0x420567 ComputerPlayerSeenColonistStrengthsCount | `own defense and colonist strength` x3; `the viewer's defense and colonist strength` x2; `own defense strength` x1 (0x414a20) | - |
 | +0x612 |  | inside Not saved (+0x5d8) | no | - | 0x41ffd9 ComputerPlayerSeenUnitStrengthsCount | `the viewer's ground and sea unit strength` x1 | - |
 | +0x616 |  | inside Not saved (+0x5d8) | no | 0x413bae ComputerPlayerExtraDefensesPlace, 0x417c5c DefenseMinisterTerritoryChoose | 0x413bae ComputerPlayerExtraDefensesPlace, 0x41ffd9 ComputerPlayerSeenUnitStrengthsCount | `own units' strength` x3; `the viewer's unit strength` x1 (0x41ffd9) | - |
 | +0x61a |  | inside Not saved (+0x5d8) | no | 0x41e4e3 ComputerTaskForceReserveAndDefendAction | 0x41ffd9 ComputerPlayerSeenUnitStrengthsCount | `own ground and sea unit strength that can reach it` x1 (0x41e4e3); `the viewer's ground and sea unit strength that can reach it` x1 (0x41ffd9) | - |
@@ -132,7 +132,7 @@ Notes for the reader:
 - +0x5e8: 2 wordings
 - +0x5f6: 5 wordings
 - +0x5f8: 2 wordings
-- +0x60e: 4 wordings
+- +0x60e: 3 wordings
 - +0x616: 2 wordings
 - +0x61a: 2 wordings
 - +0x648: 4 wordings
