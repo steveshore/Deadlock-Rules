@@ -1,6 +1,6 @@
 # 15 Sound and video
 
-<!-- made by rewrite/tools/docs.py from spec rev 2821, UI doc rev 1056, tracker rev 309; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2855, UI doc rev 1065, tracker rev 310; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/15_sound_video/README.md](../pseudocode/15_sound_video/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -203,7 +203,7 @@ Movies play in a child window of class XenoVideo (proc 0x453c2e, mghqw6rscwp.160
 | SESP | Advice topic: espionage and satellites | NSESPA–B (NSESPC.SMK is on disk, but no clip names it) |
 | SSTR | Advice topic: strategy | NSSTRA–E |
 
-[.115091] Narrator idle loops are MISC NIDLEA–E. Tutorial clips are named by the tutorial records 0x499c3c (0x44d2cf), advice-topic clips by the entries of the help tree 0x47d9a0 (0x43b4d7), which also name the 12 paintings of group 015. No record of either names NONED, NONEE, NONEI, NTWOI, NTHRED, NFOURC–F, NTIEA, NTIEE, NCATAH, NCATAI, NSTECF, NSTECH, NSCOMD, NSCOME, NSGLOA and NSSHAC: only Show Video (0x42b5d8) plays them.
+[.115091] Narrator idle loops are MISC NIDLEA–E. Tutorial clips are named by the tutorial records 0x499c3c (0x44d2cf), advice-topic clips by the entries of the help tree 0x47d9a0 (0x43b4d7), which also name the 12 paintings of group 015. The topics “Unit Orders and Missions” and “Diplomacy” both name clip 1365, NCATAG (0x47f082, 0x47f09e), whose words are about missions and combat orders. No record of either names NONED, NONEE, NONEI, NTWOI, NTHRED, NFOURC–F, NTIEA, NTIEE, NCATAH, NCATAI, NSTECF, NSTECH, NSCOMD, NSCOME, NSGLOA and NSSHAC: only Show Video (0x42b5d8) plays them.
 
 [.278820] Oolan's clips by situation (Exe; answers GAP-26): 2 (NOPEN) plays when an advice topic whose clip number is the first NOPEN clip opens, any other topic plays its own fixed clip (topic record word +6, 0x43b69b); 3 (NEXIT) one time in 3 as a pop-up after the help screen opened by the Help toolbar button closes (0x435a8b); Help > Contents (F1, command 900, F37.1) opens the same screen without it; 1 (NLOOP) one idle loop in 10 (above); 4 and 5 (head and tail) are never played.
 
@@ -214,7 +214,7 @@ Movies play in a child window of class XenoVideo (proc 0x453c2e, mghqw6rscwp.160
 | --- | --- |
 | INTRO1H/L, INTRO2H/L | Opening movie in two parts; H = high resolution, L = low resolution, chosen by the video size setting |
 | START | Plays in the Approaching Gallius IV box while the world is built for a new or loaded game (Exe, 0x457bce); not in the tutorial or with Video Playback off (UI U11.4) |
-| RACE_CH, RACE_CY, RACE_HU, RACE_MA, RACE_RE, RACE_TA, RACE_UV | Race showcase on the race-selection screen (0x45b95f, table 0x4af1b4); also played as a pop-up in Select Your Landing Site, each time a player's turn to pick comes, that player's race (0x45c6c7, its own copy of the table at 0x4af2b0) |
+| RACE_CH, RACE_CY, RACE_HU, RACE_MA, RACE_RE, RACE_TA, RACE_UV | Race showcase on the race-selection screen (0x45b95f, table 0x4af1b4; not in the tutorial, with Video Playback off, or when the clip cannot be opened: then the race’s still picture shows instead, 0x45b989-0x45b9ce); also played as a pop-up in Select Your Landing Site, each time a player's turn to pick comes, that player's race (0x45c6c7, its own copy of the table at 0x4af2b0) |
 | CVICTH/L, HVICTH/L, MVICTH/L, RVICTH/L, TVICTH/L, UVICTH/L, YVICTH/L | Victory movie per race, high and low resolution |
 | DEFEATH/L | Defeat movie, high and low resolution |
 | <letter>HEADA, <letter>IDLEA–E, <letter>TAILA | Idle loop of the advisor window for each race (C, H, M, R, T, U, Y), the Skirineen (S) and the narrator (N). The opening (HEADA) and closing (TAILA) clips have no part in the game: their pickers 0x42ab60 and 0x42abab have no caller, so only Show Video (0x42b5d8) can play them (not the narrator’s two, whose files are not in the game folder) |

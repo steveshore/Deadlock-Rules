@@ -1,6 +1,6 @@
 # 11 Victory and elimination
 
-<!-- made by rewrite/tools/docs.py from spec rev 2821, UI doc rev 1056, tracker rev 309; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2855, UI doc rev 1065, tracker rev 310; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/11_victory/README.md](../pseudocode/11_victory/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -8,7 +8,7 @@ Pseudocode of this system: [pseudocode/11_victory/README.md](../pseudocode/11_vi
 
 A colony wins in one of two ways: City Center victory, owning the number of City Centers chosen at setup (2, 3, 5, 7 or 10; Game Options, table 0x4af08c, `setup.json` victory_cities) and holding it for one full turn (V1, V5), or conquest victory, when every other colony is gone (V2). A colony is eliminated when it owns no counted territory; units do not keep it alive (V6).
 
-Each turn, step 22 runs the victory check 0x453338 (F25.3). It first counts, for every colony, the territories it owns that are in use and are not barred from counting (F25.2), and their finished City Centers (F25.2, 0x453109; territory counts at 0x4a7590, City Center counts at 0x57e854); a colony with no counted territory is eliminated (0x45318c). Then the City Center tie rule runs over the players in slot order (moved here from Formulas 34): a player at or above the target is marked, a marked player qualifies the next turn, one qualifier wins, and with several, whatever their counts, only those on the highest count that carry the has-won mark stay in the game and the target is raised to that count plus one.
+Each turn, step 22 runs the victory check 0x453338 (F25.3). It first counts, for every colony, the territories it owns that are in use and are not barred from counting (F25.2), and their finished City Centers (F25.2, 0x453109; territory counts at 0x4a7590, City Center counts at 0x57e854); a colony with no counted territory is eliminated (0x45318c). Then the City Center tie rule runs over the players in slot order (moved here from Formulas 34): a player at or above the target is marked, a marked player qualifies the next turn, one qualifier wins, and with several (with different counts only when the later slot has the higher one, 0x4533ec) only those on the highest count that carry the has-won mark stay in the game and the target is raised to that count plus one.
 
 A human player whose home territory is taken is asked once whether to surrender, at the start of the next turn (F25.1, step 0.7 0x442929; step 0.8 0x4428d6 forgets home territories owned by someone else). Accepting removes the colony at once (T7, command 13).
 
@@ -20,7 +20,7 @@ The cost of City Centers (V3, V4) is in the Victory catalog table; how it grows 
 
 ### [.42745] Victory
 
-[.42753] You win by owning the agreed number of territories with a finished City Center, captured ones included, counting only territories that are in use and lack the not-in-play flag (0x453109-0x453165), at two victory checks in a row (0x4533d9-0x453492), or by being the only colony left that owns territories (0x453529-0x453541). When two or more colonies qualify at the same check, whatever their counts, only those on the highest count that carry the has-won mark stay in the game, every other colony is eliminated, and the number needed becomes that highest count plus one (0x45360c-0x453696; Formulas 34). After a win or a defeat the game ends only when its message is shown in Current Events, which needs the Change Borders map setting at 1 (F25.5).
+[.42753] You win by owning the agreed number of territories with a finished City Center, captured ones included, counting only territories that are in use and lack the not-in-play flag (0x453109-0x453165), at two victory checks in a row (0x4533d9-0x453492), or by being the only colony left that owns territories (0x453529-0x453541). When two or more colonies qualify at the same check, only those on the highest count that carry the has-won mark stay in the game, every other colony is eliminated, and the number needed becomes that highest count plus one (0x45360c-0x453696; Formulas 34). Each colony is compared only with the best count of the slots before it (0x4533ec), so with different counts two qualify together only when the later slot has the higher count; with the higher count in the earlier slot that colony wins at once. After a win or a defeat the game ends only when its message is shown in Current Events, which needs the Change Borders map setting at 1 (F25.5).
 
 <!-- table .174435 rows .174436 .174451 .174626 .174702 .174879 .174947 .175155 -->
 | # | Rule | Tag |
@@ -40,7 +40,7 @@ The cost of City Centers (V3, V4) is in the Victory catalog table; how it grows 
 
 ### [.73920] 25. Victory, elimination and surrender (answers V5, V6)
 
-[.73977] - City Center victory: count every territory you own that is in use, lacks the not-in-play flag and has a finished City Center, including your starting one (F25.2). Only one City Center per territory. The target must be held for one full turn. If two or more colonies qualify at the same check, whatever their counts, the tie rule in Formulas 34 applies: only the colonies on the highest count that carry the has-won mark stay, every other colony is eliminated, and the target becomes that count plus one (0x45361e-0x453696).
+[.73977] - City Center victory: count every territory you own that is in use, lacks the not-in-play flag and has a finished City Center, including your starting one (F25.2). Only one City Center per territory. The target must be held for one full turn. If two or more colonies qualify at the same check (with different counts only when the later slot has the higher one, 0x4533ec), the tie rule in Formulas 34 applies: only the colonies on the highest count that carry the has-won mark stay, every other colony is eliminated, and the target becomes that count plus one (0x45361e-0x453696).
 
 [.74228] - Elimination: a colony is out when it owns no territories. Units still on the map don't keep it alive; the game announces that its remaining forces are fleeing the planet (0x453109-0x453187, 0x4534af-0x45351a, 0x4532b2-0x45332e, 0x45318c, message 90 text 0x47cb1e).
 

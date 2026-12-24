@@ -1,6 +1,6 @@
 # 8 Units and movement
 
-<!-- made by rewrite/tools/docs.py from spec rev 2821, UI doc rev 1056, tracker rev 309; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2855, UI doc rev 1065, tracker rev 310; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/08_units_movement/README.md](../pseudocode/08_units_movement/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -98,8 +98,8 @@ Battles (C1 to C8, Formulas 9, 11 and 20) are system 9, missions system 10, unit
 <!-- table .169359 rows .169360 .169375 .169612 .169710 .169925 .170068 .450021 -->
 | # | Rule | Tag |
 | --- | --- | --- |
-| M1 | Move points are a budget of steps per turn. A step between your own territories costs 1; leaving your own ground costs more. The whole route is measured from the territory where the unit started the turn, and every step must be paid in full (F12.1). | Exe |
-| M2 | World-map step cost depends on who owns the territories, not on terrain (Formulas 12). | Exe |
+| M1 | Move points are a budget of steps per turn. A step between your own territories costs 1 (for a ground unit 2 when either of them is ocean); leaving your own ground costs more. The whole route is measured from the territory where the unit started the turn, and every step must be paid in full (F12.1). | Exe |
+| M2 | World-map step cost depends on who owns the territories, not on the kind of land; only for ground units a step into or out of an ocean territory of your own costs 2 instead of 1 (Formulas 12). | Exe |
 | M3 | Neutrionic Fuel gives aircraft +1 territory of fuel reach. Fuel Depots and Transporters give no unit movement bonus (Formulas 12). | Exe |
 | M4 | Colonists move only from one of your territories to another of yours that has housing and room (W5); units may also enter unowned territories and those of other colonies. | Exe |
 | M5 | A move order (command 19, 0x422886) is checked and carried out on the world map as soon as it is given, using the step costs in Formulas 12; an illegal move is refused. Battles are fought only at the end of the turn (Formulas 20). | Exe |
@@ -127,7 +127,7 @@ Battles (C1 to C8, Formulas 9, 11 and 20) are system 9, missions system 10, unit
 
 [.223198] F12.2 Sea Transport loading and landing (Exe; room check 0x422521, find a transport 0x4223ae, board 0x42243d, leave ship 0x4224a2, carry cargo 0x4224ef). A Sea Transport has 3 cargo slots (unit +0x48, +0x4c, +0x50); a carried unit points to its ship at +0x48. Units on board are in the ocean territory's unit list like any other unit there.
 
-[.223540] - Boarding: a ground unit may step from a land territory into an ocean territory only if you own that ocean territory and a Sea Transport in its unit list has a free slot. In a move this step costs 2 and can be taken from any land territory you own or from the unit's start territory (from any other land territory it costs 25, since the ocean is yours; 0x422ba7-0x422bd8, F12.1), as long as the cheapest route from the start territory, this step included, costs no more than the unit's move points (0x4228d8-0x422912). So a ground unit can cross its own territories and board in the same move: an infantry unit (3 move points) can cross one land territory of yours (1) and board (2). The unit goes into the first free slot of the first such transport, and boarding clears its destination (unit +0x44, M6; 0x422470).
+[.223540] - Boarding: a ground unit may step from a land territory into an ocean territory only if you own that ocean territory and a Sea Transport in its unit list has a free slot (for a computer colony’s own moves only a transport of the unit’s task force counts, 0x4223c6-0x4223ee, .224930). In a move this step costs 2 and can be taken from any land territory you own or from the unit's start territory (from any other land territory it costs 25, since the ocean is yours; 0x422ba7-0x422bd8, F12.1), as long as the cheapest route from the start territory, this step included, costs no more than the unit's move points (0x4228d8-0x422912). So a ground unit can cross its own territories and board in the same move: an infantry unit (3 move points) can cross one land territory of yours (1) and board (2). The unit goes into the first free slot of the first such transport, and boarding clears its destination (unit +0x44, M6; 0x422470).
 
 [.223866] - Sailing: when a transport moves, every unit on board moves with it into the same territory and list; their own move points are not touched (0x4224ef, 0x422518, 0x42298c).
 
@@ -259,6 +259,7 @@ Blocks of other systems that name this system's rules or code:
 - [.102217] system 14, Effects: 138 / Warhead/blast effect / 20 / Watched battle: a warhead that detonates (0x452bd7); ... (names 0x498540)
 - [.105909] system 14, Units: which images each unit uses: Battle sprite = group used in the battle view; add the owner's race for ... (names 0x498540)
 - [.107033] system 14, Units: which images each unit uses: 12 / Sea Transport / 221–227 (by race) / 289 / 125–131 (by race) ... (names Sea Transport)
+- [.115091] system 15, Oolan the narrator (NA): Narrator idle loops are MISC NIDLEA–E. Tutorial clips are named by the tutorial records ... (names Unit Orders)
 - [.124376] system 15, Battle sounds: A unit fires / One sound per unit type (sound number = unit type ... (names Sea Transport)
 - [.125096] system 15, Battle sounds: Unit destroyed: infantry (Militia included), Sea Transport, Command Corps, Scout or Colonizer (0x452b50, by ... (names 0x422886, Sea Transport)
 - [.175729] system 2, All actions are commands: Player actions: command types. The receiver (0x44717a) applies each command type as below. Types ... (names 0x422886, 0x44562e, 0x4456e2, 0x44572c)
