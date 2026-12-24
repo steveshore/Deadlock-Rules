@@ -3,7 +3,7 @@
 The rules and the interface document describe the original 1996 game as it is, errors included. This file holds its errors one by one: what the original does, what one sees in play, and the exact steps of the correction. The short form of the same list, under the same numbers, is in the Remake notes (`remake_decisions`), section Other errors of the original. Errors that crash, hang or damage memory have a table of their own there (numbers 4.x).
 
 - 231 errors. A number that is missing (ECO-15, UI-15) was dropped, because the case cannot happen.
-- **Proposed** (35 errors: BAT-2, BAT-7, BAT-14, BAT-16, BAT-34, BAT-35, BAT-36, BAT-37, BAT-40, BAT-42, AI-1, AI-7, AI-9, AI-11, AI-30, AI-31, AI-43, AI-44, AI-45, ECO-22, ECO-23, ECO-24, MIS-1, MIS-4, MIS-12, MIS-13, MIS-19, MIS-20, MIS-21, MIS-22, MIS-23, MIS-24, MIS-26, SET-4, SET-6): the correction waits for the decision of the owner of the project. Until then it is not built.
+- 35 corrections had more than one sensible form, change the balance of play, or go against an earlier decision. The owner of the project accepted them on 2026-12-23 as they stand here: BAT-2, BAT-7, BAT-14, BAT-16, BAT-34, BAT-35, BAT-36, BAT-37, BAT-40, BAT-42, AI-1, AI-7, AI-9, AI-11, AI-30, AI-31, AI-43, AI-44, AI-45, ECO-22, ECO-23, ECO-24, MIS-1, MIS-4, MIS-12, MIS-13, MIS-19, MIS-20, MIS-21, MIS-22, MIS-23, MIS-24, MIS-26, SET-4, SET-6.
 - Test vectors, recorded turns and recorded battles come from the original with its errors. Every correction is a switch of its own: off in the tests against the original, on in the game. Each correction gets a test of its own.
 - "Random draws" says what a correction changes in the order of the random numbers. With the switches off nothing changes.
 - Addresses (0x...) are places in DEADLOCK.exe v1.31. Numbers like .168385 are paragraphs of the rules, numbers like F20.4 are their sections.
@@ -29,8 +29,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 - **Checked**: read in the code by two readers.
 
 ### BAT-2 The same border battle is fought again and again
-
-**Proposed.**
 
 - **Original**: 0x42f5ee looks for a unit u that came into territory T from N and a unit v of another colony that went from T into N, both not covert and not warheads. It then calls 0x42ef7e and, whatever happened there, starts the search again from the first unit (0x42f677-0x42f680). When both armies still have a unit in place, the pair is found again and fought again with a new battle record. That is so when 750 ticks pass and the attackers have no territory to retreat to, which is usual here, because the land they came from holds the enemy's invaders and is refused as a retreat (0x42bc5a-0x42bc88). Every battle uses up places of the 839 battle units of the turn (0x42bcfd). When none is left, no unit joins, the battle is skipped and the search finds the same pair for ever: the turn never ends. Afterwards the pass of N looks at the same pair once more with the sides exchanged. Also, 0x42ef7e chooses the two sides anew (0x42ef9a-0x42f05c): the owner of the first unit in number order that came the right way, without asking whether it is covert or whether both sides are the same colony.
 - **In play**: Several reports "Our defenses hold!" for one place in one turn, and the survivors gain experience in each. In rare cases the turn never ends.
@@ -89,12 +87,9 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### BAT-7 The random choice between equal targets never runs
 
-**Proposed.**
-
 - **Original**: 0x42da92 scores every enemy in list order; a higher score replaces the target (0x42dcd2). For an equal score there is a random choice at 0x42dc75-0x42dccf, but only when the enemy is nearer than the nearest mark (0x42dc6d-0x42dc73). The mark was lowered to this enemy's own distance just before (0x42dbf4-0x42dc0a), so it is never nearer, and the lines are never reached.
 - **In play**: Of two equal enemies at the same distance the one first in the battle list is always shot at.
 - **Correction**: Leave out 0x42dc68-0x42dccf. A target is replaced only by a higher score. Nothing changes against the original.
-  The other possible reading, if the owner wants the random choice: with an equal score and the same distance, make one draw of the battle generator and let each of the n equal targets win with a chance of 1 in n. That adds a draw in every move and fire step with equal targets, so nearly every battle would run differently from its first tick on, and units would spread their fire instead of keeping it on one enemy. Not recommended.
 - **Random draws**: none.
 - **Goes with**: row 4.18 of the copied faults (second half). Rule .236866, and .234442 ("Nothing in a battle is random except ..."), which stays true.
 - **Checked**: read in the code by two readers.
@@ -116,7 +111,7 @@ The rules and the interface document describe the original 1996 game as it is, e
   1. The records are a list without a limit; leave out 0x42cee3-0x42ceee. The readers (0x42f720, 0x452e31) go over all battles of the turn.
   2. 0x42ee56 also clears the Command Corps marks (see BAT-10).
   3. Seeds: the 32 draws at the start of the battle step stay. The k-th record has the k-th seed. A record that is given back keeps its seed for the next battle; that is no error, because no tick was run with it. When a record after the 32nd is opened for the first time, draw its seed then, with the same generator (0x44066c).
-  4. There is also no limit of 839 units (0x42bcfd) and 999 buildings (0x42c168) for all battles of a turn: every unit and building takes part. Build this step only together with BAT-2: as long as BAT-2 is off, the limit of 839 units stays, because nothing else ends the repeated border battles that neither side can win.
+  4. There is also no limit of 839 units (0x42bcfd) and 999 buildings (0x42c168) for all battles of a turn: every unit and building takes part. Build this step together with BAT-2: while the switch of BAT-2 is off, the limit of 839 units stays, because nothing else ends the repeated border battles that neither side can win.
 - **Random draws**: one more draw of the second generator for each record after the 32nd. None in turns with up to 32 records.
 - **Goes with**: BAT-2 (needed for step 4; fewer records), BAT-10, UI entries of the Combat Report. Replaces the first row 4.25 of the copied faults. Rules .198867, .255389.
 - **Checked**: read in the code by two readers.
@@ -164,12 +159,9 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### BAT-14 Cells stay marked as occupied after a unit has left
 
-**Proposed.**
-
 - **Original**: A ground unit or ship marks two cells as occupied (bit 0x1): the one it stands on and the one it came from (0x42e852-0x42e8a5). A marked cell costs 50 to enter. When a unit leaves the field, 0x42e3da first sets its column and row to 127 and then clears the cell it came from, and for a ship "its own cell", which is now 127,127 and off the field. The cell it really stood on stays marked. The routine does not ask whether the unit is an aircraft (0x42e416), although aircraft never mark a cell; an aircraft that leaves so clears the mark of a unit that holds that cell. When a unit is destroyed (0x42cfea-0x42d04a), a ship clears both cells, a ground unit only the one it came from, an aircraft none.
 - **In play**: After a retreat others walk round a cell where nobody stands.
 - **Correction**: In 0x42e3da keep the unit's column and row before they are set to 127. When the unit is not an aircraft or warhead (movement type 3): clear bit 0x1 of the cell it came from (+0x1b, +0x1c) and of the cell it stood on, each only when it lies on the field (columns 0 to 26, rows 0 to 17). For movement type 3 clear nothing. Leave 0x42cf85 (destroyed) as it is: the wreck of a ground unit stays on the field in the replay (only the pictures of ships and aircraft are taken away, 0x42d094-0x42d0bd), and its cell stays an obstacle.
-  The other possible reading: a destroyed ground unit frees its cell too. Then clear the present cell at 0x42d021 for every movement type but 3. Not recommended, because the code treats ships and ground units differently on purpose.
 - **Random draws**: none by itself. The ways after a retreat can differ, and so the rest of that battle.
 - **Goes with**: item 4.10 (cells off the field). Replaces the row 4.25 about occupied cells of the copied faults. Rule .614698.
 - **Checked**: read in the code by two readers.
@@ -185,8 +177,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### BAT-16 The beaten attacker takes the territory
 
-**Proposed.**
-
 - **Original**: A unit that leaves the field without a retreat territory (+0x14 = 0xffff) is not moved (0x42e47a). It stays in the invaders list of the battle territory and counts as a survivor (cell 127,127, 0x42cb9c-0x42cbb6). That happens to every attacker without a retreat territory when tick 750 is reached, and to one that could not move for 101 tries. At the end of the turn 0x4232da asks whether an open unit of another colony is among the invaders (0x423038). It takes any such unit for the winner of the battle: every defender that is not on a covert mission is removed with its cargo and without a message (0x4232fc-0x42334f), and each ground unit or ship left over becomes a defender and the territory goes to its colony (0x4233a6-0x4233da), with 0 colonists. When only aircraft are left over, the garrison is removed all the same and the owner stays. A unit has no retreat territory when no neighbor of the battle territory belongs to its colony, has room and is free of open invaders (and for aircraft lies in fuel reach); Berserk units and warheads never have one.
 - **In play**: "Our defenses hold!", and next turn your garrison has vanished without a word and the territory belongs to the beaten colony. It is most likely after a landing from a sea that the attacker does not own.
 - **Correction**: In 0x42c88a, in the loop over the units after the battle, before 0x42cb90 (so not for Militia and fortifications): when
@@ -198,7 +188,6 @@ The rules and the interface document describe the original 1996 game as it is, e
   The battle record needs its kind for this: normal battle, border battle, or battle between two invading colonies. The flag +0xb does not tell: it is 0 for the last two and also for a normal battle at sea. Border battles are left out because what is left of both armies goes on into the battles of the two territories, which decide.
   0x4232da stays as it is: after a lost attack no open invader is left, and after a won one it is right to remove what is left of the defenders.
   A Berserk unit or a warhead still flying at tick 750 is destroyed too; in the original it survives.
-  The other possible reading: such a unit goes back to the territory it began the turn in. The original has no such rule, message 32 says "They were destroyed without mercy", a unit whose retreat fails is destroyed (0x42e4b1), and the next routine removes any army still found among the invaders (0x423549, "An army was left in the invaders list after all was said and done"). So not recommended.
   The loop over the units after the battle (0x42ca99-0x42cd21), all corrections together. For each battle unit in list order:
   1. Militia: BAT-27. Fortification: as before (0x42cb1c-0x42cb87). Go to the next unit.
   2. The map unit no longer exists: next unit (BAT-4).
@@ -219,7 +208,7 @@ The rules and the interface document describe the original 1996 game as it is, e
 - **Correction**:
   1. 0x42f24a returns the winner of its last fight, or "none" when there was no fight.
   2. 0x42f3cd: when a winner is given and still has a unit among the invaders that can join (canJoin of BAT-2), it is the attacker. Otherwise choose as before.
-  3. Only when BAT-16 is built: the loser of each of these fights has no open unit left in the territory apart from warheads, so the winner is alone. The warheads of all colonies still join on the attackers' side, as before.
+  3. With BAT-16 the loser of each of these fights has no open unit left in the territory apart from warheads, so the winner is alone. The warheads of all colonies still join on the attackers' side, as before.
 - **Random draws**: none by itself.
 - **Goes with**: BAT-16 (step 3; steps 1 and 2 can be built without it), BAT-1, BAT-36 (wording of the reports of these fights).
 - **Checked**: read in the code by two readers.
@@ -370,31 +359,24 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### BAT-34 Fuel Depots and ground units
 
-**Proposed.**
-
 - **Original**: The way search takes 1 off the cost of entering an own territory with a finished Fuel Depot, but only in path mode 1 (0x422be4-0x422c0f). The step toward a destination on land is picked with mode 1 (0x4122bf-0x4122d5). The move itself is measured with mode 5 (0x4228a4-0x4228a9), which leaves the 1 out. So the bonus never reaches a move, and a step picked through a depot can be refused, every turn again. Example: infantry (3 move points), destination 5 own territories away, 2 of them on the way with depots: the search says 3, so the destination itself is the step; the move costs 5 and is refused.
 - **In play**: The help promises that ground units entering a Fuel Depot territory can go one territory further. They cannot, and a unit sent a long way through depots can stand still for ever without a message.
-- **Correction**: (A, recommended): (1) At 0x422be4 test "path mode 1 or 5". Entering an own territory with a finished Fuel Depot then costs every ground unit 1 less, the total at least 0, in the choice of the step, the move, the marks of reachable territories (0x434da2) and the can-move check (0x41e1c4) alike. At 0x422a87 the search stops only when the cost is greater than the limit, no longer when it is equal: from there only free steps can follow (0x422c11). Without this the choice of the step (limit 100) counts a free step at the end of the way and the move (limit = move points) does not, and the unit stands still again. The search still ends: a territory is entered again only at a lower cost (0x422c1e). Note: a step from own land into own land with a depot then costs 0, so along an unbroken row of depots (50 credits, 20 energy and 25 metal each) a ground unit goes any distance in one turn. If that is not wanted: at most 1 off for the whole move. (2) The walk back from the destination (0x422c72) can run into a dead end, because territories with depots can cost the same as the one before them: it then gives up (0x422e6e) and the unit stands still. Instead go back to the territory before and try its next best neighbor, leaving out those already visited; only when the destination itself has none left is there no step. All steps with BAT-35: (a) When the route flag is 0 (a move, 0x412293), the destination itself is the step when its cost is within the move points; the way list then holds the destination and after it the start, if it lies beside it, otherwise the best candidate of step (c) (0x422ea1-0x422ed0). (b) Otherwise start at the destination and mark it. Candidates of the present territory are its neighbors that are not the start, not the destination, not marked, usable, and whose cost is not above the present one; points as before (1 when its cost equals, 2 when it is below that of the best candidate so far, at first that of the present territory; 4 room; 8 unowned, for a computer colony only when its mark +0x648 is 0; 16 own); below 8 points only an aircraft may take it. (c) Take the candidate with the most points, the first in number order among equals, and mark it. The way list is filled as now (0x422e2f-0x422e3e: every candidate with more points than those before it). (d) It is the step when its cost is within the move points, it has room, and, for an aircraft, it is own or unowned. (e) Otherwise go on from it with (b). Without a candidate go back to the territory before it and take the entries of the way list that were added since then out again; at the destination there is no step.
-  (B, the least that must be done: no unit gets the 1 off, in no path mode. Then there is no bonus, but the way, the plans of computer colonies and the move agree and nobody gets stuck. To let 0x412293 use mode 5 instead is not enough: mode 5 also leads over own seas with room on a transport (0x422af6-0x422b19), so units would board ships by themselves, and the plans of computer colonies would still count the bonus.)
-  With A, whether a unit has moved this turn is asked by its place, not by its points left: at 0x455cfc it has moved when its territory (+0x3c) is not the one where it started the turn (+0x38), because such a move can cost nothing.
+- **Correction**: (1) At 0x422be4 test "path mode 1 or 5". Entering an own territory with a finished Fuel Depot then costs every ground unit 1 less, the total at least 0, in the choice of the step, the move, the marks of reachable territories (0x434da2) and the can-move check (0x41e1c4) alike. At 0x422a87 the search stops only when the cost is greater than the limit, no longer when it is equal: from there only free steps can follow (0x422c11). Without this the choice of the step (limit 100) counts a free step at the end of the way and the move (limit = move points) does not, and the unit stands still again. The search still ends: a territory is entered again only at a lower cost (0x422c1e). Note: a step from own land into own land with a depot then costs 0, so along an unbroken row of depots (50 credits, 20 energy and 25 metal each) a ground unit goes any distance in one turn. (2) The walk back from the destination (0x422c72) can run into a dead end, because territories with depots can cost the same as the one before them: it then gives up (0x422e6e) and the unit stands still. Instead go back to the territory before and try its next best neighbor, leaving out those already visited; only when the destination itself has none left is there no step. All steps with BAT-35: (a) When the route flag is 0 (a move, 0x412293), the destination itself is the step when its cost is within the move points; the way list then holds the destination and after it the start, if it lies beside it, otherwise the best candidate of step (c) (0x422ea1-0x422ed0). (b) Otherwise start at the destination and mark it. Candidates of the present territory are its neighbors that are not the start, not the destination, not marked, usable, and whose cost is not above the present one; points as before (1 when its cost equals, 2 when it is below that of the best candidate so far, at first that of the present territory; 4 room; 8 unowned, for a computer colony only when its mark +0x648 is 0; 16 own); below 8 points only an aircraft may take it. (c) Take the candidate with the most points, the first in number order among equals, and mark it. The way list is filled as now (0x422e2f-0x422e3e: every candidate with more points than those before it). (d) It is the step when its cost is within the move points, it has room, and, for an aircraft, it is own or unowned. (e) Otherwise go on from it with (b). Without a candidate go back to the territory before it and take the entries of the way list that were added since then out again; at the destination there is no step.
+  Whether a unit has moved this turn is asked by its place, not by its points left: at 0x455cfc it has moved when its territory (+0x3c) is not the one where it started the turn (+0x38), because such a move can cost nothing.
 - **Random draws**: none; the moves of computer colonies change in both cases.
 - **Goes with**: the row Fuel Depots of the Remake notes ("no ground movement bonus"), which A replaces; BAT-35 (both change the walk back 0x422c72). MIS-24 (which units have moved).
 - **Checked**: read in the code by two readers. The way search and the walk back were run in a small model (80 own territories, 3 move points): with depots in 1 of 20 to 1 of 5 territories the walk back found no step in 2 to 32 of 1,000 long ways; with step (2), and without depots, in none. Step (2) and the wording of B come from one reader.
 
 ### BAT-35 Aircraft on a long way over foreign land
 
-**Proposed.**
-
 - **Original**: For a destination that is more than one turn away, 0x422c72 walks back from the destination to find this turn's step. A neighbor that belongs to another colony counts only for unit type 3, the Battle Trooper (0x422dff-0x422e0d; the argument is the unit's type, 0x4122fc). Meant is class 3, aircraft, as asked for elsewhere (0x41234d, 0x42336f). So a plane finds no step when every way back leads over foreign land, and does not move. A destination within one turn's moves is not concerned (0x422ca0-0x422cb9).
 - **In play**: A bomber sent over an enemy's land to a target behind it stands still turn after turn without a message, while Battle Troopers alone walk into enemy land on their way and fight there.
-- **Correction**: (recommended): At 0x422dff test the class of the type (unit table 0x498540 + 24 x type, byte 11) for 3 instead of the type. In addition, at 0x422e74-0x422e89 the walk may stop only at a territory that is own, unowned or the destination itself; at one of another colony it goes on to the next nearer one. If none is left, the plane stays where it is. Battle Troopers lose the exception. The other two callers (0x41a321, 0x41bde4) ask for type 24 and do not change. The fuel test of the step stays (0x41234d-0x4123cc). (Other reading: a plane may also end its turn over enemy land on the way, and then fights there.)
+- **Correction**: At 0x422dff test the class of the type (unit table 0x498540 + 24 x type, byte 11) for 3 instead of the type. In addition, at 0x422e74-0x422e89 the walk may stop only at a territory that is own, unowned or the destination itself; at one of another colony it goes on to the next nearer one. If none is left, the plane stays where it is. Battle Troopers lose the exception. The other two callers (0x41a321, 0x41bde4) ask for type 24 and do not change. The fuel test of the step stays (0x41234d-0x4123cc).
 - **Random draws**: none.
 - **Goes with**: BAT-29, BAT-34 (its step 2 also changes the walk back).
 - **Checked**: read in the code by two readers.
 
 ### BAT-36 Reports of battles that are not about the territory
-
-**Proposed.**
 
 - **Original**: 0x42c93c-0x42ca42 posts messages 31 to 34 after every battle, also after a border battle (0x42f134) and after a fight between two invading colonies (0x42f22d). "We now control X" and "They have taken over X" are then untrue: the battle for X is still to come.
 - **In play**: You read that X was taken, or that its defenses held, when two armies only met on the way or two invaders fought each other.
@@ -404,8 +386,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 - **Checked**: read in the code by two readers.
 
 ### BAT-37 The Art Complex in battle
-
-**Proposed.**
 
 - **Original**: The building table gives the Art Complex (type 22) the family of the power plants, 3 (0x497d1b); Cultural Center and Museum have family 6. So Attack Power Plants (order 7) also takes Art Complexes (0x42d4c8), Attack Culture Centers (order 10) does not, and a destroyed Art Complex explodes: 3 damage to every unit within 1 cell of it (0x42d160-0x42d1c7), with the larger explosion picture (0x42d227-0x42d23e).
 - **In play**: Units told to destroy culture buildings leave the Art Complex standing, and units beside it are hurt when it falls.
@@ -418,7 +398,7 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 - **Original**: All battles of a turn take their battle units and battle buildings from two pools that are emptied only at the start of the battle step (0x42fb6c): 839 units and 999 buildings. Places are never given back, not even by a battle that is skipped. When a pool is used up, 0x42bcfd leaves the unit out and 0x42c168 the building. A switched-on fortification that finds no place is not taken as a building either (0x42c144).
 - **In play**: Only in a turn with very many or repeated battles: some units stand in the territory but do not fight.
-- **Correction**: No limit; the steps stand in BAT-9 (step 4), to be built only together with BAT-2. In addition keep a running number for every battle unit of the turn, counted from 0 at the start of the battle step, units of skipped battles included. When two warheads meet on one cell, 0x42e200-0x42e228 sends the one that moves up a row when its number is odd and down a row when it is even. The number is stored with the starting units of the battle, together with their retreat territory, their retreat damage and the mark for unpaid (row Battles), so that the replay moves the missiles in the same way.
+- **Correction**: No limit; the steps stand in BAT-9 (step 4), to be built together with BAT-2. In addition keep a running number for every battle unit of the turn, counted from 0 at the start of the battle step, units of skipped battles included. When two warheads meet on one cell, 0x42e200-0x42e228 sends the one that moves up a row when its number is odd and down a row when it is even. The number is stored with the starting units of the battle, together with their retreat territory, their retreat damage and the mark for unpaid (row Battles), so that the replay moves the missiles in the same way.
 - **Random draws**: none in turns that stay within the limits.
 - **Goes with**: BAT-2 (its repeated battles use up the pool), BAT-9.
 - **Checked**: read in the code by two readers; the running number by one.
@@ -433,8 +413,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 - **Checked**: read in the code by two readers.
 
 ### BAT-40 "We now control" after a victory of aircraft alone
-
-**Proposed.**
 
 - **Original**: When attackers are left and no defenders, 0x42c9c9-0x42ca42 posts 33 to the defender ("They have taken over X") and 31 to the attacker ("We now control X"), whatever the attackers are. The end of the turn gives a territory only to a colony with a ground unit or ship there (0x4230a7, 0x4233a6-0x4233b3). After a victory of aircraft alone the colonists are set to 0 (0x42cd27-0x42cd50) and the territory belongs to nobody (0x4420aa-0x4420ba), unless a unit of the owner on a covert mission is still there. The same is so when only Berserk units are left, because they die after the battle (0x42cb96). For an unowned territory without defenders the code does ask: when only aircraft came, message 42 "Our forces are in control of X" is left out (0x42f463-0x42f46b).
 - **In play**: You read that you control X, and next turn X belongs to nobody.
@@ -454,12 +432,9 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### BAT-42 The technology Transporters does not lengthen the way of units
 
-**Proposed.**
-
 - **Original**: The help on Transporters says "Increased Unit Movement" and "fuel can be transported into all military units, increasing the distance they can travel by one territory". No code asks for the technology when a unit moves: the move points come from the unit table alone (byte 16), and the reach of aircraft from a refuel point is 4 territories, or 5 with Neutrionic Fuel (0x423161-0x42317a). Transporters only make shipping free (0x443e98-0x443eb1).
 - **In play**: You research one of the last technologies, and your units go no farther than before.
 - **Correction**: One function gives the move points of a unit: the table value, plus 1 when its colony knows Transporters and the unit is infantry, artillery, a Command Corps, a Scout, an aircraft or a warship. Colonizers, Sea Transports and warheads (whose value is their range) keep the table value. Use this function wherever the original reads byte 16: 0x41230b, 0x416988, 0x41bd19, 0x41e20d, 0x41e238, 0x41e534, 0x42010a, 0x4226e6, 0x4228c6, 0x422907, 0x4229c8, 0x4234e1, 0x434e21, 0x434e70, 0x455cf5, 0x455fdc. When the colony learns the technology during the orders, the point is also added to the points left (+0xa) of its units, so that units which have not moved do not count as moved (0x455cf5). The reach of aircraft from a refuel point is also 1 more, on top of Neutrionic Fuel, for the marks (0x423161) and for the plans of computer colonies (0x41bccf).
-  The other sensible choice is to leave the units as they are and take the promise out of the help text.
 - **Random draws**: none by itself; the moves of computer colonies that know the technology change.
 - **Goes with**: BAT-34 (the other promise of the help on movement). Rules .32110, .169710.
 - **Checked**: read in the code by two readers. The help text is text 501 of the game.
@@ -485,8 +460,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 ## Computer players
 
 ### AI-1 War with nobody, and war with the colony in slot 0
-
-**Proposed** for Senator Bob and Techademus only (steps 1, 4 and 5). The part about William the Cool and Spyder the Spoiler (steps 2, 3, 6 and 7) is decided: decision row War with nobody.
 
 - **Original**: The enemy choice 0x4140a9 returns -1 when it finds nobody. William the Cool (0x4119fe-0x411a05) and Spyder the Spoiler (0x411d7d-0x411d84) pass that on to the war declaration 0x41447d without a test. It drops the present enemies, sets bit 31 of the enemy mask 0x4b5330[p], makes a 1 in 2 draw for a declaration that nobody receives, and writes -1 into two values that belong to others (0x4144f2, 0x414507). Dropping enemies looks at bits 0 to 6 only (0x414465, 0x414569), so the colony counts as at war for good. The other choice, 0x411459, used by Senator Bob (0x4116c0) and Techademus (0x411fb2), starts its answer at 0 (0x411468) and returns 0 when no neighboring territory belongs to a rival. Slot 0 then gets the declaration of war, also when slot 0 is the colony itself.
 - **In play**: William and Spyder never choose an enemy of their own again after one failed search. A Bob or Techademus with no rival next to its land (for example alone on an island) always goes to war with the first player, which in a single-player game is the human.
@@ -552,8 +525,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### AI-7 A computer colony without a home still judges continent 0 and land group 0
 
-**Proposed.**
-
 - **Original**: When a colony loses its home territory, 0x44291b sets the home (player record +6) to -1 for good. The personality change 0x414f00 tests only for 0 (0x414f1f, 0x414f81, 0x414fcf) and the Expand request 0x41bc04 tests nothing (0x41bc57-0x41bc6b). Both then use -1 as a territory number and read a byte outside the territory records, which is normally 0: continent 0 and land group 0, which usually belong to somebody else. The aircraft refuel request 0x41bccf reads the same byte (0x41bf42-0x41bf56), without an effect in play.
 - **In play**: A computer colony driven from its home can change its personality because of a continent on which it owns nothing. It sends Colonizers to land beside another colony far away, while free land next to its own towns stays empty.
 - **Correction**:
@@ -561,7 +532,6 @@ The rules and the interface document describe the original 1996 game as it is, e
   2. 0x41bc04: the test "an Expand task force with this purpose exists" (0x41bc17-0x41bc51) stays first. Then, when the home is 0 or -1, or the home's land group (+0x5d8) is -1, take instead the land group of this colony (records 0 to 31 at 0x4bb938, 0x6a bytes each, owner +0x4 = the colony) with the most territories (+0x6), the lowest number on a tie. When it owns none, answer 0 and form nothing. The rest is unchanged (target search 0x41df7a, weight, purpose, value to beat).
   3. 0x41bccf: without a home the land group stored in the new task force is -1.
   4. Opening script 0x417800, steps 8 and 9 (0x417b2a, 0x417be1): with home -1 the step fails and ends the script, like every other step that fails.
-  Until this is decided the remake takes continent 0 and land group 0 for such a colony, on every map size (decision of 2026-12-23).
 - **Random draws**: the 1 in 10 and 1 in 2 draws of the personality change (0x414fb2, 0x415014, 0x415033) are no longer made for a colony without a home. None is added.
 - **Goes with**: replaces the earlier decision 4.28 (copy continent 0 and land group 0 on every map size). AI-16, AI-17 and AI-18 (the same Expand request). Rules .460592, .301634.
 - **Checked**: read in the code by two readers.
@@ -570,14 +540,12 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 - **Original**: The computers ask 0x429d62 in its "potential" mode (last argument 1) what a building would give with all its workers. The routine takes the workers from the building table (0x429df1), but the row of the efficiency table 0x4977ac from the present worker limit (0x4280c8 at 0x429e55-0x429e5d). That limit is 4 for a building under construction and 0 for one that is switched off or waits for materials. In that table more workers than the row allows give 0. So a Farm (8 workers) under construction counts 0.
 - **In play**: The Labor minister wants another Farm while one is being built (0x41960f), and marks the colony as short of food (0x41979f-0x4197be). The forecast of the Commerce minister (0x4180f1) makes the same mistake with mines and power plants. The computers build more Farms and mines than they need.
-- **Correction**: in 0x429d62, only when the potential mode is on (0x429db8, 0x429dd9): L = the worker limit of the finished, switched-on building, that is the last part of 0x4280c8 (0x428108-0x42815d) without its tests of the switch, the materials and the labor left. Row = the smaller of L and 10. Column = the smallest of L, 10 and the result of 0x43f788, as now (when AI-9 is accepted: divided by 100, rounded down). In the normal mode nothing changes. The callers' own tests stay: Labor leaves switched-off Farms and Museums out (0x418ad3, 0x418bdd).
+- **Correction**: in 0x429d62, only when the potential mode is on (0x429db8, 0x429dd9): L = the worker limit of the finished, switched-on building, that is the last part of 0x4280c8 (0x428108-0x42815d) without its tests of the switch, the materials and the labor left. Row = the smaller of L and 10. Column = the smallest of L, 10 and the result of 0x43f788, as now (with AI-9: divided by 100, rounded down). In the normal mode nothing changes. The callers' own tests stay: Labor leaves switched-off Farms and Museums out (0x418ad3, 0x418bdd).
 - **Random draws**: none.
 - **Goes with**: AI-9 (same lines), AI-10 (one caller hands over a wrong mode). The production screens of the human use the normal mode only and do not change.
 - **Checked**: read in the code by two readers; all 21 callers of 0x429d62 were looked at.
 
 ### AI-9 The computers compare worker places with colonists
-
-**Proposed.**
 
 - **Original**: In the same potential mode 0x429ddf-0x429e0c takes the smaller of the worker limit from the building table (1 to 10 workers) and the housing room of the territory from 0x43f788, which is a number of colonists: 500 for one Housing, 400 for one under construction, up to 5,000. The room is therefore never the smaller one, unless the territory has no housing at all (0).
 - **In play**: A computer colony takes a Farm in a territory with one small Housing for fully staffed, although only 5 workers can live there. It orders the next Farm or mine later than it should.
@@ -597,8 +565,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 - **Checked**: read in the code by two readers.
 
 ### AI-11 The computer skill's production, surveillance and technologies are lost before turn 1
-
-**Proposed.**
 
 - **Original**: While each colony lands, 0x4414c8 gives a computer colony the advantages of the skill level or of the box Custom Difficulty Settings (flags 0x47fb5c, 0x441567-0x441609): -20% (flag 0x8), +20% (flag 0x100), Orbital Surveillance (0x400), and Nuclear Fusion, Synthetic Fertilizer, Metallurgy and Electronics (0x800). Afterwards the main routine builds the working race table again (0x41f02c at 0x44310d) and clears the technology table (0x44dfdc at 0x44311b), so all of this is gone. Besides, 0x441497 adds the 20% to the column with the player's number (0x441570, 0x441584 hand over the slot), not to that of the player's race. The double stocks and credits, the double population and the alliance do last.
 - **In play**: Hindered plays exactly like Fair Fight. Boosted and Supercharged give the computers only their richer start.
@@ -811,11 +777,9 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### AI-30 The Gov. minister wants a Shipyard only when it cannot pay for one
 
-**Proposed.**
-
 - **Original**: 0x41893e wants a Shipyard (23) when all of these hold, else a City Center (33): turn above 20 (0x4189a8), a coast territory with colonists and without a shipyard (0x4188f5), labor at least 8 x the number of shipyards (0x4189bb), fewer than 2 shipyards (0x4189c9), and credits BELOW the price of 150 (0x4189d5-0x4189e2). The last test is turned round: with the money there it always wants a City Center.
 - **In play**: The Gov. minister of a computer colony practically never builds a Shipyard by itself; the build-up lists have to order it.
-- **Correction**: (reading A, recommended): in 0x41893e
+- **Correction**: in 0x41893e
   1. The last test becomes: credits at least the price of the Shipyard. The other conditions stay.
   2. This makes a further condition necessary in 0x4188f5, which has no other caller: the territory must also have finished housing (family 13) and a free spot for the Shipyard (0x428eba(territory, 23) is not -1). Without it a full coast territory would make the minister want a Shipyard it cannot place, every turn and for good, and it would never want a City Center again. City Centers win the game.
   3. In 0x41483c (0x414910-0x414929) both reasons for a Shipyard, the wish and a Shipyard of the Gov. minister under construction (0x4147e7), choose the one-step list 0x470cdc only while the colony has no finished Shipyard. With one finished, that step (count 1) is met at once, and the list of the personality, with Techademus's war decision, would be left out in every turn in which the second Shipyard is wanted or built. The Gov. minister's own orders place and staff the second one (0x418a23, 0x418a35).
@@ -827,12 +791,9 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### AI-31 William the Cool trains Colonizers where nobody works on them
 
-**Proposed.**
-
 - **Original**: 0x411849 queues a Colonizer (24) in every City Center of William with an empty queue in a territory with more than 300 colonists (0x4118d5-0x411929), whichever minister owns it. The units bar gets its share only in buildings of the War minister (0x41afeb), and the Gov. minister staffs only construction and trade (0x418a28, mask 0x4004).
 - **In play**: In a City Center of the Gov. minister the price is paid and 100 colonists are gone, but the Colonizer never comes.
-- **Correction** A (recommended): in the loop of 0x411849, next to the test of AI-3 (building finished: +0x14 is 0), also ask for the War minister (+0xe is 1); otherwise go on with the next building (0x41192e). The roll before it (0x411a26) and all other conditions stay. William has a City Center for it whenever one was without a minister, since 0x413b08 gives those to War.
-- **Correction** B: he queues in every finished City Center, and War sets the units bar to 100 and staffs such a building until its queue is empty.
+- **Correction**: in the loop of 0x411849, next to the test of AI-3 (building finished: +0x14 is 0), also ask for the War minister (+0xe is 1); otherwise go on with the next building (0x41192e). The roll before it (0x411a26) and all other conditions stay. William has a City Center for it whenever one was without a minister, since 0x413b08 gives those to War.
 - **Random draws**: none.
 - **Goes with**: AI-3 (same loop), AI-13 (who gets a building without a minister), AI-43. The entry matters for AI-43: a Colonizer that is never finished must not count as on order. Rule .361019.
 - **Checked**: read in the code by two readers.
@@ -955,43 +916,35 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### AI-43 The computers do not see what they have already ordered
 
-**Proposed.**
-
 - **Original**: 0x41abde counts the units in the queues of the colony in a table 0x4b5cc2 of 33 rows (continents 0 to 31, row 32 = the whole colony) with 11 classes. All readers use the table with continent and class exchanged (0x41ad56, 0x41ad78, 0x41ad9a, 0x41ae0f, 0x41ae31, 0x41aea6, 0x41aec8, 0x41af3d in the requests 0x41ac65, and 0x41a587 in the orders 0x41a430) and nearly always find 0. For warheads 0x41af5c uses a register left over from an earlier step as the row. And the count begins with the second building record (0x41abfb), while the readers begin with the first.
 - **In play**: A computer colony asks War's money again every turn for units that are in the queue already, and its City Centers take 100 more colonists for one more Colonizer every turn as long as a settler is wanted. The settlers left over are sent out to found more territories.
-- **Correction** A (recommended):
+- **Correction**:
   1. All readers named above use the word at 0x4b5cc2 + 22 x continent + 2 x class, the same way as the table of needs 0x4b59ec is read.
   2. 0x41af5c compares with row 32, class 9 (0x4b5f94), whatever came before.
   3. 0x41abde begins with building record 0 (0x521e3e).
   4. 0x41abde counts only buildings that the readers look at too: finished (+0x14 is 0) and of the War minister (+0xe is 1). Otherwise one Colonizer in a City Center where nobody works on it (AI-31, or an old save) would count as on order for good, and War would order no more Colonizers for that continent and that colony row.
 - What changes: War's requests for all kinds of units, and the orders of Colonizers. In 0x41a430 only the Colonizer is compared with the count (0x41a57c-0x41a58f); ships are compared with the Shipyard's own queue (0x41a82d-0x41a886). Command Corps, Scouts, infantry, artillery, aircraft and warheads are still queued every turn while one is wanted and the money is there. Leave that as it is.
 - The colony does not stop: a unit leaves the count when it leaves the queue, and materials that queued units lack are still asked for (0x41b864). A unit built on one continent for a group on another counts in the row where it is built and in row 32, so for such a need orders go on as before.
-- **Correction** B: steps 2 to 4, and step 1 for the requests only. The orders of Colonizers (0x41a587) stay as in the original, and so does the speed at which computer colonies spread.
 - **Random draws**: none in these routines. Fewer Colonizers without a group mean fewer draws at 0x41b72a.
 - **Goes with**: AI-26 (same routine), AI-3 and AI-31 (Colonizers that are never finished), AI-25. Rules .317311, .317587.
 - **Checked**: read in the code by two readers.
 
 ### AI-44 Senator Bob's Scouts never gather for their attack
 
-**Proposed.**
-
 - **Original**: At the end of Bob's turn 0x4166f5 adds up the strength of all his Spy task forces (0x4166b4) and takes the first one whose lead unit stands in another colony's land territory that he sees at level 2 and whose strength is below that sum. Two loops over all Spy task forces follow, but both work on the one that was found: it is moved, tested and counted once for each Spy task force (0x4167cc, 0x4167d6, 0x4167e0), and it alone is released to No Mission (0x41681a, 0x416824). Later in the same turn 0x413ee2 (called at 0x411790) gives every unit without a mission in foreign land the Spy mission again, so even that attack never happens.
 - **In play**: Bob's Scouts only spy. The attack by all Scouts together, for which the code is there, is never seen.
-- **Correction** A (recommended):
+- **Correction**:
   1. In the first loop use the task force of the loop: set its destination (as now), move it (0x41c4b0), and when all its members are there (0x41d04e) add its strength (0x41d20c).
   2. When the sum reaches the strength of the territory, go through the Spy task forces again and set the members of each one that is completely there to mission 0 with 0x41cf76.
   3. Remember the units released in step 2 until the end of this turn, and let 0x413ee2 pass over them completely (no Spy, no Repair). They then enter the territory openly and fight at the end of the turn.
   4. Groups that are not there yet keep the mission they have. On the next turn their normal action (0x41684e) chooses a new target first, and the gathering is tried again after it.
-- To confirm with A: the code does not ask whether Bob is at war with the owner of the territory. So such an attack can also strike a colony he has peace with.
-- **Correction** B: leave the gathering out. Bob's Scouts go on spying, which is what the original does in practice.
-- Correcting only the loops would be worse than both: all Scouts would stand in one territory and do nothing.
+- The code does not ask whether Bob is at war with the owner of the territory, and that stays: such an attack can also strike a colony he has peace with.
+- Correcting only the loops would be worse than the original: all Scouts would stand in one territory and do nothing.
 - **Random draws**: none in these routines. With A the battle makes its own draws.
 - **Goes with**: AI-39 (same routine 0x413ee2), AI-33. Rules .356622, .357738.
 - **Checked**: read in the code by two readers.
 
 ### AI-45 A computer colony keeps moving colonists to a building that gets no worker
-
-**Proposed.**
 
 - **Original**: When a building has no worker, the minister moves 100 colonists from another territory and asks again for a worker (0x428741). As long as the answer is no, the same loop moves the next 100 (0x417233-0x41723c, 0x41926c-0x419275, 0x419046-0x41904f; for power plants 0x416e53-0x416e90). It ends only when no territory can send anybody (0x416bb5), or when a move is refused. Each move costs 25 credits, but the minister's own budget is lowered by 25 once at most (0x417260).
 - **In play**: A computer colony with an unhappy territory pours its people into it, hundreds in one turn, and pays for every group.
@@ -1239,8 +1192,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### ECO-22 Disbanding a unit gives nothing back
 
-**Proposed.**
-
 - **Original**: The routine 0x4227a4 gives 100 colonists for a Colonizer; every other unit is just removed (0x4227fb). No price is looked up. The same rule is there for buildings (0x428d10-0x428d34). Text 678 ("Half the resources that were used to make it are returned to your stockpile.") belongs to a help page that nothing opens.
 - **In play**: You disband a Holocaust Cannon to save its upkeep, and nothing comes back.
 - **Correction**: When a colony gives the order to disband (command 20, 0x44575c and 0x44572c), and the unit is no Colonizer: credits + half of the price of the unit type, and each material + half of its amount in the stock of the territory where the unit stands, if that territory is the colony's own, an own sea included (goods can be shipped from there, 0x443f96); each half rounded down, metal as iron. Nothing comes back when the game itself removes a unit (too many units, no fuel, a caught spy, a lost battle). The units that a disbanded Sea Transport takes down with it (0x422811) count in the same way: half of their credits comes back, and in an own territory half of their materials. A Colonizer aboard gives nothing, as now.
@@ -1250,8 +1201,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### ECO-23 Time Dilation pays every turn
 
-**Proposed.**
-
 - **Original**: Text 504 describes a wave that is switched off again and says "This can only be done once." The step 0x4420f3 calls the payment 0x44dc78 every turn from turn 2 on, for every colony that knows the technology.
 - **In play**: The colony that learns the last technology gets 100 of all ten resources in each of its settled territories, and 500 credits, every turn until the end of the game.
 - **Correction**: Keep a mark for each colony "Time Dilation was paid", saved with the game. 0x44dc78 pays only a colony without the mark, and then sets it. The forecast adds the 100 of each resource (0x43f4a3) and the 500 credits (0x43f509) only while the technology is known and the mark is not set. In a save of the original the mark is set for every colony that knows the technology, because it was paid already.
@@ -1260,8 +1209,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 - **Checked**: the help text and the code were compared by two readers. Not tried in play.
 
 ### ECO-24 Two race advantages are smaller than the help says
-
-**Proposed.**
 
 - **Original**: The race table has 110 for the ChCh-t in row 11 (units) and 150 for the Humans in row 14 (trade). Texts 569 and 570 say "Produce All Units at 150% Rate" and "extremely fast"; text 575 says that Humans have double trade income. The manual says of the ChCh-t too that they "manufacture military units faster than other races". The other numbers of the help fit the table.
 - **In play**: A full Factory gives the ChCh-t 22 labor for units a turn, the Maug 25. The help promises the ChCh-t 30.
@@ -1274,8 +1221,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### MIS-1 Poison Land has no effect when chance events are off
 
-**Proposed.**
-
 - **Original**: A successful Poison Land mission posts messages 17 (to the poisoner) and 16 (to the victim) and puts a crop plague (event type 3) into the list of waiting events (0x451acb-0x451ad0, routine 0x447e60). Only the event step at the start of a turn (0x448774) carries it out. That step rolls the Skirineen scandals and then returns at once when the turn number is 8 or less (0x44877d), when Random Events (0x47fb50) is off, or when the tutorial runs (0x499c20). The loop over the waiting events (0x4487bc-0x4487d9) stands behind these tests, so the poisoning is not carried out either: with Random Events off or in the tutorial never, up to turn 8 only at the start of turn 9.
 - **In play**: You read that the crops of a territory were poisoned, but its food stays. In the first turns the food is halved some turns later.
 - **Correction**: In the event step 0x448774:
@@ -1285,7 +1230,7 @@ The rules and the interface document describe the original 1996 game as it is, e
   The crop plague itself stays as it is (0x448417): the territory must have an owner, be land and hold food; its food is halved once (rounded down), message 74 goes to the present owner, the crop mark (0x40 at territory +0x1c) is set, the workers are assigned again and the event ends. The length 2 that is stored with it is never read and is not needed. The list has no limit: in the original it holds 50 places of which only 25 run, and the last 25 share their memory with the log of Skirineen deals.
   Messages 16 and 17 and the experience stay as they are.
 - **Random draws**: none added or left out. The crop plague draws only when it has no territory, and a poisoning always has one.
-- **Goes with**: SET-12 (waiting events, poisonings included, are saved). Changes the accepted row 4.15 of the decisions, which says that the event is dropped: the owner has to agree. Row 4.18 "The length of Poison Land is never read" is then no fault. Rule .185301.
+- **Goes with**: SET-12 (waiting events, poisonings included, are saved). Row 4.15 of the decisions is changed to match: no event is dropped. Row 4.18 "The length of Poison Land is never read" is then no fault. Rule .185301.
 - **Checked**: read in the code by two readers.
 
 ### MIS-2 A scandal pushes morale below 0
@@ -1309,12 +1254,9 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### MIS-4 The messages for a caught subverter are never sent
 
-**Proposed.**
-
 - **Original**: Every caught spy is reported by the same routine (0x4511dc): message 6 (unit classes 1, 6 and 7: infantry, Command Corps, Scout) or 7 (others) to the spy's colony, then message 8 to the owner of the territory. The game also has two messages for a caught subverter: 11 "Some of our forces are no longer among us.  They caught (unit) subverting morale in (territory)." and 12 "The mental manipulation of our colonists is over.  A (race) spy has been caught lowering morale in (territory)." They have their own picture (10), and the computer players' answer to 12 is the same as to 8 (0x415138: 75%, kind 2), but nothing posts them.
 - **In play**: A unit caught while it subverts is reported as if it had only been snooping around.
 - **Correction**: In 0x4511dc, when the unit is caught and its mission (+0x25) is 2 (Subvert): post message 11 to the unit's colony with (name of the unit, territory) in place of 6 or 7, then message 12 to the owner of the territory with (race name of the unit's colony, territory) in place of 8, then remove the unit (0x4227fb). Same order, priority (30) and message category (Spy Mission Results) as now. All other missions keep 6, 7 and 8.
-  The other sensible choice is to leave 6, 7 and 8 for every mission.
 - **Random draws**: none added or left out. The roll for being caught, the computer player's 75% roll and the choice of its clip are the same for 8 and 12.
 - **Goes with**: nothing. Rule .435527.
 - **Checked**: read in the code by two readers.
@@ -1413,29 +1355,23 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### MIS-12 The size of a deal and earlier scandals do not count
 
-**Proposed.**
-
 - **Original**: The routine that notes a deal (0x448491) is given the credits as its fourth value and never reads them. The entry's place for them (+6) stays 0, and the scandal roll adds that place / 20, always 0, to the chance (0x4485c9-0x4485d7). The roll also adds the colony's count of scandals (player +0xa) to the severity and holds the sum at 4 (0x448619-0x448648), but nothing ever raises that count. So the severities 3 and 4 of the table 0x4808c4 never occur.
 - **In play**: A deal for 25 credits is as risky as one for 5,000, and the tenth scandal is no worse than the first. The manual says: "The more money that exchanges between you and the Skirineen, the more likely it is that there will be a scandal" and "Penalties get more severe each time you are caught."
 - **Correction**:
   1. When a deal is noted, store its credits without a sign (a sale is passed as a negative number). Deals of the same colony, kind and territory in one turn are one entry (0x4484c3): add their credits up. The log has no limit (the original keeps 25 deals of a colony and drops the rest, 0x4484ce-0x44851a). Information passes 0, as in the code.
   2. Chance in percent at the roll = base x race factor / 100 + credits / 20, each division rounded down. Bases (0x4808b4): information 15, resources 30, technology 40, units 50. Race factor: row 45 of the race table, 150 for the Human, 100 for the others with Standard racial abilities.
-  3. Severity = the smaller of 4 and (severity of the deal + the colony's count of scandals). Severity of the deal: information 1, resources 1, technology 2, units 2. When MIS-19 is accepted: information chance 50 and severity 3, units severity 4.
+  3. Severity = the smaller of 4 and (severity of the deal + the colony's count of scandals). Severity of the deal: information 1, resources 1, technology 2, units 2. With MIS-19: information chance 50 and severity 3, units severity 4.
   4. After a scandal has broken out, raise the colony's count by 1. It counts from the next scandal on, also for another deal in the same roll. The count is saved with the game.
   With the usual race factor: resources for 100 credits 35% (now 30%), from 1,400 credits on 100%; a technology for 450 credits 62% (now 40%), from 1,200 credits on 100%; a Laser Squad for 100 credits 55% (now 50%). A third resource scandal (severity 3) costs 50 to 99 points of morale there and 25 to 49 in every other territory; severity 4 costs 80 to 159 and 50 to 99, with a riot chance of 50%.
-  The other choice is to leave it: chance by kind and race only, severity 1 and 2 only. Recommended is the correction, because the manual says that both count, and the code has a place for both. It makes the black market much more dangerous, also for Senator Bob, who trades there.
 - **Random draws**: the roll makes the same draws. More scandals bring more of the draws that follow one (cut, riot, other territories).
-- **Goes with**: MIS-19 (chance and severity of information and units; decide both together). MIS-2 (needed: the larger cuts wrap in one byte), MIS-10, MIS-11, MIS-13 (the price that counts). Rules .59302, .59443.
+- **Goes with**: MIS-19 (chance and severity of information and units; build both together). MIS-2 (needed: the larger cuts wrap in one byte), MIS-10, MIS-11, MIS-13 (the price that counts). Rules .59302, .59443.
 - **Checked**: read in the code by two readers.
 
 ### MIS-13 The Skirineen show one price for a technology and charge another
 
-**Proposed.**
-
 - **Original**: The list and the test of the purchase box use 4 x research cost + 250 (0x4274c3-0x4274d5, 0x427896). The purchase itself takes 5 x research cost, or nothing at all when the credits are below that (0x4275f9-0x427624). By level, shown / charged: 1: 450 / 250; 2: 650 / 500; 3: 1,250 / 1,250; 4: 2,250 / 2,500; 5: 4,250 / 5,000; 6: 8,250 / 10,000. The offer leaves the list in both cases (0x4278e5-0x42790c).
 - **In play**: Cheap technologies cost less than the box says, expensive ones more. With 4,500 credits you can press OK for a technology shown at 4,250; nothing is bought, no message comes, and the offer is gone.
 - **Correction**: One price for the list, the test, the payment and the credits that count for a scandal (MIS-12): 4 x research cost (technology record +0x1e) + 250. If the credits are below it, nothing changes and the offer stays (MIS-10).
-  The other choice is the charged price, 5 x research cost. Recommended is the shown one: it is the price the player agreed to, and nobody can buy a technology of level 1 with less than 450 today either.
 - **Random draws**: none.
 - **Goes with**: MIS-10, MIS-12. Rule .41820.
 - **Checked**: read in the code by two readers. Prices worked out from the technology table.
@@ -1490,8 +1426,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### MIS-19 Buying information is the safest deal instead of a dangerous one
 
-**Proposed.**
-
 - **Original**: The help has a panel for each kind of deal: resources Low and Minor, technology Medium and Moderate, information High and Major, military units High and Severe (texts 506, 509, 512, 515). The table 0x4808b4 holds chance and severity: resources 30 and 1, technology 40 and 2, information 15 and 1, units 50 and 2. The four severities of the table 0x4808c4 (morale lost: 20; 30; 50; 80) are the four words of the help. Resources and technology fit the help in both columns, units only in the chance, information in neither. The manual also says that resources are the least likely to bring a scandal.
 - **In play**: A look at a foreign territory is found out with a chance of 15% and costs the buyer 20 to 39 points of morale in his home territory. By the help it should be as risky as buying a unit and cost 50 to 99 there and 25 to 49 in each of his other territories. A scandal over a unit costs 30 to 59 in the territory of the deal and 10 to 19 in the others; by the help it should be 80 or more and 50 to 99, with a riot chance of 50% instead of 10%.
 - **Correction**: In the table 0x4808b4: information 50 and 3 instead of 15 and 1; units 50 and 4 instead of 50 and 2.
@@ -1500,8 +1434,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 - **Checked**: the help text and the code were compared by two readers. Not tried in play.
 
 ### MIS-20 Scouts of the Maug steal technologies no better than others
-
-**Proposed.**
 
 - **Original**: The help promises it twice (text 372: "Maug Scouts have less chance of being captured"; text 579: "adept at stealing technologies"). The success is row 44 of the race table (0x4518db), a number for each race, but it is 20 for all seven. The risk factor of the mission is 2 for everybody (0x4518bb). The other Maug promise, that they catch foreign spies better, is kept (row 43).
 - **In play**: A Maug Scout is caught with 20% a turn in a territory without units, with 40% where a unit stands and with 60% where one is on Patrol, and when it is not caught it steals a technology with 20%, all like a Human one.
@@ -1512,8 +1444,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### MIS-21 Advanced Cloaking does not cloak Colonizers
 
-**Proposed.**
-
 - **Original**: Text 495 names three kinds of units. The test for the mission Spy allows only infantry (class 1) and the Sea Transport (type 12) with the technology (0x455cae-0x455cb4).
 - **In play**: The list of missions of a Colonizer never shows Spy, and it cannot pass through a guarded territory unseen.
 - **Correction**: At 0x455cae also allow the Colonizer (type 24). It has one mission at a time, so it settles only after its mission is changed back to Build Settlement. The computer colonies keep the old test without the Colonizer: for the mission of an idle unit (0x41405d), for the units their Spy task forces take (0x41c245, 0x41d6cd) and for the mark of a possible spy (0x4200c6).
@@ -1522,8 +1452,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 - **Checked**: the help text and the code were compared by two readers. Not tried in play.
 
 ### MIS-22 A crop plague does not spread with moved food
-
-**Proposed.**
 
 - **Original**: Text 531 and the manual say so. The crop plague (0x448417) halves the food, sets the mark 0x40 of the territory (0x44847a) and is over. The mark is only drawn (0x431b8e). Neither moving food by hand (0x443bb7) nor the shipping at the end of the turn (0x4440a0) asks for it. The plague of the colonists has the rule: a move out of a territory with the plague starts one in the target (0x43f72c-0x43f749).
 - **In play**: You can ship food out of the infected territory without any danger.
@@ -1534,8 +1462,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### MIS-23 Earthquakes kill nobody
 
-**Proposed.**
-
 - **Original**: Texts 542 and 543 promise both effects. The routine 0x448271 adds labor of damage to the buildings, assigns the workers again and posts message 75. The number of colonists (+0x30) is only tested for 0 (0x4482aa).
 - **In play**: After "This settlement has suffered catastrophic amounts of damage" every colonist is still there.
 - **Correction**: After the damage percent is worked out (0x448357-0x448362: damage x 100 / labor built, 0 when nothing is built): lost = colonists x percent / 200, rounded down, but not more than colonists - 100 and not below 0. Take them off before the workers are assigned again (0x448379). Message 75 gets a second sentence with the number lost when it is above 0 (new words).
@@ -1544,8 +1470,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 - **Checked**: the help text and the code were compared by two readers. Not tried in play.
 
 ### MIS-24 A unit that moves goes on patrolling and suppressing without a pause
-
-**Proposed.**
 
 - **Original**: Texts 366 and 381 say so. For Suppress Population half of the rule is there: a unit that has moved cannot take the mission (0x455df6), and a move into land that is not its own ends it (0x422977-0x422988). But a unit that has the mission keeps it on a move within its own land, and 0x43fcd5 counts it in the same turn. For Patrol nothing asks: 0x450f95-0x450fb3 (the chance to catch a spy) and 0x43fd06 (morale) count every unit with mission 9.
 - **In play**: One Assault Trooper on Suppress goes to the angriest territory every turn and always works at full strength.
@@ -1565,11 +1489,9 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### MIS-26 Computer colonies refuse every trade offer and never make one
 
-**Proposed.**
-
 - **Original**: Text 519 and the manual promise it. An offer to a computer colony is answered with No at once (0x434a64-0x434aa8; on the host 0x446196). The command that carries an offer is sent only from a player's own screen (0x434a9f).
 - **In play**: In a game against computers alone the whole feature never works.
-- **Correction**: When the buyer is a computer colony, the server answers. (1) The price for one unit must not be above what the Skirineen charge (table 0x4781e8). (2) The colony must be short of the resource: missing = need - stock, above 0. Need = the sum of what its six ministers ask for since its last orders (0x412555); for food it is 5 for each full 100 colonists (0x415ae2-0x415aed), because the ministers never ask for food. Stock = what all its territories hold. Iron, steel, endurium and triidium count together: need = the request for iron, stock = iron + 5 x steel + 5 x endurium + 10 x triidium (0x4187cc-0x4187e5), and what is missing is divided by the value of the metal offered (1, 5, 5, 10), rounded up. Art objects are never needed. (3) An amount above what is missing is cut to it (MIS-5 names the amount sold). (4) Its credits must cover price and shipping for that amount. Otherwise it refuses. War between the two colonies does not matter, as between players. Offers made by computer colonies would be a new part of the game and are not proposed.
+- **Correction**: When the buyer is a computer colony, the server answers. (1) The price for one unit must not be above what the Skirineen charge (table 0x4781e8). (2) The colony must be short of the resource: missing = need - stock, above 0. Need = the sum of what its six ministers ask for since its last orders (0x412555); for food it is 5 for each full 100 colonists (0x415ae2-0x415aed), because the ministers never ask for food. Stock = what all its territories hold. Iron, steel, endurium and triidium count together: need = the request for iron, stock = iron + 5 x steel + 5 x endurium + 10 x triidium (0x4187cc-0x4187e5), and what is missing is divided by the value of the metal offered (1, 5, 5, 10), rounded up. Art objects are never needed. (3) An amount above what is missing is cut to it (MIS-5 names the amount sold). (4) Its credits must cover price and shipping for that amount. Otherwise it refuses. War between the two colonies does not matter, as between players. Computer colonies make no offers of their own.
 - **Random draws**: none.
 - **Goes with**: MIS-5, UI-25 (the same offer).
 - **Checked**: the help text and the code were compared by two readers. Not tried in play.
@@ -1611,12 +1533,9 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### SET-4 The game never offers a name for a saved game
 
-**Proposed.**
-
 - **Original**: The save dialog 0x43834f contains the code for a file name made of the short race name (0x4a17c5: ChCht, Cyth, Human, Maug, ReLu, Tarth, UvMsk), the turn number with three digits and ".SAV" (0x438363-0x4383d2). Two tests in front of it, of which one always jumps, pass over it in every case (0x43835b, 0x43835f). The name is also emptied once more before the dialog opens (0x4383f3).
 - **In play**: The name box is empty, and you have to type a name for every save.
 - **Correction**: When saving (not when loading), the name box starts with the short race name of the player's colony + the turn number with at least three digits + ".SAV", for example ChCht012.SAV. The player can change it. An existing file still brings the question whether to replace it. The autosave keeps its own name.
-  The other sensible choice is an empty box as now: two places switch the name off, which may have been on purpose. This is a comfort that the original prepared, not a rule.
 - **Random draws**: none.
 - **Goes with**: nothing. Rule .498032.
 - **Checked**: read in the code by two readers.
@@ -1632,13 +1551,10 @@ The rules and the interface document describe the original 1996 game as it is, e
 
 ### SET-6 The Oceans share is added to the plains
 
-**Proposed.**
-
 - **Original**: The five terrain sliders Oceans, Plains, Forests, Marshes and Mountains always add up to 100. For every territory 0x4394a1-0x4394da draws a number from 0 to 99 and goes through the four land sliders only. What is left over, exactly the share of Oceans, becomes Plains, because Plains is the value set beforehand (0x4394af). After that, Oceans percent of all territories are flooded, whatever their land was (0x43950c). Example Medium (Oceans 25, Plains 25, Forests 15, Marshes 15, Mountains 20): the world gets about 25% ocean, 37.5% plains, 11% forest, 11% marsh and 15% mountains.
 - **In play**: You set Oceans to 50 and Mountains to 50 in World Creation, and half of the land is plains, although Plains stands at 0.
 - **Correction**: Only for worlds whose sliders were set in World Creation (planet type Custom, 0x47f3c4 = 4; keep this with the settings, so that a Quick Start with the same settings counts too): r = the same single draw 0 to 99; S = Plains + Forests + Marshes + Mountains. The terrain is the first of Plains, Forests, Marshes, Mountains for which r x S < 100 x (sum of the sliders from Plains up to this one). If S is 0: Plains. The flooding stays as it is. This also cures a second slip: the draw 0 to 99 is compared with "0 or less" instead of "below 0" (0x4394c3), which shows only with Oceans at 0: then Plains gets one value in a hundred too many, even with its slider at 0, and the last kind of land one too few. The tutorial's world is always made the original's way.
   The ready-made sizes Small, Medium, Large and Huge keep the original's way. Their shares are never shown to the player, and a seed keeps giving the original's world.
-  The other choice is to correct all new worlds. Medium would then have 25% plains in place of 37.5% and 20% mountains in place of 15%, so ordinary games would become harder, and no seed would give the original's world any more (against the rows Random numbers and Grid generation).
 - **Random draws**: this step draws as often as before. In a corrected world the later draws differ, because their number depends on the terrain (0x43ec25, 0x43ec4c). Ready-made sizes: none.
 - **Goes with**: SET-9 (the same sliders), rows Random numbers and Grid generation.
 - **Checked**: read in the code by two readers. The shares of Medium were worked out by hand.
