@@ -1142,7 +1142,7 @@ UNIT_FIELDS = [
 TERR_FIELDS = [
     (0x00, 0x1A, "Name", ""), (0x1A, 2, "Number", ""), (0x1C, 4, "Flags", "F25.2"),
     (0x20, 1, "Owner", ""), (0x21, 1, "Terrain", ""), (0x22, 1, "Continent", ""), (0x23, 1, "Unused", ""),
-    (0x24, 2, "Picker value", "UI U4.5"), (0x26, 1, "Tax adjustment", "P11"), (0x27, 1, "Morale", ""), (0x28, 1, "Unused", ""),
+    (0x24, 2, "Picker value", "UI U4.5"), (0x26, 1, "Tax adjustment", "P10"), (0x27, 1, "Morale", ""), (0x28, 1, "Unused", ""),
     (0x29, 1, "Starvation", ""), (0x2A, 2, "Trade income", "Formulas 2"), (0x2C, 2, "Culture", ""), (0x2E, 2, "Research points", ""),
     (0x30, 2, "Population", ""), (0x32, 2, "Growth %", ""), (0x34, 1, "Unused", ""), (0x35, 1, "Energy %", ""),
     (0x36, 1, "Unhappy icons", "F23.4"), (0x37, 1, "Unused", ""), (0x38, 2, "Last turn's colonists", "F23.4"),
@@ -1706,7 +1706,7 @@ DOC_SITES = {
     ("buildings", 0x19): [(0x4284EB, "command 25 sets the shares")],
     ("buildings", 0x1E): [(0x412E57, "bar codes read")],
     ("buildings", 0x5C): [(0x4297CC, "refunded when a unit leaves the queue")],
-    ("units", 0x0A): [(0x4229D2, "less the cost of each move")],
+    ("units", 0x0A): [(0x4229D2, "less the cost of the way from the turn's start")],
     ("units", 0x28): [(0x451086, "Give Experience event")],
     ("units", 0x3C): [(0x422383, "stored by the list move 0x422318")],
     ("territories", 0x00): [(0x44E07E, "territory name text")],

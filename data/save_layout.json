@@ -2981,7 +2981,7 @@
      "size": 1,
      "name": "Move points left",
      "uses": {"write": ["0x4226ed", "0x4234e8"]},
-     "doc_sites": [["0x4229d2", "less the cost of each move", "0x4229d2", "[ebx+0xa]"]]
+     "doc_sites": [["0x4229d2", "less the cost of the way from the turn's start", "0x4229d2", "[ebx+0xa]"]]
     },
     {
      "offset": "0x0B",
@@ -3661,7 +3661,7 @@
     },
     {"offset": "0x23", "size": 1, "name": "Unused", "uses": "none"},
     {"offset": "0x24", "size": 2, "name": "Picker value", "spec": "UI U4.5", "uses": {"read": ["0x44ba3e", "0x44ba47", "0x44ba6d"]}},
-    {"offset": "0x26", "size": 1, "name": "Tax adjustment", "spec": "P11", "uses": {"read": ["0x45e488", "0x45e59d", "0x45e5aa"], "write": ["0x43361f", "0x45e5ec"]}},
+    {"offset": "0x26", "size": 1, "name": "Tax adjustment", "spec": "P10", "uses": {"read": ["0x45e488", "0x45e59d", "0x45e5aa"], "write": ["0x43361f", "0x45e5ec"]}},
     {
      "offset": "0x27",
      "size": 1,

@@ -2345,7 +2345,7 @@
         ["0x43b460", "0x43b40e picture", "picture +8 (frame record), shown with separator 0x488efc and the child's or sibling's picture"],
         ["0x43b843", "0x43b7cf commands", "parent (+0x12), for Previous, Next and Overview"],
         ["0x43b86e", "0x43b7cf commands", "place among the parent's children (+0x18): Previous place - 1, Next place + 1, wrapping"],
-        ["0x443081", "main routine, call 18", "calls InitHelp 0x43b318 once at start"],
+        ["0x443081", "main routine, call 18", "calls InitHelp 0x43b318 before every start menu"],
         ["0x43b31a", "0x43b318 InitHelp", "walks the root's children"],
         ["0x43b32d", "0x43b318 InitHelp", "topic +0x18 = its place under the root"],
         ["0x43b34b", "0x43b318 InitHelp", "each topic's child +0x18 = its place under the topic"],

@@ -27,7 +27,7 @@ Numbers the help tree once at program start: each of the root's 12 topics gets i
 
 ## How it is used
 
-Main routine call 18 "InitHelp" (0x443081), once before the first game.
+Main routine call 18 "InitHelp" (0x443081), before every start menu (after a game the program goes back to 0x443064, 0x443455).
 
 ## Pseudocode
 

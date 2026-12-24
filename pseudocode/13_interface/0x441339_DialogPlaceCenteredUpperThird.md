@@ -23,7 +23,7 @@
 
 ## What it does
 
-Places a dialog centered across and a third of the way down the screen (UI .154073): with w and h the whole window's size from GetWindowRect (frame and caption included), x = (screen width - w) / 2 and y = (screen height - h) / 3, both signed and rounding toward zero; SetWindowPos with flags 9 (no size, no Z order change) moves it there.
+Places a dialog centered across and a third of the way down the screen (UI .154073): with w and h the whole window's size from GetWindowRect (frame and caption included), x = (screen width - w) / 2 and y = (screen height - h) / 3, both signed and rounding toward zero; SetWindowPos with insert-after 0 and flags 9 (no size, no redraw) moves it there and puts it at the top of the Z order.
 
 ## Pseudocode
 
@@ -35,6 +35,6 @@ i32 window_width = rectangle.right - rectangle.left            ; 0x44134e-0x4413
 i32 window_height = rectangle.bottom - rectangle.top           ; 0x441354-0x441357
 i32 x = (i32[0x4dd8ec] - window_width) / 2     # screen width; signed, rounds toward zero: sar 1, then the shifted-out bit added back when the result is negative ; 0x44135a-0x441366
 i32 y = (i32[0x4dd8f0] - window_height) / 3     # screen height; cdq, idiv: signed, rounds toward zero, the quotient kept ; 0x441369-0x441376
-SetWindowPos 0x465a2b(dialog, 0, x, y, 0, 0, 9)     # insert-after 0, width 0, height 0, flags 9 = SWP_NOSIZE | SWP_NOZORDER: moves only; eax is left holding its result ; 0x441378-0x441383
+SetWindowPos 0x465a2b(dialog, 0, x, y, 0, 0, 9)     # insert-after 0, width 0, height 0, flags 9 = SWP_NOSIZE | SWP_NOREDRAW: moves it and puts it at the top of the Z order; eax is left holding its result ; 0x441378-0x441383
 frame pop esi; pop ebx; mov esp, ebp; pop ebp; ret 4           ; 0x441388-0x44138d
 ```

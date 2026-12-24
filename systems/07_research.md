@@ -1,6 +1,6 @@
 # 7 Research
 
-<!-- made by rewrite/tools/docs.py from spec rev 2736, UI doc rev 984, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2821, UI doc rev 1056, tracker rev 309; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/07_research/README.md](../pseudocode/07_research/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -46,7 +46,7 @@ Read in this order: Rules (the table of technologies), then Code behavior (Formu
 | 4 | Triidium Processing | 500 | Endurium Mining | Factories make triidium |
 | 4 | Metal Replication | 500 | Chaos Computers or Automation | Replication Station |
 | 4 | Cortex Scanner | 500 | Artificial Intelligence | Collective Tech Lab |
-| 4 | Orbital Surveillance System | 500 | Rocketry | Anti-Colony Assault Silo; seen level 2 of every territory while no ion storm is on (0x441c6b-0x441c7f): other players’ units, their colony flags and size signs, and in the Statistics report their populations, but a settlement view needs seen level 3 (F23.6) |
+| 4 | Orbital Surveillance System | 500 | Rocketry | Anti-Colony Assault Silo; seen level 2 of every territory while no ion storm is on (0x441c6b-0x441c7f): other players’ units, their colony flags and size signs, and their populations, on the map and in the Statistics report, but a settlement view needs seen level 3 (F23.6) |
 | 4 | Anti-Matter Rifle | 500 | Anti-Matter Containment | Battle Trooper |
 | 4 | Ion Weapons | 500 | Anti-Matter Containment | Shockwave Carrier; Groundbreaker Warhead |
 | 5 | Food Replication | 1,000 | Triidium Processing | Food Replicator |
@@ -79,7 +79,7 @@ Read in this order: Rules (the table of technologies), then Code behavior (Formu
 
 [.73745] - Research costs by level: 1 = 50, 2 = 100, 3 = 250, 4 = 500, 5 = 1,000, 6 = 2,000, 7 and 8 = 5,000 research points (not labor: the code adds research output to the technology's progress and compares that with the cost, 0x44df27). All 35 technologies and their links match the tech-tree table above.
 
-[.136815] - How visibility works (code 0x44de3b): learning a technology marks it known, clears its visible bit, so it leaves the Research dialog's list (0x44de54), and makes each technology it leads to (up to four) visible unless the player already knows it (0x44de85). A technology with two parents becomes visible when either parent is learned, so every "A or B" in the tree is an or, Transporters included. An empty leads-to slot (0) is taken as technology 0, so learning a technology with fewer than four follow-ons also sets the player's visible bit on technology 0 when the player does not know technology 0 (0x44de65); nothing reads it, since every list and pick starts at technology 1 (0x44ddc7, 0x41985b), but it is saved with the technology block.
+[.136815] - How visibility works (code 0x44de3b): learning a technology marks it known, clears its visible bit, so it leaves the Research dialog's list (0x44de54), and makes each technology it leads to (up to four) visible unless the player already knows it (0x44de85). A technology with two parents becomes visible when either parent is learned, so every "A or B" in the tree is an or, Transporters included. An empty leads-to slot (0) is taken as technology 0, so learning a technology with fewer than four follow-ons also sets the player's visible bit on technology 0 when the player does not know technology 0 (0x44de65); nothing reads it, since every list and pick starts at technology 1 (0x44ddce-0x44ddd3), but it is saved with the technology block.
 
 [.137091] - Time Dilation has no parent. It becomes visible only once the player knows all 34 other technologies (0x44def2-0x44df17, leads-to lists in the table 0x498be4).
 

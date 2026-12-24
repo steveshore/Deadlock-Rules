@@ -27,7 +27,7 @@ Darkens each pixel of a vertical line of the given length from (x, y) down the c
 
 ## How it is used
 
-The color -1 case of the clipped vertical line 0x43a4f8, used by the overview borders.
+The color -1 case of the clipped vertical line 0x43a4f8, used by the overview borders and by the cell borders of the top-down world map.
 
 ## Pseudocode
 

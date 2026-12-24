@@ -1,6 +1,6 @@
 # 0 Program structure
 
-<!-- made by rewrite/tools/docs.py from spec rev 2736, UI doc rev 984, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2821, UI doc rev 1056, tracker rev 309; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/00_program/README.md](../pseudocode/00_program/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -58,7 +58,7 @@ What the program does at startup and exit, screen by screen, is in system 13 (U1
 | 0x47914c, 0x479182, 0x4791b8, 0x479200, 0x479248, 0x479290 | Battle start cells, separate column and row byte tables (0x42b985; F20.1): land attackers 0x47914c / 0x479182 (54 each); land defenders 0x4791b8 / 0x479200 (72); sea attackers 0x479248 and sea defenders 0x479290 (72 columns each), both with the land defenders' rows 0x479200 |
 | 0x478ff0, 0x479000, 0x479010, 0x47901d, 0x4790c6 | Battle steering: path flood dx, dy (4 dwords each, 0x42ded8); aircraft veer by heading (13 bytes, 0x42e141) and turn table [heading][target direction] (13 × 13 bytes, 0x42e0ef), both in 0x42e049; ship step, 3 (dx, dy) byte pairs per heading (13 × 6 bytes, 0x42e261 in 0x42e239). Headings are unit +0x1d masks: 1 N, 2 E, 4 S, 8 W, 3 NE, 6 SE, 9 NW, 12 SW (F20.2) |
 | 0x4792d8, 0x4792e7, 0x4792f7 | Special unit name strings, stored as 06 00 "venger Elite", 04 00 "trawn Respawn" and 05 00 "hermonuclear Detonation" (F20.2, F20.4) |
-| 0x4a74a4, 0x4a74c4, 0x4a74e4 | Battle replay: screen dx and dy of one cell step by facing N, NE, E, SE, S, SW, W, NW, 8 dwords each in 1/256 pixel (dx 4096, 8192, 4096, 0, −4096, −8192, −4096, 0; dy −2048, 0, 2048, 4096, 2048, 0, −2048, −4096), spread over the move delay × 0x4a74e4 frames (0x4521dc); 0x4a74e4 = 2 frames per simulated tick (Formulas 21) |
+| 0x4a74a4, 0x4a74c4, 0x4a74e4 | Battle replay: screen dx and dy of one cell step by facing N, NE, E, SE, S, SW, W, NW, 8 dwords each in 1/256 pixel (dx 4096, 8192, 4096, 0, −4096, −8192, −4096, 0; dy −2048, 0, 2048, 4096, 2048, 0, −2048, −4096), spread over (move countdown + 1) × 0x4a74e4 frames, the countdown +0x20 being the one just set for the step, terrain or road change included (0x42e8b4-0x42e93a, 0x4522ac-0x4522c5); 0x4a74e4 = 2 frames per simulated tick (Formulas 21) |
 | 0x470b10 | Computer personalities: 24-byte entries, name plus 5 code pointers (Formulas 33) |
 | 0x470b88 | Computer ministers: 16-byte entries, id plus 3 code pointers (Formulas 33) |
 | 0x470814 | Computer opening script; interpreted by 0x417800, 12 opcodes (Formulas 33) |
@@ -84,7 +84,7 @@ What the program does at startup and exit, screen by screen, is in system 13 (U1
 | 0x428e44, 0x428eba, 0x4294c2 | Automatic building placement (Formulas 35) |
 | 0x4414c8 | Home settlement setup at game start (Formulas 35) |
 | 0x453338, 0x45318c | City Center victory check and tie handling; colony elimination (Formulas 34) |
-| 0x442dd1, 0x44b0d5, 0x445300, 0x446dd6 | Places that show the busy cursor (Formulas 36) |
+| 0x442dd1, 0x44b0d5, 0x44b346, 0x445300, 0x446dd6 | Places that show the busy cursor (Formulas 36) |
 | 0x4360c6 | Build button handler (settlement view only); opens the Select Building dialog 0x3200 |
 | 0x433abe | Demolish button handler; the click goes to 0x4339cd, which sends command 22 (Formulas 36) |
 
@@ -107,7 +107,7 @@ What the program does at startup and exit, screen by screen, is in system 13 (U1
 
 ### [mghqw6rscwp.1215] U1 Screen flow (part)
 
-[mghqw6rscwp.172284] Runtime-library error box (0x464b3c; not a rule; session 54). The C runtime's fatal messages (callers 0x464275 in the math-error handler, and 0x464c03) go through 0x464b3c. In a windowed program (0x470069 set) it is a Windows MessageBox: the message as text, the program's file name (after the last \ or :) as title, stop icon (0x10) and task-modal (0x2000); on Win32s or Windows 95 (GetVersion high bit set) it is application-modal (0x1000) when the thread has no windows (0x464af4, EnumThreadWindows callback 0x464ae0). Otherwise the message goes to standard error between CR LF pairs.
+[mghqw6rscwp.172284] Runtime-library error box (0x464b3c; not a rule; session 54). The C runtime's fatal messages (callers 0x464275 in the math-error handler, and 0x464c03; a third call, 0x464bf3, stands in 0x464bec, which nothing calls) go through 0x464b3c. In a windowed program (0x470069 set) it is a Windows MessageBox: the message as text, the program's file name (after the last \ or :) as title, stop icon (0x10) and task-modal (0x2000); on Win32s or Windows 95 (GetVersion high bit set) it is application-modal (0x1000) when the thread has no windows (0x464af4, EnumThreadWindows callback 0x464ae0). Otherwise the message goes to standard error between CR LF pairs.
 
 #### [mghqw6rscwp.41575] U6.6 Debug and unused dialogs (part)
 
@@ -120,7 +120,7 @@ Blocks of other systems that name this system's rules or code:
 - [.147290] system 1, Game setup: Players / Up to 7 colonies, human or computer (you plus 6 others). The ... (names 0x44717a)
 - [.148811] system 2, Turn structure: T1 / Everyone gives orders in the same turn, and each order takes effect ... (names DEBUG.TXT)
 - [.149529] system 2, Turn structure: T4 / Start of game: each player picks a race (command 47, 0x45bc7c), then ... (names DEBUG.TXT)
-- [.150327] system 2, Turn structure: T7 / Leaving the game: a colony that surrenders, or whose player quits or ... (names 0x44717a)
+- [.150327] system 2, Turn structure: T7 / Leaving the game: a colony that surrenders, or whose player quits, is ... (names 0x44717a)
 - [.150875] system 2, Turn structure: T8 / Network commands: types 2, 3, 9, 12, 49–52 and 55–59 only run ... (names 0x430287, 0x479338, DEBUG.TXT)
 - [.156238] system 3, Settlement grid and placement: G12 / Starting a building (command 21, code 0x429329): the placement checks in Formulas ... (names DEBUG.TXT)
 - [.158373] system 4, Resources and transport: R6 / Moving resources by hand (command 37, code 0x443bb7): an amount of one ... (names DEBUG.TXT)
@@ -218,6 +218,7 @@ Blocks of other systems that name this system's rules or code:
 - [mghqw6rscwp.42140] system 13, U6.6 Debug and unused dialogs: 5000 Minister Stats (Debug) (command 993; 0x414edb, proc 0x414dea) — 291 × 198, MS ... (names 0x414d99)
 - [mghqw6rscwp.250640] system 13, U6.6 Debug and unused dialogs: How the code is read (session 90; menus_keys.json command_codes; the rule is F37.8). The ... (names 0x42fdf4, 0x479338)
 - [mghqw6rscwp.381485] system 13, U7 Reports and logs: Statistics double-click (0x4584b5, from a double-click notification of list 6, 0x458617; rules spec F37.9). ... (names DEBUG.TXT)
+- [mghqw6rscwp.53695] system 13, U8 Messages, advisors and help: U8.1 Message boxes (0x45a5fc(title, text, buttons, help, picture); proc 0x45a575). Every message box of ... (names 0x465959)
 - [mghqw6rscwp.158626] system 14, U9 Battle screen: Sprite helpers shared by the battle view and the settlement road traffic (session 52). ... (names DEBUG.TXT)
 - [mghqw6rscwp.212089] system 13, U9 Battle screen: Battle sprite placement (0x4521dc(warrior, ticks); from the battle moves 0x42e706–0x42e964 and the start 0x452dd0; ... (names 0x4a74a4, 0x4a74c4)
 - [mghqw6rscwp.213681] system 13, U9 Battle screen: Building hit (0x452ab9(field building, attacker type); session 64): a sprite of group 140 (0x8c) ... (names DEBUG.TXT)
