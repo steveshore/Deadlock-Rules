@@ -4,13 +4,13 @@ Everything gathered about Deadlock: Planetary Conquest (Accolade, 1996) for writ
 
 This folder is self-contained. It is written for an AI that has never seen the project. To start a new session, give it the text of `STARTING_PROMPT.md`.
 
-Document revisions: rules spec 2855, Original UI Spec 1065, tracker 310, Remake decisions 211. Put together on 2026-12-18; corrected against the code on 2026-12-19 and from 2026-12-22 to 2026-12-24.
+Document revisions: rules spec 2855, Original UI Spec 1065, tracker 310, Remake decisions 231. Put together on 2026-12-18; corrected against the code on 2026-12-19 and from 2026-12-22 to 2026-12-24.
 
 ## The goal, and three rules
 
 1. **The first version of the remake reproduces the original**: rules, results, random numbers, screens, controls and timing, but with the original's errors corrected (decided 2026-12-23; every error and its correction is listed in `rules/`). Other improvements come in later versions.
 2. **Do not invent.** When something is not written here, say so and name what is missing. Do not fill the gap from memory of this or any other game.
-3. **The original pictures, videos and sounds are private reference.** The finished remake must not ship them (`rules/remake_decisions_rev211.md`, decided 2026-11-24). Use them to compare with and to redraw from.
+3. **The original pictures, videos and sounds are private reference.** The finished remake must not ship them (`rules/remake_decisions_rev231.md`, decided 2026-11-24). Use them to compare with and to redraw from.
 
 ## What is where
 
@@ -49,7 +49,7 @@ Document revisions: rules spec 2855, Original UI Spec 1065, tracker 310, Remake 
 | What is in a saved game? | `data/save_layout.json`, `systems/16_files.md` |
 | Is my port of a routine right? | `tests/README.md` |
 | Is my whole turn right? | `tests/turns/README.md` |
-| Is this step an error of the original, and what does the remake do? | `rules/original_errors.md` (search for the address), `rules/remake_decisions_rev211.md` |
+| Is this step an error of the original, and what does the remake do? | `rules/original_errors.md` (search for the address), `rules/remake_decisions_rev231.md` |
 | Is this a known gap? | `review/open_items.tsv`, `review/PLAY_CHECKLIST.md` |
 
 Files in `rules/` and `systems/` are long, with one block or table row on each line. Search them for a word, a rule id or an address, then read the whole paragraph around the hit. Do not load them whole.
@@ -87,7 +87,7 @@ Report a disagreement between 1, 2 and 3; none is known.
 
 ## Reading order for a whole rebuild
 
-1. `rules/remake_decisions_rev211.md`: what has been decided about the remake, and where it departs from the original on purpose. `rules/original_errors.md` has the exact steps of each correction: look up a routine's address there before you port it.
+1. `rules/remake_decisions_rev231.md`: what has been decided about the remake, and where it departs from the original on purpose. `rules/original_errors.md` has the exact steps of each correction: look up a routine's address there before you port it.
 2. `systems/index.md`, then the systems in this order: 1 setup, 2 turn flow, 3 territories, 4 economy, 5 colonists, 6 buildings, 7 research, 8 units and movement, 9 battles, 10 missions and events, 11 victory, 12 computer players, 16 files. Then 13 interface, 14 graphics, 15 sound and video, 0 program structure.
 3. `pseudocode/README.md`: how a routine file is written. For each system, `pseudocode/<system>/README.md` (its entry routines) and `BUILD_ORDER.md` (write the routines in this order. The numbers run through all systems together: 424 of the 1,606 routines call one of a system that comes later in the list above, so write such a routine first or put a stub in its place; routines called through a pointer or a table do not count in the number). `pseudocode/layouts/README.md` for the records.
 4. `data/README.md`, `tests/README.md`, `tests/turns/README.md`.
@@ -110,7 +110,7 @@ A remake does not port these scripts. It ports the pseudocode and then checks it
 
 Nothing that the remake has to wait for. Closed on 2026-12-23:
 
-- **Errors of the original.** 281 are noted, each with what the original does and what the remake does instead (`rules/remake_decisions_rev211.md`, "Errors of the original that crash, hang or damage memory" and "Other errors of the original"); for the 258 of the second list the exact steps are in `rules/original_errors.md`. The remake corrects them all (decided 2026-12-23). 35 of them had more than one sensible correction or change the balance of play; Steve accepted those as proposed on 2026-12-23, on the same day the nine and the five found after them, and on 2026-12-24 the seven, the two, the two, the one and the two found after them; nothing is left to decide. The rules, the pseudocode and the tests go on describing the original with its errors. Everything a saved game of the original leaves out (the list is `.958866`) is saved.
+- **Errors of the original.** 283 are noted, each with what the original does and what the remake does instead (`rules/remake_decisions_rev231.md`, "Errors of the original that crash, hang or damage memory" and "Other errors of the original"); for the 260 of the second list the exact steps are in `rules/original_errors.md`. The remake corrects them all (decided 2026-12-23). 35 of them had more than one sensible correction or change the balance of play; Steve accepted those as proposed on 2026-12-23, on the same day the nine and the five found after them, and on 2026-12-24 the seven, the two, the two, the one, the two and the two found after them; nothing is left to decide. The rules, the pseudocode and the tests go on describing the original with its errors. Everything a saved game of the original leaves out (the list is `.958866`) is saved.
 - **What only a run could show.** Two questions were answered with copies of the dialogs in test programs (O023: Enter, Esc and Space close the Opponent Surrenders box; O061: the font of the Downloading Save Game bar). The others are closed because the remake does not depend on the answer: O057 and O038 (two lists that could overflow have no limit in the remake; in 51 games played for the check they never held more than a third of what they can), O085 (pictures of network boxes the remake makes anew).
 - **What the program cannot tell.** O012, O028, O106 and O108 lie inside the original's network library, which the remake replaces with its own server; O063 (who changed the program file), O080 (a dialog that no run can open) and O117 (the search for the CD drive) do not concern the remake. `review/open_items.tsv` gives the reason for each. What the network and voice libraries do inside is not described and not needed.
 - **Battle speed.** The code gives 132 ms for a battle step, the recordings show about 156 ms. Cause found: Windows 11 delivers the game's 66 ms timer every 78 ms. The recordings are the reference (156 ms).
