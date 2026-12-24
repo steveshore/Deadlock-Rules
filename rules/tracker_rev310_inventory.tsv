@@ -1097,7 +1097,7 @@ row	id	layer	item	status	class	address	specref	notes	system
 1097	X1094	7 Functions	Function	Documented	Rule	0x433884	F37.9	View Territory Morale button: checks, dialog 18300	13
 1098	X1095	7 Functions	Function	Not a rule	Unclassified	0x43391d	UI U6.6	traced; unused stub: logs 'Viewing settlement production not implemented' (session 57)	13
 1099	X1096	7 Functions	Building at a settlement grid square	Documented	Rule	0x43392c	Formulas 36	square flags 0x1000-0x8000 point the other squares of a 4-square building to its slot	13
-1100	X1097	7 Functions	Demolish Building dialog	Documented	Rule	0x4339cd	G9	241 bytes; traced	3
+1100	X1097	7 Functions	Demolish pointer: a click on a building asks and sends the demolish order	Documented	Rule	0x4339cd	G9	241 bytes; traced	3
 1101	X1098	7 Functions	Demolish button handler	Documented	Rule	0x433abe	Formulas 36	own territory only (seen level 4), else Oolan refusal; arms the click 0x4339cd	13
 1102	X1099	7 Functions	Function	Documented	Rule	0x433b44	B12, F37.12	594 bytes; traced; colonist drag drop: grid/empty-square refusals, 0x44597f, Alt moves as many as fit, failure messages by target flags (session 31)	6
 1103	X1100	7 Functions	Function	Not a rule	Rule	0x433d96	UI U5.2	square info box: bonus names 0x4a117c (1 and 3 both Fertile), picture group 014 frame 15	13
@@ -1611,7 +1611,7 @@ row	id	layer	item	status	class	address	specref	notes	system
 1611	X1608	7 Functions	Function	Not a rule	Interface	0x448a1b	W4	279 bytes; world-road cheapest-path search (distance word world cell +8) between two marker cells	3
 1612	X1609	7 Functions	Function	Not a rule	Interface	0x448b32	W4	284 bytes; per local-player territory with colonists and land: roads to each neighboring own settled land territory (0x448a1b, 0x4487e4)	3
 1613	X1610	7 Functions	Function	Not a rule	Interface	0x448c4e	W4	61 bytes; clears world-map road links (world cell +6) of every territory's cells	3
-1614	X1611	7 Functions	Draw links between neighboring settled territories (probably)	Not a rule	Interface	0x448c8b	W4, F23.4	54 bytes; world-map roads: clear (0x448c4e), then 0x448b32 per territory; step 7 (session 25: confirmed)	3
+1614	X1611	7 Functions	World-map roads: clear and rebuild the links of all territories	Not a rule	Interface	0x448c8b	W4, F23.4	54 bytes; world-map roads: clear (0x448c4e), then 0x448b32 per territory; step 7 (session 25: confirmed)	3
 1615	X1612	7 Functions	Settlement road path search (flood fill)	Documented	Rule	0x448cc1	W4	253 bytes; traced; step cost by the entered square's kind (table 0x480a44 = 2, 4, 5, 8, 10, 2 for Clear..Worthless), road square +1, 0xfff +25, 0x2000 skipped; formula_tables.json settlement_road_cost (session 71)	3
 1616	X1613	7 Functions	Settlement road path: start the search	Documented	Rule	0x448dbe	W4	67 bytes; traced; resets square costs (+0x12) and floods from the Housing square toward the building	3
 1617	X1614	7 Functions	Settlement road path: lay the road	Documented	Rule	0x448e01	W4	219 bytes; traced; walks the cheapest neighbors, setting road link bits on both squares (0x480a24/0x480a2c) until it reaches road	3
