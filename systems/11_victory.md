@@ -1,6 +1,6 @@
 # 11 Victory and elimination
 
-<!-- made by rewrite/tools/docs.py from spec rev 2736, UI doc rev 984, tracker rev 307; do not edit: change rewrite/docs/plan.json or the source documents -->
+<!-- made by rewrite/tools/docs.py from spec rev 2821, UI doc rev 1056, tracker rev 309; do not edit: change rewrite/docs/plan.json or the source documents -->
 
 Pseudocode of this system: [pseudocode/11_victory/README.md](../pseudocode/11_victory/README.md) (entry routines, call tree, build order; one file per routine in that folder).
 
@@ -137,10 +137,10 @@ Tracker rows of this system (by their Spec ref, else by their address in this sy
 | Row | Address | Item | Status | Spec ref |
 | --- | --- | --- | --- | --- |
 | 85 | 0x4a7590 | Territories per colony (runtime, victory check) | Documented | F25.2 |
-| 177 | 0x4530cc | Main routine, call 27: new game, reset victory tracking and count City Centers per player | Documented | Formulas 25, F25.2 |
+| 177 | 0x4530cc | Main routine, call 27: new game, and a load from the start menu: reset victory tracking and count City Centers per player | Documented | Formulas 25, F25.2 |
 | 180 | 0x453109 | Main routine, call 30: count owned territories and City Centers per player | Documented | F25.2 |
 | 196 | 0x442929 | Main routine, call 46 "0.7": surrender prompt for the local player | Documented | F25.1 |
-| 197 | 0x4428d6 | Main routine, call 47 "0.8": forget each player's home territory once someone else owns it | Documented | F25.1 |
+| 197 | 0x4428d6 | Main routine, call 47 "0.8": forget each player's home territory once the player no longer owns it | Documented | F25.1 |
 | 217 | 0x453338 | Main routine, call 67 "22": City Center victory check and ties | Documented | Formulas 25, 34 |
 | 328 | 0x47aef4 | Message 90: The %s colony has been totally destroyed. Their remaining forces are ... | Documented | F25.3 |
 | 329 | 0x47af06 | Message 91: The %s colony has given up all claims to the planet. Their colonists ... | Documented | F25.3 |
@@ -151,7 +151,7 @@ Tracker rows of this system (by their Spec ref, else by their address in this sy
 | 334 | 0x47af60 | Message 96: Thank you for playing this demo version of Deadlock. Your epic battle... | Documented | F25.3 |
 | 392 | 0x4a5c30 | So you are going to fight on. You must have something planned. What could it be? | Documented | F25.1 |
 | 1167 | 0x436d06 | Game end handler (messages 92-94) | Documented | Assets: Videos |
-| 1420 | 0x4428d6 | Forget home territories now owned by someone else (0.8) | Documented | F25.1 |
+| 1420 | 0x4428d6 | Forget home territories that their player no longer owns (0.8) | Documented | F25.1 |
 | 1421 | 0x442929 | Surrender prompt (0.7) | Documented | F25.1 |
 | 1842 | 0x4530cc | Function | Documented | F25.2 |
 | 1843 | 0x453109 | Count each colony's territories and finished City Centers | Documented | F25.2 |

@@ -27,7 +27,7 @@ Darkens each pixel of a horizontal line of the given length from (x, y) on the c
 
 ## How it is used
 
-The color -1 case of the clipped line 0x43a48b, used by the overview borders.
+The color -1 case of the clipped line 0x43a48b, used by the overview borders and by the cell borders of the top-down world map.
 
 ## Pseudocode
 

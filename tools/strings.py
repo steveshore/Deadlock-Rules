@@ -215,7 +215,7 @@ HELP_READERS = [
     (0x43B843, "8b4012", "0x43b7cf commands", "parent (+0x12), for Previous, Next and Overview"),
     (0x43B86E, "0fbf4018", "0x43b7cf commands", "place among the parent's children (+0x18): Previous place - 1, "
                                                "Next place + 1, wrapping"),
-    (0x443081, "e89282ffff", "main routine, call 18", "calls InitHelp 0x43b318 once at start"),
+    (0x443081, "e89282ffff", "main routine, call 18", "calls InitHelp 0x43b318 before every start menu"),
     (0x43B31A, "b924f14700", "0x43b318 InitHelp", "walks the root's children"),
     (0x43B32D, "6689548318", "0x43b318 InitHelp", "topic +0x18 = its place under the root"),
     (0x43B34B, "668944b318", "0x43b318 InitHelp", "each topic's child +0x18 = its place under the topic"),
@@ -2155,7 +2155,7 @@ def check(T, spec_path, exe):
     m = find(p, r"a picture \(\+8: a sprite frame record, 0 in (\d+) entries", "F37.3 pictures")
     if m:
         cmp("F37.3 entries without a picture", sum(1 for r in H if r["picture"] is None), int(m.group(1)))
-    m = find(p, r"InitHelp 0x([0-9a-f]+), run once .*? numbers the (\d+) topics and their children, so Time Dilation's entry "
+    m = find(p, r"InitHelp 0x([0-9a-f]+), run by the main routine before every start menu .*? numbers the (\d+) topics and their children, so Time Dilation's entry "
                 r"keeps 0, and its Previous opens the Technology topic's last entry, ([^,]+), and its Next the second, ([^)]+)\)\. "
                 r"When the small-sprites flag 0x([0-9a-f]+) is set, InitHelp also clears the pictures of the Technology "
                 r"topic's (\d+) entries", "F37.3 InitHelp")

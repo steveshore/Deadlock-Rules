@@ -4,13 +4,13 @@ Everything gathered about Deadlock: Planetary Conquest (Accolade, 1996) for writ
 
 This folder is self-contained. It is written for an AI that has never seen the project. To start a new session, give it the text of `STARTING_PROMPT.md`.
 
-Document revisions: rules spec 2736, Original UI Spec 984, tracker 307, Remake decisions 56. Put together on 2026-12-18; corrected against the code on 2026-12-19, 2026-12-22 and 2026-12-23.
+Document revisions: rules spec 2821, Original UI Spec 1056, tracker 309, Remake decisions 78. Put together on 2026-12-18; corrected against the code on 2026-12-19, 2026-12-22 and 2026-12-23.
 
 ## The goal, and three rules
 
-1. **The first version of the remake reproduces the original exactly**: rules, results, random numbers, screens, controls and timing. Improvements come in later versions.
+1. **The first version of the remake reproduces the original**: rules, results, random numbers, screens, controls and timing, but with the original's errors corrected (decided 2026-12-23; every error and its correction is listed in `rules/`). Other improvements come in later versions.
 2. **Do not invent.** When something is not written here, say so and name what is missing. Do not fill the gap from memory of this or any other game.
-3. **The original pictures, videos and sounds are private reference.** The finished remake must not ship them (`rules/remake_decisions_rev56.md`, decided 2026-11-24). Use them to compare with and to redraw from.
+3. **The original pictures, videos and sounds are private reference.** The finished remake must not ship them (`rules/remake_decisions_rev78.md`, decided 2026-11-24). Use them to compare with and to redraw from.
 
 ## What is where
 
@@ -24,7 +24,7 @@ Document revisions: rules spec 2736, Original UI Spec 984, tracker 307, Remake d
 | `screens/` | Pictures of the original's screens; the exact ones are in `screens/exact/` | 55 MB |
 | `recordings/` | Twelve exact screen recordings with their timing: battles, movement, turn ends, intro, setup screens | 824 MB |
 | `media/` | All pictures, videos, sounds and music of the original in usable formats, with CSV lists | 795 MB |
-| `rules/` | The source documents that `systems/` is built from, as whole files for searching, and the decisions about the remake | 4 MB |
+| `rules/` | The source documents that `systems/` is built from, as whole files for searching, the decisions about the remake, and the list of the original's errors with their corrections | 4 MB |
 | `worked_examples/` | Python programs written from this folder alone: whole turns, battles and the computer players' orders worked out, and screens drawn, equal to the original's | |
 | `tools/` | The scripts that made and check the data, the tests and the media | 2 MB |
 | `review/` | What is still open, and how the test harness works | |
@@ -49,6 +49,7 @@ Document revisions: rules spec 2736, Original UI Spec 984, tracker 307, Remake d
 | What is in a saved game? | `data/save_layout.json`, `systems/16_files.md` |
 | Is my port of a routine right? | `tests/README.md` |
 | Is my whole turn right? | `tests/turns/README.md` |
+| Is this step an error of the original, and what does the remake do? | `rules/original_errors.md` (search for the address), `rules/remake_decisions_rev78.md` |
 | Is this a known gap? | `review/open_items.tsv`, `review/PLAY_CHECKLIST.md` |
 
 Files in `rules/` and `systems/` are long, with one block or table row on each line. Search them for a word, a rule id or an address, then read the whole paragraph around the hit. Do not load them whole.
@@ -86,7 +87,7 @@ Report a disagreement between 1, 2 and 3; none is known.
 
 ## Reading order for a whole rebuild
 
-1. `rules/remake_decisions_rev56.md`: what has been decided about the remake, and where it departs from the original on purpose.
+1. `rules/remake_decisions_rev78.md`: what has been decided about the remake, and where it departs from the original on purpose. `rules/original_errors.md` has the exact steps of each correction: look up a routine's address there before you port it.
 2. `systems/index.md`, then the systems in this order: 1 setup, 2 turn flow, 3 territories, 4 economy, 5 colonists, 6 buildings, 7 research, 8 units and movement, 9 battles, 10 missions and events, 11 victory, 12 computer players, 16 files. Then 13 interface, 14 graphics, 15 sound and video, 0 program structure.
 3. `pseudocode/README.md`: how a routine file is written. For each system, `pseudocode/<system>/README.md` (its entry routines) and `BUILD_ORDER.md` (write the routines in this order. The numbers run through all systems together: 424 of the 1,606 routines call one of a system that comes later in the list above, so write such a routine first or put a stub in its place; routines called through a pointer or a table do not count in the number). `pseudocode/layouts/README.md` for the records.
 4. `data/README.md`, `tests/README.md`, `tests/turns/README.md`.
@@ -107,9 +108,10 @@ A remake does not port these scripts. It ports the pseudocode and then checks it
 
 ## What is still open
 
-- **Four items need the original running** (`review/PLAY_CHECKLIST.md`): three need a network game with a second computer (O023, O061, O085), and one a very long game (O057: whether an unchanged game ever reaches a known overflow; what it does is known).
-- **Eight items cannot be known** from the program (`review/open_items.tsv`, result "unknowable").
-- **Faults of the original are documented as faults.** What the remake does with them was decided on 2026-12-19, and for faults found later on 2026-12-22 and 2026-12-23 (`rules/remake_decisions_rev56.md`): faults that crash, hang or damage memory are corrected, and faults with a clear result are copied; both lists are there. All state that a saved game of the original does not hold (the list is `.958866`) is saved.
-- **Battle speed**: the code gives 132 ms for a battle step; the recordings show about 156 ms. Windows rounding the game's 66 ms timer up would explain it; this was not tested on another computer.
-- **Labels that disappear**: in the setup dialogs, an option button can lose its label after a click (see `screens/exact/9700_planet_type_custom.png`). Seen on Windows 11. The probable cause is how Windows 11 asks the program for a button's background (Original UI Spec, block mghqw6rscwp.132637), so it is not part of the design.
-- All library files of the game folder are explained (`game_files.md`); what the network and voice libraries do inside is not described.
+Nothing that the remake has to wait for. Closed on 2026-12-23:
+
+- **Errors of the original.** 253 are noted, each with what the original does and what the remake does instead (`rules/remake_decisions_rev78.md`, "Errors of the original that crash, hang or damage memory" and "Other errors of the original"); for the 231 of the second list the exact steps are in `rules/original_errors.md`. The remake corrects them all (decided 2026-12-23). 35 of them are marked **Proposed** there: Steve has still to confirm the correction. The rules, the pseudocode and the tests go on describing the original with its errors. Everything a saved game of the original leaves out (the list is `.958866`) is saved.
+- **What only a run could show.** Two questions were answered with copies of the dialogs in test programs (O023: Enter, Esc and Space close the Opponent Surrenders box; O061: the font of the Downloading Save Game bar). The others are closed because the remake does not depend on the answer: O057 and O038 (two lists that could overflow have no limit in the remake; in 51 games played for the check they never held more than a third of what they can), O085 (pictures of network boxes the remake makes anew).
+- **What the program cannot tell.** O012, O028, O106 and O108 lie inside the original's network library, which the remake replaces with its own server; O063 (who changed the program file), O080 (a dialog that no run can open) and O117 (the search for the CD drive) do not concern the remake. `review/open_items.tsv` gives the reason for each. What the network and voice libraries do inside is not described and not needed.
+- **Battle speed.** The code gives 132 ms for a battle step, the recordings show about 156 ms. Cause found: Windows 11 delivers the game's 66 ms timer every 78 ms. The recordings are the reference (156 ms).
+- **Labels that disappear.** In the setup dialogs an option button can lose its label after a click on Windows 11 (see `screens/exact/9700_planet_type_custom.png`). Cause found: the program's answer to Windows' question about the background of a button (Original UI Spec, block mghqw6rscwp.132637). The remake keeps all labels (Remake decisions, row Labels and group boxes).

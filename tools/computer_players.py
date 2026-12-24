@@ -2546,7 +2546,7 @@ def check(data, spec_path):
     p = para(".377888")
     MR = T["message_reactions"]
     m = re.search(r"table (0x[0-9a-f]+) \(race × (0x[0-9a-f]+) \+ k × (0x[0-9a-f]+): count byte \+(\d), clip numbers from \+(\d)\), "
-                  r"shown by 0x42ad8b\. (.+?)\. Kind (\d) is never used\. .+?\): (.+?)\.$", p)
+                  r"shown by 0x42ad8b\. (.+?)\. Kind (\d) is never used, .+?\): (.+?)\.$", p)
     cmp("reaction table address and sizes (.377888)", [MR["address"], 21 * 0x82, 0x82, 4, 6],
         [m.group(1), int(m.group(2), 16), int(m.group(3), 16), int(m.group(4)), int(m.group(5))])
     want = []

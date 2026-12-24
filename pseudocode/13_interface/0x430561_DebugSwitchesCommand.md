@@ -23,7 +23,7 @@
 
 ## What it does
 
-The developer debug commands 991 to 994: 0 opens AI Task Forces (dialog 9050, 0x41d63c) and then flips 0x4d1d10; 1 flips the see-all switch 0x4d1d14 (others' cloaked units, research and battle replays shown, no elimination of the local colony), refreshes every territory's seen level (0x441d36) and redraws the map; 2 opens Minister Stats (dialog 5000, 0x414edb) with the title "Debug Message" and then flips 0x4d1d18; 3 flips 0x4d1d1c. The flags 0x4d1d10, 0x4d1d18 and 0x4d1d1c are read only by the menu-state routine for check marks, so they change nothing else.
+The developer debug commands 991 to 994: 0 opens AI Task Forces (dialog 9050, 0x41d63c) and then flips 0x4d1d10; 1 flips the see-all switch 0x4d1d14 (others' units with the covert mark, research and battle replays shown, no elimination of the local colony), refreshes every territory's seen level (0x441d36) and redraws the map; 2 opens Minister Stats (dialog 5000, 0x414edb) with the title "Debug Message" and then flips 0x4d1d18; 3 flips 0x4d1d1c. The flags 0x4d1d10, 0x4d1d18 and 0x4d1d1c are read only by the menu-state routine for check marks, so they change nothing else.
 
 ## How it is used
 
