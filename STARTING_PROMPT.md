@@ -10,7 +10,7 @@ Everything known about the original is in the folder `Deadlock Documentation`. I
 
 **Before you do anything else, read in this order:**
 1. `README.md` (what is where, the ids, what to do when sources disagree)
-2. `rules/remake_decisions_rev231.md` (what I have decided; where it departs from the original on purpose, it comes before the other documents; a row marked Proposed or Open is not decided, and until I decide it the original's way holds wherever the documentation describes one). `rules/original_errors.md` has the exact steps for each corrected error; search it by address, do not load it whole
+2. `rules/remake_decisions_rev283.md` (what I have decided; where it departs from the original on purpose, it comes before the other documents; a row marked Proposed or Open is not decided, and until I decide it the original's way holds wherever the documentation describes one). `rules/original_errors.md` has the exact steps for each corrected error; search it by address, do not load it whole
 3. `systems/index.md`
 4. `pseudocode/README.md`, the parts "Names and wording" and "Conventions of the pseudocode"
 5. `review/DESIGN_QUESTIONS.md` (the design questions; a row whose State is Open waits for my answer)
