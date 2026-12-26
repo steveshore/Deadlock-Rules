@@ -27,7 +27,7 @@ Drops the task force's stale members (0x41c0b8), then runs the action of its kin
 
 ## How it is used
 
-Called by ComputerTaskForcesActionsRun 0x41d000 for each of the player's 8 task forces in each of the three phases. It draws no random number itself; its callees draw (Explore 0x41e103, Pummel 0x41e6cf, Spy 0x41684e, Suicide 0x450ccc, Attack and Ghosts 0x450d1b through the enemy choice), so the draws come in the order the task forces act, phase by phase; this sentence covers the order of the calls only, not the callees' draws within each.
+Called by ComputerTaskForcesActionsRun 0x41d000 for each of the player's 8 task forces in each of the three phases. It draws no random number itself; its callees draw (Explore 0x41e103, Pummel 0x41e6cf, Spy 0x41684e, Suicide 0x450ccc, Attack and Ghosts 0x450d1b, Reserve and Defend 0x41e4e3, OwnSeas 0x41eaf4), so the draws come in the order the task forces act, phase by phase; this sentence covers the order of the calls only, not the callees' draws within each.
 
 ## Pseudocode
 

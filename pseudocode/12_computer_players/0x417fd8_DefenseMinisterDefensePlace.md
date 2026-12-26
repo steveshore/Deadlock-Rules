@@ -23,7 +23,7 @@
 
 ## What it does
 
-The Defense minister's placing step: sets the wanted defense type again (0x417efa), chooses the territory again (0x417c5c) and, when one needs a defense, places the wanted building there alone with purpose 1 (0x41372f, a purpose that is no resource).
+The Defense minister's placing step: sets the wanted defense type again (0x417efa), chooses the territory again (0x417c5c) and, when one needs a defense, places the wanted building there alone with purpose 1 (0x41372f, a purpose that is no resource). What is placed is the type in the slot (+0x44, read at 0x413740), which the score step 0x417f4b wrote, not the type set anew here; when it is 0, nothing is placed.
 
 ## Pseudocode
 
