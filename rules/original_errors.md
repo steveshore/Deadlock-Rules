@@ -2,8 +2,8 @@
 
 The rules and the interface document describe the original 1996 game as it is, errors included. This file holds its errors one by one: what the original does, what one sees in play, and the exact steps of the correction. The short form of the same list, under the same numbers, is in the Remake notes (`remake_decisions`), section Other errors of the original. Errors that crash, hang or damage memory have a table of their own there (numbers 4.x).
 
-- 263 errors. A number that is missing (ECO-15, UI-15) was dropped, because the case cannot happen.
-- 35 corrections had more than one sensible form, change the balance of play, or go against an earlier decision. The owner of the project accepted them on 2026-12-23 as they stand here: BAT-2, BAT-7, BAT-14, BAT-16, BAT-34, BAT-35, BAT-36, BAT-37, BAT-40, BAT-42, AI-1, AI-7, AI-9, AI-11, AI-30, AI-31, AI-43, AI-44, AI-45, ECO-22, ECO-23, ECO-24, MIS-1, MIS-4, MIS-12, MIS-13, MIS-19, MIS-20, MIS-21, MIS-22, MIS-23, MIS-24, MIS-26, SET-4, SET-6.
+- 262 errors. A number that is missing was dropped: ECO-15 and UI-15, because the case cannot happen, and ECO-23 (Time Dilation pays every turn), because the owner of the project decided on 2026-12-29 that the remake pays every turn too, as the original does.
+- 34 corrections had more than one sensible form, change the balance of play, or go against an earlier decision. The owner of the project accepted them on 2026-12-23 as they stand here: BAT-2, BAT-7, BAT-14, BAT-16, BAT-34, BAT-35, BAT-36, BAT-37, BAT-40, BAT-42, AI-1, AI-7, AI-9, AI-11, AI-30, AI-31, AI-43, AI-44, AI-45, ECO-22, ECO-24, MIS-1, MIS-4, MIS-12, MIS-13, MIS-19, MIS-20, MIS-21, MIS-22, MIS-23, MIS-24, MIS-26, SET-4, SET-6.
 - Test vectors, recorded turns and recorded battles come from the original with its errors. Every correction is a switch of its own: off in the tests against the original, on in the game. Each correction gets a test of its own. A few corrections need another one or belong together; "Goes with" names it.
 - "Random draws" says what a correction changes in the order of the random numbers. With the switches off nothing changes.
 - Addresses (0x...) are places in DEADLOCK.exe v1.31. Numbers like .168385 are paragraphs of the rules, numbers like F20.4 are their sections.
@@ -1371,15 +1371,6 @@ The rules and the interface document describe the original 1996 game as it is, e
 - **Correction**: When a colony gives the order to disband (command 20, 0x44575c and 0x44572c), and the unit is no Colonizer: (this holds for computer colonies too, wherever they give this order: 0x41b946, 0x41b963, 0x41c854, 0x41d677, 0x41d6ec, 0x41dc44) credits + half of the price of the unit type, and each material + half of its amount in the stock of the territory where the unit stands, if that territory is the colony's own, an own sea included (goods can be shipped from there, 0x443f96); each half rounded down, metal as iron. The limit of 10,000 for a stock is not looked at here, as at a demolition; the cut at the end of the turn (0x440456) takes what is above it. Nothing comes back when the game itself removes a unit (too many units in a territory at the end of the turn, no fuel, a caught spy, a lost battle). The units that a disbanded Sea Transport takes down with it (0x422811) count in the same way: half of their credits comes back, and in an own territory half of their materials. A Colonizer aboard gives nothing, as now. Where a Colonizer gives its colonists: ECO-25.
 - **Random draws**: none.
 - **Goes with**: ECO-25, ECO-27 (units in the queue of a demolished building), AI-42 and BAT-4 (computer colonies that disband).
-- **Checked**: the help text and the code were compared by two readers. Not tried in play.
-
-### ECO-23 Time Dilation pays every turn
-
-- **Original**: Text 504 describes a wave that is switched off again and says "This can only be done once." The step 0x4420f3 calls the payment 0x44dc78 every turn from turn 2 on, for every colony that knows the technology.
-- **In play**: The colony that learns the last technology gets 100 of all ten resources in each of its settled land territories, and 500 credits, every turn until the end of the game.
-- **Correction**: Keep a mark for each colony "Time Dilation was paid", saved with the game. 0x44dc78 pays only a colony without the mark, and then sets it. The forecast adds the 100 of each resource (0x43f4a3) and the 500 credits (0x43f509) only while the technology is known and the mark is not set. In a save of the original the mark is set for every colony that knows the technology, because it was paid already.
-- **Random draws**: none.
-- **Goes with**: SET-11 (0x441fd2 also runs once after a save of the original is read, but with the argument 1, which leaves the payment out, 0x4420e4). Rules .60194, .46433, .200012, .579563.
 - **Checked**: the help text and the code were compared by two readers. Not tried in play.
 
 ### ECO-24 Two race advantages are smaller than the help says
